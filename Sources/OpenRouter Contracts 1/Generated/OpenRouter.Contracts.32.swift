@@ -12,7 +12,6 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types
-public import OpenRouter_Types_1
 public import OpenRouter_Types_3
 
 extension OpenRouterContracts1.Credits {
@@ -71,6 +70,7 @@ extension OpenRouterContracts1.Credits.Purchases.GetId: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
+        HTTP.Segments.Except("api/v1/credits/purchases/SKILL.md", "api/v1/credits/purchases/setup")
         "api/v1/credits/purchases"
         \.id
     }

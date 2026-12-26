@@ -1,7 +1,6 @@
 public import Byte
 import OpenRouter_Contracts_3
 public import OpenRouter_Types
-public import OpenRouter_Types_1
 
 extension OpenRouter.Path.Video {
     public struct Content: Sendable {

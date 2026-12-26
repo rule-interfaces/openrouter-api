@@ -17,10 +17,10 @@ extension OpenRouter.ChatToolChoice {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
                 if json.isObject && json["type"] == .string("function") { return .chatNamedToolChoice(try OpenRouter.ChatNamedToolChoice.coder.parse(json: json)) }
-                if json.isObject && OpenRouter.has(json, ["type"]) { return .chatServerToolChoice(try OpenRouter.ChatServerToolChoice.coder.parse(json: json)) }
                 if json.isString && [.string("none")].contains(json) { return .none(try String.coder.parse(json: json)) }
                 if json.isString && [.string("auto")].contains(json) { return .auto(try String.coder.parse(json: json)) }
                 if json.isString && [.string("required")].contains(json) { return .required(try String.coder.parse(json: json)) }
+                if json.isObject && OpenRouter.has(json, ["type"]) { return .chatServerToolChoice(try OpenRouter.ChatServerToolChoice.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

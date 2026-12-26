@@ -51,7 +51,7 @@
             Self.record("OpenRouterContracts1.Credits.Purchases.Skill.Get.route", expected: 2) { Benchmark.consume(OpenRouterContracts1.Credits.Purchases.Skill.Get.route) }
             Self.record("OpenRouterContracts1.Credits.Purchases.Get.route", expected: 2) { Benchmark.consume(OpenRouterContracts1.Credits.Purchases.Get.route) }
             Self.record("OpenRouterContracts1.Credits.Purchases.Create.route", expected: 2) { Benchmark.consume(OpenRouterContracts1.Credits.Purchases.Create.route) }
-            Self.record("OpenRouterContracts1.Credits.Purchases.GetId.route", expected: 2) { Benchmark.consume(OpenRouterContracts1.Credits.Purchases.GetId.route) }
+            Self.record("OpenRouterContracts1.Credits.Purchases.GetId.route", expected: 3) { Benchmark.consume(OpenRouterContracts1.Credits.Purchases.GetId.route) }
             Self.record("OpenRouterContracts1.Credits.Get.route", expected: 2) { Benchmark.consume(OpenRouterContracts1.Credits.Get.route) }
             Self.record("OpenRouterContracts1.Datasets.AppRankings.Get.route", expected: 2) { Benchmark.consume(OpenRouterContracts1.Datasets.AppRankings.Get.route) }
             Self.record("OpenRouterContracts1.Datasets.RankingsDaily.Get.route", expected: 2) { Benchmark.consume(OpenRouterContracts1.Datasets.RankingsDaily.Get.route) }

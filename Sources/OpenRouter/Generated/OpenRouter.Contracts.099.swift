@@ -1,6 +1,5 @@
 import OpenRouter_Contracts_2
 public import OpenRouter_Types
-public import OpenRouter_Types_1
 public import OpenRouter_Types_2
 
 extension OpenRouter.Path.Models {

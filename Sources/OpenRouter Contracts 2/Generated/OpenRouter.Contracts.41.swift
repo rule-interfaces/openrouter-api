@@ -12,7 +12,6 @@ public import Interface
 import JSON
 import JSON_IETF_RFC_9562
 public import OpenRouter_Types
-public import OpenRouter_Types_1
 public import OpenRouter_Types_2
 
 extension OpenRouterContracts2.Oauth {

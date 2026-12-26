@@ -110,9 +110,9 @@ extension OpenRouter.McpServerToolParameters.RequireApproval {
     public static var coder: OpenRouter.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject { return .object(try OpenRouter.McpServerToolParameters.RequireApproval.Object.coder.parse(json: json)) }
                 if json.isString && [.string("always")].contains(json) { return .always(try String.coder.parse(json: json)) }
                 if json.isString && [.string("never")].contains(json) { return .never(try String.coder.parse(json: json)) }
+                if json.isObject { return .object(try OpenRouter.McpServerToolParameters.RequireApproval.Object.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

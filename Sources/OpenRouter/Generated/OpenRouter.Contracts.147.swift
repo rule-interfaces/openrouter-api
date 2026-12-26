@@ -1,6 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
-public import OpenRouter_Types_1
+public import OpenRouter_Types
 
 extension OpenRouter.Path.Vault {
     public struct Intern: Sendable {

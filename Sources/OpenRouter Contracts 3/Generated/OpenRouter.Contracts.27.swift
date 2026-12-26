@@ -51,6 +51,7 @@ extension OpenRouterContracts3.Videos.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
+        HTTP.Segments.Except("api/v1/videos/models")
         "api/v1/videos"
         \.jobId
     }

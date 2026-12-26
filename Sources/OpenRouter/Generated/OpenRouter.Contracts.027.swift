@@ -1,6 +1,5 @@
 import OpenRouter_Contracts_1
 public import OpenRouter_Types
-public import OpenRouter_Types_1
 
 extension OpenRouter.Path.Batches.Item {
     public struct Results: Sendable {

@@ -3,7 +3,6 @@ public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import OpenRouter_Contracts_2
 public import OpenRouter_Types
-public import OpenRouter_Types_1
 
 extension OpenRouter.Path {
     public struct Keys: Sendable {

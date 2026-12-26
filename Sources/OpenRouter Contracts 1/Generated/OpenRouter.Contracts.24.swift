@@ -9,7 +9,6 @@ import IETF_RFC_9110
 public import Interface
 import JSON
 public import OpenRouter_Types
-public import OpenRouter_Types_1
 public import OpenRouter_Types_4
 
 extension OpenRouterContracts1.Classifications {

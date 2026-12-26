@@ -9,7 +9,6 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types
-public import OpenRouter_Types_1
 
 extension OpenRouterContracts2.Organization {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])

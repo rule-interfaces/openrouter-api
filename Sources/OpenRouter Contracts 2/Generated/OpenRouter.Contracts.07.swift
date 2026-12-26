@@ -14,7 +14,6 @@ public import Interface
 import JSON
 import JSON_IETF_RFC_9562
 public import OpenRouter_Types
-public import OpenRouter_Types_1
 public import OpenRouter_Types_3
 public import OpenRouter_Types_4
 
@@ -57,6 +56,7 @@ extension OpenRouterContracts2.Files.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
+        HTTP.Segments.Except("api/v1/files/usage")
         "api/v1/files"
         \.fileId
         HTTP.Query.form(OpenRouterContracts2.Files.Request.GetQuery.self)

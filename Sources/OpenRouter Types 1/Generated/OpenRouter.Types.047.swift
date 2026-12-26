@@ -118,9 +118,9 @@ extension OpenRouter.DecisionsV1ExtractForecastQuestion.Criteria.Step {
     public static var coder: OpenRouter.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
                 if json.isString && [.string("month")].contains(json) { return .month(try String.coder.parse(json: json)) }
                 if json.isString && [.string("year")].contains(json) { return .year(try String.coder.parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

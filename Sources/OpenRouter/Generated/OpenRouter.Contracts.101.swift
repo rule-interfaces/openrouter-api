@@ -1,4 +1,4 @@
-public import OpenRouter_Types_1
+public import OpenRouter_Types
 
 extension OpenRouter.Path.Models {
     public struct Item: Sendable {

@@ -13,7 +13,6 @@ import JSON_IETF_RFC_3986
 import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types
-public import OpenRouter_Types_1
 
 extension OpenRouterContracts1.Auth.Keys {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])

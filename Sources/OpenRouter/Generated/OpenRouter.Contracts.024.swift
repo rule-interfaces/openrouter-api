@@ -4,7 +4,6 @@ public import IETF_RFC_3986
 public import IETF_RFC_9562
 public import OpenRouter_Contracts_1
 public import OpenRouter_Types
-public import OpenRouter_Types_1
 
 extension OpenRouter.Path.Auth.Keys {
     public struct Code: Sendable {

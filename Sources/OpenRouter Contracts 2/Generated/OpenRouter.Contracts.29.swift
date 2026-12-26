@@ -5,7 +5,6 @@ import IETF_RFC_9110
 public import Interface
 import JSON
 public import OpenRouter_Types
-public import OpenRouter_Types_1
 
 extension OpenRouterContracts2.Images.Models {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])

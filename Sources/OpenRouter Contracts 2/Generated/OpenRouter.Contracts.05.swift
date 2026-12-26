@@ -11,7 +11,6 @@ import IETF_RFC_9110
 public import IETF_RFC_9562
 public import Interface
 public import OpenRouter_Types
-public import OpenRouter_Types_1
 
 extension OpenRouterContracts2.Files {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])

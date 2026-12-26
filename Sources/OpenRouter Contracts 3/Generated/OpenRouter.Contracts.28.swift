@@ -6,7 +6,6 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types
-public import OpenRouter_Types_1
 public import OpenRouter_Types_3
 
 extension OpenRouterContracts3.Workspaces.Members {

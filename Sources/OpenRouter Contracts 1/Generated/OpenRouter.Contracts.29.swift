@@ -3,7 +3,6 @@ public import HTTP_Router_Interface
 import IETF_RFC_9110
 public import Interface
 public import OpenRouter_Types
-public import OpenRouter_Types_1
 
 extension OpenRouterContracts1.Credits {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])

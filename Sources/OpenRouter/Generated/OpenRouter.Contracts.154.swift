@@ -1,6 +1,5 @@
 import OpenRouter_Contracts_3
 public import OpenRouter_Types
-public import OpenRouter_Types_1
 
 extension OpenRouter.Path.Videos {
     public struct Models: Sendable {

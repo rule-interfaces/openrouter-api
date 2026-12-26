@@ -86,10 +86,10 @@ extension OpenRouter.OpenAIResponsesToolChoice {
                 if json.isObject && json["type"] == .string("custom") { return .toolChoiceCustom(try OpenRouter.ToolChoiceCustom.coder.parse(json: json)) }
                 if json.isObject && json["type"] == .string("apply_patch") { return .applyPatch(try OpenRouter.OpenAIResponsesToolChoice.ApplyPatch.coder.parse(json: json)) }
                 if json.isObject && json["type"] == .string("shell") { return .shell(try OpenRouter.OpenAIResponsesToolChoice.Shell.coder.parse(json: json)) }
-                if json.isObject && OpenRouter.has(json, ["type"]) { return .object(try OpenRouter.OpenAIResponsesToolChoice.Object.coder.parse(json: json)) }
                 if json.isString && [.string("auto")].contains(json) { return .auto(try String.coder.parse(json: json)) }
                 if json.isString && [.string("none")].contains(json) { return .none(try String.coder.parse(json: json)) }
                 if json.isString && [.string("required")].contains(json) { return .required(try String.coder.parse(json: json)) }
+                if json.isObject && OpenRouter.has(json, ["type"]) { return .object(try OpenRouter.OpenAIResponsesToolChoice.Object.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

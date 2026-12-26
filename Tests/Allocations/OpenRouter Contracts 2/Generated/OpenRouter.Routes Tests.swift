@@ -17,7 +17,7 @@
             Self.record("OpenRouterContracts2.Files.Usage.Get.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Files.Usage.Get.route) }
             Self.record("OpenRouterContracts2.Files.List.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Files.List.route) }
             Self.record("OpenRouterContracts2.Files.Create.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Files.Create.route) }
-            Self.record("OpenRouterContracts2.Files.Get.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Files.Get.route) }
+            Self.record("OpenRouterContracts2.Files.Get.route", expected: 3) { Benchmark.consume(OpenRouterContracts2.Files.Get.route) }
             Self.record("OpenRouterContracts2.Files.Delete.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Files.Delete.route) }
             Self.record("OpenRouterContracts2.Generation.Content.Get.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Generation.Content.Get.route) }
             Self.record("OpenRouterContracts2.Generation.Feedback.Create.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Generation.Feedback.Create.route) }

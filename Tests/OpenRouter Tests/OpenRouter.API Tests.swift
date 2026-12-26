@@ -127,7 +127,7 @@ extension `OpenRouter.API Tests` {
         "/api/v1/files/usage",
         "/api/v1/models/count",
         "/api/v1/models/user",
-        "/api/v1/routing/shadow-rules/targets",
+        "/api/v1/routing/shadow-rules/targets?workspace_id=550e8400-e29b-41d4-a716-446655440000",
         "/api/v1/guardrails/assignments/keys",
     ])
     func `calls with similar addresses are each read back`(reference: Swift.String) throws {

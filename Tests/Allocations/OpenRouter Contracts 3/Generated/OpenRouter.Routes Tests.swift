@@ -32,7 +32,7 @@
             Self.record("OpenRouterContracts3.Routing.ShadowRules.Targets.List.route", expected: 2) { Benchmark.consume(OpenRouterContracts3.Routing.ShadowRules.Targets.List.route) }
             Self.record("OpenRouterContracts3.Routing.ShadowRules.List.route", expected: 2) { Benchmark.consume(OpenRouterContracts3.Routing.ShadowRules.List.route) }
             Self.record("OpenRouterContracts3.Routing.ShadowRules.Create.route", expected: 2) { Benchmark.consume(OpenRouterContracts3.Routing.ShadowRules.Create.route) }
-            Self.record("OpenRouterContracts3.Routing.ShadowRules.Get.route", expected: 2) { Benchmark.consume(OpenRouterContracts3.Routing.ShadowRules.Get.route) }
+            Self.record("OpenRouterContracts3.Routing.ShadowRules.Get.route", expected: 3) { Benchmark.consume(OpenRouterContracts3.Routing.ShadowRules.Get.route) }
             Self.record("OpenRouterContracts3.Routing.ShadowRules.Update.route", expected: 2) { Benchmark.consume(OpenRouterContracts3.Routing.ShadowRules.Update.route) }
             Self.record("OpenRouterContracts3.Routing.ShadowRules.Delete.route", expected: 2) { Benchmark.consume(OpenRouterContracts3.Routing.ShadowRules.Delete.route) }
             Self.record("OpenRouterContracts3.Scim.GroupMappings.List.route", expected: 2) { Benchmark.consume(OpenRouterContracts3.Scim.GroupMappings.List.route) }
@@ -65,7 +65,7 @@
             Self.record("OpenRouterContracts3.Videos.Content.Get.route", expected: 3) { Benchmark.consume(OpenRouterContracts3.Videos.Content.Get.route) }
             Self.record("OpenRouterContracts3.Videos.Models.List.route", expected: 2) { Benchmark.consume(OpenRouterContracts3.Videos.Models.List.route) }
             Self.record("OpenRouterContracts3.Videos.Create.route", expected: 2) { Benchmark.consume(OpenRouterContracts3.Videos.Create.route) }
-            Self.record("OpenRouterContracts3.Videos.Get.route", expected: 2) { Benchmark.consume(OpenRouterContracts3.Videos.Get.route) }
+            Self.record("OpenRouterContracts3.Videos.Get.route", expected: 3) { Benchmark.consume(OpenRouterContracts3.Videos.Get.route) }
             Self.record("OpenRouterContracts3.Workspaces.Members.Add.Create.route", expected: 3) { Benchmark.consume(OpenRouterContracts3.Workspaces.Members.Add.Create.route) }
             Self.record("OpenRouterContracts3.Workspaces.Members.Remove.Create.route", expected: 3) { Benchmark.consume(OpenRouterContracts3.Workspaces.Members.Remove.Create.route) }
             Self.record("OpenRouterContracts3.Workspaces.Members.List.route", expected: 3) { Benchmark.consume(OpenRouterContracts3.Workspaces.Members.List.route) }

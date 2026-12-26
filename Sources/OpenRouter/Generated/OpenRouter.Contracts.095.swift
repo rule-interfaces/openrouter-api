@@ -2,7 +2,6 @@ public import HTTP
 public import HTTP_Router_Stream
 public import OpenRouter_Contracts_2
 public import OpenRouter_Types
-public import OpenRouter_Types_1
 
 extension OpenRouter.Path {
     public struct Messages: Sendable {
