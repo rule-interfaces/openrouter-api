@@ -1,0 +1,290 @@
+{
+  "namespace": "OpenRouter",
+  "module": "OpenRouter",
+  "omitted": [
+    "HTTP-Referer",
+    "X-OpenRouter-Title",
+    "X-OpenRouter-Categories"
+  ],
+  "streams": {
+    "POST /chat/completions": {
+      "part": "ChatStreamChunk",
+      "end": "[DONE]"
+    },
+    "POST /responses": {
+      "part": "StreamEvents",
+      "end": "[DONE]"
+    },
+    "POST /messages": {
+      "end": {
+        "event": "message_stop"
+      }
+    },
+    "POST /images": {
+      "part": "ImageStreamEvent",
+      "end": "[DONE]"
+    },
+    "POST /audio/speech": {
+      "part": "SpeechStreamEvent",
+      "end": {
+        "type": "speech.audio.done"
+      },
+      "switch": {
+        "stream_format": "sse"
+      }
+    },
+    "POST /embeddings": false,
+    "POST /rerank": false
+  },
+  "corrections": {
+    "paths": {
+      "/audio/speech": {
+        "post": {
+          "responses": {
+            "200": {
+              "content": {
+                "text/event-stream": {
+                  "schema": {
+                    "$ref": "#/components/schemas/SpeechStreamEvent"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api-key-tags": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/audio/speech/models": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/audio/transcriptions/models": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/endpoints/zdr": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/files": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/guardrails/policies/assignments/scim-groups": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/guardrails/policies/assignments/scim-groups/{mapping_id}/opt-outs": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/images/models": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/images/models/{author}/{slug}/endpoints": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/keys": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/models/{author}/{slug}/endpoints": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/private-endpoints": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/private-providers": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/providers": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/routing/provider-configs": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/routing/shadow-rules": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/routing/shadow-rules/targets": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/vault/interns/{internId}/connections": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/vault/interns/{internId}/effective-secrets": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/vault/interns/{internId}/secrets": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/vault/secrets": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/videos/models": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/workspaces/{workspace_ref}/budgets": {
+        "get": {
+          "x-lists": true
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "ImageStreamEvent": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ImageGenPartialImageEvent"
+            },
+            {
+              "$ref": "#/components/schemas/ImageGenTextChunkEvent"
+            },
+            {
+              "$ref": "#/components/schemas/ImageGenCompletedEvent"
+            },
+            {
+              "$ref": "#/components/schemas/ImageGenStreamErrorEvent"
+            }
+          ]
+        },
+        "SpeechStreamEvent": {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "speech.audio.delta",
+                "speech.timestamps.delta",
+                "speech.audio.done",
+                "error"
+              ]
+            },
+            "audio": {
+              "type": "string",
+              "format": "byte"
+            },
+            "words": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/SpeechStreamTiming"
+              }
+            },
+            "characters": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/SpeechStreamTiming"
+              }
+            },
+            "media_type": {
+              "type": "string"
+            },
+            "usage": {
+              "type": "object",
+              "properties": {
+                "input_characters": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "SpeechStreamTiming": {
+          "type": "object",
+          "required": [
+            "text",
+            "start",
+            "end"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number"
+            },
+            "end": {
+              "type": "number"
+            }
+          }
+        },
+        "BaseResponsesResult": {
+          "properties": {
+            "error": {
+              "$ref": "#/components/schemas/OpenResponsesErrorField"
+            }
+          }
+        }
+      }
+    }
+  },
+  "operations": {
+    "POST /presets/{slug}/messages": "createFromMessages",
+    "POST /presets/{slug}/responses": "createFromResponses"
+  },
+  "steps": {
+    "/keys/{hash}": "key",
+    "/guardrails/policies/assignments/api-keys/{hash}": "apiKey",
+    "/external-users/{user}": "externalUser",
+    "/videos/{jobId}": "video",
+    "/audio/speech/jobs/{jobId}": "job",
+    "/images/jobs/{jobId}": "job",
+    "/vault/interns/{internId}": "intern",
+    "/workspaces/{workspace_ref}": "workspace",
+    "/workspaces/{workspace_ref}/budgets/{interval}": "budget",
+    "/routing/provider-configs/{workspace_id}": "providerConfig",
+    "/guardrails/policies/assignments/scim-groups/{mapping_id}": "scimGroup",
+    "/credits/purchases/SKILL.md": "skill",
+    "/model": "modelDetails"
+  },
+  "placeholders": [
+    "/paths/~1auth~1keys/post/responses/200/content/application~1json/example/key",
+    "/paths/~1auth~1keys/post/responses/200/content/application~1json/schema/example/key",
+    "/paths/~1auth~1keys/post/responses/200/content/application~1json/schema/properties/key/example",
+    "/paths/~1keys/post/responses/201/content/application~1json/example/key",
+    "/paths/~1keys/post/responses/201/content/application~1json/schema/example/key",
+    "/paths/~1keys/post/responses/201/content/application~1json/schema/properties/key/example"
+  ]
+}
