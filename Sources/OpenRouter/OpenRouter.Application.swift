@@ -2,7 +2,7 @@ public import IETF_RFC_9110
 public import OpenRouter_Types
 
 extension OpenRouter {
-    @frozen public struct Application: Hashable, Sendable {
+    @frozen public struct Application: Hashable {
         public var referer: Swift.String?
         public var title: Swift.String?
         public var categories: Swift.String?
