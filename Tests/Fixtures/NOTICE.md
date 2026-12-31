@@ -1,14 +1,14 @@
 # Notice
 
 `openapi.yaml` in this folder is OpenRouter's description of its API, copied from
-https://github.com/OpenRouterTeam/python-sdk at commit `a81eb0fe756e88c51631ebdf64975381f01e9844` (committed
-24 December 2026), where it is `.speakeasy/out.openapi.yaml`. It was copied on 26 December 2026; it was then still the
-newest version there. The file states the MIT License for itself (`info.license`: MIT,
+https://github.com/OpenRouterTeam/python-sdk, where it is `.speakeasy/out.openapi.yaml`. The weekly update
+(`.github/workflows/update.yml`) copies it again from the address in `source.json`, so the history of the file says
+when its copy was made. The file states the MIT License for itself (`info.license`: MIT,
 https://opensource.org/licenses/MIT). The repository it stands in is licensed under the Apache License 2.0, the text of
-which is in `LICENSE`, unchanged from that commit.
+which is in `LICENSE`, unchanged from there; the update stops when that text changes.
 
-One thing was changed: six example values of API keys, which GitHub refuses to hold, are the word `placeholder`. The
-places are those of `placeholders` in `profile.json`. Everything else is byte-identical to the file at that commit.
+One thing is changed: example values of API keys, which GitHub refuses to hold, are the word `placeholder`. The
+places are those of `placeholders` in `profile.json`. Everything else is byte-identical to the vendor's file.
 
 ## Corrections
 

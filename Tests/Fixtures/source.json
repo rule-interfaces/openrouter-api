@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/OpenRouterTeam/python-sdk/main/.speakeasy/out.openapi.yaml",
+    "file": "Tests/Fixtures/openapi.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/OpenRouterTeam/python-sdk/main/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]
