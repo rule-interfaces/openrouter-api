@@ -4,54 +4,66 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct McpListToolsItem: Hashable, Sendable, JSON.Coded {
+    public struct ReasoningDeadlineItem: Hashable, Sendable, JSON.Coded {
+        public var deadline: String
         public var id: String
-        public var serverLabel: String
-        public var tools: [OpenRouter.McpListToolsItem.Tools]
-        public let type: OpenRouter.McpListToolsItem.TypeValue
-        public var error: String?
+        public var reason: OpenRouter.ReasoningDeadlineItem.Reason
+        public let type: OpenRouter.ReasoningDeadlineItem.TypeValue
 
-        public init(id: String, serverLabel: String, tools: [OpenRouter.McpListToolsItem.Tools], error: String? = nil) {
+        public init(deadline: String, id: String, reason: OpenRouter.ReasoningDeadlineItem.Reason) {
+            self.deadline = deadline
             self.id = id
-            self.serverLabel = serverLabel
-            self.tools = tools
-            self.error = error
-            self.type = .mcpListTools
+            self.reason = reason
+            self.type = .reasoningDeadline
         }
 
-        private init(id: String, serverLabel: String, tools: [OpenRouter.McpListToolsItem.Tools], type: OpenRouter.McpListToolsItem.TypeValue, error: String?) {
+        private init(deadline: String, id: String, reason: OpenRouter.ReasoningDeadlineItem.Reason, type: OpenRouter.ReasoningDeadlineItem.TypeValue) {
+            self.deadline = deadline
             self.id = id
-            self.serverLabel = serverLabel
-            self.tools = tools
+            self.reason = reason
             self.type = type
-            self.error = error
         }
     }
 }
 
-extension OpenRouter.McpListToolsItem.TypeValue {
+extension OpenRouter.ReasoningDeadlineItem.Reason {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "activated": .activated
+            case "turn_start": .turnStart
+            case "updated": .updated
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .activated: "activated"
+        case .turnStart: "turn_start"
+        case .updated: "updated"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ReasoningDeadlineItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.McpListToolsItem {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Tools: Hashable, Sendable, JSON.Coded {
-        public var inputSchema: JSON
-        public var name: String
-        public var annotations: JSON?
-        public var description: String?
-
-        public init(inputSchema: JSON, name: String, annotations: JSON? = nil, description: String? = nil) {
-            self.inputSchema = inputSchema
-            self.name = name
-            self.annotations = annotations
-            self.description = description
-        }
+extension OpenRouter.ReasoningDeadlineItem {
+    public enum Reason: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case activated
+        case turnStart
+        case updated
+        case other(String)
     }
 }
 
-extension OpenRouter.McpListToolsItem {
+extension OpenRouter.ReasoningDeadlineItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mcpListTools = "mcp_list_tools"
+        case reasoningDeadline = "reasoning_deadline"
     }
 }

@@ -3,49 +3,133 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Embeddings: Hashable, Sendable, JSON.Coded {
-        public var latency: OpenRouter.Embeddings.Latency
-        public var throughput: OpenRouter.Embeddings.Throughput
-        public var requestCount: Int64?
+    public struct ContentFilterBuiltinEntry: Hashable, Sendable, JSON.Coded {
+        public var action: OpenRouter.ContentFilterBuiltinEntry.Action
+        public var slug: OpenRouter.ContentFilterBuiltinEntry.Slug
+        public var label: String?
+        public var scanScope: OpenRouter.ContentFilterBuiltinEntry.ScanScope?
 
-        public init(latency: OpenRouter.Embeddings.Latency, throughput: OpenRouter.Embeddings.Throughput, requestCount: Int64? = nil) {
-            self.latency = latency
-            self.throughput = throughput
-            self.requestCount = requestCount
+        public init(
+            action: OpenRouter.ContentFilterBuiltinEntry.Action,
+            slug: OpenRouter.ContentFilterBuiltinEntry.Slug,
+            label: String? = nil,
+            scanScope: OpenRouter.ContentFilterBuiltinEntry.ScanScope? = nil
+        ) {
+            self.action = action
+            self.slug = slug
+            self.label = label
+            self.scanScope = scanScope
         }
     }
 }
 
-extension OpenRouter.Embeddings {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Latency: Hashable, Sendable, JSON.Coded {
-        public var p50: Double
-        public var p75: Double
-        public var p90: Double
-        public var p99: Double
+extension OpenRouter.ContentFilterBuiltinEntry.Action {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "redact": .redact
+            case "block": .block
+            case "flag": .flag
+            default: .other(rawValue)
+            }
+    }
 
-        public init(p50: Double, p75: Double, p90: Double, p99: Double) {
-            self.p50 = p50
-            self.p75 = p75
-            self.p90 = p90
-            self.p99 = p99
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .redact: "redact"
+        case .block: "block"
+        case .flag: "flag"
+        case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.Embeddings {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Throughput: Hashable, Sendable, JSON.Coded {
-        public var p50: Double
-        public var p75: Double
-        public var p90: Double
-        public var p99: Double
+extension OpenRouter.ContentFilterBuiltinEntry.ScanScope {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "user_only": .userOnly
+            case "all_messages": .allMessages
+            default: .other(rawValue)
+            }
+    }
 
-        public init(p50: Double, p75: Double, p90: Double, p99: Double) {
-            self.p50 = p50
-            self.p75 = p75
-            self.p90 = p90
-            self.p99 = p99
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .userOnly: "user_only"
+        case .allMessages: "all_messages"
+        case .other(let value): value
         }
+    }
+}
+
+extension OpenRouter.ContentFilterBuiltinEntry.Slug {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "email": .email
+            case "phone": .phone
+            case "ssn": .ssn
+            case "credit-card": .creditCard
+            case "ip-address": .ipAddress
+            case "secrets": .secrets
+            case "person-name": .personName
+            case "address": .address
+            case "regex-prompt-injection": .regexPromptInjection
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .email: "email"
+        case .phone: "phone"
+        case .ssn: "ssn"
+        case .creditCard: "credit-card"
+        case .ipAddress: "ip-address"
+        case .secrets: "secrets"
+        case .personName: "person-name"
+        case .address: "address"
+        case .regexPromptInjection: "regex-prompt-injection"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ContentFilterBuiltinEntry {
+    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case redact
+        case block
+        case flag
+        case other(String)
+    }
+}
+
+extension OpenRouter.ContentFilterBuiltinEntry {
+    public enum ScanScope: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case userOnly
+        case allMessages
+        case other(String)
+    }
+}
+
+extension OpenRouter.ContentFilterBuiltinEntry {
+    public enum Slug: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case email
+        case phone
+        case ssn
+        case creditCard
+        case ipAddress
+        case secrets
+        case personName
+        case address
+        case regexPromptInjection
+        case other(String)
     }
 }

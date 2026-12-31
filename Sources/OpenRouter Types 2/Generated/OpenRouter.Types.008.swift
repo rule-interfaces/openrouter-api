@@ -4,37 +4,66 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WebFetchPlugin: Hashable, Sendable, JSON.Coded {
-        public let id: OpenRouter.WebFetchPlugin.Id
-        public var allowedDomains: [String]?
-        public var blockedDomains: [String]?
-        public var maxContentTokens: Int64?
-        public var maxUses: Int64?
+    public struct ParetoRouterPlugin: Hashable, Sendable, JSON.Coded {
+        public let id: OpenRouter.ParetoRouterPlugin.Id
+        public var enabled: Bool?
+        public var maxPrice: Double?
+        public var minCodingScore: Double?
+        public var priceSource: OpenRouter.ParetoRouterPlugin.PriceSource?
 
-        public init(allowedDomains: [String]? = nil, blockedDomains: [String]? = nil, maxContentTokens: Int64? = nil, maxUses: Int64? = nil) {
-            self.allowedDomains = allowedDomains
-            self.blockedDomains = blockedDomains
-            self.maxContentTokens = maxContentTokens
-            self.maxUses = maxUses
-            self.id = .webFetch
+        public init(enabled: Bool? = nil, maxPrice: Double? = nil, minCodingScore: Double? = nil, priceSource: OpenRouter.ParetoRouterPlugin.PriceSource? = nil) {
+            self.enabled = enabled
+            self.maxPrice = maxPrice
+            self.minCodingScore = minCodingScore
+            self.priceSource = priceSource
+            self.id = .paretoRouter
         }
 
-        private init(id: OpenRouter.WebFetchPlugin.Id, allowedDomains: [String]?, blockedDomains: [String]?, maxContentTokens: Int64?, maxUses: Int64?) {
+        private init(id: OpenRouter.ParetoRouterPlugin.Id, enabled: Bool?, maxPrice: Double?, minCodingScore: Double?, priceSource: OpenRouter.ParetoRouterPlugin.PriceSource?) {
             self.id = id
-            self.allowedDomains = allowedDomains
-            self.blockedDomains = blockedDomains
-            self.maxContentTokens = maxContentTokens
-            self.maxUses = maxUses
+            self.enabled = enabled
+            self.maxPrice = maxPrice
+            self.minCodingScore = minCodingScore
+            self.priceSource = priceSource
         }
     }
 }
 
-extension OpenRouter.WebFetchPlugin.Id {
+extension OpenRouter.ParetoRouterPlugin.Id {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.WebFetchPlugin {
+extension OpenRouter.ParetoRouterPlugin.PriceSource {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "prompt": .prompt
+            case "weighted_avg": .weightedAvg
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .prompt: "prompt"
+        case .weightedAvg: "weighted_avg"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ParetoRouterPlugin {
     public enum Id: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case webFetch = "web-fetch"
+        case paretoRouter = "pareto-router"
+    }
+}
+
+extension OpenRouter.ParetoRouterPlugin {
+    public enum PriceSource: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case prompt
+        case weightedAvg
+        case other(String)
     }
 }

@@ -3,28 +3,28 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicOnDemandCompaction: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.AnthropicOnDemandCompaction.TypeValue
-        public var instructions: String?
+    public struct AnthropicInputTokensClearAtLeast: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.AnthropicInputTokensClearAtLeast.TypeValue
+        public var value: Int64
 
-        public init(instructions: String? = nil) {
-            self.instructions = instructions
-            self.type = .summarize
+        public init(value: Int64) {
+            self.value = value
+            self.type = .inputTokens
         }
 
-        private init(type: OpenRouter.AnthropicOnDemandCompaction.TypeValue, instructions: String?) {
+        private init(type: OpenRouter.AnthropicInputTokensClearAtLeast.TypeValue, value: Int64) {
             self.type = type
-            self.instructions = instructions
+            self.value = value
         }
     }
 }
 
-extension OpenRouter.AnthropicOnDemandCompaction.TypeValue {
+extension OpenRouter.AnthropicInputTokensClearAtLeast.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicOnDemandCompaction {
+extension OpenRouter.AnthropicInputTokensClearAtLeast {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case summarize
+        case inputTokens = "input_tokens"
     }
 }

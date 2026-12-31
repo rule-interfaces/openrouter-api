@@ -1,6 +1,6 @@
 public import OpenRouter_Contracts_3
-public import OpenRouter_Types
 public import OpenRouter_Types_2
+public import OpenRouter_Types_4
 
 extension OpenRouter.Path {
     public struct Rerank: Sendable {
@@ -17,7 +17,7 @@ extension OpenRouter.Path.Rerank {
         documents: [OpenRouterContracts3.Rerank.Request.Create.Documents],
         model: String,
         query: String,
-        provider: OpenRouterContracts3.Rerank.Request.Create.Provider? = nil,
+        provider: OpenRouter.ProviderPreferences? = nil,
         sessionId: String? = nil,
         topN: Int64? = nil,
         trace: OpenRouter.TraceConfig? = nil,

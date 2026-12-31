@@ -1,8 +1,8 @@
 public import Coder
 public import IETF_RFC_9562
 public import OpenRouter_Contracts_3
-public import OpenRouter_Types
 public import OpenRouter_Types_1
+public import OpenRouter_Types_2
 public import OpenRouter_Types_3
 public import OpenRouter_Types_4
 
@@ -25,8 +25,8 @@ extension OpenRouter.Path.PrivateEndpoints.Item {
         declaredParameters: [OpenRouterContracts3.PrivateEndpoints.Request.Update.DeclaredParameters]? = nil,
         declaredRegion: OpenRouterContracts3.PrivateEndpoints.Request.Update.DeclaredRegion? = nil,
         declaredZdr: Bool? = nil,
-        pricing: OpenRouterContracts3.PrivateEndpoints.Request.Update.Pricing? = nil,
-        settings: OpenRouterContracts3.PrivateEndpoints.Request.Update.Settings? = nil,
+        pricing: OpenRouter.PrivateEndpointPricing? = nil,
+        settings: OpenRouter.UpdatePrivateEndpointSettingsRequest? = nil,
         upstreamModelId: String? = nil
     ) async throws(OpenRouter.Failure) -> OpenRouter.PrivateEndpointResponse {
         try await self.contract.privateEndpoints.update(

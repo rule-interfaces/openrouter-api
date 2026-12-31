@@ -3,31 +3,42 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ClockCallItem: Hashable, Sendable, JSON.Coded {
-        public var callId: String
-        public var id: String
-        public let type: OpenRouter.ClockCallItem.TypeValue
+    public struct CompoundFilter: Hashable, Sendable, JSON.Coded {
+        public var filters: [JSON]
+        public var type: OpenRouter.CompoundFilter.TypeValue
 
-        public init(callId: String, id: String) {
-            self.callId = callId
-            self.id = id
-            self.type = .clockCall
-        }
-
-        private init(callId: String, id: String, type: OpenRouter.ClockCallItem.TypeValue) {
-            self.callId = callId
-            self.id = id
+        public init(filters: [JSON], type: OpenRouter.CompoundFilter.TypeValue) {
+            self.filters = filters
             self.type = type
         }
     }
 }
 
-extension OpenRouter.ClockCallItem.TypeValue {
-    public var description: String { rawValue }
+extension OpenRouter.CompoundFilter.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "and": .and
+            case "or": .or
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .and: "and"
+        case .or: "or"
+        case .other(let value): value
+        }
+    }
 }
 
-extension OpenRouter.ClockCallItem {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case clockCall = "clock_call"
+extension OpenRouter.CompoundFilter {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case and
+        case or
+        case other(String)
     }
 }

@@ -1,72 +1,78 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AlignmentPlugin: Hashable, Sendable, JSON.Coded {
-        public let id: OpenRouter.AlignmentPlugin.Id
-        public var rules: [OpenRouter.AlignmentRule]
-        public var instruct: Bool?
-        public var maxRetries: Int64?
-        public var mode: OpenRouter.AlignmentPlugin.Mode?
-        public var threshold: Double?
+    public struct ProductFeedbackReceipt: Hashable, Sendable, JSON.Coded {
+        public var data: OpenRouter.ProductFeedbackReceipt.Data
 
-        public init(rules: [OpenRouter.AlignmentRule], instruct: Bool? = nil, maxRetries: Int64? = nil, mode: OpenRouter.AlignmentPlugin.Mode? = nil, threshold: Double? = nil) {
-            self.rules = rules
-            self.instruct = instruct
-            self.maxRetries = maxRetries
-            self.mode = mode
-            self.threshold = threshold
-            self.id = .alignment
-        }
-
-        private init(id: OpenRouter.AlignmentPlugin.Id, rules: [OpenRouter.AlignmentRule], instruct: Bool?, maxRetries: Int64?, mode: OpenRouter.AlignmentPlugin.Mode?, threshold: Double?) {
-            self.id = id
-            self.rules = rules
-            self.instruct = instruct
-            self.maxRetries = maxRetries
-            self.mode = mode
-            self.threshold = threshold
+        public init(data: OpenRouter.ProductFeedbackReceipt.Data) {
+            self.data = data
         }
     }
 }
 
-extension OpenRouter.AlignmentPlugin.Id {
-    public var description: String { rawValue }
+extension OpenRouter.ProductFeedbackReceipt.Data.ReviewRequired {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                guard json == .bool(true) else { throw .typeMismatch(expected: "true", got: "another value") }
+                return .`true`
+            },
+            write: { (_: Self) throws(JSON.Error) in .bool(true) }
+        )
+    }
 }
 
-extension OpenRouter.AlignmentPlugin.Mode {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "enforce": .enforce
-            case "audit": .audit
-            default: .other(rawValue)
-            }
+extension OpenRouter.ProductFeedbackReceipt.Data.Success {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                guard json == .bool(true) else { throw .typeMismatch(expected: "true", got: "another value") }
+                return .`true`
+            },
+            write: { (_: Self) throws(JSON.Error) in .bool(true) }
+        )
     }
+}
 
-    public var rawValue: String { description }
+extension OpenRouter.ProductFeedbackReceipt.Data {
+    public enum ReviewRequired: Hashable, Sendable, JSON.Coded {
+        case `true`
+    }
+}
 
-    public var description: String {
-        switch self {
-        case .enforce: "enforce"
-        case .audit: "audit"
-        case .other(let value): value
+extension OpenRouter.ProductFeedbackReceipt.Data {
+    public enum Success: Hashable, Sendable, JSON.Coded {
+        case `true`
+    }
+}
+
+extension OpenRouter.ProductFeedbackReceipt {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Data: Hashable, Sendable, JSON.Coded {
+        public var feedbackItemId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public let reviewRequired: OpenRouter.ProductFeedbackReceipt.Data.ReviewRequired
+        public let success: OpenRouter.ProductFeedbackReceipt.Data.Success
+
+        public init(feedbackItemId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
+            self.feedbackItemId = feedbackItemId
+            self.reviewRequired = .`true`
+            self.success = .`true`
         }
-    }
-}
 
-extension OpenRouter.AlignmentPlugin {
-    public enum Id: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case alignment
-    }
-}
-
-extension OpenRouter.AlignmentPlugin {
-    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case enforce
-        case audit
-        case other(String)
+        private init(
+            feedbackItemId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            reviewRequired: OpenRouter.ProductFeedbackReceipt.Data.ReviewRequired,
+            success: OpenRouter.ProductFeedbackReceipt.Data.Success
+        ) {
+            self.feedbackItemId = feedbackItemId
+            self.reviewRequired = reviewRequired
+            self.success = success
+        }
     }
 }

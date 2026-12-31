@@ -3,48 +3,34 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DecisionsBoxAnswer: Hashable, Sendable, JSON.Coded {
-        public var box: OpenRouter.DecisionsBoxAnswer.Box
-        public let type: OpenRouter.DecisionsBoxAnswer.TypeValue
+    public struct DecisionsMultiChoiceAnswer: Hashable, Sendable, JSON.Coded {
+        public var choices: [String]
+        public let type: OpenRouter.DecisionsMultiChoiceAnswer.TypeValue
         public var confidence: Double?
+        public var probabilities: [String: Double]?
 
-        public init(box: OpenRouter.DecisionsBoxAnswer.Box, confidence: Double? = nil) {
-            self.box = box
+        public init(choices: [String], confidence: Double? = nil, probabilities: [String: Double]? = nil) {
+            self.choices = choices
             self.confidence = confidence
-            self.type = .box
+            self.probabilities = probabilities
+            self.type = .multiChoice
         }
 
-        private init(box: OpenRouter.DecisionsBoxAnswer.Box, type: OpenRouter.DecisionsBoxAnswer.TypeValue, confidence: Double?) {
-            self.box = box
+        private init(choices: [String], type: OpenRouter.DecisionsMultiChoiceAnswer.TypeValue, confidence: Double?, probabilities: [String: Double]?) {
+            self.choices = choices
             self.type = type
             self.confidence = confidence
+            self.probabilities = probabilities
         }
     }
 }
 
-extension OpenRouter.DecisionsBoxAnswer.TypeValue {
+extension OpenRouter.DecisionsMultiChoiceAnswer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.DecisionsBoxAnswer {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Box: Hashable, Sendable, JSON.Coded {
-        public var bottom: Double
-        public var left: Double
-        public var right: Double
-        public var top: Double
-
-        public init(bottom: Double, left: Double, right: Double, top: Double) {
-            self.bottom = bottom
-            self.left = left
-            self.right = right
-            self.top = top
-        }
-    }
-}
-
-extension OpenRouter.DecisionsBoxAnswer {
+extension OpenRouter.DecisionsMultiChoiceAnswer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case box
+        case multiChoice = "multi_choice"
     }
 }

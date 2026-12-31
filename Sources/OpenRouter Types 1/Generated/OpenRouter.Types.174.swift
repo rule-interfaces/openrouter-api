@@ -3,23 +3,23 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CodeInterpreterCallCodeDeltaEvent: Hashable, Sendable, JSON.Coded {
-        public var delta: String
+    public struct CodeInterpreterCallCodeDoneEvent: Hashable, Sendable, JSON.Coded {
+        public var code: String
         public var itemId: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public let type: OpenRouter.CodeInterpreterCallCodeDeltaEvent.TypeValue
+        public let type: OpenRouter.CodeInterpreterCallCodeDoneEvent.TypeValue
 
-        public init(delta: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
-            self.delta = delta
+        public init(code: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
+            self.code = code
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.type = .responseCodeInterpreterCallCodeDelta
+            self.type = .responseCodeInterpreterCallCodeDone
         }
 
-        private init(delta: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.CodeInterpreterCallCodeDeltaEvent.TypeValue) {
-            self.delta = delta
+        private init(code: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.CodeInterpreterCallCodeDoneEvent.TypeValue) {
+            self.code = code
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
@@ -28,12 +28,12 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.CodeInterpreterCallCodeDeltaEvent.TypeValue {
+extension OpenRouter.CodeInterpreterCallCodeDoneEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.CodeInterpreterCallCodeDeltaEvent {
+extension OpenRouter.CodeInterpreterCallCodeDoneEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseCodeInterpreterCallCodeDelta = "response.code_interpreter_call_code.delta"
+        case responseCodeInterpreterCallCodeDone = "response.code_interpreter_call_code.done"
     }
 }

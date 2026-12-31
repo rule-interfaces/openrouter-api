@@ -4,13 +4,28 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatTokenLogprobs: Hashable, Sendable, JSON.Coded {
-        public var content: [OpenRouter.ChatTokenLogprob]?
-        public var refusal: [OpenRouter.ChatTokenLogprob]?
+    public struct AnthropicUnknownUsageIteration: Hashable, Sendable, JSON.Coded {
+        public var type: String
+        public var cacheCreation: OpenRouter.AnthropicIterationCacheCreation?
+        public var cacheCreationInputTokens: Int64?
+        public var cacheReadInputTokens: Int64?
+        public var inputTokens: Int64?
+        public var outputTokens: Int64?
 
-        public init(content: [OpenRouter.ChatTokenLogprob]? = nil, refusal: [OpenRouter.ChatTokenLogprob]? = nil) {
-            self.content = content
-            self.refusal = refusal
+        public init(
+            type: String,
+            cacheCreation: OpenRouter.AnthropicIterationCacheCreation? = nil,
+            cacheCreationInputTokens: Int64? = nil,
+            cacheReadInputTokens: Int64? = nil,
+            inputTokens: Int64? = nil,
+            outputTokens: Int64? = nil
+        ) {
+            self.type = type
+            self.cacheCreation = cacheCreation
+            self.cacheCreationInputTokens = cacheCreationInputTokens
+            self.cacheReadInputTokens = cacheReadInputTokens
+            self.inputTokens = inputTokens
+            self.outputTokens = outputTokens
         }
     }
 }

@@ -3,37 +3,37 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ErrorEvent: Hashable, Sendable, JSON.Coded {
-        public var message: String
+    public struct FunctionCallArgsDeltaEvent: Hashable, Sendable, JSON.Coded {
+        public var delta: String
+        public var itemId: String
+        public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public let type: OpenRouter.ErrorEvent.TypeValue
-        public var code: String?
-        public var param: String?
+        public let type: OpenRouter.FunctionCallArgsDeltaEvent.TypeValue
 
-        public init(message: String, sequenceNumber: Int64, code: String? = nil, param: String? = nil) {
-            self.message = message
+        public init(delta: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
+            self.delta = delta
+            self.itemId = itemId
+            self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.code = code
-            self.param = param
-            self.type = .error
+            self.type = .responseFunctionCallArgumentsDelta
         }
 
-        private init(message: String, sequenceNumber: Int64, type: OpenRouter.ErrorEvent.TypeValue, code: String?, param: String?) {
-            self.message = message
+        private init(delta: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.FunctionCallArgsDeltaEvent.TypeValue) {
+            self.delta = delta
+            self.itemId = itemId
+            self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
             self.type = type
-            self.code = code
-            self.param = param
         }
     }
 }
 
-extension OpenRouter.ErrorEvent.TypeValue {
+extension OpenRouter.FunctionCallArgsDeltaEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ErrorEvent {
+extension OpenRouter.FunctionCallArgsDeltaEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case error
+        case responseFunctionCallArgumentsDelta = "response.function_call_arguments.delta"
     }
 }

@@ -3,49 +3,82 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Decisions: Hashable, Sendable, JSON.Coded {
-        public var latency: OpenRouter.Decisions.Latency
-        public var throughput: OpenRouter.Decisions.Throughput
-        public var requestCount: Int64?
+    public struct GuardrailModelAvailabilityPolicyConfig: Hashable, Sendable, JSON.Coded {
+        public var allowProvisionalProviders: Bool?
+        public var allowSafetyRetentionGoogle: Bool?
+        public var allowSafetyRetentionOpenai: Bool?
+        public var allowSafetyRetentionOther: Bool?
+        public var allowedDataRegions: [String]?
+        public var allowedModels: [String]?
+        public var allowedProviders: [String]?
+        public var enableFreeModelPublication: Bool?
+        public var enableFreeModelTraining: Bool?
+        public var enablePaidModelTraining: Bool?
+        public var enforceFirstPartyHarnessModels: Bool?
+        public var enforceVerifiedZdr: Bool?
+        public var enforceZdr: Bool?
+        public var enforceZdrAnthropic: Bool?
+        public var enforceZdrGoogle: Bool?
+        public var enforceZdrOpenai: Bool?
+        public var enforceZdrOther: Bool?
+        public var enforceZdrXai: Bool?
+        public var ignoredModels: [String]?
+        public var ignoredProviders: [String]?
+        public var platformBannedAuthors: [String]?
+        public var platformBannedModels: [String]?
+        public var platformBannedProviders: [String]?
+        public var requireEuDataRegion: Bool?
 
-        public init(latency: OpenRouter.Decisions.Latency, throughput: OpenRouter.Decisions.Throughput, requestCount: Int64? = nil) {
-            self.latency = latency
-            self.throughput = throughput
-            self.requestCount = requestCount
-        }
-    }
-}
-
-extension OpenRouter.Decisions {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Latency: Hashable, Sendable, JSON.Coded {
-        public var p50: Double
-        public var p75: Double
-        public var p90: Double
-        public var p99: Double
-
-        public init(p50: Double, p75: Double, p90: Double, p99: Double) {
-            self.p50 = p50
-            self.p75 = p75
-            self.p90 = p90
-            self.p99 = p99
-        }
-    }
-}
-
-extension OpenRouter.Decisions {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Throughput: Hashable, Sendable, JSON.Coded {
-        public var p50: Double
-        public var p75: Double
-        public var p90: Double
-        public var p99: Double
-
-        public init(p50: Double, p75: Double, p90: Double, p99: Double) {
-            self.p50 = p50
-            self.p75 = p75
-            self.p90 = p90
-            self.p99 = p99
+        public init(
+            allowProvisionalProviders: Bool? = nil,
+            allowSafetyRetentionGoogle: Bool? = nil,
+            allowSafetyRetentionOpenai: Bool? = nil,
+            allowSafetyRetentionOther: Bool? = nil,
+            allowedDataRegions: [String]? = nil,
+            allowedModels: [String]? = nil,
+            allowedProviders: [String]? = nil,
+            enableFreeModelPublication: Bool? = nil,
+            enableFreeModelTraining: Bool? = nil,
+            enablePaidModelTraining: Bool? = nil,
+            enforceFirstPartyHarnessModels: Bool? = nil,
+            enforceVerifiedZdr: Bool? = nil,
+            enforceZdr: Bool? = nil,
+            enforceZdrAnthropic: Bool? = nil,
+            enforceZdrGoogle: Bool? = nil,
+            enforceZdrOpenai: Bool? = nil,
+            enforceZdrOther: Bool? = nil,
+            enforceZdrXai: Bool? = nil,
+            ignoredModels: [String]? = nil,
+            ignoredProviders: [String]? = nil,
+            platformBannedAuthors: [String]? = nil,
+            platformBannedModels: [String]? = nil,
+            platformBannedProviders: [String]? = nil,
+            requireEuDataRegion: Bool? = nil
+        ) {
+            self.allowProvisionalProviders = allowProvisionalProviders
+            self.allowSafetyRetentionGoogle = allowSafetyRetentionGoogle
+            self.allowSafetyRetentionOpenai = allowSafetyRetentionOpenai
+            self.allowSafetyRetentionOther = allowSafetyRetentionOther
+            self.allowedDataRegions = allowedDataRegions
+            self.allowedModels = allowedModels
+            self.allowedProviders = allowedProviders
+            self.enableFreeModelPublication = enableFreeModelPublication
+            self.enableFreeModelTraining = enableFreeModelTraining
+            self.enablePaidModelTraining = enablePaidModelTraining
+            self.enforceFirstPartyHarnessModels = enforceFirstPartyHarnessModels
+            self.enforceVerifiedZdr = enforceVerifiedZdr
+            self.enforceZdr = enforceZdr
+            self.enforceZdrAnthropic = enforceZdrAnthropic
+            self.enforceZdrGoogle = enforceZdrGoogle
+            self.enforceZdrOpenai = enforceZdrOpenai
+            self.enforceZdrOther = enforceZdrOther
+            self.enforceZdrXai = enforceZdrXai
+            self.ignoredModels = ignoredModels
+            self.ignoredProviders = ignoredProviders
+            self.platformBannedAuthors = platformBannedAuthors
+            self.platformBannedModels = platformBannedModels
+            self.platformBannedProviders = platformBannedProviders
+            self.requireEuDataRegion = requireEuDataRegion
         }
     }
 }

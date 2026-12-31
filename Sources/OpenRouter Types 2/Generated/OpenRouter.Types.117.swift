@@ -4,58 +4,28 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoMetadataCallItem: Hashable, Sendable, JSON.Coded {
-        public var callId: String
-        public let execution: OpenRouter.VideoMetadataCallItem.Execution
-        public let type: OpenRouter.VideoMetadataCallItem.TypeValue
-        public var id: String?
-        public var videoId: String?
-        @Rest
-        public var additional: [String: JSON]
+    public struct ToolChoiceCustom: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public let type: OpenRouter.ToolChoiceCustom.TypeValue
 
-        public init(callId: String, id: String? = nil, videoId: String? = nil, additional: [String: JSON] = [:]) {
-            self.callId = callId
-            self.id = id
-            self.videoId = videoId
-            self.additional = additional
-            self.execution = .client
-            self.type = .videoMetadataCall
+        public init(name: String) {
+            self.name = name
+            self.type = .custom
         }
 
-        private init(
-            callId: String,
-            execution: OpenRouter.VideoMetadataCallItem.Execution,
-            type: OpenRouter.VideoMetadataCallItem.TypeValue,
-            id: String?,
-            videoId: String?,
-            additional: [String: JSON]
-        ) {
-            self.callId = callId
-            self.execution = execution
+        private init(name: String, type: OpenRouter.ToolChoiceCustom.TypeValue) {
+            self.name = name
             self.type = type
-            self.id = id
-            self.videoId = videoId
-            self.additional = additional
         }
     }
 }
 
-extension OpenRouter.VideoMetadataCallItem.Execution {
+extension OpenRouter.ToolChoiceCustom.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.VideoMetadataCallItem.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.VideoMetadataCallItem {
-    public enum Execution: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case client
-    }
-}
-
-extension OpenRouter.VideoMetadataCallItem {
+extension OpenRouter.ToolChoiceCustom {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case videoMetadataCall = "video_metadata_call"
+        case custom
     }
 }

@@ -4,69 +4,31 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputItemImageGenerationCall: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var status: OpenRouter.OutputItemImageGenerationCall.Status
-        public let type: OpenRouter.OutputItemImageGenerationCall.TypeValue
-        public var result: String?
+    public struct AlignmentAllowedCallRecord: Hashable, Sendable, JSON.Coded {
+        public var call: Int64
+        public let outcome: OpenRouter.AlignmentAllowedCallRecord.Outcome
+        public var rules: [OpenRouter.AlignmentRuleRecord]
 
-        public init(id: String, status: OpenRouter.OutputItemImageGenerationCall.Status, result: String? = nil) {
-            self.id = id
-            self.status = status
-            self.result = result
-            self.type = .imageGenerationCall
+        public init(call: Int64, rules: [OpenRouter.AlignmentRuleRecord]) {
+            self.call = call
+            self.rules = rules
+            self.outcome = .allowed
         }
 
-        private init(id: String, status: OpenRouter.OutputItemImageGenerationCall.Status, type: OpenRouter.OutputItemImageGenerationCall.TypeValue, result: String?) {
-            self.id = id
-            self.status = status
-            self.type = type
-            self.result = result
+        private init(call: Int64, outcome: OpenRouter.AlignmentAllowedCallRecord.Outcome, rules: [OpenRouter.AlignmentRuleRecord]) {
+            self.call = call
+            self.outcome = outcome
+            self.rules = rules
         }
     }
 }
 
-extension OpenRouter.OutputItemImageGenerationCall.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "generating": .generating
-            case "failed": .failed
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .generating: "generating"
-        case .failed: "failed"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.OutputItemImageGenerationCall.TypeValue {
+extension OpenRouter.AlignmentAllowedCallRecord.Outcome {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputItemImageGenerationCall {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
-        case generating
-        case failed
-        case other(String)
-    }
-}
-
-extension OpenRouter.OutputItemImageGenerationCall {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case imageGenerationCall = "image_generation_call"
+extension OpenRouter.AlignmentAllowedCallRecord {
+    public enum Outcome: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case allowed
     }
 }

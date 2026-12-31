@@ -9,103 +9,74 @@ public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import IETF_RFC_9562
 public import Interface
-public import JSON
+import JSON
 import JSON_IETF_RFC_9562
-public import JSON_Macros
 public import OpenRouter_Types
 public import OpenRouter_Types_1
 public import OpenRouter_Types_3
 
-extension OpenRouterContracts2.Guardrails.Assignments {
+extension OpenRouterContracts2.Guardrails.Policies.Assignments.ScimGroups {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Keys: Keys.Interface, Sendable {
+    public struct OptOuts: OptOuts.Interface, Sendable {
         public protocol Interface {
-            var remove: OpenRouterContracts2.Guardrails.Assignments.Keys.Remove { get }
-            func list(
-                id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-                _ query: OpenRouterContracts2.Guardrails.Assignments.Keys.Request.ListIdQuery
-            ) async throws(OpenRouter.Failure) -> OpenRouter.ListKeyAssignmentsResponse
-            func create(
-                id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-                _ request: OpenRouterContracts2.Guardrails.Assignments.Keys.Request.Create
-            ) async throws(OpenRouter.Failure) -> OpenRouter.BulkAssignKeysResponse
-            func list(_ query: OpenRouterContracts2.Guardrails.Assignments.Keys.Request.ListQuery) async throws(OpenRouter.Failure) -> OpenRouter.ListKeyAssignmentsResponse
+            func list(mappingId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(OpenRouter.Failure) -> OpenRouter.ListScimGroupOptOutsResponse
+            func delete(
+                mappingId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                _ query: OpenRouterContracts2.Guardrails.Policies.Assignments.ScimGroups.OptOuts.Request.DeleteQuery
+            ) async throws(OpenRouter.Failure) -> OpenRouter.DeleteScimGroupOptOutResponse
         }
     }
 }
 
-extension OpenRouterContracts2.Guardrails.Assignments.Keys: HTTP.Interface {}
+extension OpenRouterContracts2.Guardrails.Policies.Assignments.ScimGroups.OptOuts: HTTP.Interface {}
 
-extension OpenRouterContracts2.Guardrails.Assignments.Keys.ListId: HTTP.Operation {
+extension OpenRouterContracts2.Guardrails.Policies.Assignments.ScimGroups.OptOuts.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v1/guardrails"
+        "api/v1/guardrails/policies/assignments/scim-groups"
         HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        "assignments/keys"
-        HTTP.Query.form(OpenRouterContracts2.Guardrails.Assignments.Keys.Request.ListIdQuery.self)
+        "opt-outs"
     }
 }
 
-extension OpenRouterContracts2.Guardrails.Assignments.Keys.Create: HTTP.Operation {
+extension OpenRouterContracts2.Guardrails.Policies.Assignments.ScimGroups.OptOuts.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v1/guardrails"
+        .delete
+        "api/v1/guardrails/policies/assignments/scim-groups"
         HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        "assignments/keys"
-        HTTP.Body.json(OpenRouterContracts2.Guardrails.Assignments.Keys.Request.Create.self)
+        "opt-outs"
+        HTTP.Query.form(OpenRouterContracts2.Guardrails.Policies.Assignments.ScimGroups.OptOuts.Request.DeleteQuery.self)
     }
 }
 
-extension OpenRouterContracts2.Guardrails.Assignments.Keys.ListQuery: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/guardrails/assignments/keys"
-        HTTP.Query.form(OpenRouterContracts2.Guardrails.Assignments.Keys.Request.ListQuery.self)
-    }
-}
-
-extension OpenRouterContracts2.Guardrails.Assignments.Keys {
+extension OpenRouterContracts2.Guardrails.Policies.Assignments.ScimGroups.OptOuts {
     public enum Request {}
 }
 
-extension OpenRouterContracts2.Guardrails.Assignments.Keys.Request {
+extension OpenRouterContracts2.Guardrails.Policies.Assignments.ScimGroups.OptOuts.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct ListIdQuery: Hashable, Sendable, Form.Coded {
-        public var offset: Int64?
-        public var limit: Int64?
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var userId: String
+        public var policyType: OpenRouterContracts2.Guardrails.Policies.Assignments.ScimGroups.OptOuts.Request.DeleteQuery.PolicyType
 
-        public init(offset: Int64? = nil, limit: Int64? = nil) {
-            self.offset = offset
-            self.limit = limit
+        public init(userId: String, policyType: OpenRouterContracts2.Guardrails.Policies.Assignments.ScimGroups.OptOuts.Request.DeleteQuery.PolicyType) {
+            self.userId = userId
+            self.policyType = policyType
         }
     }
 }
 
-extension OpenRouterContracts2.Guardrails.Assignments.Keys.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var keyHashes: [String]
-
-        public init(keyHashes: [String]) {
-            self.keyHashes = keyHashes
-        }
-    }
+extension OpenRouterContracts2.Guardrails.Policies.Assignments.ScimGroups.OptOuts.Request.DeleteQuery.PolicyType {
+    public var description: String { rawValue }
 }
 
-extension OpenRouterContracts2.Guardrails.Assignments.Keys.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
-        public var offset: Int64?
-        public var limit: Int64?
-        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-
-        public init(offset: Int64? = nil, limit: Int64? = nil, workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
-            self.offset = offset
-            self.limit = limit
-            self.workspaceId = workspaceId
-        }
+extension OpenRouterContracts2.Guardrails.Policies.Assignments.ScimGroups.OptOuts.Request.DeleteQuery {
+    public enum PolicyType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case budget
+        case modelAvailability = "model_availability"
+        case moderation
+        case rateLimit = "rate_limit"
     }
 }

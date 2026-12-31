@@ -3,96 +3,31 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AutoRouterPlugin: Hashable, Sendable, JSON.Coded {
-        public let id: OpenRouter.AutoRouterPlugin.Id
-        public var allowedModels: [String]?
-        public var costQualityTradeoff: Int64?
-        public var costTier: OpenRouter.AutoRouterPlugin.CostTier?
+    public struct ContextCompressionPlugin: Hashable, Sendable, JSON.Coded {
+        public let id: OpenRouter.ContextCompressionPlugin.Id
         public var enabled: Bool?
-        public var excludedModels: [String]?
-        public var pinModel: Bool?
+        public var engine: String?
 
-        public init(
-            allowedModels: [String]? = nil,
-            costQualityTradeoff: Int64? = nil,
-            costTier: OpenRouter.AutoRouterPlugin.CostTier? = nil,
-            enabled: Bool? = nil,
-            excludedModels: [String]? = nil,
-            pinModel: Bool? = nil
-        ) {
-            self.allowedModels = allowedModels
-            self.costQualityTradeoff = costQualityTradeoff
-            self.costTier = costTier
+        public init(enabled: Bool? = nil, engine: String? = nil) {
             self.enabled = enabled
-            self.excludedModels = excludedModels
-            self.pinModel = pinModel
-            self.id = .autoRouter
+            self.engine = engine
+            self.id = .contextCompression
         }
 
-        private init(
-            id: OpenRouter.AutoRouterPlugin.Id,
-            allowedModels: [String]?,
-            costQualityTradeoff: Int64?,
-            costTier: OpenRouter.AutoRouterPlugin.CostTier?,
-            enabled: Bool?,
-            excludedModels: [String]?,
-            pinModel: Bool?
-        ) {
+        private init(id: OpenRouter.ContextCompressionPlugin.Id, enabled: Bool?, engine: String?) {
             self.id = id
-            self.allowedModels = allowedModels
-            self.costQualityTradeoff = costQualityTradeoff
-            self.costTier = costTier
             self.enabled = enabled
-            self.excludedModels = excludedModels
-            self.pinModel = pinModel
+            self.engine = engine
         }
     }
 }
 
-extension OpenRouter.AutoRouterPlugin.CostTier {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "low": .low
-            case "medium": .medium
-            case "high": .high
-            case "xhigh": .xhigh
-            case "max": .max
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .low: "low"
-        case .medium: "medium"
-        case .high: "high"
-        case .xhigh: "xhigh"
-        case .max: "max"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.AutoRouterPlugin.Id {
+extension OpenRouter.ContextCompressionPlugin.Id {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AutoRouterPlugin {
-    public enum CostTier: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case low
-        case medium
-        case high
-        case xhigh
-        case max
-        case other(String)
-    }
-}
-
-extension OpenRouter.AutoRouterPlugin {
+extension OpenRouter.ContextCompressionPlugin {
     public enum Id: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case autoRouter = "auto-router"
+        case contextCompression = "context-compression"
     }
 }

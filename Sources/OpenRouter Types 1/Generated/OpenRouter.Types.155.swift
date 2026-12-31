@@ -3,35 +3,31 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CompactionItem: Hashable, Sendable, JSON.Coded {
-        public var encryptedContent: String
-        public let type: OpenRouter.CompactionItem.TypeValue
-        public var id: String?
-        @Rest
-        public var additional: [String: JSON]
+    public struct ClockCallItem: Hashable, Sendable, JSON.Coded {
+        public var callId: String
+        public var id: String
+        public let type: OpenRouter.ClockCallItem.TypeValue
 
-        public init(encryptedContent: String, id: String? = nil, additional: [String: JSON] = [:]) {
-            self.encryptedContent = encryptedContent
+        public init(callId: String, id: String) {
+            self.callId = callId
             self.id = id
-            self.additional = additional
-            self.type = .compaction
+            self.type = .clockCall
         }
 
-        private init(encryptedContent: String, type: OpenRouter.CompactionItem.TypeValue, id: String?, additional: [String: JSON]) {
-            self.encryptedContent = encryptedContent
-            self.type = type
+        private init(callId: String, id: String, type: OpenRouter.ClockCallItem.TypeValue) {
+            self.callId = callId
             self.id = id
-            self.additional = additional
+            self.type = type
         }
     }
 }
 
-extension OpenRouter.CompactionItem.TypeValue {
+extension OpenRouter.ClockCallItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.CompactionItem {
+extension OpenRouter.ClockCallItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case compaction
+        case clockCall = "clock_call"
     }
 }

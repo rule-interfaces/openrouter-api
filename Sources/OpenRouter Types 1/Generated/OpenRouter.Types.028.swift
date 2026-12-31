@@ -3,31 +3,25 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ContextCompressionPlugin: Hashable, Sendable, JSON.Coded {
-        public let id: OpenRouter.ContextCompressionPlugin.Id
-        public var enabled: Bool?
-        public var engine: String?
+    public struct ChatFormatTextConfig: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.ChatFormatTextConfig.TypeValue
 
-        public init(enabled: Bool? = nil, engine: String? = nil) {
-            self.enabled = enabled
-            self.engine = engine
-            self.id = .contextCompression
+        public init() {
+            self.type = .text
         }
 
-        private init(id: OpenRouter.ContextCompressionPlugin.Id, enabled: Bool?, engine: String?) {
-            self.id = id
-            self.enabled = enabled
-            self.engine = engine
+        private init(type: OpenRouter.ChatFormatTextConfig.TypeValue) {
+            self.type = type
         }
     }
 }
 
-extension OpenRouter.ContextCompressionPlugin.Id {
+extension OpenRouter.ChatFormatTextConfig.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ContextCompressionPlugin {
-    public enum Id: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case contextCompression = "context-compression"
+extension OpenRouter.ChatFormatTextConfig {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case text
     }
 }

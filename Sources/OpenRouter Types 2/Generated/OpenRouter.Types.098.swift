@@ -1,100 +1,74 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputBashServerToolItem: Hashable, Sendable, JSON.Coded {
-        public var status: OpenRouter.OutputBashServerToolItem.Status
-        public let type: OpenRouter.OutputBashServerToolItem.TypeValue
-        public var arguments: String?
-        public var callId: String?
-        public var command: String?
-        public var containerId: String?
-        public var error: String?
-        @Named("exitCode")
-        public var exitCode: Int64?
-        public var files: [OpenRouter.OutputBashServerToolItem.Files]?
+    public struct OutputMemoryServerToolItem: Hashable, Sendable, JSON.Coded {
+        public var status: OpenRouter.OutputMemoryServerToolItem.Status
+        public let type: OpenRouter.OutputMemoryServerToolItem.TypeValue
+        public var action: OpenRouter.OutputMemoryServerToolItem.Action?
         public var id: String?
-        public var stderr: String?
-        public var stdout: String?
+        public var key: String?
+        public var value: JSON?
 
-        public init(
-            status: OpenRouter.OutputBashServerToolItem.Status,
-            arguments: String? = nil,
-            callId: String? = nil,
-            command: String? = nil,
-            containerId: String? = nil,
-            error: String? = nil,
-            exitCode: Int64? = nil,
-            files: [OpenRouter.OutputBashServerToolItem.Files]? = nil,
-            id: String? = nil,
-            stderr: String? = nil,
-            stdout: String? = nil
-        ) {
+        public init(status: OpenRouter.OutputMemoryServerToolItem.Status, action: OpenRouter.OutputMemoryServerToolItem.Action? = nil, id: String? = nil, key: String? = nil, value: JSON? = nil) {
             self.status = status
-            self.arguments = arguments
-            self.callId = callId
-            self.command = command
-            self.containerId = containerId
-            self.error = error
-            self.exitCode = exitCode
-            self.files = files
+            self.action = action
             self.id = id
-            self.stderr = stderr
-            self.stdout = stdout
-            self.type = .openrouterBash
+            self.key = key
+            self.value = value
+            self.type = .openrouterMemory
         }
 
         private init(
-            status: OpenRouter.OutputBashServerToolItem.Status,
-            type: OpenRouter.OutputBashServerToolItem.TypeValue,
-            arguments: String?,
-            callId: String?,
-            command: String?,
-            containerId: String?,
-            error: String?,
-            exitCode: Int64?,
-            files: [OpenRouter.OutputBashServerToolItem.Files]?,
+            status: OpenRouter.OutputMemoryServerToolItem.Status,
+            type: OpenRouter.OutputMemoryServerToolItem.TypeValue,
+            action: OpenRouter.OutputMemoryServerToolItem.Action?,
             id: String?,
-            stderr: String?,
-            stdout: String?
+            key: String?,
+            value: JSON?
         ) {
             self.status = status
             self.type = type
-            self.arguments = arguments
-            self.callId = callId
-            self.command = command
-            self.containerId = containerId
-            self.error = error
-            self.exitCode = exitCode
-            self.files = files
+            self.action = action
             self.id = id
-            self.stderr = stderr
-            self.stdout = stdout
+            self.key = key
+            self.value = value
         }
     }
 }
 
-extension OpenRouter.OutputBashServerToolItem.Files.TypeValue {
-    public var description: String { rawValue }
-}
+extension OpenRouter.OutputMemoryServerToolItem.Action {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "read": .read
+            case "write": .write
+            case "delete": .delete
+            default: .other(rawValue)
+            }
+    }
 
-extension OpenRouter.OutputBashServerToolItem.Files {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case containerFileCitation = "container_file_citation"
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .read: "read"
+        case .write: "write"
+        case .delete: "delete"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenRouter.OutputBashServerToolItem.Status {
+extension OpenRouter.OutputMemoryServerToolItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "in_progress": .inProgress
             case "completed": .completed
             case "incomplete": .incomplete
-            case "failed": .failed
             default: .other(rawValue)
             }
     }
@@ -106,58 +80,35 @@ extension OpenRouter.OutputBashServerToolItem.Status {
         case .inProgress: "in_progress"
         case .completed: "completed"
         case .incomplete: "incomplete"
-        case .failed: "failed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.OutputBashServerToolItem.TypeValue {
+extension OpenRouter.OutputMemoryServerToolItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputBashServerToolItem {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Files: Hashable, Sendable, JSON.Coded {
-        public var containerId: String
-        public var endIndex: Int64
-        public var fileId: String
-        public var filename: String
-        public var startIndex: Int64
-        public let type: OpenRouter.OutputBashServerToolItem.Files.TypeValue
-
-        public init(containerId: String, endIndex: Int64, fileId: String, filename: String, startIndex: Int64) {
-            self.containerId = containerId
-            self.endIndex = endIndex
-            self.fileId = fileId
-            self.filename = filename
-            self.startIndex = startIndex
-            self.type = .containerFileCitation
-        }
-
-        private init(containerId: String, endIndex: Int64, fileId: String, filename: String, startIndex: Int64, type: OpenRouter.OutputBashServerToolItem.Files.TypeValue) {
-            self.containerId = containerId
-            self.endIndex = endIndex
-            self.fileId = fileId
-            self.filename = filename
-            self.startIndex = startIndex
-            self.type = type
-        }
-    }
-}
-
-extension OpenRouter.OutputBashServerToolItem {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
-        case incomplete
-        case failed
+extension OpenRouter.OutputMemoryServerToolItem {
+    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case read
+        case write
+        case delete
         case other(String)
     }
 }
 
-extension OpenRouter.OutputBashServerToolItem {
+extension OpenRouter.OutputMemoryServerToolItem {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case incomplete
+        case other(String)
+    }
+}
+
+extension OpenRouter.OutputMemoryServerToolItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterBash = "openrouter:bash"
+        case openrouterMemory = "openrouter:memory"
     }
 }

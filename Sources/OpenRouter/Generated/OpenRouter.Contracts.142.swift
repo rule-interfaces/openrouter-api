@@ -1,5 +1,6 @@
 import OpenRouter_Contracts_3
 public import OpenRouter_Types
+public import OpenRouter_Types_4
 
 extension OpenRouter.Path.Tools {
     public struct Item: Sendable {

@@ -4,37 +4,42 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct JevRouterPlugin: Hashable, Sendable, JSON.Coded {
-        public let id: OpenRouter.JevRouterPlugin.Id
-        public var allowedModels: [String]?
-        public var costTier: String?
-        public var excludedModels: [String]?
-        public var models: [String]?
+    public struct PromptCacheOptions: Hashable, Sendable, JSON.Coded {
+        public var mode: OpenRouter.PromptCacheOptions.Mode?
+        public var ttl: String?
 
-        public init(allowedModels: [String]? = nil, costTier: String? = nil, excludedModels: [String]? = nil, models: [String]? = nil) {
-            self.allowedModels = allowedModels
-            self.costTier = costTier
-            self.excludedModels = excludedModels
-            self.models = models
-            self.id = .jevRouter
-        }
-
-        private init(id: OpenRouter.JevRouterPlugin.Id, allowedModels: [String]?, costTier: String?, excludedModels: [String]?, models: [String]?) {
-            self.id = id
-            self.allowedModels = allowedModels
-            self.costTier = costTier
-            self.excludedModels = excludedModels
-            self.models = models
+        public init(mode: OpenRouter.PromptCacheOptions.Mode? = nil, ttl: String? = nil) {
+            self.mode = mode
+            self.ttl = ttl
         }
     }
 }
 
-extension OpenRouter.JevRouterPlugin.Id {
-    public var description: String { rawValue }
+extension OpenRouter.PromptCacheOptions.Mode {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "explicit": .explicit
+            case "implicit": .implicit
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .explicit: "explicit"
+        case .implicit: "implicit"
+        case .other(let value): value
+        }
+    }
 }
 
-extension OpenRouter.JevRouterPlugin {
-    public enum Id: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case jevRouter = "jev-router"
+extension OpenRouter.PromptCacheOptions {
+    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case explicit
+        case implicit
+        case other(String)
     }
 }

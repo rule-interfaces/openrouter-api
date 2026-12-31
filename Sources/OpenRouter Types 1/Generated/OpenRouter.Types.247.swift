@@ -3,28 +3,43 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EnumCapability: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.EnumCapability.TypeValue
-        public var values: [String]
+    public struct ImageGenerationLayerTextRun: Hashable, Sendable, JSON.Coded {
+        public var text: String
+        public var style: [String: OpenRouter.ImageGenerationLayerTextRun.Style]?
 
-        public init(values: [String]) {
-            self.values = values
-            self.type = .`enum`
-        }
-
-        private init(type: OpenRouter.EnumCapability.TypeValue, values: [String]) {
-            self.type = type
-            self.values = values
+        public init(text: String, style: [String: OpenRouter.ImageGenerationLayerTextRun.Style]? = nil) {
+            self.text = text
+            self.style = style
         }
     }
 }
 
-extension OpenRouter.EnumCapability.TypeValue {
-    public var description: String { rawValue }
+extension OpenRouter.ImageGenerationLayerTextRun.Style {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .flag(let value): try Bool.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
 }
 
-extension OpenRouter.EnumCapability {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case `enum`
+extension OpenRouter.ImageGenerationLayerTextRun {
+    public enum Style: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case flag(Bool)
+        indirect case number(Double)
+        case other(JSON)
     }
 }

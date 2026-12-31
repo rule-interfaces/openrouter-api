@@ -4,28 +4,54 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MessagesOutputConfig: Hashable, Sendable, JSON.Coded {
-        public var effort: OpenRouter.MessagesOutputConfig.Effort?
-        public var format: OpenRouter.MessagesOutputConfig.Format?
-        public var taskBudget: OpenRouter.MessagesOutputConfig.TaskBudget?
+    public struct AnthropicToolSearchToolBm25: Hashable, Sendable, JSON.Coded {
+        public let name: OpenRouter.AnthropicToolSearchToolBm25.Name
+        public var type: OpenRouter.AnthropicToolSearchToolBm25.TypeValue
+        public var allowedCallers: [OpenRouter.AnthropicToolSearchToolBm25.AllowedCallers]?
+        public var cacheControl: OpenRouter.AnthropicCacheControlDirective?
+        public var deferLoading: Bool?
+        public var strict: Bool?
 
-        public init(effort: OpenRouter.MessagesOutputConfig.Effort? = nil, format: OpenRouter.MessagesOutputConfig.Format? = nil, taskBudget: OpenRouter.MessagesOutputConfig.TaskBudget? = nil) {
-            self.effort = effort
-            self.format = format
-            self.taskBudget = taskBudget
+        public init(
+            type: OpenRouter.AnthropicToolSearchToolBm25.TypeValue,
+            allowedCallers: [OpenRouter.AnthropicToolSearchToolBm25.AllowedCallers]? = nil,
+            cacheControl: OpenRouter.AnthropicCacheControlDirective? = nil,
+            deferLoading: Bool? = nil,
+            strict: Bool? = nil
+        ) {
+            self.type = type
+            self.allowedCallers = allowedCallers
+            self.cacheControl = cacheControl
+            self.deferLoading = deferLoading
+            self.strict = strict
+            self.name = .toolSearchToolBm25
+        }
+
+        private init(
+            name: OpenRouter.AnthropicToolSearchToolBm25.Name,
+            type: OpenRouter.AnthropicToolSearchToolBm25.TypeValue,
+            allowedCallers: [OpenRouter.AnthropicToolSearchToolBm25.AllowedCallers]?,
+            cacheControl: OpenRouter.AnthropicCacheControlDirective?,
+            deferLoading: Bool?,
+            strict: Bool?
+        ) {
+            self.name = name
+            self.type = type
+            self.allowedCallers = allowedCallers
+            self.cacheControl = cacheControl
+            self.deferLoading = deferLoading
+            self.strict = strict
         }
     }
 }
 
-extension OpenRouter.MessagesOutputConfig.Effort {
+extension OpenRouter.AnthropicToolSearchToolBm25.AllowedCallers {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "low": .low
-            case "medium": .medium
-            case "high": .high
-            case "xhigh": .xhigh
-            case "max": .max
+            case "direct": .direct
+            case "code_execution_20250825": .codeExecution20250825
+            case "code_execution_20260120": .codeExecution20260120
             default: .other(rawValue)
             }
     }
@@ -34,82 +60,58 @@ extension OpenRouter.MessagesOutputConfig.Effort {
 
     public var description: String {
         switch self {
-        case .low: "low"
-        case .medium: "medium"
-        case .high: "high"
-        case .xhigh: "xhigh"
-        case .max: "max"
+        case .direct: "direct"
+        case .codeExecution20250825: "code_execution_20250825"
+        case .codeExecution20260120: "code_execution_20260120"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.MessagesOutputConfig.Format.TypeValue {
+extension OpenRouter.AnthropicToolSearchToolBm25.Name {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.MessagesOutputConfig.Format {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case jsonSchema = "json_schema"
+extension OpenRouter.AnthropicToolSearchToolBm25.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "tool_search_tool_bm25_20251119": .toolSearchToolBm2520251119
+            case "tool_search_tool_bm25": .toolSearchToolBm25
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .toolSearchToolBm2520251119: "tool_search_tool_bm25_20251119"
+        case .toolSearchToolBm25: "tool_search_tool_bm25"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenRouter.MessagesOutputConfig.TaskBudget.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.MessagesOutputConfig.TaskBudget {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case tokens
-    }
-}
-
-extension OpenRouter.MessagesOutputConfig {
-    public enum Effort: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case low
-        case medium
-        case high
-        case xhigh
-        case max
+extension OpenRouter.AnthropicToolSearchToolBm25 {
+    public enum AllowedCallers: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case direct
+        case codeExecution20250825
+        case codeExecution20260120
         case other(String)
     }
 }
 
-extension OpenRouter.MessagesOutputConfig {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Format: Hashable, Sendable, JSON.Coded {
-        public var schema: JSON
-        public let type: OpenRouter.MessagesOutputConfig.Format.TypeValue
-
-        public init(schema: JSON) {
-            self.schema = schema
-            self.type = .jsonSchema
-        }
-
-        private init(schema: JSON, type: OpenRouter.MessagesOutputConfig.Format.TypeValue) {
-            self.schema = schema
-            self.type = type
-        }
+extension OpenRouter.AnthropicToolSearchToolBm25 {
+    public enum Name: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case toolSearchToolBm25 = "tool_search_tool_bm25"
     }
 }
 
-extension OpenRouter.MessagesOutputConfig {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct TaskBudget: Hashable, Sendable, JSON.Coded {
-        public var total: Int64
-        public let type: OpenRouter.MessagesOutputConfig.TaskBudget.TypeValue
-        public var remaining: Int64?
-
-        public init(total: Int64, remaining: Int64? = nil) {
-            self.total = total
-            self.remaining = remaining
-            self.type = .tokens
-        }
-
-        private init(total: Int64, type: OpenRouter.MessagesOutputConfig.TaskBudget.TypeValue, remaining: Int64?) {
-            self.total = total
-            self.type = type
-            self.remaining = remaining
-        }
+extension OpenRouter.AnthropicToolSearchToolBm25 {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case toolSearchToolBm2520251119
+        case toolSearchToolBm25
+        case other(String)
     }
 }

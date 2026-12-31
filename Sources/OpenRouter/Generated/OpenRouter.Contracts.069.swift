@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
 public import OpenRouter_Contracts_2
-public import OpenRouter_Types
 public import OpenRouter_Types_1
 public import OpenRouter_Types_3
 
@@ -29,7 +28,7 @@ extension OpenRouter.Path.Guardrails.Policies.Assignments.ApiKey {
 
     public func replace(
         assigned: Bool,
-        expectedAssignment: OpenRouterContracts2.Guardrails.Policies.Assignments.ApiKeys.Request.Replace.ExpectedAssignment,
+        expectedAssignment: OpenRouter.GuardrailPolicyAssignmentState,
         policyId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
         policyType: OpenRouterContracts2.Guardrails.Policies.Assignments.ApiKeys.Request.Replace.PolicyType,
         workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil

@@ -1,4 +1,4 @@
-import OpenRouter_Contracts_2
+import OpenRouter_Contracts_1
 public import OpenRouter_Types
 public import OpenRouter_Types_3
 
@@ -14,10 +14,10 @@ extension OpenRouter.Path {
 
 extension OpenRouter.Path.ExternalUsers {
     public func list(offset: Int64? = nil, limit: Int64? = nil, user: String? = nil, includeInactive: Bool? = nil) async throws(OpenRouter.Failure) -> OpenRouter.ListExternalUsersResponse {
-        try await self.contract.externalUsers.list(OpenRouterContracts2.ExternalUsers.Request.ListQuery(offset: offset, limit: limit, user: user, includeInactive: includeInactive))
+        try await self.contract.externalUsers.list(OpenRouterContracts1.ExternalUsers.Request.ListQuery(offset: offset, limit: limit, user: user, includeInactive: includeInactive))
     }
 
     public func create(user: String) async throws(OpenRouter.Failure) -> OpenRouter.ExternalUserResponse {
-        try await self.contract.externalUsers.create(OpenRouterContracts2.ExternalUsers.Request.Create(user: user))
+        try await self.contract.externalUsers.create(OpenRouterContracts1.ExternalUsers.Request.Create(user: user))
     }
 }

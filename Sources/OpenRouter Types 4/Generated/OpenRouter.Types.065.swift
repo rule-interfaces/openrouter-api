@@ -1,167 +1,185 @@
-public import Coder
-import Coder_Macros
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_3
+public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ObservabilityDatadogDestination: Hashable, Sendable, JSON.Coded {
-        public var broadcastGenerationCost: Bool
-        public var broadcastGenerationCostAllocation: Bool
-        public var broadcastGenerationIdentity: Bool
-        public var broadcastGenerationRequestContext: Bool
-        public var config: OpenRouter.ObservabilityDatadogDestination.Config
-        public var createdAt: String
-        public var enabled: Bool
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var privacyMode: Bool
-        public var regions: [OpenRouter.ObservabilityDatadogDestination.Regions]
-        public var samplingRate: Double
-        public let type: OpenRouter.ObservabilityDatadogDestination.TypeValue
-        public var updatedAt: String
-        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var apiKeyHashes: [String]?
-        public var filterRules: OpenRouter.ObservabilityFilterRulesConfig?
-        public var name: String?
+    public struct MessagesToolAdditionBlock: Hashable, Sendable, JSON.Coded {
+        public var tool: OpenRouter.MessagesToolAdditionBlock.Tool
+        public let type: OpenRouter.MessagesToolAdditionBlock.TypeValue
+        public var cacheControl: OpenRouter.AnthropicCacheControlDirective?
 
-        public init(
-            broadcastGenerationCost: Bool,
-            broadcastGenerationCostAllocation: Bool,
-            broadcastGenerationIdentity: Bool,
-            broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityDatadogDestination.Config,
-            createdAt: String,
-            enabled: Bool,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityDatadogDestination.Regions],
-            samplingRate: Double,
-            updatedAt: String,
-            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            apiKeyHashes: [String]? = nil,
-            filterRules: OpenRouter.ObservabilityFilterRulesConfig? = nil,
-            name: String? = nil
-        ) {
-            self.broadcastGenerationCost = broadcastGenerationCost
-            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
-            self.broadcastGenerationIdentity = broadcastGenerationIdentity
-            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
-            self.config = config
-            self.createdAt = createdAt
-            self.enabled = enabled
-            self.id = id
-            self.privacyMode = privacyMode
-            self.regions = regions
-            self.samplingRate = samplingRate
-            self.updatedAt = updatedAt
-            self.workspaceId = workspaceId
-            self.apiKeyHashes = apiKeyHashes
-            self.filterRules = filterRules
-            self.name = name
-            self.type = .datadog
+        public init(tool: OpenRouter.MessagesToolAdditionBlock.Tool, cacheControl: OpenRouter.AnthropicCacheControlDirective? = nil) {
+            self.tool = tool
+            self.cacheControl = cacheControl
+            self.type = .toolAddition
         }
 
-        private init(
-            broadcastGenerationCost: Bool,
-            broadcastGenerationCostAllocation: Bool,
-            broadcastGenerationIdentity: Bool,
-            broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityDatadogDestination.Config,
-            createdAt: String,
-            enabled: Bool,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityDatadogDestination.Regions],
-            samplingRate: Double,
-            type: OpenRouter.ObservabilityDatadogDestination.TypeValue,
-            updatedAt: String,
-            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            apiKeyHashes: [String]?,
-            filterRules: OpenRouter.ObservabilityFilterRulesConfig?,
-            name: String?
-        ) {
-            self.broadcastGenerationCost = broadcastGenerationCost
-            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
-            self.broadcastGenerationIdentity = broadcastGenerationIdentity
-            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
-            self.config = config
-            self.createdAt = createdAt
-            self.enabled = enabled
-            self.id = id
-            self.privacyMode = privacyMode
-            self.regions = regions
-            self.samplingRate = samplingRate
+        private init(tool: OpenRouter.MessagesToolAdditionBlock.Tool, type: OpenRouter.MessagesToolAdditionBlock.TypeValue, cacheControl: OpenRouter.AnthropicCacheControlDirective?) {
+            self.tool = tool
             self.type = type
-            self.updatedAt = updatedAt
-            self.workspaceId = workspaceId
-            self.apiKeyHashes = apiKeyHashes
-            self.filterRules = filterRules
-            self.name = name
+            self.cacheControl = cacheControl
         }
     }
 }
 
-extension OpenRouter.ObservabilityDatadogDestination.Regions {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "global": .global
-            case "europe": .europe
-            case "us": .us
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .global: "global"
-        case .europe: "europe"
-        case .us: "us"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.ObservabilityDatadogDestination.TypeValue {
+extension OpenRouter.MessagesToolAdditionBlock.Tool.ToolReference.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ObservabilityDatadogDestination {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Config: Hashable, Sendable, JSON.Coded {
-        @Named("apiKey")
-        public var apiKey: String
-        @Named("mlApp")
-        public var mlApp: String
-        public var headers: [String: String]?
-        public var url: String?
+extension OpenRouter.MessagesToolAdditionBlock.Tool.ToolReference {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case toolReference = "tool_reference"
+    }
+}
 
-        public init(apiKey: String, mlApp: String, headers: [String: String]? = nil, url: String? = nil) {
-            self.apiKey = apiKey
-            self.mlApp = mlApp
-            self.headers = headers
-            self.url = url
+extension OpenRouter.MessagesToolAdditionBlock.Tool.McpToolReference.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.MessagesToolAdditionBlock.Tool.McpToolReference {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case mcpToolReference = "mcp_tool_reference"
+    }
+}
+
+extension OpenRouter.MessagesToolAdditionBlock.Tool.McpToolsetReference.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.MessagesToolAdditionBlock.Tool.McpToolsetReference {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case mcpToolsetReference = "mcp_toolset_reference"
+    }
+}
+
+extension OpenRouter.MessagesToolAdditionBlock.Tool.ToolDefinition.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.MessagesToolAdditionBlock.Tool.ToolDefinition {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case toolDefinition = "tool_definition"
+    }
+}
+
+extension OpenRouter.MessagesToolAdditionBlock.Tool {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("mcp_tool_reference") { return .mcpToolReference(try OpenRouter.MessagesToolAdditionBlock.Tool.McpToolReference.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("tool_reference") { return .toolReference(try OpenRouter.MessagesToolAdditionBlock.Tool.ToolReference.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("mcp_toolset_reference") {
+                    return .mcpToolsetReference(try OpenRouter.MessagesToolAdditionBlock.Tool.McpToolsetReference.coder.parse(json: json))
+                }
+                if json.isObject && json["type"] == .string("tool_definition") { return .toolDefinition(try OpenRouter.MessagesToolAdditionBlock.Tool.ToolDefinition.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .toolReference(let value): try OpenRouter.MessagesToolAdditionBlock.Tool.ToolReference.coder.json(value)
+                case .mcpToolReference(let value): try OpenRouter.MessagesToolAdditionBlock.Tool.McpToolReference.coder.json(value)
+                case .mcpToolsetReference(let value): try OpenRouter.MessagesToolAdditionBlock.Tool.McpToolsetReference.coder.json(value)
+                case .toolDefinition(let value): try OpenRouter.MessagesToolAdditionBlock.Tool.ToolDefinition.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.MessagesToolAdditionBlock.Tool {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ToolReference: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public let type: OpenRouter.MessagesToolAdditionBlock.Tool.ToolReference.TypeValue
+
+        public init(name: String) {
+            self.name = name
+            self.type = .toolReference
+        }
+
+        private init(name: String, type: OpenRouter.MessagesToolAdditionBlock.Tool.ToolReference.TypeValue) {
+            self.name = name
+            self.type = type
         }
     }
 }
 
-extension OpenRouter.ObservabilityDatadogDestination {
-    public enum Regions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case global
-        case europe
-        case us
-        case other(String)
+extension OpenRouter.MessagesToolAdditionBlock.Tool {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct McpToolReference: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var serverName: String
+        public let type: OpenRouter.MessagesToolAdditionBlock.Tool.McpToolReference.TypeValue
+
+        public init(name: String, serverName: String) {
+            self.name = name
+            self.serverName = serverName
+            self.type = .mcpToolReference
+        }
+
+        private init(name: String, serverName: String, type: OpenRouter.MessagesToolAdditionBlock.Tool.McpToolReference.TypeValue) {
+            self.name = name
+            self.serverName = serverName
+            self.type = type
+        }
     }
 }
 
-extension OpenRouter.ObservabilityDatadogDestination {
+extension OpenRouter.MessagesToolAdditionBlock.Tool {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct McpToolsetReference: Hashable, Sendable, JSON.Coded {
+        public var serverName: String
+        public let type: OpenRouter.MessagesToolAdditionBlock.Tool.McpToolsetReference.TypeValue
+
+        public init(serverName: String) {
+            self.serverName = serverName
+            self.type = .mcpToolsetReference
+        }
+
+        private init(serverName: String, type: OpenRouter.MessagesToolAdditionBlock.Tool.McpToolsetReference.TypeValue) {
+            self.serverName = serverName
+            self.type = type
+        }
+    }
+}
+
+extension OpenRouter.MessagesToolAdditionBlock.Tool {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ToolDefinition: Hashable, Sendable, JSON.Coded {
+        public var definition: OpenRouter.AnthropicToolUnion
+        public let type: OpenRouter.MessagesToolAdditionBlock.Tool.ToolDefinition.TypeValue
+
+        public init(definition: OpenRouter.AnthropicToolUnion) {
+            self.definition = definition
+            self.type = .toolDefinition
+        }
+
+        private init(definition: OpenRouter.AnthropicToolUnion, type: OpenRouter.MessagesToolAdditionBlock.Tool.ToolDefinition.TypeValue) {
+            self.definition = definition
+            self.type = type
+        }
+    }
+}
+
+extension OpenRouter.MessagesToolAdditionBlock.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.MessagesToolAdditionBlock {
+    public enum Tool: Hashable, Sendable, JSON.Coded {
+        indirect case toolReference(OpenRouter.MessagesToolAdditionBlock.Tool.ToolReference)
+        indirect case mcpToolReference(OpenRouter.MessagesToolAdditionBlock.Tool.McpToolReference)
+        indirect case mcpToolsetReference(OpenRouter.MessagesToolAdditionBlock.Tool.McpToolsetReference)
+        indirect case toolDefinition(OpenRouter.MessagesToolAdditionBlock.Tool.ToolDefinition)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.MessagesToolAdditionBlock {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case datadog
+        case toolAddition = "tool_addition"
     }
 }

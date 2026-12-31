@@ -13,16 +13,3 @@ extension OpenRouter {
         }
     }
 }
-
-extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ListGuardrailsResponse: Hashable, Sendable, JSON.Coded {
-        public var data: [OpenRouter.Guardrail]
-        public var totalCount: Int64
-
-        public init(data: [OpenRouter.Guardrail], totalCount: Int64) {
-            self.data = data
-            self.totalCount = totalCount
-        }
-    }
-}

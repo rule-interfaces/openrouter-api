@@ -1,42 +1,37 @@
-import Coder_Macros
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicFileList: Hashable, Sendable, JSON.Coded {
-        @Named("_shape")
-        public let shape: OpenRouter.AnthropicFileList.Shape
-        public var data: [OpenRouter.AnthropicFile]
-        public var hasMore: Bool
-        public var firstId: String?
-        public var lastId: String?
+    @Coded(keys: .snake)
+    public struct KeyAssignment: Hashable, Sendable, JSON.Coded {
+        public var createdAt: String
+        public var guardrailId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var keyHash: String
+        public var keyLabel: String
+        public var keyName: String
+        public var assignedBy: String?
 
-        public init(data: [OpenRouter.AnthropicFile], hasMore: Bool, firstId: String? = nil, lastId: String? = nil) {
-            self.data = data
-            self.hasMore = hasMore
-            self.firstId = firstId
-            self.lastId = lastId
-            self.shape = .anthropic
+        public init(
+            createdAt: String,
+            guardrailId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            keyHash: String,
+            keyLabel: String,
+            keyName: String,
+            assignedBy: String? = nil
+        ) {
+            self.createdAt = createdAt
+            self.guardrailId = guardrailId
+            self.id = id
+            self.keyHash = keyHash
+            self.keyLabel = keyLabel
+            self.keyName = keyName
+            self.assignedBy = assignedBy
         }
-
-        private init(shape: OpenRouter.AnthropicFileList.Shape, data: [OpenRouter.AnthropicFile], hasMore: Bool, firstId: String?, lastId: String?) {
-            self.shape = shape
-            self.data = data
-            self.hasMore = hasMore
-            self.firstId = firstId
-            self.lastId = lastId
-        }
-    }
-}
-
-extension OpenRouter.AnthropicFileList.Shape {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.AnthropicFileList {
-    public enum Shape: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case anthropic
     }
 }

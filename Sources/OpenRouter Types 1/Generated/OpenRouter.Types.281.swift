@@ -3,39 +3,44 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AlignmentChatImage: Hashable, Sendable, JSON.Coded {
-        public var imageUrl: OpenRouter.AlignmentChatImage.ImageUrl
-        public let type: OpenRouter.AlignmentChatImage.TypeValue
+    public struct AlignmentChatToolCall: Hashable, Sendable, JSON.Coded {
+        public var function: OpenRouter.AlignmentChatToolCall.Function
+        public var id: String
+        public let type: OpenRouter.AlignmentChatToolCall.TypeValue
 
-        public init(imageUrl: OpenRouter.AlignmentChatImage.ImageUrl) {
-            self.imageUrl = imageUrl
-            self.type = .imageUrl
+        public init(function: OpenRouter.AlignmentChatToolCall.Function, id: String) {
+            self.function = function
+            self.id = id
+            self.type = .function
         }
 
-        private init(imageUrl: OpenRouter.AlignmentChatImage.ImageUrl, type: OpenRouter.AlignmentChatImage.TypeValue) {
-            self.imageUrl = imageUrl
+        private init(function: OpenRouter.AlignmentChatToolCall.Function, id: String, type: OpenRouter.AlignmentChatToolCall.TypeValue) {
+            self.function = function
+            self.id = id
             self.type = type
         }
     }
 }
 
-extension OpenRouter.AlignmentChatImage.TypeValue {
+extension OpenRouter.AlignmentChatToolCall.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AlignmentChatImage {
+extension OpenRouter.AlignmentChatToolCall {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ImageUrl: Hashable, Sendable, JSON.Coded {
-        public var url: String
+    public struct Function: Hashable, Sendable, JSON.Coded {
+        public var arguments: String
+        public var name: String
 
-        public init(url: String) {
-            self.url = url
+        public init(arguments: String, name: String) {
+            self.arguments = arguments
+            self.name = name
         }
     }
 }
 
-extension OpenRouter.AlignmentChatImage {
+extension OpenRouter.AlignmentChatToolCall {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case imageUrl = "image_url"
+        case function
     }
 }

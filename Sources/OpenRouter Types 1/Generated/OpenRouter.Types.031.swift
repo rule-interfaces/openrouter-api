@@ -3,25 +3,25 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatFormatJsonObjectConfig: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.ChatFormatJsonObjectConfig.TypeValue
+    public struct ChatFormatPythonConfig: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.ChatFormatPythonConfig.TypeValue
 
         public init() {
-            self.type = .jsonObject
+            self.type = .python
         }
 
-        private init(type: OpenRouter.ChatFormatJsonObjectConfig.TypeValue) {
+        private init(type: OpenRouter.ChatFormatPythonConfig.TypeValue) {
             self.type = type
         }
     }
 }
 
-extension OpenRouter.ChatFormatJsonObjectConfig.TypeValue {
+extension OpenRouter.ChatFormatPythonConfig.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ChatFormatJsonObjectConfig {
+extension OpenRouter.ChatFormatPythonConfig {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case jsonObject = "json_object"
+        case python
     }
 }

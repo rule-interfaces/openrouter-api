@@ -3,41 +3,28 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicBase64PdfSource: Hashable, Sendable, JSON.Coded {
-        public var data: String
-        public let mediaType: OpenRouter.AnthropicBase64PdfSource.MediaType
-        public let type: OpenRouter.AnthropicBase64PdfSource.TypeValue
+    public struct AnthropicUrlPdfSource: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.AnthropicUrlPdfSource.TypeValue
+        public var url: String
 
-        public init(data: String) {
-            self.data = data
-            self.mediaType = .applicationPdf
-            self.type = .base64
+        public init(url: String) {
+            self.url = url
+            self.type = .url
         }
 
-        private init(data: String, mediaType: OpenRouter.AnthropicBase64PdfSource.MediaType, type: OpenRouter.AnthropicBase64PdfSource.TypeValue) {
-            self.data = data
-            self.mediaType = mediaType
+        private init(type: OpenRouter.AnthropicUrlPdfSource.TypeValue, url: String) {
             self.type = type
+            self.url = url
         }
     }
 }
 
-extension OpenRouter.AnthropicBase64PdfSource.MediaType {
+extension OpenRouter.AnthropicUrlPdfSource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicBase64PdfSource.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.AnthropicBase64PdfSource {
-    public enum MediaType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case applicationPdf = "application/pdf"
-    }
-}
-
-extension OpenRouter.AnthropicBase64PdfSource {
+extension OpenRouter.AnthropicUrlPdfSource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case base64
+        case url
     }
 }

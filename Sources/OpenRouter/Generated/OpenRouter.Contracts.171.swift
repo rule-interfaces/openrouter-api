@@ -1,4 +1,4 @@
-import OpenRouter_Contracts_3
+import OpenRouter_Contracts_4
 public import OpenRouter_Types
 public import OpenRouter_Types_3
 

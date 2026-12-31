@@ -3,27 +3,21 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FunctionCallArgsDoneEvent: Hashable, Sendable, JSON.Coded {
-        public var arguments: String
+    public struct ImageGenCallInProgressEvent: Hashable, Sendable, JSON.Coded {
         public var itemId: String
-        public var name: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public let type: OpenRouter.FunctionCallArgsDoneEvent.TypeValue
+        public let type: OpenRouter.ImageGenCallInProgressEvent.TypeValue
 
-        public init(arguments: String, itemId: String, name: String, outputIndex: Int64, sequenceNumber: Int64) {
-            self.arguments = arguments
+        public init(itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
             self.itemId = itemId
-            self.name = name
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.type = .responseFunctionCallArgumentsDone
+            self.type = .responseImageGenerationCallInProgress
         }
 
-        private init(arguments: String, itemId: String, name: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.FunctionCallArgsDoneEvent.TypeValue) {
-            self.arguments = arguments
+        private init(itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.ImageGenCallInProgressEvent.TypeValue) {
             self.itemId = itemId
-            self.name = name
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
             self.type = type
@@ -31,12 +25,12 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.FunctionCallArgsDoneEvent.TypeValue {
+extension OpenRouter.ImageGenCallInProgressEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.FunctionCallArgsDoneEvent {
+extension OpenRouter.ImageGenCallInProgressEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseFunctionCallArgumentsDone = "response.function_call_arguments.done"
+        case responseImageGenerationCallInProgress = "response.image_generation_call.in_progress"
     }
 }

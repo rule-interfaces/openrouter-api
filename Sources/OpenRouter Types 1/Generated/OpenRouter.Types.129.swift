@@ -3,26 +3,26 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DecisionsV1MultiExtractNumberAnswer: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.DecisionsV1MultiExtractNumberAnswer.TypeValue
+    public struct DecisionsV1MultiExtractDateAnswer: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.DecisionsV1MultiExtractDateAnswer.TypeValue
         public var confidence: Double?
         public var confidences: [Double]?
-        public var guess: [Double]?
+        public var guess: [String]?
         public var pNull: Double?
-        public var source: OpenRouter.DecisionsV1MultiExtractNumberAnswer.Source?
+        public var source: OpenRouter.DecisionsV1MultiExtractDateAnswer.Source?
         public var spans: [[Int64]?]?
         public var spellConfidence: Double?
-        public var value: [Double]?
+        public var value: [String]?
 
         public init(
             confidence: Double? = nil,
             confidences: [Double]? = nil,
-            guess: [Double]? = nil,
+            guess: [String]? = nil,
             pNull: Double? = nil,
-            source: OpenRouter.DecisionsV1MultiExtractNumberAnswer.Source? = nil,
+            source: OpenRouter.DecisionsV1MultiExtractDateAnswer.Source? = nil,
             spans: [[Int64]?]? = nil,
             spellConfidence: Double? = nil,
-            value: [Double]? = nil
+            value: [String]? = nil
         ) {
             self.confidence = confidence
             self.confidences = confidences
@@ -32,19 +32,19 @@ extension OpenRouter {
             self.spans = spans
             self.spellConfidence = spellConfidence
             self.value = value
-            self.type = .multiExtractNumber
+            self.type = .multiExtractDate
         }
 
         private init(
-            type: OpenRouter.DecisionsV1MultiExtractNumberAnswer.TypeValue,
+            type: OpenRouter.DecisionsV1MultiExtractDateAnswer.TypeValue,
             confidence: Double?,
             confidences: [Double]?,
-            guess: [Double]?,
+            guess: [String]?,
             pNull: Double?,
-            source: OpenRouter.DecisionsV1MultiExtractNumberAnswer.Source?,
+            source: OpenRouter.DecisionsV1MultiExtractDateAnswer.Source?,
             spans: [[Int64]?]?,
             spellConfidence: Double?,
-            value: [Double]?
+            value: [String]?
         ) {
             self.type = type
             self.confidence = confidence
@@ -59,7 +59,7 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.DecisionsV1MultiExtractNumberAnswer.Source {
+extension OpenRouter.DecisionsV1MultiExtractDateAnswer.Source {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -82,11 +82,11 @@ extension OpenRouter.DecisionsV1MultiExtractNumberAnswer.Source {
     }
 }
 
-extension OpenRouter.DecisionsV1MultiExtractNumberAnswer.TypeValue {
+extension OpenRouter.DecisionsV1MultiExtractDateAnswer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.DecisionsV1MultiExtractNumberAnswer {
+extension OpenRouter.DecisionsV1MultiExtractDateAnswer {
     public enum Source: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case state
         case image
@@ -95,8 +95,8 @@ extension OpenRouter.DecisionsV1MultiExtractNumberAnswer {
     }
 }
 
-extension OpenRouter.DecisionsV1MultiExtractNumberAnswer {
+extension OpenRouter.DecisionsV1MultiExtractDateAnswer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case multiExtractNumber = "multi_extract_number"
+        case multiExtractDate = "multi_extract_date"
     }
 }

@@ -1,131 +1,97 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
+public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputFusionServerToolItem: Hashable, Sendable, JSON.Coded {
-        public var status: OpenRouter.OutputFusionServerToolItem.Status
-        public let type: OpenRouter.OutputFusionServerToolItem.TypeValue
-        public var analysis: OpenRouter.FusionAnalysisResult?
-        public var error: String?
-        public var failedModels: [OpenRouter.OutputFusionServerToolItem.FailedModels]?
-        public var failureReason: String?
-        public var id: String?
-        public var responses: [OpenRouter.OutputFusionServerToolItem.Responses]?
-        public var sources: [OpenRouter.FusionSource]?
+    public struct ReasoningItem: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var summary: [OpenRouter.ReasoningSummaryText]
+        public let type: OpenRouter.ReasoningItem.TypeValue
+        public var content: [OpenRouter.ReasoningTextContent]?
+        public var encryptedContent: String?
+        public var status: OpenRouter.ReasoningItem.Status?
+        public var format: String?
+        public var signature: String?
 
         public init(
-            status: OpenRouter.OutputFusionServerToolItem.Status,
-            analysis: OpenRouter.FusionAnalysisResult? = nil,
-            error: String? = nil,
-            failedModels: [OpenRouter.OutputFusionServerToolItem.FailedModels]? = nil,
-            failureReason: String? = nil,
-            id: String? = nil,
-            responses: [OpenRouter.OutputFusionServerToolItem.Responses]? = nil,
-            sources: [OpenRouter.FusionSource]? = nil
+            id: String,
+            summary: [OpenRouter.ReasoningSummaryText],
+            content: [OpenRouter.ReasoningTextContent]? = nil,
+            encryptedContent: String? = nil,
+            status: OpenRouter.ReasoningItem.Status? = nil,
+            format: String? = nil,
+            signature: String? = nil
         ) {
-            self.status = status
-            self.analysis = analysis
-            self.error = error
-            self.failedModels = failedModels
-            self.failureReason = failureReason
             self.id = id
-            self.responses = responses
-            self.sources = sources
-            self.type = .openrouterFusion
+            self.summary = summary
+            self.content = content
+            self.encryptedContent = encryptedContent
+            self.status = status
+            self.format = format
+            self.signature = signature
+            self.type = .reasoning
         }
 
         private init(
-            status: OpenRouter.OutputFusionServerToolItem.Status,
-            type: OpenRouter.OutputFusionServerToolItem.TypeValue,
-            analysis: OpenRouter.FusionAnalysisResult?,
-            error: String?,
-            failedModels: [OpenRouter.OutputFusionServerToolItem.FailedModels]?,
-            failureReason: String?,
-            id: String?,
-            responses: [OpenRouter.OutputFusionServerToolItem.Responses]?,
-            sources: [OpenRouter.FusionSource]?
+            id: String,
+            summary: [OpenRouter.ReasoningSummaryText],
+            type: OpenRouter.ReasoningItem.TypeValue,
+            content: [OpenRouter.ReasoningTextContent]?,
+            encryptedContent: String?,
+            status: OpenRouter.ReasoningItem.Status?,
+            format: String?,
+            signature: String?
         ) {
-            self.status = status
-            self.type = type
-            self.analysis = analysis
-            self.error = error
-            self.failedModels = failedModels
-            self.failureReason = failureReason
             self.id = id
-            self.responses = responses
-            self.sources = sources
+            self.summary = summary
+            self.type = type
+            self.content = content
+            self.encryptedContent = encryptedContent
+            self.status = status
+            self.format = format
+            self.signature = signature
         }
     }
 }
 
-extension OpenRouter.OutputFusionServerToolItem.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "incomplete": .incomplete
-            default: .other(rawValue)
+extension OpenRouter.ReasoningItem.Status {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString && [.string("completed")].contains(json) { return .completed(try String.coder.parse(json: json)) }
+                if json.isString && [.string("incomplete")].contains(json) { return .incomplete(try String.coder.parse(json: json)) }
+                if json.isString && [.string("in_progress")].contains(json) { return .inProgress(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .completed(let value): try String.coder.json(value)
+                case .incomplete(let value): try String.coder.json(value)
+                case .inProgress(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .incomplete: "incomplete"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension OpenRouter.OutputFusionServerToolItem.TypeValue {
+extension OpenRouter.ReasoningItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputFusionServerToolItem {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct FailedModels: Hashable, Sendable, JSON.Coded {
-        public var error: String
-        public var model: String
-        public var statusCode: Int64?
-
-        public init(error: String, model: String, statusCode: Int64? = nil) {
-            self.error = error
-            self.model = model
-            self.statusCode = statusCode
-        }
+extension OpenRouter.ReasoningItem {
+    public enum Status: Hashable, Sendable, JSON.Coded {
+        indirect case completed(String)
+        indirect case incomplete(String)
+        indirect case inProgress(String)
+        case other(JSON)
     }
 }
 
-extension OpenRouter.OutputFusionServerToolItem {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Responses: Hashable, Sendable, JSON.Coded {
-        public var model: String
-        public var content: String?
-
-        public init(model: String, content: String? = nil) {
-            self.model = model
-            self.content = content
-        }
-    }
-}
-
-extension OpenRouter.OutputFusionServerToolItem {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
-        case incomplete
-        case other(String)
-    }
-}
-
-extension OpenRouter.OutputFusionServerToolItem {
+extension OpenRouter.ReasoningItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterFusion = "openrouter:fusion"
+        case reasoning
     }
 }

@@ -5,28 +5,24 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct McpServerToolOpenRouter: Hashable, Sendable, JSON.Coded {
-        public var parameters: OpenRouter.McpServerToolParameters
-        public let type: OpenRouter.McpServerToolOpenRouter.TypeValue
+    public struct ListShadowRuleTargetsResponse: Hashable, Sendable, JSON.Coded {
+        public var data: OpenRouter.ListShadowRuleTargetsResponse.Data
 
-        public init(parameters: OpenRouter.McpServerToolParameters) {
-            self.parameters = parameters
-            self.type = .openrouterMcp
-        }
-
-        private init(parameters: OpenRouter.McpServerToolParameters, type: OpenRouter.McpServerToolOpenRouter.TypeValue) {
-            self.parameters = parameters
-            self.type = type
+        public init(data: OpenRouter.ListShadowRuleTargetsResponse.Data) {
+            self.data = data
         }
     }
 }
 
-extension OpenRouter.McpServerToolOpenRouter.TypeValue {
-    public var description: String { rawValue }
-}
+extension OpenRouter.ListShadowRuleTargetsResponse {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Data: Hashable, Sendable, JSON.Coded {
+        public var byokKeys: [OpenRouter.ShadowRuleByokKeyTarget]
+        public var endpoints: [OpenRouter.ShadowRuleEndpointTarget]
 
-extension OpenRouter.McpServerToolOpenRouter {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterMcp = "openrouter:mcp"
+        public init(byokKeys: [OpenRouter.ShadowRuleByokKeyTarget], endpoints: [OpenRouter.ShadowRuleEndpointTarget]) {
+            self.byokKeys = byokKeys
+            self.endpoints = endpoints
+        }
     }
 }

@@ -1,97 +1,44 @@
 public import JSON
-public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputShellCallItem: Hashable, Sendable, JSON.Coded {
-        public var callId: String
-        public var id: String
-        public var status: OpenRouter.OutputShellCallItem.Status
-        public let type: OpenRouter.OutputShellCallItem.TypeValue
-        public var action: OpenRouter.OutputShellCallItem.Action?
-        public var arguments: String?
-
-        public init(callId: String, id: String, status: OpenRouter.OutputShellCallItem.Status, action: OpenRouter.OutputShellCallItem.Action? = nil, arguments: String? = nil) {
-            self.callId = callId
-            self.id = id
-            self.status = status
-            self.action = action
-            self.arguments = arguments
-            self.type = .shellCall
-        }
-
-        private init(
-            callId: String,
-            id: String,
-            status: OpenRouter.OutputShellCallItem.Status,
-            type: OpenRouter.OutputShellCallItem.TypeValue,
-            action: OpenRouter.OutputShellCallItem.Action?,
-            arguments: String?
-        ) {
-            self.callId = callId
-            self.id = id
-            self.status = status
-            self.type = type
-            self.action = action
-            self.arguments = arguments
-        }
+    public enum AnthropicTextCitation: Hashable, Sendable, JSON.Coded {
+        indirect case anthropicCitationCharLocation(OpenRouter.AnthropicCitationCharLocation)
+        indirect case anthropicCitationPageLocation(OpenRouter.AnthropicCitationPageLocation)
+        indirect case anthropicCitationContentBlockLocation(OpenRouter.AnthropicCitationContentBlockLocation)
+        indirect case anthropicCitationWebSearchResultLocation(OpenRouter.AnthropicCitationWebSearchResultLocation)
+        indirect case anthropicCitationSearchResultLocation(OpenRouter.AnthropicCitationSearchResultLocation)
+        case other(JSON)
     }
 }
 
-extension OpenRouter.OutputShellCallItem.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "incomplete": .incomplete
-            default: .other(rawValue)
+extension OpenRouter.AnthropicTextCitation {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("search_result_location") {
+                    return .anthropicCitationSearchResultLocation(try OpenRouter.AnthropicCitationSearchResultLocation.coder.parse(json: json))
+                }
+                if json.isObject && json["type"] == .string("char_location") { return .anthropicCitationCharLocation(try OpenRouter.AnthropicCitationCharLocation.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("page_location") { return .anthropicCitationPageLocation(try OpenRouter.AnthropicCitationPageLocation.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("content_block_location") {
+                    return .anthropicCitationContentBlockLocation(try OpenRouter.AnthropicCitationContentBlockLocation.coder.parse(json: json))
+                }
+                if json.isObject && json["type"] == .string("web_search_result_location") {
+                    return .anthropicCitationWebSearchResultLocation(try OpenRouter.AnthropicCitationWebSearchResultLocation.coder.parse(json: json))
+                }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .anthropicCitationCharLocation(let value): try OpenRouter.AnthropicCitationCharLocation.coder.json(value)
+                case .anthropicCitationPageLocation(let value): try OpenRouter.AnthropicCitationPageLocation.coder.json(value)
+                case .anthropicCitationContentBlockLocation(let value): try OpenRouter.AnthropicCitationContentBlockLocation.coder.json(value)
+                case .anthropicCitationWebSearchResultLocation(let value): try OpenRouter.AnthropicCitationWebSearchResultLocation.coder.json(value)
+                case .anthropicCitationSearchResultLocation(let value): try OpenRouter.AnthropicCitationSearchResultLocation.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .incomplete: "incomplete"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.OutputShellCallItem.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.OutputShellCallItem {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Action: Hashable, Sendable, JSON.Coded {
-        public var commands: [String]
-        public var maxOutputLength: Int64?
-        public var timeoutMs: Int64?
-
-        public init(commands: [String], maxOutputLength: Int64? = nil, timeoutMs: Int64? = nil) {
-            self.commands = commands
-            self.maxOutputLength = maxOutputLength
-            self.timeoutMs = timeoutMs
-        }
-    }
-}
-
-extension OpenRouter.OutputShellCallItem {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
-        case incomplete
-        case other(String)
-    }
-}
-
-extension OpenRouter.OutputShellCallItem {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case shellCall = "shell_call"
+        )
     }
 }

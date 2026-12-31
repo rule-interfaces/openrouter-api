@@ -1,19 +1,31 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct KeyDataPolicy: Hashable, Sendable, JSON.Coded {
-        public var freeModelTrainingDisabled: Bool
-        public var paidModelTrainingDisabled: Bool
-        public var zdrRequired: OpenRouter.KeyDataPolicyZdrRequired
+    public struct ImageGenerationServerToolOpenRouter: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.ImageGenerationServerToolOpenRouter.TypeValue
+        public var parameters: OpenRouter.ImageGenerationServerToolConfig?
 
-        public init(freeModelTrainingDisabled: Bool, paidModelTrainingDisabled: Bool, zdrRequired: OpenRouter.KeyDataPolicyZdrRequired) {
-            self.freeModelTrainingDisabled = freeModelTrainingDisabled
-            self.paidModelTrainingDisabled = paidModelTrainingDisabled
-            self.zdrRequired = zdrRequired
+        public init(parameters: OpenRouter.ImageGenerationServerToolConfig? = nil) {
+            self.parameters = parameters
+            self.type = .openrouterImageGeneration
         }
+
+        private init(type: OpenRouter.ImageGenerationServerToolOpenRouter.TypeValue, parameters: OpenRouter.ImageGenerationServerToolConfig?) {
+            self.type = type
+            self.parameters = parameters
+        }
+    }
+}
+
+extension OpenRouter.ImageGenerationServerToolOpenRouter.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.ImageGenerationServerToolOpenRouter {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case openrouterImageGeneration = "openrouter:image_generation"
     }
 }

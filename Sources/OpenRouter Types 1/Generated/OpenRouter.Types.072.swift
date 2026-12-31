@@ -3,37 +3,30 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ComputerUseServerTool: Hashable, Sendable, JSON.Coded {
-        public var displayHeight: Int64
-        public var displayWidth: Int64
-        public var environment: OpenRouter.ComputerUseServerTool.Environment
-        public let type: OpenRouter.ComputerUseServerTool.TypeValue
+    public struct CodeInterpreterServerTool: Hashable, Sendable, JSON.Coded {
+        public var container: OpenRouter.CodeInterpreterServerTool.Container
+        public let type: OpenRouter.CodeInterpreterServerTool.TypeValue
 
-        public init(displayHeight: Int64, displayWidth: Int64, environment: OpenRouter.ComputerUseServerTool.Environment) {
-            self.displayHeight = displayHeight
-            self.displayWidth = displayWidth
-            self.environment = environment
-            self.type = .computerUsePreview
+        public init(container: OpenRouter.CodeInterpreterServerTool.Container) {
+            self.container = container
+            self.type = .codeInterpreter
         }
 
-        private init(displayHeight: Int64, displayWidth: Int64, environment: OpenRouter.ComputerUseServerTool.Environment, type: OpenRouter.ComputerUseServerTool.TypeValue) {
-            self.displayHeight = displayHeight
-            self.displayWidth = displayWidth
-            self.environment = environment
+        private init(container: OpenRouter.CodeInterpreterServerTool.Container, type: OpenRouter.CodeInterpreterServerTool.TypeValue) {
+            self.container = container
             self.type = type
         }
     }
 }
 
-extension OpenRouter.ComputerUseServerTool.Environment {
+extension OpenRouter.CodeInterpreterServerTool.Container.Auto.MemoryLimit {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "windows": .windows
-            case "mac": .mac
-            case "linux": .linux
-            case "ubuntu": .ubuntu
-            case "browser": .browser
+            case "1g": ._1G
+            case "4g": ._4G
+            case "16g": ._16G
+            case "64g": ._64G
             default: .other(rawValue)
             }
     }
@@ -42,33 +35,89 @@ extension OpenRouter.ComputerUseServerTool.Environment {
 
     public var description: String {
         switch self {
-        case .windows: "windows"
-        case .mac: "mac"
-        case .linux: "linux"
-        case .ubuntu: "ubuntu"
-        case .browser: "browser"
+        case ._1G: "1g"
+        case ._4G: "4g"
+        case ._16G: "16g"
+        case ._64G: "64g"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.ComputerUseServerTool.TypeValue {
+extension OpenRouter.CodeInterpreterServerTool.Container.Auto.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ComputerUseServerTool {
-    public enum Environment: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case windows
-        case mac
-        case linux
-        case ubuntu
-        case browser
+extension OpenRouter.CodeInterpreterServerTool.Container.Auto {
+    public enum MemoryLimit: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case _1G
+        case _4G
+        case _16G
+        case _64G
         case other(String)
     }
 }
 
-extension OpenRouter.ComputerUseServerTool {
+extension OpenRouter.CodeInterpreterServerTool.Container.Auto {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case computerUsePreview = "computer_use_preview"
+        case auto
+    }
+}
+
+extension OpenRouter.CodeInterpreterServerTool.Container {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("auto") { return .auto(try OpenRouter.CodeInterpreterServerTool.Container.Auto.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .auto(let value): try OpenRouter.CodeInterpreterServerTool.Container.Auto.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.CodeInterpreterServerTool.Container {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Auto: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.CodeInterpreterServerTool.Container.Auto.TypeValue
+        public var fileIds: [String]?
+        public var memoryLimit: OpenRouter.CodeInterpreterServerTool.Container.Auto.MemoryLimit?
+
+        public init(fileIds: [String]? = nil, memoryLimit: OpenRouter.CodeInterpreterServerTool.Container.Auto.MemoryLimit? = nil) {
+            self.fileIds = fileIds
+            self.memoryLimit = memoryLimit
+            self.type = .auto
+        }
+
+        private init(type: OpenRouter.CodeInterpreterServerTool.Container.Auto.TypeValue, fileIds: [String]?, memoryLimit: OpenRouter.CodeInterpreterServerTool.Container.Auto.MemoryLimit?) {
+            self.type = type
+            self.fileIds = fileIds
+            self.memoryLimit = memoryLimit
+        }
+    }
+}
+
+extension OpenRouter.CodeInterpreterServerTool.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.CodeInterpreterServerTool {
+    public enum Container: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case auto(OpenRouter.CodeInterpreterServerTool.Container.Auto)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.CodeInterpreterServerTool {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case codeInterpreter = "code_interpreter"
     }
 }

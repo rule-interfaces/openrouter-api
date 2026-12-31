@@ -4,80 +4,52 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputSubagentServerToolItem: Hashable, Sendable, JSON.Coded {
-        public var status: OpenRouter.OutputSubagentServerToolItem.Status
-        public let type: OpenRouter.OutputSubagentServerToolItem.TypeValue
-        public var callId: String?
-        public var error: String?
+    public struct ShellCallItem: Hashable, Sendable, JSON.Coded {
+        public var action: OpenRouter.ShellCallItem.Action
+        public var callId: String
+        public let type: OpenRouter.ShellCallItem.TypeValue
+        public var arguments: String?
+        public var environment: JSON?
         public var id: String?
-        public var instanceName: String?
-        public var model: String?
-        public var name: String?
-        public var outcome: String?
-        public var taskDescription: String?
-        public var taskName: String?
+        public var status: OpenRouter.ShellCallItem.Status?
 
-        public init(
-            status: OpenRouter.OutputSubagentServerToolItem.Status,
-            callId: String? = nil,
-            error: String? = nil,
-            id: String? = nil,
-            instanceName: String? = nil,
-            model: String? = nil,
-            name: String? = nil,
-            outcome: String? = nil,
-            taskDescription: String? = nil,
-            taskName: String? = nil
-        ) {
-            self.status = status
+        public init(action: OpenRouter.ShellCallItem.Action, callId: String, arguments: String? = nil, environment: JSON? = nil, id: String? = nil, status: OpenRouter.ShellCallItem.Status? = nil) {
+            self.action = action
             self.callId = callId
-            self.error = error
+            self.arguments = arguments
+            self.environment = environment
             self.id = id
-            self.instanceName = instanceName
-            self.model = model
-            self.name = name
-            self.outcome = outcome
-            self.taskDescription = taskDescription
-            self.taskName = taskName
-            self.type = .openrouterSubagent
+            self.status = status
+            self.type = .shellCall
         }
 
         private init(
-            status: OpenRouter.OutputSubagentServerToolItem.Status,
-            type: OpenRouter.OutputSubagentServerToolItem.TypeValue,
-            callId: String?,
-            error: String?,
+            action: OpenRouter.ShellCallItem.Action,
+            callId: String,
+            type: OpenRouter.ShellCallItem.TypeValue,
+            arguments: String?,
+            environment: JSON?,
             id: String?,
-            instanceName: String?,
-            model: String?,
-            name: String?,
-            outcome: String?,
-            taskDescription: String?,
-            taskName: String?
+            status: OpenRouter.ShellCallItem.Status?
         ) {
-            self.status = status
-            self.type = type
+            self.action = action
             self.callId = callId
-            self.error = error
+            self.type = type
+            self.arguments = arguments
+            self.environment = environment
             self.id = id
-            self.instanceName = instanceName
-            self.model = model
-            self.name = name
-            self.outcome = outcome
-            self.taskDescription = taskDescription
-            self.taskName = taskName
+            self.status = status
         }
     }
 }
 
-extension OpenRouter.OutputSubagentServerToolItem.Status {
+extension OpenRouter.ShellCallItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "in_progress": .inProgress
             case "completed": .completed
             case "incomplete": .incomplete
-            case "failed": .failed
             default: .other(rawValue)
             }
     }
@@ -89,28 +61,41 @@ extension OpenRouter.OutputSubagentServerToolItem.Status {
         case .inProgress: "in_progress"
         case .completed: "completed"
         case .incomplete: "incomplete"
-        case .failed: "failed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.OutputSubagentServerToolItem.TypeValue {
+extension OpenRouter.ShellCallItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputSubagentServerToolItem {
+extension OpenRouter.ShellCallItem {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Action: Hashable, Sendable, JSON.Coded {
+        public var commands: [String]
+        public var maxOutputLength: Int64?
+        public var timeoutMs: Int64?
+
+        public init(commands: [String], maxOutputLength: Int64? = nil, timeoutMs: Int64? = nil) {
+            self.commands = commands
+            self.maxOutputLength = maxOutputLength
+            self.timeoutMs = timeoutMs
+        }
+    }
+}
+
+extension OpenRouter.ShellCallItem {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed
         case incomplete
-        case failed
         case other(String)
     }
 }
 
-extension OpenRouter.OutputSubagentServerToolItem {
+extension OpenRouter.ShellCallItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterSubagent = "openrouter:subagent"
+        case shellCall = "shell_call"
     }
 }

@@ -1,44 +1,32 @@
 public import JSON
-public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ReasoningSummaryPartAddedEvent: Hashable, Sendable, JSON.Coded {
-        public var itemId: String
-        public var outputIndex: Int64
-        public var part: OpenRouter.ReasoningSummaryText
-        public var sequenceNumber: Int64
-        public var summaryIndex: Int64
-        public let type: OpenRouter.ReasoningSummaryPartAddedEvent.TypeValue
-
-        public init(itemId: String, outputIndex: Int64, part: OpenRouter.ReasoningSummaryText, sequenceNumber: Int64, summaryIndex: Int64) {
-            self.itemId = itemId
-            self.outputIndex = outputIndex
-            self.part = part
-            self.sequenceNumber = sequenceNumber
-            self.summaryIndex = summaryIndex
-            self.type = .responseReasoningSummaryPartAdded
-        }
-
-        private init(itemId: String, outputIndex: Int64, part: OpenRouter.ReasoningSummaryText, sequenceNumber: Int64, summaryIndex: Int64, type: OpenRouter.ReasoningSummaryPartAddedEvent.TypeValue) {
-            self.itemId = itemId
-            self.outputIndex = outputIndex
-            self.part = part
-            self.sequenceNumber = sequenceNumber
-            self.summaryIndex = summaryIndex
-            self.type = type
-        }
+    public enum Formats: Hashable, Sendable, JSON.Coded {
+        indirect case formatTextConfig(OpenRouter.FormatTextConfig)
+        indirect case formatJsonObjectConfig(OpenRouter.FormatJsonObjectConfig)
+        indirect case formatJsonSchemaConfig(OpenRouter.FormatJsonSchemaConfig)
+        case other(JSON)
     }
 }
 
-extension OpenRouter.ReasoningSummaryPartAddedEvent.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.ReasoningSummaryPartAddedEvent {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseReasoningSummaryPartAdded = "response.reasoning_summary_part.added"
+extension OpenRouter.Formats {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("json_schema") { return .formatJsonSchemaConfig(try OpenRouter.FormatJsonSchemaConfig.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("text") { return .formatTextConfig(try OpenRouter.FormatTextConfig.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("json_object") { return .formatJsonObjectConfig(try OpenRouter.FormatJsonObjectConfig.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .formatTextConfig(let value): try OpenRouter.FormatTextConfig.coder.json(value)
+                case .formatJsonObjectConfig(let value): try OpenRouter.FormatJsonObjectConfig.coder.json(value)
+                case .formatJsonSchemaConfig(let value): try OpenRouter.FormatJsonSchemaConfig.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

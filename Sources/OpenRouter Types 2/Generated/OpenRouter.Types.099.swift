@@ -1,115 +1,72 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputTextEditorServerToolItem: Hashable, Sendable, JSON.Coded {
-        public var status: OpenRouter.OutputTextEditorServerToolItem.Status
-        public let type: OpenRouter.OutputTextEditorServerToolItem.TypeValue
-        public var command: OpenRouter.OutputTextEditorServerToolItem.Command?
-        @Named("filePath")
-        public var filePath: String?
-        public var id: String?
+    public struct OutputArmorBlockedItem: Hashable, Sendable, JSON.Coded {
+        public var arguments: String
+        public var callId: String
+        public var explanation: String
+        public var id: String
+        public var name: String
+        public var reason: String
+        public let status: OpenRouter.OutputArmorBlockedItem.Status
+        public let type: OpenRouter.OutputArmorBlockedItem.TypeValue
+        public var namespace: String?
 
-        public init(status: OpenRouter.OutputTextEditorServerToolItem.Status, command: OpenRouter.OutputTextEditorServerToolItem.Command? = nil, filePath: String? = nil, id: String? = nil) {
-            self.status = status
-            self.command = command
-            self.filePath = filePath
+        public init(arguments: String, callId: String, explanation: String, id: String, name: String, reason: String, namespace: String? = nil) {
+            self.arguments = arguments
+            self.callId = callId
+            self.explanation = explanation
             self.id = id
-            self.type = .openrouterTextEditor
+            self.name = name
+            self.reason = reason
+            self.namespace = namespace
+            self.status = .completed
+            self.type = .openrouterArmorBlocked
         }
 
         private init(
-            status: OpenRouter.OutputTextEditorServerToolItem.Status,
-            type: OpenRouter.OutputTextEditorServerToolItem.TypeValue,
-            command: OpenRouter.OutputTextEditorServerToolItem.Command?,
-            filePath: String?,
-            id: String?
+            arguments: String,
+            callId: String,
+            explanation: String,
+            id: String,
+            name: String,
+            reason: String,
+            status: OpenRouter.OutputArmorBlockedItem.Status,
+            type: OpenRouter.OutputArmorBlockedItem.TypeValue,
+            namespace: String?
         ) {
+            self.arguments = arguments
+            self.callId = callId
+            self.explanation = explanation
+            self.id = id
+            self.name = name
+            self.reason = reason
             self.status = status
             self.type = type
-            self.command = command
-            self.filePath = filePath
-            self.id = id
+            self.namespace = namespace
         }
     }
 }
 
-extension OpenRouter.OutputTextEditorServerToolItem.Command {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "view": .view
-            case "create": .create
-            case "str_replace": .strReplace
-            case "insert": .insert
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .view: "view"
-        case .create: "create"
-        case .strReplace: "str_replace"
-        case .insert: "insert"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.OutputTextEditorServerToolItem.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "incomplete": .incomplete
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .incomplete: "incomplete"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.OutputTextEditorServerToolItem.TypeValue {
+extension OpenRouter.OutputArmorBlockedItem.Status {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputTextEditorServerToolItem {
-    public enum Command: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case view
-        case create
-        case strReplace
-        case insert
-        case other(String)
-    }
+extension OpenRouter.OutputArmorBlockedItem.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputTextEditorServerToolItem {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
+extension OpenRouter.OutputArmorBlockedItem {
+    public enum Status: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case completed
-        case incomplete
-        case other(String)
     }
 }
 
-extension OpenRouter.OutputTextEditorServerToolItem {
+extension OpenRouter.OutputArmorBlockedItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterTextEditor = "openrouter:text_editor"
+        case openrouterArmorBlocked = "openrouter:armor_blocked"
     }
 }

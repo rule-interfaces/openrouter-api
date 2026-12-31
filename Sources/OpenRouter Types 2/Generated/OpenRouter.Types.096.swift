@@ -5,73 +5,70 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputImageGenerationServerToolItem: Hashable, Sendable, JSON.Coded {
-        public var status: OpenRouter.OutputImageGenerationServerToolItem.Status
-        public let type: OpenRouter.OutputImageGenerationServerToolItem.TypeValue
+    public struct OutputWebFetchServerToolItem: Hashable, Sendable, JSON.Coded {
+        public var status: OpenRouter.OutputWebFetchServerToolItem.Status
+        public let type: OpenRouter.OutputWebFetchServerToolItem.TypeValue
+        public var content: String?
         public var error: String?
+        @Named("httpStatus")
+        public var httpStatus: Int64?
         public var id: String?
-        @Named("imageB64")
-        public var imageB64: String?
-        @Named("imageUrl")
-        public var imageUrl: String?
-        public var prompt: String?
-        public var result: String?
-        @Named("revisedPrompt")
-        public var revisedPrompt: String?
+        public var retrievedAt: String?
+        public var title: String?
+        public var url: String?
 
         public init(
-            status: OpenRouter.OutputImageGenerationServerToolItem.Status,
+            status: OpenRouter.OutputWebFetchServerToolItem.Status,
+            content: String? = nil,
             error: String? = nil,
+            httpStatus: Int64? = nil,
             id: String? = nil,
-            imageB64: String? = nil,
-            imageUrl: String? = nil,
-            prompt: String? = nil,
-            result: String? = nil,
-            revisedPrompt: String? = nil
+            retrievedAt: String? = nil,
+            title: String? = nil,
+            url: String? = nil
         ) {
             self.status = status
+            self.content = content
             self.error = error
+            self.httpStatus = httpStatus
             self.id = id
-            self.imageB64 = imageB64
-            self.imageUrl = imageUrl
-            self.prompt = prompt
-            self.result = result
-            self.revisedPrompt = revisedPrompt
-            self.type = .openrouterImageGeneration
+            self.retrievedAt = retrievedAt
+            self.title = title
+            self.url = url
+            self.type = .openrouterWebFetch
         }
 
         private init(
-            status: OpenRouter.OutputImageGenerationServerToolItem.Status,
-            type: OpenRouter.OutputImageGenerationServerToolItem.TypeValue,
+            status: OpenRouter.OutputWebFetchServerToolItem.Status,
+            type: OpenRouter.OutputWebFetchServerToolItem.TypeValue,
+            content: String?,
             error: String?,
+            httpStatus: Int64?,
             id: String?,
-            imageB64: String?,
-            imageUrl: String?,
-            prompt: String?,
-            result: String?,
-            revisedPrompt: String?
+            retrievedAt: String?,
+            title: String?,
+            url: String?
         ) {
             self.status = status
             self.type = type
+            self.content = content
             self.error = error
+            self.httpStatus = httpStatus
             self.id = id
-            self.imageB64 = imageB64
-            self.imageUrl = imageUrl
-            self.prompt = prompt
-            self.result = result
-            self.revisedPrompt = revisedPrompt
+            self.retrievedAt = retrievedAt
+            self.title = title
+            self.url = url
         }
     }
 }
 
-extension OpenRouter.OutputImageGenerationServerToolItem.Status {
+extension OpenRouter.OutputWebFetchServerToolItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "in_progress": .inProgress
             case "completed": .completed
             case "incomplete": .incomplete
-            case "failed": .failed
             default: .other(rawValue)
             }
     }
@@ -83,28 +80,26 @@ extension OpenRouter.OutputImageGenerationServerToolItem.Status {
         case .inProgress: "in_progress"
         case .completed: "completed"
         case .incomplete: "incomplete"
-        case .failed: "failed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.OutputImageGenerationServerToolItem.TypeValue {
+extension OpenRouter.OutputWebFetchServerToolItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputImageGenerationServerToolItem {
+extension OpenRouter.OutputWebFetchServerToolItem {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed
         case incomplete
-        case failed
         case other(String)
     }
 }
 
-extension OpenRouter.OutputImageGenerationServerToolItem {
+extension OpenRouter.OutputWebFetchServerToolItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterImageGeneration = "openrouter:image_generation"
+        case openrouterWebFetch = "openrouter:web_fetch"
     }
 }

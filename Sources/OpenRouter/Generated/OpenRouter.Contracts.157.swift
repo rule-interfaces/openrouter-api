@@ -1,4 +1,4 @@
-import OpenRouter_Contracts_3
+import OpenRouter_Contracts_4
 public import OpenRouter_Types
 public import OpenRouter_Types_3
 
@@ -15,6 +15,6 @@ extension OpenRouter.Path.Workspaces.Item {
 
 extension OpenRouter.Path.Workspaces.Item.Members {
     public func list(offset: Int64? = nil, limit: Int64? = nil) async throws(OpenRouter.Failure) -> OpenRouter.ListWorkspaceMembersResponse {
-        try await self.contract.workspaces.members.list(id: self.id, OpenRouterContracts3.Workspaces.Members.Request.ListQuery(offset: offset, limit: limit))
+        try await self.contract.workspaces.members.list(id: self.id, OpenRouterContracts4.Workspaces.Members.Request.ListQuery(offset: offset, limit: limit))
     }
 }

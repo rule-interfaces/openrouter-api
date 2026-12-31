@@ -1,69 +1,74 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicFile: Hashable, Sendable, JSON.Coded {
-        @Named("_shape")
-        public let shape: OpenRouter.AnthropicFile.Shape
+    @Coded(keys: .snake)
+    public struct CreditPurchase: Hashable, Sendable, JSON.Coded {
         public var createdAt: String
-        public var downloadable: Bool
-        public var filename: String
+        public var creditAmountUsd: String
         public var id: String
-        public var mimeType: String
-        public var sizeBytes: Int64
-        public let type: OpenRouter.AnthropicFile.TypeValue
+        public var network: String
+        public var platformFeeUsd: String
+        public var `protocol`: String
+        public var status: OpenRouter.CreditPurchase.Status
+        public var totalChargedUsd: String
+        public var failureReason: String?
 
-        public init(createdAt: String, downloadable: Bool, filename: String, id: String, mimeType: String, sizeBytes: Int64) {
-            self.createdAt = createdAt
-            self.downloadable = downloadable
-            self.filename = filename
-            self.id = id
-            self.mimeType = mimeType
-            self.sizeBytes = sizeBytes
-            self.shape = .anthropic
-            self.type = .file
-        }
-
-        private init(
-            shape: OpenRouter.AnthropicFile.Shape,
+        public init(
             createdAt: String,
-            downloadable: Bool,
-            filename: String,
+            creditAmountUsd: String,
             id: String,
-            mimeType: String,
-            sizeBytes: Int64,
-            type: OpenRouter.AnthropicFile.TypeValue
+            network: String,
+            platformFeeUsd: String,
+            protocol: String,
+            status: OpenRouter.CreditPurchase.Status,
+            totalChargedUsd: String,
+            failureReason: String? = nil
         ) {
-            self.shape = shape
             self.createdAt = createdAt
-            self.downloadable = downloadable
-            self.filename = filename
+            self.creditAmountUsd = creditAmountUsd
             self.id = id
-            self.mimeType = mimeType
-            self.sizeBytes = sizeBytes
-            self.type = type
+            self.network = network
+            self.platformFeeUsd = platformFeeUsd
+            self.`protocol` = `protocol`
+            self.status = status
+            self.totalChargedUsd = totalChargedUsd
+            self.failureReason = failureReason
         }
     }
 }
 
-extension OpenRouter.AnthropicFile.Shape {
-    public var description: String { rawValue }
-}
+extension OpenRouter.CreditPurchase.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "awaiting_payment": .awaitingPayment
+            case "processing": .processing
+            case "credited": .credited
+            case "failed": .failed
+            default: .other(rawValue)
+            }
+    }
 
-extension OpenRouter.AnthropicFile.TypeValue {
-    public var description: String { rawValue }
-}
+    public var rawValue: String { description }
 
-extension OpenRouter.AnthropicFile {
-    public enum Shape: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case anthropic
+    public var description: String {
+        switch self {
+        case .awaitingPayment: "awaiting_payment"
+        case .processing: "processing"
+        case .credited: "credited"
+        case .failed: "failed"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenRouter.AnthropicFile {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case file
+extension OpenRouter.CreditPurchase {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case awaitingPayment
+        case processing
+        case credited
+        case failed
+        case other(String)
     }
 }

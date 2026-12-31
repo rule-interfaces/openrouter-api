@@ -4,15 +4,28 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TopProviderInfo: Hashable, Sendable, JSON.Coded {
-        public var isModerated: Bool
-        public var contextLength: Int64?
-        public var maxCompletionTokens: Int64?
+    public struct MessagesContentBlockStopEvent: Hashable, Sendable, JSON.Coded {
+        public var index: Int64
+        public let type: OpenRouter.MessagesContentBlockStopEvent.TypeValue
 
-        public init(isModerated: Bool, contextLength: Int64? = nil, maxCompletionTokens: Int64? = nil) {
-            self.isModerated = isModerated
-            self.contextLength = contextLength
-            self.maxCompletionTokens = maxCompletionTokens
+        public init(index: Int64) {
+            self.index = index
+            self.type = .contentBlockStop
         }
+
+        private init(index: Int64, type: OpenRouter.MessagesContentBlockStopEvent.TypeValue) {
+            self.index = index
+            self.type = type
+        }
+    }
+}
+
+extension OpenRouter.MessagesContentBlockStopEvent.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.MessagesContentBlockStopEvent {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case contentBlockStop = "content_block_stop"
     }
 }

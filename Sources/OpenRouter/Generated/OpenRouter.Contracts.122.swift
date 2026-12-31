@@ -1,5 +1,4 @@
 public import OpenRouter_Contracts_3
-public import OpenRouter_Types
 
 extension OpenRouter.Path {
     public struct Providers: Sendable {

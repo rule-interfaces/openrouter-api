@@ -4,6 +4,7 @@ public import Interface
 public import OpenRouter_Contracts_1
 public import OpenRouter_Contracts_2
 public import OpenRouter_Contracts_3
+public import OpenRouter_Contracts_4
 
 extension OpenRouterContracts {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -25,10 +26,10 @@ extension OpenRouterContracts {
             var datasets: OpenRouterContracts1.Datasets { get }
             var decisions: OpenRouterContracts1.Decisions { get }
             var embeddings: OpenRouterContracts1.Embeddings { get }
-            var endpoints: OpenRouterContracts2.Endpoints { get }
-            var externalUsers: OpenRouterContracts2.ExternalUsers { get }
-            var feedback: OpenRouterContracts2.Feedback { get }
-            var files: OpenRouterContracts2.Files { get }
+            var endpoints: OpenRouterContracts1.Endpoints { get }
+            var externalUsers: OpenRouterContracts1.ExternalUsers { get }
+            var feedback: OpenRouterContracts1.Feedback { get }
+            var files: OpenRouterContracts1.Files { get }
             var generation: OpenRouterContracts2.Generation { get }
             var guardrails: OpenRouterContracts2.Guardrails { get }
             var images: OpenRouterContracts2.Images { get }
@@ -40,7 +41,7 @@ extension OpenRouterContracts {
             var oauth: OpenRouterContracts2.Oauth { get }
             var observability: OpenRouterContracts2.Observability { get }
             var organization: OpenRouterContracts2.Organization { get }
-            var presets: OpenRouterContracts2.Presets { get }
+            var presets: OpenRouterContracts3.Presets { get }
             var privateEndpoints: OpenRouterContracts3.PrivateEndpoints { get }
             var privateProviders: OpenRouterContracts3.PrivateProviders { get }
             var providers: OpenRouterContracts3.Providers { get }
@@ -52,7 +53,7 @@ extension OpenRouterContracts {
             var tools: OpenRouterContracts3.Tools { get }
             var vault: OpenRouterContracts3.Vault { get }
             var videos: OpenRouterContracts3.Videos { get }
-            var workspaces: OpenRouterContracts3.Workspaces { get }
+            var workspaces: OpenRouterContracts4.Workspaces { get }
         }
     }
 }
@@ -124,19 +125,19 @@ extension OpenRouterContracts.API {
 }
 
 extension OpenRouterContracts.API {
-    public typealias Endpoints = OpenRouterContracts2.Endpoints
+    public typealias Endpoints = OpenRouterContracts1.Endpoints
 }
 
 extension OpenRouterContracts.API {
-    public typealias ExternalUsers = OpenRouterContracts2.ExternalUsers
+    public typealias ExternalUsers = OpenRouterContracts1.ExternalUsers
 }
 
 extension OpenRouterContracts.API {
-    public typealias Feedback = OpenRouterContracts2.Feedback
+    public typealias Feedback = OpenRouterContracts1.Feedback
 }
 
 extension OpenRouterContracts.API {
-    public typealias Files = OpenRouterContracts2.Files
+    public typealias Files = OpenRouterContracts1.Files
 }
 
 extension OpenRouterContracts.API {
@@ -184,7 +185,7 @@ extension OpenRouterContracts.API {
 }
 
 extension OpenRouterContracts.API {
-    public typealias Presets = OpenRouterContracts2.Presets
+    public typealias Presets = OpenRouterContracts3.Presets
 }
 
 extension OpenRouterContracts.API {
@@ -232,5 +233,5 @@ extension OpenRouterContracts.API {
 }
 
 extension OpenRouterContracts.API {
-    public typealias Workspaces = OpenRouterContracts3.Workspaces
+    public typealias Workspaces = OpenRouterContracts4.Workspaces
 }

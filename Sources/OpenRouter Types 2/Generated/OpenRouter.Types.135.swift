@@ -4,40 +4,40 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RefusalDeltaEvent: Hashable, Sendable, JSON.Coded {
-        public var contentIndex: Int64
-        public var delta: String
+    public struct ReasoningSummaryTextDoneEvent: Hashable, Sendable, JSON.Coded {
         public var itemId: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public let type: OpenRouter.RefusalDeltaEvent.TypeValue
+        public var summaryIndex: Int64
+        public var text: String
+        public let type: OpenRouter.ReasoningSummaryTextDoneEvent.TypeValue
 
-        public init(contentIndex: Int64, delta: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
-            self.contentIndex = contentIndex
-            self.delta = delta
+        public init(itemId: String, outputIndex: Int64, sequenceNumber: Int64, summaryIndex: Int64, text: String) {
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.type = .responseRefusalDelta
+            self.summaryIndex = summaryIndex
+            self.text = text
+            self.type = .responseReasoningSummaryTextDone
         }
 
-        private init(contentIndex: Int64, delta: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.RefusalDeltaEvent.TypeValue) {
-            self.contentIndex = contentIndex
-            self.delta = delta
+        private init(itemId: String, outputIndex: Int64, sequenceNumber: Int64, summaryIndex: Int64, text: String, type: OpenRouter.ReasoningSummaryTextDoneEvent.TypeValue) {
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
+            self.summaryIndex = summaryIndex
+            self.text = text
             self.type = type
         }
     }
 }
 
-extension OpenRouter.RefusalDeltaEvent.TypeValue {
+extension OpenRouter.ReasoningSummaryTextDoneEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.RefusalDeltaEvent {
+extension OpenRouter.ReasoningSummaryTextDoneEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseRefusalDelta = "response.refusal.delta"
+        case responseReasoningSummaryTextDone = "response.reasoning_summary_text.done"
     }
 }

@@ -1,96 +1,167 @@
+public import Coder
+import Coder_Macros
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
 public import OpenRouter_Types_3
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct OpenAIResponseCustomToolCallOutput: Hashable, Sendable, JSON.Coded {
-        public var callId: String
-        public var output: OpenRouter.OpenAIResponseCustomToolCallOutput.Output
-        public let type: OpenRouter.OpenAIResponseCustomToolCallOutput.TypeValue
-        public var id: String?
+    @Coded(keys: .snake)
+    public struct ObservabilityOtelCollectorDestination: Hashable, Sendable, JSON.Coded {
+        public var broadcastGenerationCost: Bool
+        public var broadcastGenerationCostAllocation: Bool
+        public var broadcastGenerationIdentity: Bool
+        public var broadcastGenerationRequestContext: Bool
+        public var config: OpenRouter.ObservabilityOtelCollectorDestination.Config
+        public var createdAt: String
+        public var enabled: Bool
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var privacyMode: Bool
+        public var regions: [OpenRouter.ObservabilityOtelCollectorDestination.Regions]
+        public var samplingRate: Double
+        public let type: OpenRouter.ObservabilityOtelCollectorDestination.TypeValue
+        public var updatedAt: String
+        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var apiKeyHashes: [String]?
+        public var filterRules: OpenRouter.ObservabilityFilterRulesConfig?
+        public var name: String?
 
-        public init(callId: String, output: OpenRouter.OpenAIResponseCustomToolCallOutput.Output, id: String? = nil) {
-            self.callId = callId
-            self.output = output
+        public init(
+            broadcastGenerationCost: Bool,
+            broadcastGenerationCostAllocation: Bool,
+            broadcastGenerationIdentity: Bool,
+            broadcastGenerationRequestContext: Bool,
+            config: OpenRouter.ObservabilityOtelCollectorDestination.Config,
+            createdAt: String,
+            enabled: Bool,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            privacyMode: Bool,
+            regions: [OpenRouter.ObservabilityOtelCollectorDestination.Regions],
+            samplingRate: Double,
+            updatedAt: String,
+            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            apiKeyHashes: [String]? = nil,
+            filterRules: OpenRouter.ObservabilityFilterRulesConfig? = nil,
+            name: String? = nil
+        ) {
+            self.broadcastGenerationCost = broadcastGenerationCost
+            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
+            self.broadcastGenerationIdentity = broadcastGenerationIdentity
+            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
+            self.config = config
+            self.createdAt = createdAt
+            self.enabled = enabled
             self.id = id
-            self.type = .customToolCallOutput
+            self.privacyMode = privacyMode
+            self.regions = regions
+            self.samplingRate = samplingRate
+            self.updatedAt = updatedAt
+            self.workspaceId = workspaceId
+            self.apiKeyHashes = apiKeyHashes
+            self.filterRules = filterRules
+            self.name = name
+            self.type = .otelCollector
         }
 
-        private init(callId: String, output: OpenRouter.OpenAIResponseCustomToolCallOutput.Output, type: OpenRouter.OpenAIResponseCustomToolCallOutput.TypeValue, id: String?) {
-            self.callId = callId
-            self.output = output
+        private init(
+            broadcastGenerationCost: Bool,
+            broadcastGenerationCostAllocation: Bool,
+            broadcastGenerationIdentity: Bool,
+            broadcastGenerationRequestContext: Bool,
+            config: OpenRouter.ObservabilityOtelCollectorDestination.Config,
+            createdAt: String,
+            enabled: Bool,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            privacyMode: Bool,
+            regions: [OpenRouter.ObservabilityOtelCollectorDestination.Regions],
+            samplingRate: Double,
+            type: OpenRouter.ObservabilityOtelCollectorDestination.TypeValue,
+            updatedAt: String,
+            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            apiKeyHashes: [String]?,
+            filterRules: OpenRouter.ObservabilityFilterRulesConfig?,
+            name: String?
+        ) {
+            self.broadcastGenerationCost = broadcastGenerationCost
+            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
+            self.broadcastGenerationIdentity = broadcastGenerationIdentity
+            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
+            self.config = config
+            self.createdAt = createdAt
+            self.enabled = enabled
+            self.id = id
+            self.privacyMode = privacyMode
+            self.regions = regions
+            self.samplingRate = samplingRate
             self.type = type
-            self.id = id
+            self.updatedAt = updatedAt
+            self.workspaceId = workspaceId
+            self.apiKeyHashes = apiKeyHashes
+            self.filterRules = filterRules
+            self.name = name
         }
     }
 }
 
-extension OpenRouter.OpenAIResponseCustomToolCallOutput.Output.List {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("input_text") { return .inputText(try OpenRouter.InputText.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("input_image") { return .inputImage(try OpenRouter.InputImage.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("input_file") { return .inputFile(try OpenRouter.InputFile.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .inputText(let value): try OpenRouter.InputText.coder.json(value)
-                case .inputImage(let value): try OpenRouter.InputImage.coder.json(value)
-                case .inputFile(let value): try OpenRouter.InputFile.coder.json(value)
-                case .other(let value): value
-                }
+extension OpenRouter.ObservabilityOtelCollectorDestination.Regions {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "global": .global
+            case "europe": .europe
+            case "us": .us
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .global: "global"
+        case .europe: "europe"
+        case .us: "us"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenRouter.OpenAIResponseCustomToolCallOutput.Output {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(OpenRouter.OpenAIResponseCustomToolCallOutput.Output.List.coder).parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .list(let value): try JSON.Array(OpenRouter.OpenAIResponseCustomToolCallOutput.Output.List.coder).json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouter.OpenAIResponseCustomToolCallOutput.Output {
-    public enum List: Hashable, Sendable, JSON.Coded {
-        indirect case inputText(OpenRouter.InputText)
-        indirect case inputImage(OpenRouter.InputImage)
-        indirect case inputFile(OpenRouter.InputFile)
-        case other(JSON)
-    }
-}
-
-extension OpenRouter.OpenAIResponseCustomToolCallOutput.TypeValue {
+extension OpenRouter.ObservabilityOtelCollectorDestination.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OpenAIResponseCustomToolCallOutput {
-    public enum Output: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case list([OpenRouter.OpenAIResponseCustomToolCallOutput.Output.List])
-        case other(JSON)
+extension OpenRouter.ObservabilityOtelCollectorDestination {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Config: Hashable, Sendable, JSON.Coded {
+        public var endpoint: String
+        public var headers: [String: String]?
+        @Named("metricsEndpoint")
+        public var metricsEndpoint: String?
+        @Named("shouldSendMetrics")
+        public var shouldSendMetrics: Bool?
+
+        public init(endpoint: String, headers: [String: String]? = nil, metricsEndpoint: String? = nil, shouldSendMetrics: Bool? = nil) {
+            self.endpoint = endpoint
+            self.headers = headers
+            self.metricsEndpoint = metricsEndpoint
+            self.shouldSendMetrics = shouldSendMetrics
+        }
     }
 }
 
-extension OpenRouter.OpenAIResponseCustomToolCallOutput {
+extension OpenRouter.ObservabilityOtelCollectorDestination {
+    public enum Regions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case global
+        case europe
+        case us
+        case other(String)
+    }
+}
+
+extension OpenRouter.ObservabilityOtelCollectorDestination {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case customToolCallOutput = "custom_tool_call_output"
+        case otelCollector = "otel-collector"
     }
 }

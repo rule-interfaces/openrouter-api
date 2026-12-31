@@ -3,56 +3,63 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AutoBetaRouterPlugin: Hashable, Sendable, JSON.Coded {
-        public let id: OpenRouter.AutoBetaRouterPlugin.Id
-        public var allowedModels: [String]?
-        public var costQualityTradeoff: Int64?
-        public var costTier: OpenRouter.AutoBetaRouterPlugin.CostTier?
+    public struct FusionPlugin: Hashable, Sendable, JSON.Coded {
+        public let id: OpenRouter.FusionPlugin.Id
+        public var analysisModels: [String]?
         public var enabled: Bool?
-        public var excludedModels: [String]?
+        public var maxToolCalls: Int64?
+        public var model: String?
+        public var preset: OpenRouter.FusionPlugin.Preset?
+        public var tools: [OpenRouter.FusionPlugin.Tools]?
 
         public init(
-            allowedModels: [String]? = nil,
-            costQualityTradeoff: Int64? = nil,
-            costTier: OpenRouter.AutoBetaRouterPlugin.CostTier? = nil,
+            analysisModels: [String]? = nil,
             enabled: Bool? = nil,
-            excludedModels: [String]? = nil
+            maxToolCalls: Int64? = nil,
+            model: String? = nil,
+            preset: OpenRouter.FusionPlugin.Preset? = nil,
+            tools: [OpenRouter.FusionPlugin.Tools]? = nil
         ) {
-            self.allowedModels = allowedModels
-            self.costQualityTradeoff = costQualityTradeoff
-            self.costTier = costTier
+            self.analysisModels = analysisModels
             self.enabled = enabled
-            self.excludedModels = excludedModels
-            self.id = .autoBetaRouter
+            self.maxToolCalls = maxToolCalls
+            self.model = model
+            self.preset = preset
+            self.tools = tools
+            self.id = .fusion
         }
 
         private init(
-            id: OpenRouter.AutoBetaRouterPlugin.Id,
-            allowedModels: [String]?,
-            costQualityTradeoff: Int64?,
-            costTier: OpenRouter.AutoBetaRouterPlugin.CostTier?,
+            id: OpenRouter.FusionPlugin.Id,
+            analysisModels: [String]?,
             enabled: Bool?,
-            excludedModels: [String]?
+            maxToolCalls: Int64?,
+            model: String?,
+            preset: OpenRouter.FusionPlugin.Preset?,
+            tools: [OpenRouter.FusionPlugin.Tools]?
         ) {
             self.id = id
-            self.allowedModels = allowedModels
-            self.costQualityTradeoff = costQualityTradeoff
-            self.costTier = costTier
+            self.analysisModels = analysisModels
             self.enabled = enabled
-            self.excludedModels = excludedModels
+            self.maxToolCalls = maxToolCalls
+            self.model = model
+            self.preset = preset
+            self.tools = tools
         }
     }
 }
 
-extension OpenRouter.AutoBetaRouterPlugin.CostTier {
+extension OpenRouter.FusionPlugin.Id {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.FusionPlugin.Preset {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "low": .low
-            case "medium": .medium
-            case "high": .high
-            case "xhigh": .xhigh
-            case "max": .max
+            case "general-high": .generalHigh
+            case "general-budget": .generalBudget
+            case "general-fast": .generalFast
             default: .other(rawValue)
             }
     }
@@ -61,33 +68,134 @@ extension OpenRouter.AutoBetaRouterPlugin.CostTier {
 
     public var description: String {
         switch self {
-        case .low: "low"
-        case .medium: "medium"
-        case .high: "high"
-        case .xhigh: "xhigh"
-        case .max: "max"
+        case .generalHigh: "general-high"
+        case .generalBudget: "general-budget"
+        case .generalFast: "general-fast"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.AutoBetaRouterPlugin.Id {
-    public var description: String { rawValue }
+extension OpenRouter.FusionPlugin.Tools.Parameters.List {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .flag(let value): try Bool.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
 }
 
-extension OpenRouter.AutoBetaRouterPlugin {
-    public enum CostTier: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case low
-        case medium
-        case high
-        case xhigh
-        case max
+extension OpenRouter.FusionPlugin.Tools.Parameters.Object {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .flag(let value): try Bool.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.FusionPlugin.Tools.Parameters {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(JSON.Optional(OpenRouter.FusionPlugin.Tools.Parameters.List.coder)).parse(json: json)) }
+                if json.isObject { return .object(try JSON.Dictionary(JSON.Optional(OpenRouter.FusionPlugin.Tools.Parameters.Object.coder)).parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .flag(let value): try Bool.coder.json(value)
+                case .list(let value): try JSON.Array(JSON.Optional(OpenRouter.FusionPlugin.Tools.Parameters.List.coder)).json(value)
+                case .object(let value): try JSON.Dictionary(JSON.Optional(OpenRouter.FusionPlugin.Tools.Parameters.Object.coder)).json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.FusionPlugin.Tools.Parameters {
+    public enum List: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case number(Double)
+        indirect case flag(Bool)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.FusionPlugin.Tools.Parameters {
+    public enum Object: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case number(Double)
+        indirect case flag(Bool)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.FusionPlugin.Tools {
+    public enum Parameters: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case number(Double)
+        indirect case flag(Bool)
+        indirect case list([OpenRouter.FusionPlugin.Tools.Parameters.List?])
+        indirect case object([String: OpenRouter.FusionPlugin.Tools.Parameters.Object?])
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.FusionPlugin {
+    public enum Id: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case fusion
+    }
+}
+
+extension OpenRouter.FusionPlugin {
+    public enum Preset: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case generalHigh
+        case generalBudget
+        case generalFast
         case other(String)
     }
 }
 
-extension OpenRouter.AutoBetaRouterPlugin {
-    public enum Id: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case autoBetaRouter = "auto-beta-router"
+extension OpenRouter.FusionPlugin {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Tools: Hashable, Sendable, JSON.Coded {
+        public var type: String
+        public var parameters: [String: OpenRouter.FusionPlugin.Tools.Parameters?]?
+
+        public init(type: String, parameters: [String: OpenRouter.FusionPlugin.Tools.Parameters?]? = nil) {
+            self.type = type
+            self.parameters = parameters
+        }
     }
 }

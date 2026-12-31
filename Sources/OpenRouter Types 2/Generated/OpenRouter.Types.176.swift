@@ -1,61 +1,63 @@
 public import JSON
-public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicMessageUsageIteration: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.AnthropicMessageUsageIteration.TypeValue
-        public var cacheCreation: OpenRouter.AnthropicIterationCacheCreation?
-        public var cacheCreationInputTokens: Int64?
-        public var cacheReadInputTokens: Int64?
-        public var inputTokens: Int64?
-        public var outputTokens: Int64?
-        public var model: String?
+    public enum PDFParserEngine: Hashable, Sendable, JSON.Coded {
+        indirect case choice(OpenRouter.PDFParserEngine.Choice)
+        indirect case pdfText(String)
+        case other(JSON)
+    }
+}
 
-        public init(
-            cacheCreation: OpenRouter.AnthropicIterationCacheCreation? = nil,
-            cacheCreationInputTokens: Int64? = nil,
-            cacheReadInputTokens: Int64? = nil,
-            inputTokens: Int64? = nil,
-            outputTokens: Int64? = nil,
-            model: String? = nil
-        ) {
-            self.cacheCreation = cacheCreation
-            self.cacheCreationInputTokens = cacheCreationInputTokens
-            self.cacheReadInputTokens = cacheReadInputTokens
-            self.inputTokens = inputTokens
-            self.outputTokens = outputTokens
-            self.model = model
-            self.type = .message
-        }
+extension OpenRouter.PDFParserEngine.Choice {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "mistral-ocr": .mistralOcr
+            case "native": .native
+            case "cloudflare-ai": .cloudflareAi
+            default: .other(rawValue)
+            }
+    }
 
-        private init(
-            type: OpenRouter.AnthropicMessageUsageIteration.TypeValue,
-            cacheCreation: OpenRouter.AnthropicIterationCacheCreation?,
-            cacheCreationInputTokens: Int64?,
-            cacheReadInputTokens: Int64?,
-            inputTokens: Int64?,
-            outputTokens: Int64?,
-            model: String?
-        ) {
-            self.type = type
-            self.cacheCreation = cacheCreation
-            self.cacheCreationInputTokens = cacheCreationInputTokens
-            self.cacheReadInputTokens = cacheReadInputTokens
-            self.inputTokens = inputTokens
-            self.outputTokens = outputTokens
-            self.model = model
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .mistralOcr: "mistral-ocr"
+        case .native: "native"
+        case .cloudflareAi: "cloudflare-ai"
+        case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.AnthropicMessageUsageIteration.TypeValue {
-    public var description: String { rawValue }
+extension OpenRouter.PDFParserEngine {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString && [.string("mistral-ocr"), .string("native"), .string("cloudflare-ai")].contains(json) {
+                    return .choice(try OpenRouter.PDFParserEngine.Choice.coder.parse(json: json))
+                }
+                if json.isString && [.string("pdf-text")].contains(json) { return .pdfText(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .choice(let value): try OpenRouter.PDFParserEngine.Choice.coder.json(value)
+                case .pdfText(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
 }
 
-extension OpenRouter.AnthropicMessageUsageIteration {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case message
+extension OpenRouter.PDFParserEngine {
+    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case mistralOcr
+        case native
+        case cloudflareAi
+        case other(String)
     }
 }

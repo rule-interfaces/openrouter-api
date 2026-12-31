@@ -1,30 +1,34 @@
 public import JSON
+public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_3
 
 extension OpenRouter {
-    public enum BashServerToolEnvironment: Hashable, Sendable, JSON.Coded {
-        indirect case containerAutoEnvironment(OpenRouter.ContainerAutoEnvironment)
-        indirect case containerReferenceEnvironment(OpenRouter.ContainerReferenceEnvironment)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AnthropicBashCodeExecutionToolResult: Hashable, Sendable, JSON.Coded {
+        public var content: OpenRouter.AnthropicBashCodeExecutionContent
+        public var toolUseId: String
+        public let type: OpenRouter.AnthropicBashCodeExecutionToolResult.TypeValue
+
+        public init(content: OpenRouter.AnthropicBashCodeExecutionContent, toolUseId: String) {
+            self.content = content
+            self.toolUseId = toolUseId
+            self.type = .bashCodeExecutionToolResult
+        }
+
+        private init(content: OpenRouter.AnthropicBashCodeExecutionContent, toolUseId: String, type: OpenRouter.AnthropicBashCodeExecutionToolResult.TypeValue) {
+            self.content = content
+            self.toolUseId = toolUseId
+            self.type = type
+        }
     }
 }
 
-extension OpenRouter.BashServerToolEnvironment {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("container_reference") { return .containerReferenceEnvironment(try OpenRouter.ContainerReferenceEnvironment.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("container_auto") { return .containerAutoEnvironment(try OpenRouter.ContainerAutoEnvironment.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .containerAutoEnvironment(let value): try OpenRouter.ContainerAutoEnvironment.coder.json(value)
-                case .containerReferenceEnvironment(let value): try OpenRouter.ContainerReferenceEnvironment.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenRouter.AnthropicBashCodeExecutionToolResult.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.AnthropicBashCodeExecutionToolResult {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case bashCodeExecutionToolResult = "bash_code_execution_tool_result"
     }
 }

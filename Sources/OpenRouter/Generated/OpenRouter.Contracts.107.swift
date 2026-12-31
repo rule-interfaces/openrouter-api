@@ -2,7 +2,6 @@ public import Coder
 public import IETF_RFC_9562
 public import JSON
 public import OpenRouter_Contracts_2
-public import OpenRouter_Types
 public import OpenRouter_Types_3
 
 extension OpenRouter.Path.Observability {

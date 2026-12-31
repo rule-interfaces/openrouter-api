@@ -4,93 +4,58 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputToolSearchServerToolItem: Hashable, Sendable, JSON.Coded {
-        public var status: OpenRouter.OutputToolSearchServerToolItem.Status
-        public let type: OpenRouter.OutputToolSearchServerToolItem.TypeValue
-        public var arguments: String?
-        public var callId: String?
-        public var catalogChanges: String?
-        public var catalogIndex: String?
-        public var catalogIndexNote: Bool?
+    public struct OutputAdvisorServerToolItem: Hashable, Sendable, JSON.Coded {
+        public var status: OpenRouter.OutputAdvisorServerToolItem.Status
+        public let type: OpenRouter.OutputAdvisorServerToolItem.TypeValue
+        public var advice: String?
         public var error: String?
-        public var format: String?
-        public var hint: String?
         public var id: String?
-        public var matches: [OpenRouter.OutputToolSearchServerToolItem.Matches]?
-        public var query: String?
-        public var sources: [String: [String]]?
-        public var turnCallIds: [String]?
+        public var instanceName: String?
+        public var model: String?
+        public var prompt: String?
 
         public init(
-            status: OpenRouter.OutputToolSearchServerToolItem.Status,
-            arguments: String? = nil,
-            callId: String? = nil,
-            catalogChanges: String? = nil,
-            catalogIndex: String? = nil,
-            catalogIndexNote: Bool? = nil,
+            status: OpenRouter.OutputAdvisorServerToolItem.Status,
+            advice: String? = nil,
             error: String? = nil,
-            format: String? = nil,
-            hint: String? = nil,
             id: String? = nil,
-            matches: [OpenRouter.OutputToolSearchServerToolItem.Matches]? = nil,
-            query: String? = nil,
-            sources: [String: [String]]? = nil,
-            turnCallIds: [String]? = nil
+            instanceName: String? = nil,
+            model: String? = nil,
+            prompt: String? = nil
         ) {
             self.status = status
-            self.arguments = arguments
-            self.callId = callId
-            self.catalogChanges = catalogChanges
-            self.catalogIndex = catalogIndex
-            self.catalogIndexNote = catalogIndexNote
+            self.advice = advice
             self.error = error
-            self.format = format
-            self.hint = hint
             self.id = id
-            self.matches = matches
-            self.query = query
-            self.sources = sources
-            self.turnCallIds = turnCallIds
-            self.type = .openrouterToolSearch
+            self.instanceName = instanceName
+            self.model = model
+            self.prompt = prompt
+            self.type = .openrouterAdvisor
         }
 
         private init(
-            status: OpenRouter.OutputToolSearchServerToolItem.Status,
-            type: OpenRouter.OutputToolSearchServerToolItem.TypeValue,
-            arguments: String?,
-            callId: String?,
-            catalogChanges: String?,
-            catalogIndex: String?,
-            catalogIndexNote: Bool?,
+            status: OpenRouter.OutputAdvisorServerToolItem.Status,
+            type: OpenRouter.OutputAdvisorServerToolItem.TypeValue,
+            advice: String?,
             error: String?,
-            format: String?,
-            hint: String?,
             id: String?,
-            matches: [OpenRouter.OutputToolSearchServerToolItem.Matches]?,
-            query: String?,
-            sources: [String: [String]]?,
-            turnCallIds: [String]?
+            instanceName: String?,
+            model: String?,
+            prompt: String?
         ) {
             self.status = status
             self.type = type
-            self.arguments = arguments
-            self.callId = callId
-            self.catalogChanges = catalogChanges
-            self.catalogIndex = catalogIndex
-            self.catalogIndexNote = catalogIndexNote
+            self.advice = advice
             self.error = error
-            self.format = format
-            self.hint = hint
             self.id = id
-            self.matches = matches
-            self.query = query
-            self.sources = sources
-            self.turnCallIds = turnCallIds
+            self.instanceName = instanceName
+            self.model = model
+            self.prompt = prompt
         }
     }
 }
 
-extension OpenRouter.OutputToolSearchServerToolItem.Status {
+extension OpenRouter.OutputAdvisorServerToolItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -115,26 +80,11 @@ extension OpenRouter.OutputToolSearchServerToolItem.Status {
     }
 }
 
-extension OpenRouter.OutputToolSearchServerToolItem.TypeValue {
+extension OpenRouter.OutputAdvisorServerToolItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputToolSearchServerToolItem {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Matches: Hashable, Sendable, JSON.Coded {
-        public var definition: JSON
-        public var schemaDigest: String
-        public var toolId: String
-
-        public init(definition: JSON, schemaDigest: String, toolId: String) {
-            self.definition = definition
-            self.schemaDigest = schemaDigest
-            self.toolId = toolId
-        }
-    }
-}
-
-extension OpenRouter.OutputToolSearchServerToolItem {
+extension OpenRouter.OutputAdvisorServerToolItem {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed
@@ -144,8 +94,8 @@ extension OpenRouter.OutputToolSearchServerToolItem {
     }
 }
 
-extension OpenRouter.OutputToolSearchServerToolItem {
+extension OpenRouter.OutputAdvisorServerToolItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterToolSearch = "openrouter:tool_search"
+        case openrouterAdvisor = "openrouter:advisor"
     }
 }

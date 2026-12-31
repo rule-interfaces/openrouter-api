@@ -4,49 +4,54 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Unknown: Hashable, Sendable, JSON.Coded {
-        public var latency: OpenRouter.Unknown.Latency
-        public var throughput: OpenRouter.Unknown.Throughput
-        public var requestCount: Int64?
+    public struct VideoReadFrames: Hashable, Sendable, JSON.Coded {
+        public var fps: Double
+        public var crop: OpenRouter.VideoReadFrames.Crop?
+        public var size: OpenRouter.VideoReadFrames.Size?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(latency: OpenRouter.Unknown.Latency, throughput: OpenRouter.Unknown.Throughput, requestCount: Int64? = nil) {
-            self.latency = latency
-            self.throughput = throughput
-            self.requestCount = requestCount
+        public init(fps: Double, crop: OpenRouter.VideoReadFrames.Crop? = nil, size: OpenRouter.VideoReadFrames.Size? = nil, additional: [String: JSON] = [:]) {
+            self.fps = fps
+            self.crop = crop
+            self.size = size
+            self.additional = additional
         }
     }
 }
 
-extension OpenRouter.Unknown {
+extension OpenRouter.VideoReadFrames {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Latency: Hashable, Sendable, JSON.Coded {
-        public var p50: Double
-        public var p75: Double
-        public var p90: Double
-        public var p99: Double
+    public struct Crop: Hashable, Sendable, JSON.Coded {
+        public var height: Double
+        public var width: Double
+        public var x: Double
+        public var y: Double
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(p50: Double, p75: Double, p90: Double, p99: Double) {
-            self.p50 = p50
-            self.p75 = p75
-            self.p90 = p90
-            self.p99 = p99
+        public init(height: Double, width: Double, x: Double, y: Double, additional: [String: JSON] = [:]) {
+            self.height = height
+            self.width = width
+            self.x = x
+            self.y = y
+            self.additional = additional
         }
     }
 }
 
-extension OpenRouter.Unknown {
+extension OpenRouter.VideoReadFrames {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Throughput: Hashable, Sendable, JSON.Coded {
-        public var p50: Double
-        public var p75: Double
-        public var p90: Double
-        public var p99: Double
+    public struct Size: Hashable, Sendable, JSON.Coded {
+        public var height: Double
+        public var width: Double
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(p50: Double, p75: Double, p90: Double, p99: Double) {
-            self.p50 = p50
-            self.p75 = p75
-            self.p90 = p90
-            self.p99 = p99
+        public init(height: Double, width: Double, additional: [String: JSON] = [:]) {
+            self.height = height
+            self.width = width
+            self.additional = additional
         }
     }
 }

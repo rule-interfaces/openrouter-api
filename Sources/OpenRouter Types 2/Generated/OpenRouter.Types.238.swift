@@ -4,27 +4,29 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponsesInputAudioFormat: Hashable, Sendable, JSON.Coded {
-        public var type: OpenRouter.ResponsesInputAudioFormat.TypeValue
-        public var sampleRate: Int64?
+    public struct LegacyChatContentVideoInput: Hashable, Sendable, JSON.Coded {
+        public var url: String
+        public var endOffset: String?
+        public var fps: Double?
+        public var processing: OpenRouter.LegacyChatContentVideoInput.Processing?
+        public var startOffset: String?
 
-        public init(type: OpenRouter.ResponsesInputAudioFormat.TypeValue, sampleRate: Int64? = nil) {
-            self.type = type
-            self.sampleRate = sampleRate
+        public init(url: String, endOffset: String? = nil, fps: Double? = nil, processing: OpenRouter.LegacyChatContentVideoInput.Processing? = nil, startOffset: String? = nil) {
+            self.url = url
+            self.endOffset = endOffset
+            self.fps = fps
+            self.processing = processing
+            self.startOffset = startOffset
         }
     }
 }
 
-extension OpenRouter.ResponsesInputAudioFormat.TypeValue {
+extension OpenRouter.LegacyChatContentVideoInput.Processing {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "audio/wav": .audioWav
-            case "audio/mpeg": .audioMpeg
-            case "audio/mp4": .audioMp4
-            case "audio/webm": .audioWebm
-            case "audio/ogg": .audioOgg
-            case "audio/pcm": .audioPcm
+            case "agentic": .agentic
+            case "static": .`static`
             default: .other(rawValue)
             }
     }
@@ -33,25 +35,17 @@ extension OpenRouter.ResponsesInputAudioFormat.TypeValue {
 
     public var description: String {
         switch self {
-        case .audioWav: "audio/wav"
-        case .audioMpeg: "audio/mpeg"
-        case .audioMp4: "audio/mp4"
-        case .audioWebm: "audio/webm"
-        case .audioOgg: "audio/ogg"
-        case .audioPcm: "audio/pcm"
+        case .agentic: "agentic"
+        case .`static`: "static"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.ResponsesInputAudioFormat {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case audioWav
-        case audioMpeg
-        case audioMp4
-        case audioWebm
-        case audioOgg
-        case audioPcm
+extension OpenRouter.LegacyChatContentVideoInput {
+    public enum Processing: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case agentic
+        case `static`
         case other(String)
     }
 }

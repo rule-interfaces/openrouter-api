@@ -1,4 +1,4 @@
-import OpenRouter_Contracts_3
+import OpenRouter_Contracts_4
 public import OpenRouter_Types
 public import OpenRouter_Types_3
 
@@ -15,6 +15,6 @@ extension OpenRouter.Path.Workspaces.Item.Members {
 
 extension OpenRouter.Path.Workspaces.Item.Members.Add {
     public func create(userIds: [String]) async throws(OpenRouter.Failure) -> OpenRouter.BulkAddWorkspaceMembersResponse {
-        try await self.contract.workspaces.members.add.create(id: self.id, OpenRouterContracts3.Workspaces.Members.Add.Request.Create(userIds: userIds))
+        try await self.contract.workspaces.members.add.create(id: self.id, OpenRouterContracts4.Workspaces.Members.Add.Request.Create(userIds: userIds))
     }
 }

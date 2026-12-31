@@ -5,40 +5,40 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReasoningSummaryPartDoneEvent: Hashable, Sendable, JSON.Coded {
-        public var itemId: String
-        public var outputIndex: Int64
-        public var part: OpenRouter.ReasoningSummaryText
-        public var sequenceNumber: Int64
-        public var summaryIndex: Int64
-        public let type: OpenRouter.ReasoningSummaryPartDoneEvent.TypeValue
+    public struct SubagentServerToolConfig: Hashable, Sendable, JSON.Coded {
+        public var inheritFunctions: Bool?
+        public var inheritedFunctionNames: [String]?
+        public var instructions: String?
+        public var maxCompletionTokens: Int64?
+        public var maxToolCalls: Int64?
+        public var model: String?
+        public var name: String?
+        public var reasoning: OpenRouter.SubagentReasoning?
+        public var temperature: Double?
+        public var tools: [OpenRouter.SubagentNestedTool]?
 
-        public init(itemId: String, outputIndex: Int64, part: OpenRouter.ReasoningSummaryText, sequenceNumber: Int64, summaryIndex: Int64) {
-            self.itemId = itemId
-            self.outputIndex = outputIndex
-            self.part = part
-            self.sequenceNumber = sequenceNumber
-            self.summaryIndex = summaryIndex
-            self.type = .responseReasoningSummaryPartDone
+        public init(
+            inheritFunctions: Bool? = nil,
+            inheritedFunctionNames: [String]? = nil,
+            instructions: String? = nil,
+            maxCompletionTokens: Int64? = nil,
+            maxToolCalls: Int64? = nil,
+            model: String? = nil,
+            name: String? = nil,
+            reasoning: OpenRouter.SubagentReasoning? = nil,
+            temperature: Double? = nil,
+            tools: [OpenRouter.SubagentNestedTool]? = nil
+        ) {
+            self.inheritFunctions = inheritFunctions
+            self.inheritedFunctionNames = inheritedFunctionNames
+            self.instructions = instructions
+            self.maxCompletionTokens = maxCompletionTokens
+            self.maxToolCalls = maxToolCalls
+            self.model = model
+            self.name = name
+            self.reasoning = reasoning
+            self.temperature = temperature
+            self.tools = tools
         }
-
-        private init(itemId: String, outputIndex: Int64, part: OpenRouter.ReasoningSummaryText, sequenceNumber: Int64, summaryIndex: Int64, type: OpenRouter.ReasoningSummaryPartDoneEvent.TypeValue) {
-            self.itemId = itemId
-            self.outputIndex = outputIndex
-            self.part = part
-            self.sequenceNumber = sequenceNumber
-            self.summaryIndex = summaryIndex
-            self.type = type
-        }
-    }
-}
-
-extension OpenRouter.ReasoningSummaryPartDoneEvent.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.ReasoningSummaryPartDoneEvent {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseReasoningSummaryPartDone = "response.reasoning_summary_part.done"
     }
 }

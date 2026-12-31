@@ -12,5 +12,6 @@ extension OpenRouter.Path.Credits {
 }
 
 extension OpenRouter.Path.Credits.Coinbase {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func create() async throws(OpenRouter.Failure) { try await self.contract.credits.coinbase.create() }
 }

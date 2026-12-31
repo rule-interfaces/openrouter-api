@@ -3,77 +3,55 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FusionAnalysisResult: Hashable, Sendable, JSON.Coded {
-        public var blindSpots: [String]
-        public var consensus: [String]
-        public var contradictions: [OpenRouter.FusionAnalysisResult.Contradictions]
-        public var partialCoverage: [OpenRouter.FusionAnalysisResult.PartialCoverage]
-        public var uniqueInsights: [OpenRouter.FusionAnalysisResult.UniqueInsights]
+    public struct ConfigurationUpdateReasoning: Hashable, Sendable, JSON.Coded {
+        public var effort: OpenRouter.ConfigurationUpdateReasoning.Effort
 
-        public init(
-            blindSpots: [String],
-            consensus: [String],
-            contradictions: [OpenRouter.FusionAnalysisResult.Contradictions],
-            partialCoverage: [OpenRouter.FusionAnalysisResult.PartialCoverage],
-            uniqueInsights: [OpenRouter.FusionAnalysisResult.UniqueInsights]
-        ) {
-            self.blindSpots = blindSpots
-            self.consensus = consensus
-            self.contradictions = contradictions
-            self.partialCoverage = partialCoverage
-            self.uniqueInsights = uniqueInsights
+        public init(effort: OpenRouter.ConfigurationUpdateReasoning.Effort) {
+            self.effort = effort
         }
     }
 }
 
-extension OpenRouter.FusionAnalysisResult.Contradictions {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Stances: Hashable, Sendable, JSON.Coded {
-        public var model: String
-        public var stance: String
+extension OpenRouter.ConfigurationUpdateReasoning.Effort {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "max": .max
+            case "xhigh": .xhigh
+            case "high": .high
+            case "medium": .medium
+            case "low": .low
+            case "minimal": .minimal
+            case "none": .none
+            default: .other(rawValue)
+            }
+    }
 
-        public init(model: String, stance: String) {
-            self.model = model
-            self.stance = stance
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .max: "max"
+        case .xhigh: "xhigh"
+        case .high: "high"
+        case .medium: "medium"
+        case .low: "low"
+        case .minimal: "minimal"
+        case .none: "none"
+        case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.FusionAnalysisResult {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Contradictions: Hashable, Sendable, JSON.Coded {
-        public var stances: [OpenRouter.FusionAnalysisResult.Contradictions.Stances]
-        public var topic: String
-
-        public init(stances: [OpenRouter.FusionAnalysisResult.Contradictions.Stances], topic: String) {
-            self.stances = stances
-            self.topic = topic
-        }
-    }
-}
-
-extension OpenRouter.FusionAnalysisResult {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct PartialCoverage: Hashable, Sendable, JSON.Coded {
-        public var models: [String]
-        public var point: String
-
-        public init(models: [String], point: String) {
-            self.models = models
-            self.point = point
-        }
-    }
-}
-
-extension OpenRouter.FusionAnalysisResult {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct UniqueInsights: Hashable, Sendable, JSON.Coded {
-        public var insight: String
-        public var model: String
-
-        public init(insight: String, model: String) {
-            self.insight = insight
-            self.model = model
-        }
+extension OpenRouter.ConfigurationUpdateReasoning {
+    public enum Effort: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case max
+        case xhigh
+        case high
+        case medium
+        case low
+        case minimal
+        case none
+        case other(String)
     }
 }

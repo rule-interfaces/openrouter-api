@@ -4,20 +4,23 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct McpListToolsInProgressEvent: Hashable, Sendable, JSON.Coded {
+    public struct McpCallArgumentsDoneEvent: Hashable, Sendable, JSON.Coded {
+        public var arguments: String
         public var itemId: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public let type: OpenRouter.McpListToolsInProgressEvent.TypeValue
+        public let type: OpenRouter.McpCallArgumentsDoneEvent.TypeValue
 
-        public init(itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
+        public init(arguments: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
+            self.arguments = arguments
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.type = .responseMcpListToolsInProgress
+            self.type = .responseMcpCallArgumentsDone
         }
 
-        private init(itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.McpListToolsInProgressEvent.TypeValue) {
+        private init(arguments: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.McpCallArgumentsDoneEvent.TypeValue) {
+            self.arguments = arguments
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
@@ -26,12 +29,12 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.McpListToolsInProgressEvent.TypeValue {
+extension OpenRouter.McpCallArgumentsDoneEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.McpListToolsInProgressEvent {
+extension OpenRouter.McpCallArgumentsDoneEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseMcpListToolsInProgress = "response.mcp_list_tools.in_progress"
+        case responseMcpCallArgumentsDone = "response.mcp_call_arguments.done"
     }
 }

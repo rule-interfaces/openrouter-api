@@ -3,37 +3,18 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicCitationWebSearchResultLocationParam: Hashable, Sendable, JSON.Coded {
-        public var citedText: String
-        public var encryptedIndex: String
-        public let type: OpenRouter.AnthropicCitationWebSearchResultLocationParam.TypeValue
-        public var url: String
-        public var title: String?
+    public struct AnthropicInputTransformation: Hashable, Sendable, JSON.Coded {
+        public var type: String
+        public var path: String?
+        public var reason: String?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(citedText: String, encryptedIndex: String, url: String, title: String? = nil) {
-            self.citedText = citedText
-            self.encryptedIndex = encryptedIndex
-            self.url = url
-            self.title = title
-            self.type = .webSearchResultLocation
-        }
-
-        private init(citedText: String, encryptedIndex: String, type: OpenRouter.AnthropicCitationWebSearchResultLocationParam.TypeValue, url: String, title: String?) {
-            self.citedText = citedText
-            self.encryptedIndex = encryptedIndex
+        public init(type: String, path: String? = nil, reason: String? = nil, additional: [String: JSON] = [:]) {
             self.type = type
-            self.url = url
-            self.title = title
+            self.path = path
+            self.reason = reason
+            self.additional = additional
         }
-    }
-}
-
-extension OpenRouter.AnthropicCitationWebSearchResultLocationParam.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.AnthropicCitationWebSearchResultLocationParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case webSearchResultLocation = "web_search_result_location"
     }
 }

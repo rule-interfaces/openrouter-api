@@ -1,74 +1,52 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputWebFetchServerToolItem: Hashable, Sendable, JSON.Coded {
-        public var status: OpenRouter.OutputWebFetchServerToolItem.Status
-        public let type: OpenRouter.OutputWebFetchServerToolItem.TypeValue
-        public var content: String?
+    public struct OutputSearchModelsServerToolItem: Hashable, Sendable, JSON.Coded {
+        public var status: OpenRouter.OutputSearchModelsServerToolItem.Status
+        public let type: OpenRouter.OutputSearchModelsServerToolItem.TypeValue
+        public var arguments: String?
         public var error: String?
-        @Named("httpStatus")
-        public var httpStatus: Int64?
         public var id: String?
-        public var retrievedAt: String?
-        public var title: String?
-        public var url: String?
+        public var query: String?
 
-        public init(
-            status: OpenRouter.OutputWebFetchServerToolItem.Status,
-            content: String? = nil,
-            error: String? = nil,
-            httpStatus: Int64? = nil,
-            id: String? = nil,
-            retrievedAt: String? = nil,
-            title: String? = nil,
-            url: String? = nil
-        ) {
+        public init(status: OpenRouter.OutputSearchModelsServerToolItem.Status, arguments: String? = nil, error: String? = nil, id: String? = nil, query: String? = nil) {
             self.status = status
-            self.content = content
+            self.arguments = arguments
             self.error = error
-            self.httpStatus = httpStatus
             self.id = id
-            self.retrievedAt = retrievedAt
-            self.title = title
-            self.url = url
-            self.type = .openrouterWebFetch
+            self.query = query
+            self.type = .openrouterExperimentalSearchModels
         }
 
         private init(
-            status: OpenRouter.OutputWebFetchServerToolItem.Status,
-            type: OpenRouter.OutputWebFetchServerToolItem.TypeValue,
-            content: String?,
+            status: OpenRouter.OutputSearchModelsServerToolItem.Status,
+            type: OpenRouter.OutputSearchModelsServerToolItem.TypeValue,
+            arguments: String?,
             error: String?,
-            httpStatus: Int64?,
             id: String?,
-            retrievedAt: String?,
-            title: String?,
-            url: String?
+            query: String?
         ) {
             self.status = status
             self.type = type
-            self.content = content
+            self.arguments = arguments
             self.error = error
-            self.httpStatus = httpStatus
             self.id = id
-            self.retrievedAt = retrievedAt
-            self.title = title
-            self.url = url
+            self.query = query
         }
     }
 }
 
-extension OpenRouter.OutputWebFetchServerToolItem.Status {
+extension OpenRouter.OutputSearchModelsServerToolItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "in_progress": .inProgress
             case "completed": .completed
             case "incomplete": .incomplete
+            case "failed": .failed
             default: .other(rawValue)
             }
     }
@@ -80,26 +58,28 @@ extension OpenRouter.OutputWebFetchServerToolItem.Status {
         case .inProgress: "in_progress"
         case .completed: "completed"
         case .incomplete: "incomplete"
+        case .failed: "failed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.OutputWebFetchServerToolItem.TypeValue {
+extension OpenRouter.OutputSearchModelsServerToolItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputWebFetchServerToolItem {
+extension OpenRouter.OutputSearchModelsServerToolItem {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed
         case incomplete
+        case failed
         case other(String)
     }
 }
 
-extension OpenRouter.OutputWebFetchServerToolItem {
+extension OpenRouter.OutputSearchModelsServerToolItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterWebFetch = "openrouter:web_fetch"
+        case openrouterExperimentalSearchModels = "openrouter:experimental__search_models"
     }
 }

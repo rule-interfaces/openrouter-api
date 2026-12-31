@@ -5,71 +5,36 @@ public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct McpCallItem: Hashable, Sendable, JSON.Coded {
-        public var arguments: String
-        public var id: String
-        public var name: String
-        public var serverLabel: String
-        public let type: OpenRouter.McpCallItem.TypeValue
-        public var approvalRequestId: String?
-        public var error: OpenRouter.McpToolCallError?
-        public var output: String?
-        public var status: OpenRouter.McpCallItem.Status?
+    public struct BaseReasoningConfig: Hashable, Sendable, JSON.Coded {
+        public var context: OpenRouter.BaseReasoningConfig.Context?
+        public var effort: OpenRouter.BaseReasoningConfig.Effort?
+        public var experimental: OpenRouter.ExperimentalReasoning?
+        public var mode: OpenRouter.BaseReasoningConfig.Mode?
+        public var summary: OpenRouter.BaseReasoningConfig.Summary?
 
         public init(
-            arguments: String,
-            id: String,
-            name: String,
-            serverLabel: String,
-            approvalRequestId: String? = nil,
-            error: OpenRouter.McpToolCallError? = nil,
-            output: String? = nil,
-            status: OpenRouter.McpCallItem.Status? = nil
+            context: OpenRouter.BaseReasoningConfig.Context? = nil,
+            effort: OpenRouter.BaseReasoningConfig.Effort? = nil,
+            experimental: OpenRouter.ExperimentalReasoning? = nil,
+            mode: OpenRouter.BaseReasoningConfig.Mode? = nil,
+            summary: OpenRouter.BaseReasoningConfig.Summary? = nil
         ) {
-            self.arguments = arguments
-            self.id = id
-            self.name = name
-            self.serverLabel = serverLabel
-            self.approvalRequestId = approvalRequestId
-            self.error = error
-            self.output = output
-            self.status = status
-            self.type = .mcpCall
-        }
-
-        private init(
-            arguments: String,
-            id: String,
-            name: String,
-            serverLabel: String,
-            type: OpenRouter.McpCallItem.TypeValue,
-            approvalRequestId: String?,
-            error: OpenRouter.McpToolCallError?,
-            output: String?,
-            status: OpenRouter.McpCallItem.Status?
-        ) {
-            self.arguments = arguments
-            self.id = id
-            self.name = name
-            self.serverLabel = serverLabel
-            self.type = type
-            self.approvalRequestId = approvalRequestId
-            self.error = error
-            self.output = output
-            self.status = status
+            self.context = context
+            self.effort = effort
+            self.experimental = experimental
+            self.mode = mode
+            self.summary = summary
         }
     }
 }
 
-extension OpenRouter.McpCallItem.Status {
+extension OpenRouter.BaseReasoningConfig.Context {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "incomplete": .incomplete
-            case "calling": .calling
-            case "failed": .failed
+            case "auto": .auto
+            case "all_turns": .allTurns
+            case "current_turn": .currentTurn
             default: .other(rawValue)
             }
     }
@@ -78,33 +43,124 @@ extension OpenRouter.McpCallItem.Status {
 
     public var description: String {
         switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .incomplete: "incomplete"
-        case .calling: "calling"
-        case .failed: "failed"
+        case .auto: "auto"
+        case .allTurns: "all_turns"
+        case .currentTurn: "current_turn"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.McpCallItem.TypeValue {
-    public var description: String { rawValue }
+extension OpenRouter.BaseReasoningConfig.Effort {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "max": .max
+            case "xhigh": .xhigh
+            case "high": .high
+            case "medium": .medium
+            case "low": .low
+            case "minimal": .minimal
+            case "none": .none
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .max: "max"
+        case .xhigh: "xhigh"
+        case .high: "high"
+        case .medium: "medium"
+        case .low: "low"
+        case .minimal: "minimal"
+        case .none: "none"
+        case .other(let value): value
+        }
+    }
 }
 
-extension OpenRouter.McpCallItem {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
-        case incomplete
-        case calling
-        case failed
+extension OpenRouter.BaseReasoningConfig.Mode {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "standard": .standard
+            case "pro": .pro
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .standard: "standard"
+        case .pro: "pro"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.BaseReasoningConfig.Summary {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "auto": .auto
+            case "concise": .concise
+            case "detailed": .detailed
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .auto: "auto"
+        case .concise: "concise"
+        case .detailed: "detailed"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.BaseReasoningConfig {
+    public enum Context: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case auto
+        case allTurns
+        case currentTurn
         case other(String)
     }
 }
 
-extension OpenRouter.McpCallItem {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mcpCall = "mcp_call"
+extension OpenRouter.BaseReasoningConfig {
+    public enum Effort: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case max
+        case xhigh
+        case high
+        case medium
+        case low
+        case minimal
+        case none
+        case other(String)
+    }
+}
+
+extension OpenRouter.BaseReasoningConfig {
+    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case standard
+        case pro
+        case other(String)
+    }
+}
+
+extension OpenRouter.BaseReasoningConfig {
+    public enum Summary: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case auto
+        case concise
+        case detailed
+        case other(String)
     }
 }

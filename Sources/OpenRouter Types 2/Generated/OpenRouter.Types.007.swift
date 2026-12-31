@@ -4,25 +4,28 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ModerationPlugin: Hashable, Sendable, JSON.Coded {
-        public let id: OpenRouter.ModerationPlugin.Id
+    public struct ResponseHealingPlugin: Hashable, Sendable, JSON.Coded {
+        public let id: OpenRouter.ResponseHealingPlugin.Id
+        public var enabled: Bool?
 
-        public init() {
-            self.id = .moderation
+        public init(enabled: Bool? = nil) {
+            self.enabled = enabled
+            self.id = .responseHealing
         }
 
-        private init(id: OpenRouter.ModerationPlugin.Id) {
+        private init(id: OpenRouter.ResponseHealingPlugin.Id, enabled: Bool?) {
             self.id = id
+            self.enabled = enabled
         }
     }
 }
 
-extension OpenRouter.ModerationPlugin.Id {
+extension OpenRouter.ResponseHealingPlugin.Id {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ModerationPlugin {
+extension OpenRouter.ResponseHealingPlugin {
     public enum Id: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case moderation
+        case responseHealing = "response-healing"
     }
 }

@@ -4,40 +4,58 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReasoningDetailText: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.ReasoningDetailText.TypeValue
-        public var format: String?
-        public var id: String?
-        public var index: Int64?
-        public var signature: String?
-        public var text: String?
+    public struct AnthropicAdvisorMessageUsageIteration: Hashable, Sendable, JSON.Coded {
+        public var model: String
+        public let type: OpenRouter.AnthropicAdvisorMessageUsageIteration.TypeValue
+        public var cacheCreation: OpenRouter.AnthropicIterationCacheCreation?
+        public var cacheCreationInputTokens: Int64?
+        public var cacheReadInputTokens: Int64?
+        public var inputTokens: Int64?
+        public var outputTokens: Int64?
 
-        public init(format: String? = nil, id: String? = nil, index: Int64? = nil, signature: String? = nil, text: String? = nil) {
-            self.format = format
-            self.id = id
-            self.index = index
-            self.signature = signature
-            self.text = text
-            self.type = .reasoningText
+        public init(
+            model: String,
+            cacheCreation: OpenRouter.AnthropicIterationCacheCreation? = nil,
+            cacheCreationInputTokens: Int64? = nil,
+            cacheReadInputTokens: Int64? = nil,
+            inputTokens: Int64? = nil,
+            outputTokens: Int64? = nil
+        ) {
+            self.model = model
+            self.cacheCreation = cacheCreation
+            self.cacheCreationInputTokens = cacheCreationInputTokens
+            self.cacheReadInputTokens = cacheReadInputTokens
+            self.inputTokens = inputTokens
+            self.outputTokens = outputTokens
+            self.type = .advisorMessage
         }
 
-        private init(type: OpenRouter.ReasoningDetailText.TypeValue, format: String?, id: String?, index: Int64?, signature: String?, text: String?) {
+        private init(
+            model: String,
+            type: OpenRouter.AnthropicAdvisorMessageUsageIteration.TypeValue,
+            cacheCreation: OpenRouter.AnthropicIterationCacheCreation?,
+            cacheCreationInputTokens: Int64?,
+            cacheReadInputTokens: Int64?,
+            inputTokens: Int64?,
+            outputTokens: Int64?
+        ) {
+            self.model = model
             self.type = type
-            self.format = format
-            self.id = id
-            self.index = index
-            self.signature = signature
-            self.text = text
+            self.cacheCreation = cacheCreation
+            self.cacheCreationInputTokens = cacheCreationInputTokens
+            self.cacheReadInputTokens = cacheReadInputTokens
+            self.inputTokens = inputTokens
+            self.outputTokens = outputTokens
         }
     }
 }
 
-extension OpenRouter.ReasoningDetailText.TypeValue {
+extension OpenRouter.AnthropicAdvisorMessageUsageIteration.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ReasoningDetailText {
+extension OpenRouter.AnthropicAdvisorMessageUsageIteration {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case reasoningText = "reasoning.text"
+        case advisorMessage = "advisor_message"
     }
 }

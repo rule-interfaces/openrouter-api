@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
-public import OpenRouter_Contracts_2
-public import OpenRouter_Types
+public import OpenRouter_Contracts_1
 
 extension OpenRouter.Path.Files {
     public struct Usage: Sendable {
@@ -14,7 +13,7 @@ extension OpenRouter.Path.Files {
 }
 
 extension OpenRouter.Path.Files.Usage {
-    public func get(workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) async throws(OpenRouter.Failure) -> OpenRouterContracts2.Files.Usage.Reply.Get {
-        try await self.contract.files.usage.get(OpenRouterContracts2.Files.Usage.Request.GetQuery(workspaceId: workspaceId))
+    public func get(workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) async throws(OpenRouter.Failure) -> OpenRouterContracts1.Files.Usage.Reply.Get {
+        try await self.contract.files.usage.get(OpenRouterContracts1.Files.Usage.Request.GetQuery(workspaceId: workspaceId))
     }
 }

@@ -4,13 +4,11 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EndpointsMetadata: Hashable, Sendable, JSON.Coded {
-        public var available: [OpenRouter.EndpointInfo]
-        public var total: Int64
+    public struct ConfigurationUpdate: Hashable, Sendable, JSON.Coded {
+        public var reasoning: OpenRouter.ConfigurationUpdateReasoning
 
-        public init(available: [OpenRouter.EndpointInfo], total: Int64) {
-            self.available = available
-            self.total = total
+        public init(reasoning: OpenRouter.ConfigurationUpdateReasoning) {
+            self.reasoning = reasoning
         }
     }
 }

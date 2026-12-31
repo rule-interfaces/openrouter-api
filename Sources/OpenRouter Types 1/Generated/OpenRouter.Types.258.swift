@@ -3,31 +3,28 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ApplyPatchCreateFileOperation: Hashable, Sendable, JSON.Coded {
-        public var diff: String
+    public struct ApplyPatchDeleteFileOperation: Hashable, Sendable, JSON.Coded {
         public var path: String
-        public let type: OpenRouter.ApplyPatchCreateFileOperation.TypeValue
+        public let type: OpenRouter.ApplyPatchDeleteFileOperation.TypeValue
 
-        public init(diff: String, path: String) {
-            self.diff = diff
+        public init(path: String) {
             self.path = path
-            self.type = .createFile
+            self.type = .deleteFile
         }
 
-        private init(diff: String, path: String, type: OpenRouter.ApplyPatchCreateFileOperation.TypeValue) {
-            self.diff = diff
+        private init(path: String, type: OpenRouter.ApplyPatchDeleteFileOperation.TypeValue) {
             self.path = path
             self.type = type
         }
     }
 }
 
-extension OpenRouter.ApplyPatchCreateFileOperation.TypeValue {
+extension OpenRouter.ApplyPatchDeleteFileOperation.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ApplyPatchCreateFileOperation {
+extension OpenRouter.ApplyPatchDeleteFileOperation {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case createFile = "create_file"
+        case deleteFile = "delete_file"
     }
 }

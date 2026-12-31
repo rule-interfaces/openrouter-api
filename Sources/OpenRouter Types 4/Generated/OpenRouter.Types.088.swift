@@ -1,89 +1,47 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
+public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoMetadataCallOutputItem: Hashable, Sendable, JSON.Coded {
-        public var callId: String
-        public let execution: OpenRouter.VideoMetadataCallOutputItem.Execution
-        public var output: OpenRouter.VideoMetadataCallOutputItem.Output
-        public let type: OpenRouter.VideoMetadataCallOutputItem.TypeValue
-        public var id: String?
-        @Rest
-        public var additional: [String: JSON]
+    public struct TextDeltaEvent: Hashable, Sendable, JSON.Coded {
+        public var contentIndex: Int64
+        public var delta: String
+        public var itemId: String
+        public var logprobs: [OpenRouter.StreamLogprob]
+        public var outputIndex: Int64
+        public var sequenceNumber: Int64
+        public let type: OpenRouter.TextDeltaEvent.TypeValue
 
-        public init(callId: String, output: OpenRouter.VideoMetadataCallOutputItem.Output, id: String? = nil, additional: [String: JSON] = [:]) {
-            self.callId = callId
-            self.output = output
-            self.id = id
-            self.additional = additional
-            self.execution = .client
-            self.type = .videoMetadataCallOutput
+        public init(contentIndex: Int64, delta: String, itemId: String, logprobs: [OpenRouter.StreamLogprob], outputIndex: Int64, sequenceNumber: Int64) {
+            self.contentIndex = contentIndex
+            self.delta = delta
+            self.itemId = itemId
+            self.logprobs = logprobs
+            self.outputIndex = outputIndex
+            self.sequenceNumber = sequenceNumber
+            self.type = .responseOutputTextDelta
         }
 
-        private init(
-            callId: String,
-            execution: OpenRouter.VideoMetadataCallOutputItem.Execution,
-            output: OpenRouter.VideoMetadataCallOutputItem.Output,
-            type: OpenRouter.VideoMetadataCallOutputItem.TypeValue,
-            id: String?,
-            additional: [String: JSON]
-        ) {
-            self.callId = callId
-            self.execution = execution
-            self.output = output
+        private init(contentIndex: Int64, delta: String, itemId: String, logprobs: [OpenRouter.StreamLogprob], outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.TextDeltaEvent.TypeValue) {
+            self.contentIndex = contentIndex
+            self.delta = delta
+            self.itemId = itemId
+            self.logprobs = logprobs
+            self.outputIndex = outputIndex
+            self.sequenceNumber = sequenceNumber
             self.type = type
-            self.id = id
-            self.additional = additional
         }
     }
 }
 
-extension OpenRouter.VideoMetadataCallOutputItem.Execution {
+extension OpenRouter.TextDeltaEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.VideoMetadataCallOutputItem.Output {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && OpenRouter.has(json, ["duration_seconds", "width", "height", "has_audio"]) { return .videoMetadata(try OpenRouter.VideoMetadata.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .videoMetadata(let value): try OpenRouter.VideoMetadata.coder.json(value)
-                case .text(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouter.VideoMetadataCallOutputItem.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.VideoMetadataCallOutputItem {
-    public enum Execution: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case client
-    }
-}
-
-extension OpenRouter.VideoMetadataCallOutputItem {
-    public enum Output: Hashable, Sendable, JSON.Coded {
-        indirect case videoMetadata(OpenRouter.VideoMetadata)
-        indirect case text(String)
-        case other(JSON)
-    }
-}
-
-extension OpenRouter.VideoMetadataCallOutputItem {
+extension OpenRouter.TextDeltaEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case videoMetadataCallOutput = "video_metadata_call_output"
+        case responseOutputTextDelta = "response.output_text.delta"
     }
 }

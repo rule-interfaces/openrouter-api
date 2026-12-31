@@ -1,23 +1,28 @@
 public import JSON
-public import JSON_Macros
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct DefaultParameters: Hashable, Sendable, JSON.Coded {
-        public var frequencyPenalty: Double?
-        public var presencePenalty: Double?
-        public var repetitionPenalty: Double?
-        public var temperature: Double?
-        public var topK: Int64?
-        public var topP: Double?
+    public enum GuardrailCapacityLimitModels: Hashable, Sendable, JSON.Coded {
+        indirect case all(String)
+        indirect case list([String])
+        case other(JSON)
+    }
+}
 
-        public init(frequencyPenalty: Double? = nil, presencePenalty: Double? = nil, repetitionPenalty: Double? = nil, temperature: Double? = nil, topK: Int64? = nil, topP: Double? = nil) {
-            self.frequencyPenalty = frequencyPenalty
-            self.presencePenalty = presencePenalty
-            self.repetitionPenalty = repetitionPenalty
-            self.temperature = temperature
-            self.topK = topK
-            self.topP = topP
-        }
+extension OpenRouter.GuardrailCapacityLimitModels {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString && [.string("all")].contains(json) { return .all(try String.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(String.coder).parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .all(let value): try String.coder.json(value)
+                case .list(let value): try JSON.Array(String.coder).json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

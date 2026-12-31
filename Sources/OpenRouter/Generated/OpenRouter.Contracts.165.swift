@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
-public import OpenRouter_Contracts_2
-public import OpenRouter_Types
+public import OpenRouter_Contracts_1
 public import OpenRouter_Types_3
 
 extension OpenRouter.Path {
@@ -18,15 +17,15 @@ extension OpenRouter.Path {
 extension OpenRouter.Path.File {
     public func get(
         workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        provider: OpenRouterContracts2.Files.Request.GetQuery.Provider? = nil
+        provider: OpenRouterContracts1.Files.Request.GetQuery.Provider? = nil
     ) async throws(OpenRouter.Failure) -> OpenRouter.FileResponse {
-        try await self.contract.files.get(fileId: self.fileId, OpenRouterContracts2.Files.Request.GetQuery(workspaceId: workspaceId, provider: provider))
+        try await self.contract.files.get(fileId: self.fileId, OpenRouterContracts1.Files.Request.GetQuery(workspaceId: workspaceId, provider: provider))
     }
 
     public func delete(
         workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        provider: OpenRouterContracts2.Files.Request.DeleteQuery.Provider? = nil
+        provider: OpenRouterContracts1.Files.Request.DeleteQuery.Provider? = nil
     ) async throws(OpenRouter.Failure) -> OpenRouter.FileDeleteResponse {
-        try await self.contract.files.delete(fileId: self.fileId, OpenRouterContracts2.Files.Request.DeleteQuery(workspaceId: workspaceId, provider: provider))
+        try await self.contract.files.delete(fileId: self.fileId, OpenRouterContracts1.Files.Request.DeleteQuery(workspaceId: workspaceId, provider: provider))
     }
 }

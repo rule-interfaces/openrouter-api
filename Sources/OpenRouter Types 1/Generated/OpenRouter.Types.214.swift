@@ -3,31 +3,28 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicThinkingBlock: Hashable, Sendable, JSON.Coded {
-        public var signature: String
-        public var thinking: String
-        public let type: OpenRouter.AnthropicThinkingBlock.TypeValue
+    public struct AnthropicContainerUpload: Hashable, Sendable, JSON.Coded {
+        public var fileId: String
+        public let type: OpenRouter.AnthropicContainerUpload.TypeValue
 
-        public init(signature: String, thinking: String) {
-            self.signature = signature
-            self.thinking = thinking
-            self.type = .thinking
+        public init(fileId: String) {
+            self.fileId = fileId
+            self.type = .containerUpload
         }
 
-        private init(signature: String, thinking: String, type: OpenRouter.AnthropicThinkingBlock.TypeValue) {
-            self.signature = signature
-            self.thinking = thinking
+        private init(fileId: String, type: OpenRouter.AnthropicContainerUpload.TypeValue) {
+            self.fileId = fileId
             self.type = type
         }
     }
 }
 
-extension OpenRouter.AnthropicThinkingBlock.TypeValue {
+extension OpenRouter.AnthropicContainerUpload.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicThinkingBlock {
+extension OpenRouter.AnthropicContainerUpload {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case thinking
+        case containerUpload = "container_upload"
     }
 }

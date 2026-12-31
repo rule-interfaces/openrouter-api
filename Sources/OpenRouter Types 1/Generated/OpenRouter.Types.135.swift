@@ -3,51 +3,37 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ContentFilterReadEntry: Hashable, Sendable, JSON.Coded {
-        public var action: OpenRouter.ContentFilterReadEntry.Action
-        public var pattern: String
-        public var isEnforced: Bool
-        public var label: String?
-        public var name: String?
+    public struct AnthropicWebSearchResultBlockParam: Hashable, Sendable, JSON.Coded {
+        public var encryptedContent: String
+        public var title: String
+        public let type: OpenRouter.AnthropicWebSearchResultBlockParam.TypeValue
+        public var url: String
+        public var pageAge: String?
 
-        public init(action: OpenRouter.ContentFilterReadEntry.Action, pattern: String, isEnforced: Bool, label: String? = nil, name: String? = nil) {
-            self.action = action
-            self.pattern = pattern
-            self.isEnforced = isEnforced
-            self.label = label
-            self.name = name
+        public init(encryptedContent: String, title: String, url: String, pageAge: String? = nil) {
+            self.encryptedContent = encryptedContent
+            self.title = title
+            self.url = url
+            self.pageAge = pageAge
+            self.type = .webSearchResult
+        }
+
+        private init(encryptedContent: String, title: String, type: OpenRouter.AnthropicWebSearchResultBlockParam.TypeValue, url: String, pageAge: String?) {
+            self.encryptedContent = encryptedContent
+            self.title = title
+            self.type = type
+            self.url = url
+            self.pageAge = pageAge
         }
     }
 }
 
-extension OpenRouter.ContentFilterReadEntry.Action {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "redact": .redact
-            case "block": .block
-            case "flag": .flag
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .redact: "redact"
-        case .block: "block"
-        case .flag: "flag"
-        case .other(let value): value
-        }
-    }
+extension OpenRouter.AnthropicWebSearchResultBlockParam.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenRouter.ContentFilterReadEntry {
-    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case redact
-        case block
-        case flag
-        case other(String)
+extension OpenRouter.AnthropicWebSearchResultBlockParam {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case webSearchResult = "web_search_result"
     }
 }

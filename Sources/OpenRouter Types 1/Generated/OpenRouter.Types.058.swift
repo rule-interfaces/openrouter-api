@@ -3,63 +3,39 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ImageEditDetail: Hashable, Sendable, JSON.Coded {
-        public var data: String
-        public var format: OpenRouter.ImageEditDetail.Format
-        public let type: OpenRouter.ImageEditDetail.TypeValue
-        public var id: String?
+    public struct ContentPartImage: Hashable, Sendable, JSON.Coded {
+        public var imageUrl: OpenRouter.ContentPartImage.ImageUrl
+        public let type: OpenRouter.ContentPartImage.TypeValue
 
-        public init(data: String, format: OpenRouter.ImageEditDetail.Format, id: String? = nil) {
-            self.data = data
-            self.format = format
-            self.id = id
-            self.type = .imageEditEncrypted
+        public init(imageUrl: OpenRouter.ContentPartImage.ImageUrl) {
+            self.imageUrl = imageUrl
+            self.type = .imageUrl
         }
 
-        private init(data: String, format: OpenRouter.ImageEditDetail.Format, type: OpenRouter.ImageEditDetail.TypeValue, id: String?) {
-            self.data = data
-            self.format = format
+        private init(imageUrl: OpenRouter.ContentPartImage.ImageUrl, type: OpenRouter.ContentPartImage.TypeValue) {
+            self.imageUrl = imageUrl
             self.type = type
-            self.id = id
         }
     }
 }
 
-extension OpenRouter.ImageEditDetail.Format {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "openai-images-v1": .openaiImagesV1
-            case "google-gemini-v1": .googleGeminiV1
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .openaiImagesV1: "openai-images-v1"
-        case .googleGeminiV1: "google-gemini-v1"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.ImageEditDetail.TypeValue {
+extension OpenRouter.ContentPartImage.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ImageEditDetail {
-    public enum Format: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case openaiImagesV1
-        case googleGeminiV1
-        case other(String)
+extension OpenRouter.ContentPartImage {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ImageUrl: Hashable, Sendable, JSON.Coded {
+        public var url: String
+
+        public init(url: String) {
+            self.url = url
+        }
     }
 }
 
-extension OpenRouter.ImageEditDetail {
+extension OpenRouter.ContentPartImage {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case imageEditEncrypted = "image_edit.encrypted"
+        case imageUrl = "image_url"
     }
 }

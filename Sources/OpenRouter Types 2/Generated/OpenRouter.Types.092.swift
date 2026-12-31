@@ -1,38 +1,70 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputDatetimeItem: Hashable, Sendable, JSON.Coded {
-        public var datetime: String
-        public var status: OpenRouter.OutputDatetimeItem.Status
-        public var timezone: String
-        public let type: OpenRouter.OutputDatetimeItem.TypeValue
+    public struct OutputImageGenerationServerToolItem: Hashable, Sendable, JSON.Coded {
+        public var status: OpenRouter.OutputImageGenerationServerToolItem.Status
+        public let type: OpenRouter.OutputImageGenerationServerToolItem.TypeValue
         public var error: String?
         public var id: String?
+        @Named("imageB64")
+        public var imageB64: String?
+        @Named("imageUrl")
+        public var imageUrl: String?
+        public var prompt: String?
+        public var result: String?
+        @Named("revisedPrompt")
+        public var revisedPrompt: String?
 
-        public init(datetime: String, status: OpenRouter.OutputDatetimeItem.Status, timezone: String, error: String? = nil, id: String? = nil) {
-            self.datetime = datetime
+        public init(
+            status: OpenRouter.OutputImageGenerationServerToolItem.Status,
+            error: String? = nil,
+            id: String? = nil,
+            imageB64: String? = nil,
+            imageUrl: String? = nil,
+            prompt: String? = nil,
+            result: String? = nil,
+            revisedPrompt: String? = nil
+        ) {
             self.status = status
-            self.timezone = timezone
             self.error = error
             self.id = id
-            self.type = .openrouterDatetime
+            self.imageB64 = imageB64
+            self.imageUrl = imageUrl
+            self.prompt = prompt
+            self.result = result
+            self.revisedPrompt = revisedPrompt
+            self.type = .openrouterImageGeneration
         }
 
-        private init(datetime: String, status: OpenRouter.OutputDatetimeItem.Status, timezone: String, type: OpenRouter.OutputDatetimeItem.TypeValue, error: String?, id: String?) {
-            self.datetime = datetime
+        private init(
+            status: OpenRouter.OutputImageGenerationServerToolItem.Status,
+            type: OpenRouter.OutputImageGenerationServerToolItem.TypeValue,
+            error: String?,
+            id: String?,
+            imageB64: String?,
+            imageUrl: String?,
+            prompt: String?,
+            result: String?,
+            revisedPrompt: String?
+        ) {
             self.status = status
-            self.timezone = timezone
             self.type = type
             self.error = error
             self.id = id
+            self.imageB64 = imageB64
+            self.imageUrl = imageUrl
+            self.prompt = prompt
+            self.result = result
+            self.revisedPrompt = revisedPrompt
         }
     }
 }
 
-extension OpenRouter.OutputDatetimeItem.Status {
+extension OpenRouter.OutputImageGenerationServerToolItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -57,11 +89,11 @@ extension OpenRouter.OutputDatetimeItem.Status {
     }
 }
 
-extension OpenRouter.OutputDatetimeItem.TypeValue {
+extension OpenRouter.OutputImageGenerationServerToolItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputDatetimeItem {
+extension OpenRouter.OutputImageGenerationServerToolItem {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed
@@ -71,8 +103,8 @@ extension OpenRouter.OutputDatetimeItem {
     }
 }
 
-extension OpenRouter.OutputDatetimeItem {
+extension OpenRouter.OutputImageGenerationServerToolItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterDatetime = "openrouter:datetime"
+        case openrouterImageGeneration = "openrouter:image_generation"
     }
 }

@@ -5,48 +5,37 @@ public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatStreamDelta: Hashable, Sendable, JSON.Coded {
-        public var audio: OpenRouter.ChatStreamDelta.Audio?
-        public var content: String?
-        public var reasoning: String?
-        public var reasoningDetails: [OpenRouter.ReasoningDetailUnion]?
-        public var refusal: String?
-        public var role: String?
-        public var toolCalls: [OpenRouter.ChatStreamToolCall]?
+    public struct ORAnthropicServerToolUseBlock: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var name: String
+        public let type: OpenRouter.ORAnthropicServerToolUseBlock.TypeValue
+        public var caller: OpenRouter.ORAnthropicNullableCaller?
+        public var input: JSON?
 
-        public init(
-            audio: OpenRouter.ChatStreamDelta.Audio? = nil,
-            content: String? = nil,
-            reasoning: String? = nil,
-            reasoningDetails: [OpenRouter.ReasoningDetailUnion]? = nil,
-            refusal: String? = nil,
-            role: String? = nil,
-            toolCalls: [OpenRouter.ChatStreamToolCall]? = nil
-        ) {
-            self.audio = audio
-            self.content = content
-            self.reasoning = reasoning
-            self.reasoningDetails = reasoningDetails
-            self.refusal = refusal
-            self.role = role
-            self.toolCalls = toolCalls
+        public init(id: String, name: String, caller: OpenRouter.ORAnthropicNullableCaller? = nil, input: JSON? = nil) {
+            self.id = id
+            self.name = name
+            self.caller = caller
+            self.input = input
+            self.type = .serverToolUse
+        }
+
+        private init(id: String, name: String, type: OpenRouter.ORAnthropicServerToolUseBlock.TypeValue, caller: OpenRouter.ORAnthropicNullableCaller?, input: JSON?) {
+            self.id = id
+            self.name = name
+            self.type = type
+            self.caller = caller
+            self.input = input
         }
     }
 }
 
-extension OpenRouter.ChatStreamDelta {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Audio: Hashable, Sendable, JSON.Coded {
-        public var data: String?
-        public var expiresAt: Int64?
-        public var id: String?
-        public var transcript: String?
+extension OpenRouter.ORAnthropicServerToolUseBlock.TypeValue {
+    public var description: String { rawValue }
+}
 
-        public init(data: String? = nil, expiresAt: Int64? = nil, id: String? = nil, transcript: String? = nil) {
-            self.data = data
-            self.expiresAt = expiresAt
-            self.id = id
-            self.transcript = transcript
-        }
+extension OpenRouter.ORAnthropicServerToolUseBlock {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case serverToolUse = "server_tool_use"
     }
 }

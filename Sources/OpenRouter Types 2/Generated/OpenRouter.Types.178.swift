@@ -4,13 +4,15 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UnifiedBenchmarkPricing: Hashable, Sendable, JSON.Coded {
-        public var completion: String
-        public var prompt: String
+    public struct RouterAttempt: Hashable, Sendable, JSON.Coded {
+        public var model: String
+        public var provider: String
+        public var status: Int64
 
-        public init(completion: String, prompt: String) {
-            self.completion = completion
-            self.prompt = prompt
+        public init(model: String, provider: String, status: Int64) {
+            self.model = model
+            self.provider = provider
+            self.status = status
         }
     }
 }

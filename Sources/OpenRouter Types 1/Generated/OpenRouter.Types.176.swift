@@ -3,23 +3,23 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomToolCallInputDeltaEvent: Hashable, Sendable, JSON.Coded {
-        public var delta: String
+    public struct CustomToolCallInputDoneEvent: Hashable, Sendable, JSON.Coded {
+        public var input: String
         public var itemId: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public let type: OpenRouter.CustomToolCallInputDeltaEvent.TypeValue
+        public let type: OpenRouter.CustomToolCallInputDoneEvent.TypeValue
 
-        public init(delta: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
-            self.delta = delta
+        public init(input: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
+            self.input = input
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.type = .responseCustomToolCallInputDelta
+            self.type = .responseCustomToolCallInputDone
         }
 
-        private init(delta: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.CustomToolCallInputDeltaEvent.TypeValue) {
-            self.delta = delta
+        private init(input: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.CustomToolCallInputDoneEvent.TypeValue) {
+            self.input = input
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
@@ -28,12 +28,12 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.CustomToolCallInputDeltaEvent.TypeValue {
+extension OpenRouter.CustomToolCallInputDoneEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.CustomToolCallInputDeltaEvent {
+extension OpenRouter.CustomToolCallInputDoneEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseCustomToolCallInputDelta = "response.custom_tool_call_input.delta"
+        case responseCustomToolCallInputDone = "response.custom_tool_call_input.done"
     }
 }

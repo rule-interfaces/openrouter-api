@@ -1,5 +1,6 @@
 import OpenRouter_Contracts_2
 public import OpenRouter_Types
+public import OpenRouter_Types_4
 
 extension OpenRouter.Path.Generation {
     public struct Content: Sendable {

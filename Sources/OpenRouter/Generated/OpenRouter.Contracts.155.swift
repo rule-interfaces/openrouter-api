@@ -1,6 +1,4 @@
-public import OpenRouter_Contracts_3
-public import OpenRouter_Types
-public import OpenRouter_Types_3
+public import OpenRouter_Contracts_4
 public import OpenRouter_Types_4
 
 extension OpenRouter.Path {
@@ -15,7 +13,7 @@ extension OpenRouter.Path {
 
 extension OpenRouter.Path.Workspaces {
     public func list(offset: Int64? = nil, limit: Int64? = nil) async throws(OpenRouter.Failure) -> OpenRouter.ListWorkspacesResponse {
-        try await self.contract.workspaces.list(OpenRouterContracts3.Workspaces.Request.ListQuery(offset: offset, limit: limit))
+        try await self.contract.workspaces.list(OpenRouterContracts4.Workspaces.Request.ListQuery(offset: offset, limit: limit))
     }
 
     public func create(
@@ -25,7 +23,7 @@ extension OpenRouter.Path.Workspaces {
         defaultProviderSort: String? = nil,
         defaultTextModel: String? = nil,
         description: String? = nil,
-        disabledServerTools: [OpenRouterContracts3.Workspaces.Request.Create.DisabledServerTools]? = nil,
+        disabledServerTools: [OpenRouterContracts4.Workspaces.Request.Create.DisabledServerTools]? = nil,
         ioLoggingApiKeyIds: [Int64]? = nil,
         ioLoggingSamplingRate: Double? = nil,
         isDataDiscountLoggingEnabled: Bool? = nil,
@@ -33,7 +31,7 @@ extension OpenRouter.Path.Workspaces {
         isObservabilityIoLoggingEnabled: Bool? = nil
     ) async throws(OpenRouter.Failure) -> OpenRouter.CreateWorkspaceResponse {
         try await self.contract.workspaces.create(
-            OpenRouterContracts3.Workspaces.Request.Create(
+            OpenRouterContracts4.Workspaces.Request.Create(
                 name: name,
                 slug: slug,
                 defaultImageModel: defaultImageModel,

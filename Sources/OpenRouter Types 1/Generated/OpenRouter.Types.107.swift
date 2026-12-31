@@ -1,29 +1,75 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BatchOutputReference: Hashable, Sendable, JSON.Coded {
-        public var uri: String
+    public struct BatchDeletionTargets: Hashable, Sendable, JSON.Coded {
+        public let openrouter: OpenRouter.BatchDeletionTargets.Openrouter
+        public var upstream: OpenRouter.BatchDeletionTargets.Upstream?
 
-        public init(uri: String) {
-            self.uri = uri
+        public init(upstream: OpenRouter.BatchDeletionTargets.Upstream? = nil) {
+            self.upstream = upstream
+            self.openrouter = .deleted
+        }
+
+        private init(openrouter: OpenRouter.BatchDeletionTargets.Openrouter, upstream: OpenRouter.BatchDeletionTargets.Upstream?) {
+            self.openrouter = openrouter
+            self.upstream = upstream
         }
     }
 }
 
-extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicCacheCreation: Hashable, Sendable, JSON.Coded {
-        @Named("ephemeral_1h_input_tokens")
-        public var ephemeral1HInputTokens: Int64
-        @Named("ephemeral_5m_input_tokens")
-        public var ephemeral5MInputTokens: Int64
+extension OpenRouter.BatchDeletionTargets.Openrouter {
+    public var description: String { rawValue }
+}
 
-        public init(ephemeral1HInputTokens: Int64, ephemeral5MInputTokens: Int64) {
-            self.ephemeral1HInputTokens = ephemeral1HInputTokens
-            self.ephemeral5MInputTokens = ephemeral5MInputTokens
+extension OpenRouter.BatchDeletionTargets.Upstream.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "deleted": .deleted
+            case "unsupported": .unsupported
+            case "not_applicable": .notApplicable
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .deleted: "deleted"
+        case .unsupported: "unsupported"
+        case .notApplicable: "not_applicable"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.BatchDeletionTargets.Upstream {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case deleted
+        case unsupported
+        case notApplicable
+        case other(String)
+    }
+}
+
+extension OpenRouter.BatchDeletionTargets {
+    public enum Openrouter: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case deleted
+    }
+}
+
+extension OpenRouter.BatchDeletionTargets {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Upstream: Hashable, Sendable, JSON.Coded {
+        public var provider: String
+        public var status: OpenRouter.BatchDeletionTargets.Upstream.Status
+
+        public init(provider: String, status: OpenRouter.BatchDeletionTargets.Upstream.Status) {
+            self.provider = provider
+            self.status = status
         }
     }
 }

@@ -1,25 +1,30 @@
 public import JSON
-public import JSON_Macros
 public import OpenRouter_Types_1
 public import OpenRouter_Types_3
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct DecisionsEvidence: Hashable, Sendable, JSON.Coded {
-        public var end: Int64
-        public var score: Double
-        public var sources: [OpenRouter.DecisionsEvidenceSource]
-        public var start: Int64
-        public var text: String
-        public var nativeSources: [OpenRouter.DecisionsNativeEvidenceSource]?
+    public enum ShellServerToolEnvironment: Hashable, Sendable, JSON.Coded {
+        indirect case containerAutoEnvironment(OpenRouter.ContainerAutoEnvironment)
+        indirect case containerReferenceEnvironment(OpenRouter.ContainerReferenceEnvironment)
+        case other(JSON)
+    }
+}
 
-        public init(end: Int64, score: Double, sources: [OpenRouter.DecisionsEvidenceSource], start: Int64, text: String, nativeSources: [OpenRouter.DecisionsNativeEvidenceSource]? = nil) {
-            self.end = end
-            self.score = score
-            self.sources = sources
-            self.start = start
-            self.text = text
-            self.nativeSources = nativeSources
-        }
+extension OpenRouter.ShellServerToolEnvironment {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("container_reference") { return .containerReferenceEnvironment(try OpenRouter.ContainerReferenceEnvironment.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("container_auto") { return .containerAutoEnvironment(try OpenRouter.ContainerAutoEnvironment.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .containerAutoEnvironment(let value): try OpenRouter.ContainerAutoEnvironment.coder.json(value)
+                case .containerReferenceEnvironment(let value): try OpenRouter.ContainerReferenceEnvironment.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

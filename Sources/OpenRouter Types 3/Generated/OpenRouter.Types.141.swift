@@ -1,47 +1,48 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
+public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GuardrailCapacityLimit: Hashable, Sendable, JSON.Coded {
-        public var limit: Int64
-        public var models: OpenRouter.GuardrailCapacityLimitModels
-        public var unit: OpenRouter.GuardrailCapacityLimit.Unit
+    public struct InputVideoReference: Hashable, Sendable, JSON.Coded {
+        public let execution: OpenRouter.InputVideoReference.Execution
+        public let type: OpenRouter.InputVideoReference.TypeValue
+        public var videoId: String
+        public var promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint?
 
-        public init(limit: Int64, models: OpenRouter.GuardrailCapacityLimitModels, unit: OpenRouter.GuardrailCapacityLimit.Unit) {
-            self.limit = limit
-            self.models = models
-            self.unit = unit
+        public init(videoId: String, promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint? = nil) {
+            self.videoId = videoId
+            self.promptCacheBreakpoint = promptCacheBreakpoint
+            self.execution = .client
+            self.type = .inputVideoReference
+        }
+
+        private init(execution: OpenRouter.InputVideoReference.Execution, type: OpenRouter.InputVideoReference.TypeValue, videoId: String, promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint?) {
+            self.execution = execution
+            self.type = type
+            self.videoId = videoId
+            self.promptCacheBreakpoint = promptCacheBreakpoint
         }
     }
 }
 
-extension OpenRouter.GuardrailCapacityLimit.Unit {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "tokens": .tokens
-            case "requests": .requests
-            default: .other(rawValue)
-            }
-    }
+extension OpenRouter.InputVideoReference.Execution {
+    public var description: String { rawValue }
+}
 
-    public var rawValue: String { description }
+extension OpenRouter.InputVideoReference.TypeValue {
+    public var description: String { rawValue }
+}
 
-    public var description: String {
-        switch self {
-        case .tokens: "tokens"
-        case .requests: "requests"
-        case .other(let value): value
-        }
+extension OpenRouter.InputVideoReference {
+    public enum Execution: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case client
     }
 }
 
-extension OpenRouter.GuardrailCapacityLimit {
-    public enum Unit: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case tokens
-        case requests
-        case other(String)
+extension OpenRouter.InputVideoReference {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case inputVideoReference = "input_video_reference"
     }
 }

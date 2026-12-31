@@ -5,28 +5,28 @@ public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FusionServerToolOpenRouter: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.FusionServerToolOpenRouter.TypeValue
-        public var parameters: OpenRouter.FusionServerToolConfig?
+    public struct SubagentServerToolOpenRouter: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.SubagentServerToolOpenRouter.TypeValue
+        public var parameters: OpenRouter.SubagentServerToolConfig?
 
-        public init(parameters: OpenRouter.FusionServerToolConfig? = nil) {
+        public init(parameters: OpenRouter.SubagentServerToolConfig? = nil) {
             self.parameters = parameters
-            self.type = .openrouterFusion
+            self.type = .openrouterSubagent
         }
 
-        private init(type: OpenRouter.FusionServerToolOpenRouter.TypeValue, parameters: OpenRouter.FusionServerToolConfig?) {
+        private init(type: OpenRouter.SubagentServerToolOpenRouter.TypeValue, parameters: OpenRouter.SubagentServerToolConfig?) {
             self.type = type
             self.parameters = parameters
         }
     }
 }
 
-extension OpenRouter.FusionServerToolOpenRouter.TypeValue {
+extension OpenRouter.SubagentServerToolOpenRouter.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.FusionServerToolOpenRouter {
+extension OpenRouter.SubagentServerToolOpenRouter {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterFusion = "openrouter:fusion"
+        case openrouterSubagent = "openrouter:subagent"
     }
 }

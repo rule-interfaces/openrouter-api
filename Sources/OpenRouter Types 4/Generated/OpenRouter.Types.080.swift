@@ -2,33 +2,90 @@ public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
 public import OpenRouter_Types_2
-public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InputMessageItem: Hashable, Sendable, JSON.Coded {
-        public var role: OpenRouter.InputMessageItem.Role
-        public var content: [OpenRouter.InputMessageItem.Content]?
+    public struct VideoReadCallItem: Hashable, Sendable, JSON.Coded {
+        public var callId: String
+        public var endSeconds: Double
+        public let execution: OpenRouter.VideoReadCallItem.Execution
+        public var modalities: [OpenRouter.VideoReadCallItem.Modalities]
+        public var startSeconds: Double
+        public var status: OpenRouter.VideoReadCallItem.Status
+        public let type: OpenRouter.VideoReadCallItem.TypeValue
+        public var compression: Double?
+        public var frames: OpenRouter.VideoReadFrames?
         public var id: String?
-        public var type: String?
+        public var videoId: String?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(role: OpenRouter.InputMessageItem.Role, content: [OpenRouter.InputMessageItem.Content]? = nil, id: String? = nil, type: String? = nil) {
-            self.role = role
-            self.content = content
+        public init(
+            callId: String,
+            endSeconds: Double,
+            modalities: [OpenRouter.VideoReadCallItem.Modalities],
+            startSeconds: Double,
+            status: OpenRouter.VideoReadCallItem.Status,
+            compression: Double? = nil,
+            frames: OpenRouter.VideoReadFrames? = nil,
+            id: String? = nil,
+            videoId: String? = nil,
+            additional: [String: JSON] = [:]
+        ) {
+            self.callId = callId
+            self.endSeconds = endSeconds
+            self.modalities = modalities
+            self.startSeconds = startSeconds
+            self.status = status
+            self.compression = compression
+            self.frames = frames
             self.id = id
+            self.videoId = videoId
+            self.additional = additional
+            self.execution = .client
+            self.type = .videoReadCall
+        }
+
+        private init(
+            callId: String,
+            endSeconds: Double,
+            execution: OpenRouter.VideoReadCallItem.Execution,
+            modalities: [OpenRouter.VideoReadCallItem.Modalities],
+            startSeconds: Double,
+            status: OpenRouter.VideoReadCallItem.Status,
+            type: OpenRouter.VideoReadCallItem.TypeValue,
+            compression: Double?,
+            frames: OpenRouter.VideoReadFrames?,
+            id: String?,
+            videoId: String?,
+            additional: [String: JSON]
+        ) {
+            self.callId = callId
+            self.endSeconds = endSeconds
+            self.execution = execution
+            self.modalities = modalities
+            self.startSeconds = startSeconds
+            self.status = status
             self.type = type
+            self.compression = compression
+            self.frames = frames
+            self.id = id
+            self.videoId = videoId
+            self.additional = additional
         }
     }
 }
 
-extension OpenRouter.InputMessageItem.Content.InputImage.Detail {
+extension OpenRouter.VideoReadCallItem.Execution {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.VideoReadCallItem.Modalities {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "auto": .auto
-            case "high": .high
-            case "low": .low
-            case "original": .original
+            case "frames": .frames
+            case "audio": .audio
             default: .other(rawValue)
             }
     }
@@ -37,135 +94,65 @@ extension OpenRouter.InputMessageItem.Content.InputImage.Detail {
 
     public var description: String {
         switch self {
-        case .auto: "auto"
-        case .high: "high"
-        case .low: "low"
-        case .original: "original"
+        case .frames: "frames"
+        case .audio: "audio"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.InputMessageItem.Content.InputImage.TypeValue {
+extension OpenRouter.VideoReadCallItem.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "in_progress": .inProgress
+            case "completed": .completed
+            case "incomplete": .incomplete
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .inProgress: "in_progress"
+        case .completed: "completed"
+        case .incomplete: "incomplete"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.VideoReadCallItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.InputMessageItem.Content.InputImage {
-    public enum Detail: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auto
-        case high
-        case low
-        case original
+extension OpenRouter.VideoReadCallItem {
+    public enum Execution: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case client
+    }
+}
+
+extension OpenRouter.VideoReadCallItem {
+    public enum Modalities: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case frames
+        case audio
         case other(String)
     }
 }
 
-extension OpenRouter.InputMessageItem.Content.InputImage {
+extension OpenRouter.VideoReadCallItem {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case incomplete
+        case other(String)
+    }
+}
+
+extension OpenRouter.VideoReadCallItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputImage = "input_image"
-    }
-}
-
-extension OpenRouter.InputMessageItem.Content {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["execution"] == .string("client") && json["type"] == .string("input_video_reference") {
-                    return .inputVideoReference(try OpenRouter.InputVideoReference.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("input_text") { return .inputText(try OpenRouter.InputText.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("input_image") { return .inputImage(try OpenRouter.InputMessageItem.Content.InputImage.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("input_video") { return .inputVideo(try OpenRouter.InputVideo.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("input_file") { return .inputFile(try OpenRouter.InputFile.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("input_audio") { return .inputAudio(try OpenRouter.InputAudio.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .inputText(let value): try OpenRouter.InputText.coder.json(value)
-                case .inputImage(let value): try OpenRouter.InputMessageItem.Content.InputImage.coder.json(value)
-                case .inputFile(let value): try OpenRouter.InputFile.coder.json(value)
-                case .inputAudio(let value): try OpenRouter.InputAudio.coder.json(value)
-                case .inputVideo(let value): try OpenRouter.InputVideo.coder.json(value)
-                case .inputVideoReference(let value): try OpenRouter.InputVideoReference.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouter.InputMessageItem.Content {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct InputImage: Hashable, Sendable, JSON.Coded {
-        public var detail: OpenRouter.InputMessageItem.Content.InputImage.Detail
-        public let type: OpenRouter.InputMessageItem.Content.InputImage.TypeValue
-        public var fileId: String?
-        public var imageUrl: String?
-        public var promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint?
-
-        public init(detail: OpenRouter.InputMessageItem.Content.InputImage.Detail, fileId: String? = nil, imageUrl: String? = nil, promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint? = nil) {
-            self.detail = detail
-            self.fileId = fileId
-            self.imageUrl = imageUrl
-            self.promptCacheBreakpoint = promptCacheBreakpoint
-            self.type = .inputImage
-        }
-
-        private init(
-            detail: OpenRouter.InputMessageItem.Content.InputImage.Detail,
-            type: OpenRouter.InputMessageItem.Content.InputImage.TypeValue,
-            fileId: String?,
-            imageUrl: String?,
-            promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint?
-        ) {
-            self.detail = detail
-            self.type = type
-            self.fileId = fileId
-            self.imageUrl = imageUrl
-            self.promptCacheBreakpoint = promptCacheBreakpoint
-        }
-    }
-}
-
-extension OpenRouter.InputMessageItem.Role {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("user")].contains(json) { return .user(try String.coder.parse(json: json)) }
-                if json.isString && [.string("system")].contains(json) { return .system(try String.coder.parse(json: json)) }
-                if json.isString && [.string("developer")].contains(json) { return .developer(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .user(let value): try String.coder.json(value)
-                case .system(let value): try String.coder.json(value)
-                case .developer(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouter.InputMessageItem {
-    public enum Content: Hashable, Sendable, JSON.Coded {
-        indirect case inputText(OpenRouter.InputText)
-        indirect case inputImage(OpenRouter.InputMessageItem.Content.InputImage)
-        indirect case inputFile(OpenRouter.InputFile)
-        indirect case inputAudio(OpenRouter.InputAudio)
-        indirect case inputVideo(OpenRouter.InputVideo)
-        indirect case inputVideoReference(OpenRouter.InputVideoReference)
-        case other(JSON)
-    }
-}
-
-extension OpenRouter.InputMessageItem {
-    public enum Role: Hashable, Sendable, JSON.Coded {
-        indirect case user(String)
-        indirect case system(String)
-        indirect case developer(String)
-        case other(JSON)
+        case videoReadCall = "video_read_call"
     }
 }

@@ -1,38 +1,40 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatContentText: Hashable, Sendable, JSON.Coded {
-        public var text: String
-        public let type: OpenRouter.ChatContentText.TypeValue
-        public var cacheControl: OpenRouter.ChatContentCacheControl?
-        public var promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint?
+    public struct FusionCallAnalysisCompletedEvent: Hashable, Sendable, JSON.Coded {
+        public var analysis: OpenRouter.FusionAnalysisResult
+        public var itemId: String
+        public var outputIndex: Int64
+        public var sequenceNumber: Int64
+        public let type: OpenRouter.FusionCallAnalysisCompletedEvent.TypeValue
 
-        public init(text: String, cacheControl: OpenRouter.ChatContentCacheControl? = nil, promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint? = nil) {
-            self.text = text
-            self.cacheControl = cacheControl
-            self.promptCacheBreakpoint = promptCacheBreakpoint
-            self.type = .text
+        public init(analysis: OpenRouter.FusionAnalysisResult, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
+            self.analysis = analysis
+            self.itemId = itemId
+            self.outputIndex = outputIndex
+            self.sequenceNumber = sequenceNumber
+            self.type = .responseFusionCallAnalysisCompleted
         }
 
-        private init(text: String, type: OpenRouter.ChatContentText.TypeValue, cacheControl: OpenRouter.ChatContentCacheControl?, promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint?) {
-            self.text = text
+        private init(analysis: OpenRouter.FusionAnalysisResult, itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.FusionCallAnalysisCompletedEvent.TypeValue) {
+            self.analysis = analysis
+            self.itemId = itemId
+            self.outputIndex = outputIndex
+            self.sequenceNumber = sequenceNumber
             self.type = type
-            self.cacheControl = cacheControl
-            self.promptCacheBreakpoint = promptCacheBreakpoint
         }
     }
 }
 
-extension OpenRouter.ChatContentText.TypeValue {
+extension OpenRouter.FusionCallAnalysisCompletedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ChatContentText {
+extension OpenRouter.FusionCallAnalysisCompletedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case text
+        case responseFusionCallAnalysisCompleted = "response.fusion_call.analysis.completed"
     }
 }

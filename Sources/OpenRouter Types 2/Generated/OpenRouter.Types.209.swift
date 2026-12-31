@@ -4,25 +4,34 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MessagesPingEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.MessagesPingEvent.TypeValue
+    public struct OutputCompactionItem: Hashable, Sendable, JSON.Coded {
+        public var encryptedContent: String
+        public var id: String
+        public let type: OpenRouter.OutputCompactionItem.TypeValue
+        public var createdBy: String?
 
-        public init() {
-            self.type = .ping
+        public init(encryptedContent: String, id: String, createdBy: String? = nil) {
+            self.encryptedContent = encryptedContent
+            self.id = id
+            self.createdBy = createdBy
+            self.type = .compaction
         }
 
-        private init(type: OpenRouter.MessagesPingEvent.TypeValue) {
+        private init(encryptedContent: String, id: String, type: OpenRouter.OutputCompactionItem.TypeValue, createdBy: String?) {
+            self.encryptedContent = encryptedContent
+            self.id = id
             self.type = type
+            self.createdBy = createdBy
         }
     }
 }
 
-extension OpenRouter.MessagesPingEvent.TypeValue {
+extension OpenRouter.OutputCompactionItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.MessagesPingEvent {
+extension OpenRouter.OutputCompactionItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case ping
+        case compaction
     }
 }

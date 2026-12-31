@@ -3,28 +3,31 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicContainerUpload: Hashable, Sendable, JSON.Coded {
-        public var fileId: String
-        public let type: OpenRouter.AnthropicContainerUpload.TypeValue
+    public struct AnthropicAdvisorToolResult: Hashable, Sendable, JSON.Coded {
+        public var content: JSON
+        public var toolUseId: String
+        public let type: OpenRouter.AnthropicAdvisorToolResult.TypeValue
 
-        public init(fileId: String) {
-            self.fileId = fileId
-            self.type = .containerUpload
+        public init(content: JSON, toolUseId: String) {
+            self.content = content
+            self.toolUseId = toolUseId
+            self.type = .advisorToolResult
         }
 
-        private init(fileId: String, type: OpenRouter.AnthropicContainerUpload.TypeValue) {
-            self.fileId = fileId
+        private init(content: JSON, toolUseId: String, type: OpenRouter.AnthropicAdvisorToolResult.TypeValue) {
+            self.content = content
+            self.toolUseId = toolUseId
             self.type = type
         }
     }
 }
 
-extension OpenRouter.AnthropicContainerUpload.TypeValue {
+extension OpenRouter.AnthropicAdvisorToolResult.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicContainerUpload {
+extension OpenRouter.AnthropicAdvisorToolResult {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case containerUpload = "container_upload"
+        case advisorToolResult = "advisor_tool_result"
     }
 }

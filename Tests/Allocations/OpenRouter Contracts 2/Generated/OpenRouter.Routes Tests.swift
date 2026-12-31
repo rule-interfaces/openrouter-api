@@ -6,19 +6,6 @@
     extension Allocations {
         @Test
         func `Routes 1`() {
-            Self.record("OpenRouterContracts2.Endpoints.Zdr.List.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Endpoints.Zdr.List.route) }
-            Self.record("OpenRouterContracts2.ExternalUsers.List.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.ExternalUsers.List.route) }
-            Self.record("OpenRouterContracts2.ExternalUsers.Create.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.ExternalUsers.Create.route) }
-            Self.record("OpenRouterContracts2.ExternalUsers.Get.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.ExternalUsers.Get.route) }
-            Self.record("OpenRouterContracts2.ExternalUsers.Update.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.ExternalUsers.Update.route) }
-            Self.record("OpenRouterContracts2.ExternalUsers.Delete.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.ExternalUsers.Delete.route) }
-            Self.record("OpenRouterContracts2.Feedback.Create.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Feedback.Create.route) }
-            Self.record("OpenRouterContracts2.Files.Content.Get.route", expected: 3) { Benchmark.consume(OpenRouterContracts2.Files.Content.Get.route) }
-            Self.record("OpenRouterContracts2.Files.Usage.Get.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Files.Usage.Get.route) }
-            Self.record("OpenRouterContracts2.Files.List.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Files.List.route) }
-            Self.record("OpenRouterContracts2.Files.Create.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Files.Create.route) }
-            Self.record("OpenRouterContracts2.Files.Get.route", expected: 3) { Benchmark.consume(OpenRouterContracts2.Files.Get.route) }
-            Self.record("OpenRouterContracts2.Files.Delete.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Files.Delete.route) }
             Self.record("OpenRouterContracts2.Generation.Content.Get.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Generation.Content.Get.route) }
             Self.record("OpenRouterContracts2.Generation.Feedback.Create.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Generation.Feedback.Create.route) }
             Self.record("OpenRouterContracts2.Generation.Get.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Generation.Get.route) }
@@ -84,10 +71,6 @@
             Self.record("OpenRouterContracts2.Guardrails.Policies.ModelAvailability.Get.route", expected: 3) {
                 Benchmark.consume(OpenRouterContracts2.Guardrails.Policies.ModelAvailability.Get.route)
             }
-        }
-
-        @Test
-        func `Routes 2`() {
             Self.record("OpenRouterContracts2.Guardrails.Policies.ModelAvailability.Replace.route", expected: 3) {
                 Benchmark.consume(OpenRouterContracts2.Guardrails.Policies.ModelAvailability.Replace.route)
             }
@@ -105,6 +88,10 @@
             Self.record("OpenRouterContracts2.Guardrails.Update.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Guardrails.Update.route) }
             Self.record("OpenRouterContracts2.Guardrails.Delete.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Guardrails.Delete.route) }
             Self.record("OpenRouterContracts2.Images.Jobs.Create.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Images.Jobs.Create.route) }
+        }
+
+        @Test
+        func `Routes 2`() {
             Self.record("OpenRouterContracts2.Images.Jobs.Get.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Images.Jobs.Get.route) }
             Self.record("OpenRouterContracts2.Images.Models.Endpoints.List.route", expected: 3) { Benchmark.consume(OpenRouterContracts2.Images.Models.Endpoints.List.route) }
             Self.record("OpenRouterContracts2.Images.Models.List.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Images.Models.List.route) }
@@ -133,15 +120,6 @@
             Self.record("OpenRouterContracts2.Organization.Members.List.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Organization.Members.List.route) }
             Self.record("OpenRouterContracts2.Organization.Settings.Get.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Organization.Settings.Get.route) }
             Self.record("OpenRouterContracts2.Organization.Settings.Update.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Organization.Settings.Update.route) }
-            Self.record("OpenRouterContracts2.Presets.Chat.Completions.Create.route", expected: 3) { Benchmark.consume(OpenRouterContracts2.Presets.Chat.Completions.Create.route) }
-            Self.record("OpenRouterContracts2.Presets.Versions.List.route", expected: 3) { Benchmark.consume(OpenRouterContracts2.Presets.Versions.List.route) }
-            Self.record("OpenRouterContracts2.Presets.Versions.Get.route", expected: 3) { Benchmark.consume(OpenRouterContracts2.Presets.Versions.Get.route) }
-            Self.record("OpenRouterContracts2.Presets.List.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Presets.List.route) }
-            Self.record("OpenRouterContracts2.Presets.Get.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Presets.Get.route) }
-            Self.record("OpenRouterContracts2.Presets.Delete.route", expected: 2) { Benchmark.consume(OpenRouterContracts2.Presets.Delete.route) }
-            Self.record("OpenRouterContracts2.Presets.CreateFromMessages.route", expected: 3) { Benchmark.consume(OpenRouterContracts2.Presets.CreateFromMessages.route) }
-            Self.record("OpenRouterContracts2.Presets.CreateFromResponses.route", expected: 3) { Benchmark.consume(OpenRouterContracts2.Presets.CreateFromResponses.route) }
-            Self.record("OpenRouterContracts2.Presets.Restore.route", expected: 3) { Benchmark.consume(OpenRouterContracts2.Presets.Restore.route) }
         }
     }
 #endif

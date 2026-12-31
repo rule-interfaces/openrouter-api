@@ -3,28 +3,77 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CodeInterpreterImageOutput: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.CodeInterpreterImageOutput.TypeValue
-        public var url: String
+    public struct FusionAnalysisResult: Hashable, Sendable, JSON.Coded {
+        public var blindSpots: [String]
+        public var consensus: [String]
+        public var contradictions: [OpenRouter.FusionAnalysisResult.Contradictions]
+        public var partialCoverage: [OpenRouter.FusionAnalysisResult.PartialCoverage]
+        public var uniqueInsights: [OpenRouter.FusionAnalysisResult.UniqueInsights]
 
-        public init(url: String) {
-            self.url = url
-            self.type = .image
-        }
-
-        private init(type: OpenRouter.CodeInterpreterImageOutput.TypeValue, url: String) {
-            self.type = type
-            self.url = url
+        public init(
+            blindSpots: [String],
+            consensus: [String],
+            contradictions: [OpenRouter.FusionAnalysisResult.Contradictions],
+            partialCoverage: [OpenRouter.FusionAnalysisResult.PartialCoverage],
+            uniqueInsights: [OpenRouter.FusionAnalysisResult.UniqueInsights]
+        ) {
+            self.blindSpots = blindSpots
+            self.consensus = consensus
+            self.contradictions = contradictions
+            self.partialCoverage = partialCoverage
+            self.uniqueInsights = uniqueInsights
         }
     }
 }
 
-extension OpenRouter.CodeInterpreterImageOutput.TypeValue {
-    public var description: String { rawValue }
+extension OpenRouter.FusionAnalysisResult.Contradictions {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Stances: Hashable, Sendable, JSON.Coded {
+        public var model: String
+        public var stance: String
+
+        public init(model: String, stance: String) {
+            self.model = model
+            self.stance = stance
+        }
+    }
 }
 
-extension OpenRouter.CodeInterpreterImageOutput {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case image
+extension OpenRouter.FusionAnalysisResult {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Contradictions: Hashable, Sendable, JSON.Coded {
+        public var stances: [OpenRouter.FusionAnalysisResult.Contradictions.Stances]
+        public var topic: String
+
+        public init(stances: [OpenRouter.FusionAnalysisResult.Contradictions.Stances], topic: String) {
+            self.stances = stances
+            self.topic = topic
+        }
+    }
+}
+
+extension OpenRouter.FusionAnalysisResult {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PartialCoverage: Hashable, Sendable, JSON.Coded {
+        public var models: [String]
+        public var point: String
+
+        public init(models: [String], point: String) {
+            self.models = models
+            self.point = point
+        }
+    }
+}
+
+extension OpenRouter.FusionAnalysisResult {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct UniqueInsights: Hashable, Sendable, JSON.Coded {
+        public var insight: String
+        public var model: String
+
+        public init(insight: String, model: String) {
+            self.insight = insight
+            self.model = model
+        }
     }
 }

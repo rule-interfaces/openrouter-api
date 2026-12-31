@@ -3,22 +3,25 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FusionCallPanelAddedEvent: Hashable, Sendable, JSON.Coded {
+    public struct FusionCallPanelDeltaEvent: Hashable, Sendable, JSON.Coded {
+        public var delta: String
         public var itemId: String
         public var model: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public let type: OpenRouter.FusionCallPanelAddedEvent.TypeValue
+        public let type: OpenRouter.FusionCallPanelDeltaEvent.TypeValue
 
-        public init(itemId: String, model: String, outputIndex: Int64, sequenceNumber: Int64) {
+        public init(delta: String, itemId: String, model: String, outputIndex: Int64, sequenceNumber: Int64) {
+            self.delta = delta
             self.itemId = itemId
             self.model = model
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.type = .responseFusionCallPanelAdded
+            self.type = .responseFusionCallPanelDelta
         }
 
-        private init(itemId: String, model: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.FusionCallPanelAddedEvent.TypeValue) {
+        private init(delta: String, itemId: String, model: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.FusionCallPanelDeltaEvent.TypeValue) {
+            self.delta = delta
             self.itemId = itemId
             self.model = model
             self.outputIndex = outputIndex
@@ -28,12 +31,12 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.FusionCallPanelAddedEvent.TypeValue {
+extension OpenRouter.FusionCallPanelDeltaEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.FusionCallPanelAddedEvent {
+extension OpenRouter.FusionCallPanelDeltaEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseFusionCallPanelAdded = "response.fusion_call.panel.added"
+        case responseFusionCallPanelDelta = "response.fusion_call.panel.delta"
     }
 }

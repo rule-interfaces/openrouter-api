@@ -3,24 +3,27 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FunctionCallArgsDeltaEvent: Hashable, Sendable, JSON.Coded {
-        public var delta: String
+    public struct FunctionCallArgsDoneEvent: Hashable, Sendable, JSON.Coded {
+        public var arguments: String
         public var itemId: String
+        public var name: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public let type: OpenRouter.FunctionCallArgsDeltaEvent.TypeValue
+        public let type: OpenRouter.FunctionCallArgsDoneEvent.TypeValue
 
-        public init(delta: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
-            self.delta = delta
+        public init(arguments: String, itemId: String, name: String, outputIndex: Int64, sequenceNumber: Int64) {
+            self.arguments = arguments
             self.itemId = itemId
+            self.name = name
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.type = .responseFunctionCallArgumentsDelta
+            self.type = .responseFunctionCallArgumentsDone
         }
 
-        private init(delta: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.FunctionCallArgsDeltaEvent.TypeValue) {
-            self.delta = delta
+        private init(arguments: String, itemId: String, name: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.FunctionCallArgsDoneEvent.TypeValue) {
+            self.arguments = arguments
             self.itemId = itemId
+            self.name = name
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
             self.type = type
@@ -28,12 +31,12 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.FunctionCallArgsDeltaEvent.TypeValue {
+extension OpenRouter.FunctionCallArgsDoneEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.FunctionCallArgsDeltaEvent {
+extension OpenRouter.FunctionCallArgsDoneEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseFunctionCallArgumentsDelta = "response.function_call_arguments.delta"
+        case responseFunctionCallArgumentsDone = "response.function_call_arguments.done"
     }
 }

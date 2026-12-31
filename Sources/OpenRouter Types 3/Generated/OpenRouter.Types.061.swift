@@ -5,11 +5,11 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ListWorkspaceBudgetsResponse: Hashable, Sendable, JSON.Coded {
-        public var data: [OpenRouter.WorkspaceBudget]
+    public struct GetWorkspaceBudgetResponse: Hashable, Sendable, JSON.Coded {
+        public var data: OpenRouter.WorkspaceBudget
         public var includeByokInBudgets: Bool?
 
-        public init(data: [OpenRouter.WorkspaceBudget], includeByokInBudgets: Bool? = nil) {
+        public init(data: OpenRouter.WorkspaceBudget, includeByokInBudgets: Bool? = nil) {
             self.data = data
             self.includeByokInBudgets = includeByokInBudgets
         }

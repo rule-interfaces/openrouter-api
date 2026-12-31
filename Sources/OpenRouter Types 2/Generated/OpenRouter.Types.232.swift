@@ -4,28 +4,31 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SpeechEnumParameter: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.SpeechEnumParameter.TypeValue
-        public var values: [String]
+    public struct McpHttpError: Hashable, Sendable, JSON.Coded {
+        public var code: Int64
+        public var message: String
+        public let type: OpenRouter.McpHttpError.TypeValue
 
-        public init(values: [String]) {
-            self.values = values
-            self.type = .`enum`
+        public init(code: Int64, message: String) {
+            self.code = code
+            self.message = message
+            self.type = .httpError
         }
 
-        private init(type: OpenRouter.SpeechEnumParameter.TypeValue, values: [String]) {
+        private init(code: Int64, message: String, type: OpenRouter.McpHttpError.TypeValue) {
+            self.code = code
+            self.message = message
             self.type = type
-            self.values = values
         }
     }
 }
 
-extension OpenRouter.SpeechEnumParameter.TypeValue {
+extension OpenRouter.McpHttpError.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.SpeechEnumParameter {
+extension OpenRouter.McpHttpError {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case `enum`
+        case httpError = "http_error"
     }
 }

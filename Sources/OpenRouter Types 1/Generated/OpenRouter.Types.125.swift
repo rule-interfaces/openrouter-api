@@ -3,24 +3,26 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DecisionsV1ExtractDatetimeAnswer: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.DecisionsV1ExtractDatetimeAnswer.TypeValue
+    public struct DecisionsV1ExtractDurationAnswer: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.DecisionsV1ExtractDurationAnswer.TypeValue
         public var confidence: Double?
-        public var guess: String?
+        public var guess: Double?
         public var pNull: Double?
-        public var source: OpenRouter.DecisionsV1ExtractDatetimeAnswer.Source?
+        public var source: OpenRouter.DecisionsV1ExtractDurationAnswer.Source?
         public var span: [Int64]?
         public var spellConfidence: Double?
-        public var value: String?
+        public var unit: String?
+        public var value: Double?
 
         public init(
             confidence: Double? = nil,
-            guess: String? = nil,
+            guess: Double? = nil,
             pNull: Double? = nil,
-            source: OpenRouter.DecisionsV1ExtractDatetimeAnswer.Source? = nil,
+            source: OpenRouter.DecisionsV1ExtractDurationAnswer.Source? = nil,
             span: [Int64]? = nil,
             spellConfidence: Double? = nil,
-            value: String? = nil
+            unit: String? = nil,
+            value: Double? = nil
         ) {
             self.confidence = confidence
             self.guess = guess
@@ -28,19 +30,21 @@ extension OpenRouter {
             self.source = source
             self.span = span
             self.spellConfidence = spellConfidence
+            self.unit = unit
             self.value = value
-            self.type = .extractDatetime
+            self.type = .extractDuration
         }
 
         private init(
-            type: OpenRouter.DecisionsV1ExtractDatetimeAnswer.TypeValue,
+            type: OpenRouter.DecisionsV1ExtractDurationAnswer.TypeValue,
             confidence: Double?,
-            guess: String?,
+            guess: Double?,
             pNull: Double?,
-            source: OpenRouter.DecisionsV1ExtractDatetimeAnswer.Source?,
+            source: OpenRouter.DecisionsV1ExtractDurationAnswer.Source?,
             span: [Int64]?,
             spellConfidence: Double?,
-            value: String?
+            unit: String?,
+            value: Double?
         ) {
             self.type = type
             self.confidence = confidence
@@ -49,12 +53,13 @@ extension OpenRouter {
             self.source = source
             self.span = span
             self.spellConfidence = spellConfidence
+            self.unit = unit
             self.value = value
         }
     }
 }
 
-extension OpenRouter.DecisionsV1ExtractDatetimeAnswer.Source {
+extension OpenRouter.DecisionsV1ExtractDurationAnswer.Source {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -77,11 +82,11 @@ extension OpenRouter.DecisionsV1ExtractDatetimeAnswer.Source {
     }
 }
 
-extension OpenRouter.DecisionsV1ExtractDatetimeAnswer.TypeValue {
+extension OpenRouter.DecisionsV1ExtractDurationAnswer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.DecisionsV1ExtractDatetimeAnswer {
+extension OpenRouter.DecisionsV1ExtractDurationAnswer {
     public enum Source: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case state
         case image
@@ -90,8 +95,8 @@ extension OpenRouter.DecisionsV1ExtractDatetimeAnswer {
     }
 }
 
-extension OpenRouter.DecisionsV1ExtractDatetimeAnswer {
+extension OpenRouter.DecisionsV1ExtractDurationAnswer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case extractDatetime = "extract_datetime"
+        case extractDuration = "extract_duration"
     }
 }

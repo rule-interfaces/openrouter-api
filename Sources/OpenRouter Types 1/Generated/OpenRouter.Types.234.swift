@@ -1,18 +1,43 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicIterationCacheCreation: Hashable, Sendable, JSON.Coded {
-        @Named("ephemeral_1h_input_tokens")
-        public var ephemeral1HInputTokens: Int64?
-        @Named("ephemeral_5m_input_tokens")
-        public var ephemeral5MInputTokens: Int64?
+    public struct ChatContentAudio: Hashable, Sendable, JSON.Coded {
+        public var inputAudio: OpenRouter.ChatContentAudio.InputAudio
+        public let type: OpenRouter.ChatContentAudio.TypeValue
 
-        public init(ephemeral1HInputTokens: Int64? = nil, ephemeral5MInputTokens: Int64? = nil) {
-            self.ephemeral1HInputTokens = ephemeral1HInputTokens
-            self.ephemeral5MInputTokens = ephemeral5MInputTokens
+        public init(inputAudio: OpenRouter.ChatContentAudio.InputAudio) {
+            self.inputAudio = inputAudio
+            self.type = .inputAudio
         }
+
+        private init(inputAudio: OpenRouter.ChatContentAudio.InputAudio, type: OpenRouter.ChatContentAudio.TypeValue) {
+            self.inputAudio = inputAudio
+            self.type = type
+        }
+    }
+}
+
+extension OpenRouter.ChatContentAudio.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.ChatContentAudio {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct InputAudio: Hashable, Sendable, JSON.Coded {
+        public var data: String
+        public var format: String
+
+        public init(data: String, format: String) {
+            self.data = data
+            self.format = format
+        }
+    }
+}
+
+extension OpenRouter.ChatContentAudio {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case inputAudio = "input_audio"
     }
 }

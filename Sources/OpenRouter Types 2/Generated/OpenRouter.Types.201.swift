@@ -4,49 +4,57 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoGeneration: Hashable, Sendable, JSON.Coded {
-        public var latency: OpenRouter.VideoGeneration.Latency
-        public var throughput: OpenRouter.VideoGeneration.Throughput
-        public var requestCount: Int64?
+    public struct SubagentReasoning: Hashable, Sendable, JSON.Coded {
+        public var effort: OpenRouter.SubagentReasoning.Effort?
+        public var maxTokens: Int64?
 
-        public init(latency: OpenRouter.VideoGeneration.Latency, throughput: OpenRouter.VideoGeneration.Throughput, requestCount: Int64? = nil) {
-            self.latency = latency
-            self.throughput = throughput
-            self.requestCount = requestCount
+        public init(effort: OpenRouter.SubagentReasoning.Effort? = nil, maxTokens: Int64? = nil) {
+            self.effort = effort
+            self.maxTokens = maxTokens
         }
     }
 }
 
-extension OpenRouter.VideoGeneration {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Latency: Hashable, Sendable, JSON.Coded {
-        public var p50: Double
-        public var p75: Double
-        public var p90: Double
-        public var p99: Double
+extension OpenRouter.SubagentReasoning.Effort {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "max": .max
+            case "xhigh": .xhigh
+            case "high": .high
+            case "medium": .medium
+            case "low": .low
+            case "minimal": .minimal
+            case "none": .none
+            default: .other(rawValue)
+            }
+    }
 
-        public init(p50: Double, p75: Double, p90: Double, p99: Double) {
-            self.p50 = p50
-            self.p75 = p75
-            self.p90 = p90
-            self.p99 = p99
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .max: "max"
+        case .xhigh: "xhigh"
+        case .high: "high"
+        case .medium: "medium"
+        case .low: "low"
+        case .minimal: "minimal"
+        case .none: "none"
+        case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.VideoGeneration {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Throughput: Hashable, Sendable, JSON.Coded {
-        public var p50: Double
-        public var p75: Double
-        public var p90: Double
-        public var p99: Double
-
-        public init(p50: Double, p75: Double, p90: Double, p99: Double) {
-            self.p50 = p50
-            self.p75 = p75
-            self.p90 = p90
-            self.p99 = p99
-        }
+extension OpenRouter.SubagentReasoning {
+    public enum Effort: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case max
+        case xhigh
+        case high
+        case medium
+        case low
+        case minimal
+        case none
+        case other(String)
     }
 }

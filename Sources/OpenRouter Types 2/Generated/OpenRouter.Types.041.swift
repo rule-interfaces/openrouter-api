@@ -4,30 +4,19 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SpeechGenerationUsage: Hashable, Sendable, JSON.Coded {
+    public struct STTUsage: Hashable, Sendable, JSON.Coded {
         public var cost: Double?
-        public var inputCharacters: Int64?
-        public var isByok: Bool?
+        public var inputTokens: Int64?
+        public var outputTokens: Int64?
+        public var seconds: Double?
+        public var totalTokens: Int64?
 
-        public init(cost: Double? = nil, inputCharacters: Int64? = nil, isByok: Bool? = nil) {
+        public init(cost: Double? = nil, inputTokens: Int64? = nil, outputTokens: Int64? = nil, seconds: Double? = nil, totalTokens: Int64? = nil) {
             self.cost = cost
-            self.inputCharacters = inputCharacters
-            self.isByok = isByok
-        }
-    }
-}
-
-extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SpeechStreamTiming: Hashable, Sendable, JSON.Coded {
-        public var text: String
-        public var start: Double
-        public var end: Double
-
-        public init(text: String, start: Double, end: Double) {
-            self.text = text
-            self.start = start
-            self.end = end
+            self.inputTokens = inputTokens
+            self.outputTokens = outputTokens
+            self.seconds = seconds
+            self.totalTokens = totalTokens
         }
     }
 }

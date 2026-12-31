@@ -3,34 +3,17 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DeferredCustomSearch: Hashable, Sendable, JSON.Coded {
-        public var resultKey: String
-        public var toolId: String
-        public let type: OpenRouter.DeferredCustomSearch.TypeValue
-        public var maxResults: Int64?
+    public struct ChatAudioOutput: Hashable, Sendable, JSON.Coded {
+        public var data: String?
+        public var expiresAt: Int64?
+        public var id: String?
+        public var transcript: String?
 
-        public init(resultKey: String, toolId: String, maxResults: Int64? = nil) {
-            self.resultKey = resultKey
-            self.toolId = toolId
-            self.maxResults = maxResults
-            self.type = .custom
+        public init(data: String? = nil, expiresAt: Int64? = nil, id: String? = nil, transcript: String? = nil) {
+            self.data = data
+            self.expiresAt = expiresAt
+            self.id = id
+            self.transcript = transcript
         }
-
-        private init(resultKey: String, toolId: String, type: OpenRouter.DeferredCustomSearch.TypeValue, maxResults: Int64?) {
-            self.resultKey = resultKey
-            self.toolId = toolId
-            self.type = type
-            self.maxResults = maxResults
-        }
-    }
-}
-
-extension OpenRouter.DeferredCustomSearch.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.DeferredCustomSearch {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case custom
     }
 }

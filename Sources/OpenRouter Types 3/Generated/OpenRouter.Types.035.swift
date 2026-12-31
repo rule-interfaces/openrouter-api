@@ -5,28 +5,28 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MessagesSearchModelsServerTool: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.MessagesSearchModelsServerTool.TypeValue
-        public var parameters: OpenRouter.SearchModelsServerToolConfig?
+    public struct ObservabilityFilterRulesConfigNullable: Hashable, Sendable, JSON.Coded {
+        public var groups: [OpenRouter.ObservabilityFilterRuleGroup]
+        public var enabled: Bool?
 
-        public init(parameters: OpenRouter.SearchModelsServerToolConfig? = nil) {
-            self.parameters = parameters
-            self.type = .openrouterExperimentalSearchModels
-        }
-
-        private init(type: OpenRouter.MessagesSearchModelsServerTool.TypeValue, parameters: OpenRouter.SearchModelsServerToolConfig?) {
-            self.type = type
-            self.parameters = parameters
+        public init(groups: [OpenRouter.ObservabilityFilterRuleGroup], enabled: Bool? = nil) {
+            self.groups = groups
+            self.enabled = enabled
         }
     }
 }
 
-extension OpenRouter.MessagesSearchModelsServerTool.TypeValue {
-    public var description: String { rawValue }
-}
+extension OpenRouter {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct OrganizationSettings: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var isFilteredModelCatalogEnabled: Bool
+        public var apiKeyTagPolicy: OpenRouter.ApiKeyTagPolicy?
 
-extension OpenRouter.MessagesSearchModelsServerTool {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterExperimentalSearchModels = "openrouter:experimental__search_models"
+        public init(id: String, isFilteredModelCatalogEnabled: Bool, apiKeyTagPolicy: OpenRouter.ApiKeyTagPolicy? = nil) {
+            self.id = id
+            self.isFilteredModelCatalogEnabled = isFilteredModelCatalogEnabled
+            self.apiKeyTagPolicy = apiKeyTagPolicy
+        }
     }
 }

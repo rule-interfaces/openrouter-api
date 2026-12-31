@@ -24,8 +24,8 @@
             }
             let client = try OpenRouter.client(at: OpenRouter.origin(), key: "key", application: application, over: network)
             _ = try await OpenRouter.Path(OpenRouter.API(over: client)).chat.completions.create(
-                .init(),
-                .init(messages: [.chatUserMessage(.init(content: .text("Hi")))], model: "openai/gpt-4")
+                messages: [.chatUserMessage(.init(content: .text("Hi")))],
+                model: "openai/gpt-4"
             )
             return try #require(asked.withLock { $0.first })
         }

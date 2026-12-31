@@ -4,35 +4,44 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SwitchyardRouterPlugin: Hashable, Sendable, JSON.Coded {
-        public let id: OpenRouter.SwitchyardRouterPlugin.Id
-        public var algorithm: OpenRouter.SwitchyardRouterPlugin.Algorithm?
-        public var judgeModel: String?
+    public struct AlignmentPlugin: Hashable, Sendable, JSON.Coded {
+        public let id: OpenRouter.AlignmentPlugin.Id
+        public var rules: [OpenRouter.AlignmentRule]
+        public var instruct: Bool?
+        public var maxRetries: Int64?
+        public var mode: OpenRouter.AlignmentPlugin.Mode?
+        public var threshold: Double?
 
-        public init(algorithm: OpenRouter.SwitchyardRouterPlugin.Algorithm? = nil, judgeModel: String? = nil) {
-            self.algorithm = algorithm
-            self.judgeModel = judgeModel
-            self.id = .switchyardRouter
+        public init(rules: [OpenRouter.AlignmentRule], instruct: Bool? = nil, maxRetries: Int64? = nil, mode: OpenRouter.AlignmentPlugin.Mode? = nil, threshold: Double? = nil) {
+            self.rules = rules
+            self.instruct = instruct
+            self.maxRetries = maxRetries
+            self.mode = mode
+            self.threshold = threshold
+            self.id = .alignment
         }
 
-        private init(id: OpenRouter.SwitchyardRouterPlugin.Id, algorithm: OpenRouter.SwitchyardRouterPlugin.Algorithm?, judgeModel: String?) {
+        private init(id: OpenRouter.AlignmentPlugin.Id, rules: [OpenRouter.AlignmentRule], instruct: Bool?, maxRetries: Int64?, mode: OpenRouter.AlignmentPlugin.Mode?, threshold: Double?) {
             self.id = id
-            self.algorithm = algorithm
-            self.judgeModel = judgeModel
+            self.rules = rules
+            self.instruct = instruct
+            self.maxRetries = maxRetries
+            self.mode = mode
+            self.threshold = threshold
         }
     }
 }
 
-extension OpenRouter.SwitchyardRouterPlugin.Algorithm {
+extension OpenRouter.AlignmentPlugin.Id {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.AlignmentPlugin.Mode {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "capability": .capability
-            case "stage": .stage
-            case "auto": .auto
-            case "random": .random
-            case "composite": .composite
-            case "passthrough": .passthrough
+            case "enforce": .enforce
+            case "audit": .audit
             default: .other(rawValue)
             }
     }
@@ -41,35 +50,23 @@ extension OpenRouter.SwitchyardRouterPlugin.Algorithm {
 
     public var description: String {
         switch self {
-        case .capability: "capability"
-        case .stage: "stage"
-        case .auto: "auto"
-        case .random: "random"
-        case .composite: "composite"
-        case .passthrough: "passthrough"
+        case .enforce: "enforce"
+        case .audit: "audit"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.SwitchyardRouterPlugin.Id {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.SwitchyardRouterPlugin {
-    public enum Algorithm: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case capability
-        case stage
-        case auto
-        case random
-        case composite
-        case passthrough
-        case other(String)
+extension OpenRouter.AlignmentPlugin {
+    public enum Id: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case alignment
     }
 }
 
-extension OpenRouter.SwitchyardRouterPlugin {
-    public enum Id: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case switchyardRouter = "switchyard-router"
+extension OpenRouter.AlignmentPlugin {
+    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case enforce
+        case audit
+        case other(String)
     }
 }

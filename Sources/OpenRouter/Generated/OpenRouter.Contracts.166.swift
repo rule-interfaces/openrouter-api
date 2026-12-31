@@ -1,8 +1,7 @@
 public import Byte
 public import Coder
 public import IETF_RFC_9562
-public import OpenRouter_Contracts_2
-public import OpenRouter_Types
+public import OpenRouter_Contracts_1
 
 extension OpenRouter.Path.File {
     public struct Content: Sendable {
@@ -18,8 +17,8 @@ extension OpenRouter.Path.File {
 extension OpenRouter.Path.File.Content {
     public func get(
         workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        provider: OpenRouterContracts2.Files.Content.Request.GetQuery.Provider? = nil
+        provider: OpenRouterContracts1.Files.Content.Request.GetQuery.Provider? = nil
     ) async throws(OpenRouter.Failure) -> [Byte] {
-        try await self.contract.files.content.get(fileId: self.fileId, OpenRouterContracts2.Files.Content.Request.GetQuery(workspaceId: workspaceId, provider: provider))
+        try await self.contract.files.content.get(fileId: self.fileId, OpenRouterContracts1.Files.Content.Request.GetQuery(workspaceId: workspaceId, provider: provider))
     }
 }

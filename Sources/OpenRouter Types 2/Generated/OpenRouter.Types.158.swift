@@ -7,42 +7,31 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ScimOrganizationRoleMapping: Hashable, Sendable, JSON.Coded {
+    public struct WorkspaceMember: Hashable, Sendable, JSON.Coded {
         public var createdAt: String
-        public var id: String
-        public var precedence: Int64
-        public var role: OpenRouter.ScimOrganizationRoleMapping.Role
-        public var scimGroupDisplayName: String
-        public var updatedAt: String
-        public var scimGroupId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var role: OpenRouter.WorkspaceMember.Role
+        public var userId: String
+        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
 
-        public init(
-            createdAt: String,
-            id: String,
-            precedence: Int64,
-            role: OpenRouter.ScimOrganizationRoleMapping.Role,
-            scimGroupDisplayName: String,
-            updatedAt: String,
-            scimGroupId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
-        ) {
+        public init(createdAt: String, id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, role: OpenRouter.WorkspaceMember.Role, userId: String, workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
             self.createdAt = createdAt
             self.id = id
-            self.precedence = precedence
             self.role = role
-            self.scimGroupDisplayName = scimGroupDisplayName
-            self.updatedAt = updatedAt
-            self.scimGroupId = scimGroupId
+            self.userId = userId
+            self.workspaceId = workspaceId
         }
     }
 }
 
-extension OpenRouter.ScimOrganizationRoleMapping.Role {
+extension OpenRouter.WorkspaceMember.Role {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "admin": .admin
             case "member": .member
             case "viewer": .viewer
+            case "restricted_viewer": .restrictedViewer
             default: .other(rawValue)
             }
     }
@@ -54,16 +43,18 @@ extension OpenRouter.ScimOrganizationRoleMapping.Role {
         case .admin: "admin"
         case .member: "member"
         case .viewer: "viewer"
+        case .restrictedViewer: "restricted_viewer"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.ScimOrganizationRoleMapping {
+extension OpenRouter.WorkspaceMember {
     public enum Role: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case admin
         case member
         case viewer
+        case restrictedViewer
         case other(String)
     }
 }

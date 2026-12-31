@@ -3,17 +3,25 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GenerationContentErrorAttempt: Hashable, Sendable, JSON.Coded {
-        public var code: Int64
-        public var message: String
-        public var providerName: String?
-        public var raw: String?
+    public struct BooleanCapability: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.BooleanCapability.TypeValue
 
-        public init(code: Int64, message: String, providerName: String? = nil, raw: String? = nil) {
-            self.code = code
-            self.message = message
-            self.providerName = providerName
-            self.raw = raw
+        public init() {
+            self.type = .boolean
         }
+
+        private init(type: OpenRouter.BooleanCapability.TypeValue) {
+            self.type = type
+        }
+    }
+}
+
+extension OpenRouter.BooleanCapability.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.BooleanCapability {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case boolean
     }
 }

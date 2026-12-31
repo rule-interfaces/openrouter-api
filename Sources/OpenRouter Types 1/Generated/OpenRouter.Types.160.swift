@@ -3,23 +3,22 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CompoundFilter: Hashable, Sendable, JSON.Coded {
-        public var filters: [JSON]
-        public var type: OpenRouter.CompoundFilter.TypeValue
+    public struct IncompleteDetails: Hashable, Sendable, JSON.Coded {
+        public var reason: OpenRouter.IncompleteDetails.Reason?
 
-        public init(filters: [JSON], type: OpenRouter.CompoundFilter.TypeValue) {
-            self.filters = filters
-            self.type = type
+        public init(reason: OpenRouter.IncompleteDetails.Reason? = nil) {
+            self.reason = reason
         }
     }
 }
 
-extension OpenRouter.CompoundFilter.TypeValue {
+extension OpenRouter.IncompleteDetails.Reason {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "and": .and
-            case "or": .or
+            case "max_output_tokens": .maxOutputTokens
+            case "reasoning_deadline_exceeded": .reasoningDeadlineExceeded
+            case "content_filter": .contentFilter
             default: .other(rawValue)
             }
     }
@@ -28,17 +27,19 @@ extension OpenRouter.CompoundFilter.TypeValue {
 
     public var description: String {
         switch self {
-        case .and: "and"
-        case .or: "or"
+        case .maxOutputTokens: "max_output_tokens"
+        case .reasoningDeadlineExceeded: "reasoning_deadline_exceeded"
+        case .contentFilter: "content_filter"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.CompoundFilter {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case and
-        case or
+extension OpenRouter.IncompleteDetails {
+    public enum Reason: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case maxOutputTokens
+        case reasoningDeadlineExceeded
+        case contentFilter
         case other(String)
     }
 }

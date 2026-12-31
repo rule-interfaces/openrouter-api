@@ -3,12 +3,12 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ClassifierScalarFilter: Hashable, Sendable, JSON.Coded {
+    public struct ClassifierSetFilter: Hashable, Sendable, JSON.Coded {
         public var field: String
-        public var `operator`: OpenRouter.ClassifierScalarFilter.Operator
-        public var value: OpenRouter.ClassifierScalarFilter.Value
+        public var `operator`: OpenRouter.ClassifierSetFilter.Operator
+        public var value: [OpenRouter.ClassifierSetFilter.Value]
 
-        public init(field: String, operator: OpenRouter.ClassifierScalarFilter.Operator, value: OpenRouter.ClassifierScalarFilter.Value) {
+        public init(field: String, operator: OpenRouter.ClassifierSetFilter.Operator, value: [OpenRouter.ClassifierSetFilter.Value]) {
             self.field = field
             self.`operator` = `operator`
             self.value = value
@@ -16,12 +16,12 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.ClassifierScalarFilter.Operator {
+extension OpenRouter.ClassifierSetFilter.Operator {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "eq": .eq
-            case "neq": .neq
+            case "in": .`in`
+            case "not_in": .notIn
             default: .other(rawValue)
             }
     }
@@ -30,14 +30,14 @@ extension OpenRouter.ClassifierScalarFilter.Operator {
 
     public var description: String {
         switch self {
-        case .eq: "eq"
-        case .neq: "neq"
+        case .`in`: "in"
+        case .notIn: "not_in"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.ClassifierScalarFilter.Value {
+extension OpenRouter.ClassifierSetFilter.Value {
     public static var coder: OpenRouter.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -56,15 +56,15 @@ extension OpenRouter.ClassifierScalarFilter.Value {
     }
 }
 
-extension OpenRouter.ClassifierScalarFilter {
+extension OpenRouter.ClassifierSetFilter {
     public enum Operator: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case eq
-        case neq
+        case `in`
+        case notIn
         case other(String)
     }
 }
 
-extension OpenRouter.ClassifierScalarFilter {
+extension OpenRouter.ClassifierSetFilter {
     public enum Value: Hashable, Sendable, JSON.Coded {
         indirect case text(String)
         indirect case number(Double)

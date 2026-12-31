@@ -1,5 +1,10 @@
 public import Coder
+public import Form
+import Form_IETF_RFC_4122
+public import Form_Macros
 public import HTTP
+import HTTP_Router
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -12,90 +17,145 @@ public import OpenRouter_Types
 public import OpenRouter_Types_1
 public import OpenRouter_Types_3
 
-extension OpenRouterContracts3.Scim {
+extension OpenRouterContracts3.Routing {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OrganizationRoleMappings: OrganizationRoleMappings.Interface, Sendable {
+    public struct ShadowRules: ShadowRules.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(OpenRouter.Failure) -> OpenRouter.ListScimOrganizationRoleMappingsResponse
-            func create(_ request: OpenRouterContracts3.Scim.OrganizationRoleMappings.Request.Create) async throws(OpenRouter.Failure) -> OpenRouter.CreateScimOrganizationRoleMappingResponse
-            func delete(id: String) async throws(OpenRouter.Failure) -> OpenRouter.DeleteScimOrganizationRoleMappingResponse
+            var targets: OpenRouterContracts3.Routing.ShadowRules.Targets { get }
+            func list(_ query: OpenRouterContracts3.Routing.ShadowRules.Request.ListQuery) async throws(OpenRouter.Failure) -> OpenRouter.ListShadowRulesResponse
+            func create(_ request: OpenRouterContracts3.Routing.ShadowRules.Request.Create) async throws(OpenRouter.Failure) -> OpenRouter.ShadowRuleResponse
+            func get(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(OpenRouter.Failure) -> OpenRouter.ShadowRuleResponse
+            func update(
+                id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                _ request: OpenRouterContracts3.Routing.ShadowRules.Request.Update
+            ) async throws(OpenRouter.Failure) -> OpenRouter.ShadowRuleResponse
+            func delete(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(OpenRouter.Failure) -> OpenRouter.DeleteShadowRuleResponse
         }
     }
 }
 
-extension OpenRouterContracts3.Scim.OrganizationRoleMappings: HTTP.Interface {}
+extension OpenRouterContracts3.Routing.ShadowRules: HTTP.Interface {}
 
-extension OpenRouterContracts3.Scim.OrganizationRoleMappings.List: HTTP.Operation {
+extension OpenRouterContracts3.Routing.ShadowRules.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v1/scim/organization-role-mappings"
+        "api/v1/routing/shadow-rules"
+        HTTP.Query.form(OpenRouterContracts3.Routing.ShadowRules.Request.ListQuery.self)
     }
 }
 
-extension OpenRouterContracts3.Scim.OrganizationRoleMappings.Create: HTTP.Operation {
+extension OpenRouterContracts3.Routing.ShadowRules.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v1/scim/organization-role-mappings"
-        HTTP.Body.json(OpenRouterContracts3.Scim.OrganizationRoleMappings.Request.Create.self)
+        "api/v1/routing/shadow-rules"
+        HTTP.Body.json(OpenRouterContracts3.Routing.ShadowRules.Request.Create.self)
     }
 }
 
-extension OpenRouterContracts3.Scim.OrganizationRoleMappings.Delete: HTTP.Operation {
+extension OpenRouterContracts3.Routing.ShadowRules.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        HTTP.Segments.Except("api/v1/routing/shadow-rules/targets")
+        "api/v1/routing/shadow-rules"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+    }
+}
+
+extension OpenRouterContracts3.Routing.ShadowRules.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "api/v1/routing/shadow-rules"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        HTTP.Body.json(OpenRouterContracts3.Routing.ShadowRules.Request.Update.self)
+    }
+}
+
+extension OpenRouterContracts3.Routing.ShadowRules.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "api/v1/scim/organization-role-mappings"
-        \.id
+        "api/v1/routing/shadow-rules"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
     }
 }
 
-extension OpenRouterContracts3.Scim.OrganizationRoleMappings {
+extension OpenRouterContracts3.Routing.ShadowRules {
     public enum Request {}
 }
 
-extension OpenRouterContracts3.Scim.OrganizationRoleMappings.Request {
+extension OpenRouterContracts3.Routing.ShadowRules.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+
+        public init(workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
+            self.workspaceId = workspaceId
+        }
+    }
+}
+
+extension OpenRouterContracts3.Routing.ShadowRules.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var role: OpenRouterContracts3.Scim.OrganizationRoleMappings.Request.Create.Role
-        public var scimGroupId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var sourceModel: String
+        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var enabled: Bool?
+        public var samplePercent: Int64?
+        public var targetByokKeyId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var targetEndpointId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var targetModel: String?
 
-        public init(role: OpenRouterContracts3.Scim.OrganizationRoleMappings.Request.Create.Role, scimGroupId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
-            self.role = role
-            self.scimGroupId = scimGroupId
+        public init(
+            sourceModel: String,
+            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            enabled: Bool? = nil,
+            samplePercent: Int64? = nil,
+            targetByokKeyId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            targetEndpointId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            targetModel: String? = nil
+        ) {
+            self.sourceModel = sourceModel
+            self.workspaceId = workspaceId
+            self.enabled = enabled
+            self.samplePercent = samplePercent
+            self.targetByokKeyId = targetByokKeyId
+            self.targetEndpointId = targetEndpointId
+            self.targetModel = targetModel
         }
     }
 }
 
-extension OpenRouterContracts3.Scim.OrganizationRoleMappings.Request.Create.Role {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "admin": .admin
-            case "member": .member
-            case "viewer": .viewer
-            default: .other(rawValue)
-            }
-    }
+extension OpenRouterContracts3.Routing.ShadowRules.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
+        public var samplePercent: Int64?
+        public var sourceModel: String?
+        public var targetByokKeyId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var targetEndpointId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var targetModel: String?
+        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .admin: "admin"
-        case .member: "member"
-        case .viewer: "viewer"
-        case .other(let value): value
+        public init(
+            enabled: Bool? = nil,
+            samplePercent: Int64? = nil,
+            sourceModel: String? = nil,
+            targetByokKeyId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            targetEndpointId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            targetModel: String? = nil,
+            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
+        ) {
+            self.enabled = enabled
+            self.samplePercent = samplePercent
+            self.sourceModel = sourceModel
+            self.targetByokKeyId = targetByokKeyId
+            self.targetEndpointId = targetEndpointId
+            self.targetModel = targetModel
+            self.workspaceId = workspaceId
         }
-    }
-}
-
-extension OpenRouterContracts3.Scim.OrganizationRoleMappings.Request.Create {
-    public enum Role: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case admin
-        case member
-        case viewer
-        case other(String)
     }
 }

@@ -4,77 +4,119 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ORAnthropicShellToolResult: Hashable, Sendable, JSON.Coded {
-        public var content: JSON
-        public var toolUseId: String
-        public let type: OpenRouter.ORAnthropicShellToolResult.TypeValue
-        public var containerId: String?
-        public var files: [OpenRouter.ORAnthropicShellToolResult.Files]?
+    public struct OpenAIResponseFunctionToolCall: Hashable, Sendable, JSON.Coded {
+        public var arguments: String
+        public var callId: String
+        public var name: String
+        public let type: OpenRouter.OpenAIResponseFunctionToolCall.TypeValue
+        public var async: Bool?
+        public var id: String?
+        public var namespace: String?
+        public var status: OpenRouter.OpenAIResponseFunctionToolCall.Status?
+        public var subagentId: String?
+        public var subagentItems: [OpenRouter.OpenAIResponseFunctionToolCall.SubagentItems]?
 
-        public init(content: JSON, toolUseId: String, containerId: String? = nil, files: [OpenRouter.ORAnthropicShellToolResult.Files]? = nil) {
-            self.content = content
-            self.toolUseId = toolUseId
-            self.containerId = containerId
-            self.files = files
-            self.type = .openrouterShellToolResult
+        public init(
+            arguments: String,
+            callId: String,
+            name: String,
+            async: Bool? = nil,
+            id: String? = nil,
+            namespace: String? = nil,
+            status: OpenRouter.OpenAIResponseFunctionToolCall.Status? = nil,
+            subagentId: String? = nil,
+            subagentItems: [OpenRouter.OpenAIResponseFunctionToolCall.SubagentItems]? = nil
+        ) {
+            self.arguments = arguments
+            self.callId = callId
+            self.name = name
+            self.async = async
+            self.id = id
+            self.namespace = namespace
+            self.status = status
+            self.subagentId = subagentId
+            self.subagentItems = subagentItems
+            self.type = .functionCall
         }
 
-        private init(content: JSON, toolUseId: String, type: OpenRouter.ORAnthropicShellToolResult.TypeValue, containerId: String?, files: [OpenRouter.ORAnthropicShellToolResult.Files]?) {
-            self.content = content
-            self.toolUseId = toolUseId
+        private init(
+            arguments: String,
+            callId: String,
+            name: String,
+            type: OpenRouter.OpenAIResponseFunctionToolCall.TypeValue,
+            async: Bool?,
+            id: String?,
+            namespace: String?,
+            status: OpenRouter.OpenAIResponseFunctionToolCall.Status?,
+            subagentId: String?,
+            subagentItems: [OpenRouter.OpenAIResponseFunctionToolCall.SubagentItems]?
+        ) {
+            self.arguments = arguments
+            self.callId = callId
+            self.name = name
             self.type = type
-            self.containerId = containerId
-            self.files = files
+            self.async = async
+            self.id = id
+            self.namespace = namespace
+            self.status = status
+            self.subagentId = subagentId
+            self.subagentItems = subagentItems
         }
     }
 }
 
-extension OpenRouter.ORAnthropicShellToolResult.Files.TypeValue {
-    public var description: String { rawValue }
-}
+extension OpenRouter.OpenAIResponseFunctionToolCall.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "in_progress": .inProgress
+            case "completed": .completed
+            case "incomplete": .incomplete
+            default: .other(rawValue)
+            }
+    }
 
-extension OpenRouter.ORAnthropicShellToolResult.Files {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case containerFileCitation = "container_file_citation"
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .inProgress: "in_progress"
+        case .completed: "completed"
+        case .incomplete: "incomplete"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenRouter.ORAnthropicShellToolResult.TypeValue {
+extension OpenRouter.OpenAIResponseFunctionToolCall.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ORAnthropicShellToolResult {
+extension OpenRouter.OpenAIResponseFunctionToolCall {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case incomplete
+        case other(String)
+    }
+}
+
+extension OpenRouter.OpenAIResponseFunctionToolCall {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Files: Hashable, Sendable, JSON.Coded {
-        public var containerId: String
-        public var endIndex: Int64
-        public var fileId: String
-        public var filename: String
-        public var startIndex: Int64
-        public let type: OpenRouter.ORAnthropicShellToolResult.Files.TypeValue
+    public struct SubagentItems: Hashable, Sendable, JSON.Coded {
+        public var type: String
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(containerId: String, endIndex: Int64, fileId: String, filename: String, startIndex: Int64) {
-            self.containerId = containerId
-            self.endIndex = endIndex
-            self.fileId = fileId
-            self.filename = filename
-            self.startIndex = startIndex
-            self.type = .containerFileCitation
-        }
-
-        private init(containerId: String, endIndex: Int64, fileId: String, filename: String, startIndex: Int64, type: OpenRouter.ORAnthropicShellToolResult.Files.TypeValue) {
-            self.containerId = containerId
-            self.endIndex = endIndex
-            self.fileId = fileId
-            self.filename = filename
-            self.startIndex = startIndex
+        public init(type: String, additional: [String: JSON] = [:]) {
             self.type = type
+            self.additional = additional
         }
     }
 }
 
-extension OpenRouter.ORAnthropicShellToolResult {
+extension OpenRouter.OpenAIResponseFunctionToolCall {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterShellToolResult = "openrouter_shell_tool_result"
+        case functionCall = "function_call"
     }
 }

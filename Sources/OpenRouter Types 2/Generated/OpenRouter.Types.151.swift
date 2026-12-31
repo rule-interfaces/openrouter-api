@@ -1,37 +1,72 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct McpCallFailedEvent: Hashable, Sendable, JSON.Coded {
-        public var itemId: String
-        public var outputIndex: Int64
-        public var sequenceNumber: Int64
-        public let type: OpenRouter.McpCallFailedEvent.TypeValue
+    public struct ScimGroupMapping: Hashable, Sendable, JSON.Coded {
+        public var createdAt: String
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var organizationId: String
+        public var role: OpenRouter.ScimGroupMapping.Role
+        public var scimGroupId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var updatedAt: String
+        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
 
-        public init(itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
-            self.itemId = itemId
-            self.outputIndex = outputIndex
-            self.sequenceNumber = sequenceNumber
-            self.type = .responseMcpCallFailed
-        }
-
-        private init(itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.McpCallFailedEvent.TypeValue) {
-            self.itemId = itemId
-            self.outputIndex = outputIndex
-            self.sequenceNumber = sequenceNumber
-            self.type = type
+        public init(
+            createdAt: String,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            organizationId: String,
+            role: OpenRouter.ScimGroupMapping.Role,
+            scimGroupId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            updatedAt: String,
+            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        ) {
+            self.createdAt = createdAt
+            self.id = id
+            self.organizationId = organizationId
+            self.role = role
+            self.scimGroupId = scimGroupId
+            self.updatedAt = updatedAt
+            self.workspaceId = workspaceId
         }
     }
 }
 
-extension OpenRouter.McpCallFailedEvent.TypeValue {
-    public var description: String { rawValue }
+extension OpenRouter.ScimGroupMapping.Role {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "admin": .admin
+            case "member": .member
+            case "viewer": .viewer
+            case "restricted_viewer": .restrictedViewer
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .admin: "admin"
+        case .member: "member"
+        case .viewer: "viewer"
+        case .restrictedViewer: "restricted_viewer"
+        case .other(let value): value
+        }
+    }
 }
 
-extension OpenRouter.McpCallFailedEvent {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseMcpCallFailed = "response.mcp_call.failed"
+extension OpenRouter.ScimGroupMapping {
+    public enum Role: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case admin
+        case member
+        case viewer
+        case restrictedViewer
+        case other(String)
     }
 }

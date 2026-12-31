@@ -1,78 +1,116 @@
 public import Coder
-public import IETF_RFC_9562
+public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_9562
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductFeedbackReceipt: Hashable, Sendable, JSON.Coded {
-        public var data: OpenRouter.ProductFeedbackReceipt.Data
+    @Coded(keys: .snake)
+    public struct KeyBudget: Hashable, Sendable, JSON.Coded {
+        public var includeByok: Bool
+        public var limitUsd: Double
+        public var remainingUsd: Double
+        public var scope: OpenRouter.KeyBudget.Scope
+        public var spendUsd: Double
+        public var budgetId: String?
+        public var guardrailId: String?
+        public var resetInterval: OpenRouter.KeyBudget.ResetInterval?
+        public var resetsAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
-        public init(data: OpenRouter.ProductFeedbackReceipt.Data) {
-            self.data = data
-        }
-    }
-}
-
-extension OpenRouter.ProductFeedbackReceipt.Data.ReviewRequired {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                guard json == .bool(true) else { throw .typeMismatch(expected: "true", got: "another value") }
-                return .`true`
-            },
-            write: { (_: Self) throws(JSON.Error) in .bool(true) }
-        )
-    }
-}
-
-extension OpenRouter.ProductFeedbackReceipt.Data.Success {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                guard json == .bool(true) else { throw .typeMismatch(expected: "true", got: "another value") }
-                return .`true`
-            },
-            write: { (_: Self) throws(JSON.Error) in .bool(true) }
-        )
-    }
-}
-
-extension OpenRouter.ProductFeedbackReceipt.Data {
-    public enum ReviewRequired: Hashable, Sendable, JSON.Coded {
-        case `true`
-    }
-}
-
-extension OpenRouter.ProductFeedbackReceipt.Data {
-    public enum Success: Hashable, Sendable, JSON.Coded {
-        case `true`
-    }
-}
-
-extension OpenRouter.ProductFeedbackReceipt {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Data: Hashable, Sendable, JSON.Coded {
-        public var feedbackItemId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public let reviewRequired: OpenRouter.ProductFeedbackReceipt.Data.ReviewRequired
-        public let success: OpenRouter.ProductFeedbackReceipt.Data.Success
-
-        public init(feedbackItemId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
-            self.feedbackItemId = feedbackItemId
-            self.reviewRequired = .`true`
-            self.success = .`true`
-        }
-
-        private init(
-            feedbackItemId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            reviewRequired: OpenRouter.ProductFeedbackReceipt.Data.ReviewRequired,
-            success: OpenRouter.ProductFeedbackReceipt.Data.Success
+        public init(
+            includeByok: Bool,
+            limitUsd: Double,
+            remainingUsd: Double,
+            scope: OpenRouter.KeyBudget.Scope,
+            spendUsd: Double,
+            budgetId: String? = nil,
+            guardrailId: String? = nil,
+            resetInterval: OpenRouter.KeyBudget.ResetInterval? = nil,
+            resetsAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
         ) {
-            self.feedbackItemId = feedbackItemId
-            self.reviewRequired = reviewRequired
-            self.success = success
+            self.includeByok = includeByok
+            self.limitUsd = limitUsd
+            self.remainingUsd = remainingUsd
+            self.scope = scope
+            self.spendUsd = spendUsd
+            self.budgetId = budgetId
+            self.guardrailId = guardrailId
+            self.resetInterval = resetInterval
+            self.resetsAt = resetsAt
         }
+    }
+}
+
+extension OpenRouter.KeyBudget.ResetInterval {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "daily": .daily
+            case "weekly": .weekly
+            case "monthly": .monthly
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .daily: "daily"
+        case .weekly: "weekly"
+        case .monthly: "monthly"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.KeyBudget.Scope {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "workspace_default_member": .workspaceDefaultMember
+            case "workspace_default_key": .workspaceDefaultKey
+            case "member": .member
+            case "api_key": .apiKey
+            case "workspace": .workspace
+            case "key_limit": .keyLimit
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .workspaceDefaultMember: "workspace_default_member"
+        case .workspaceDefaultKey: "workspace_default_key"
+        case .member: "member"
+        case .apiKey: "api_key"
+        case .workspace: "workspace"
+        case .keyLimit: "key_limit"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.KeyBudget {
+    public enum ResetInterval: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case daily
+        case weekly
+        case monthly
+        case other(String)
+    }
+}
+
+extension OpenRouter.KeyBudget {
+    public enum Scope: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case workspaceDefaultMember
+        case workspaceDefaultKey
+        case member
+        case apiKey
+        case workspace
+        case keyLimit
+        case other(String)
     }
 }

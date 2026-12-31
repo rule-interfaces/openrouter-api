@@ -1,8 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
 public import OpenRouter_Contracts_1
-public import OpenRouter_Types
-public import OpenRouter_Types_1
 public import OpenRouter_Types_3
 
 extension OpenRouter.Path {

@@ -1,87 +1,64 @@
-public import Coder
-public import IETF_RFC_9562
+import Coder_Macros
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
+public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BudgetAccountGuardrailPolicyRequest: Hashable, Sendable, JSON.Coded {
-        public var config: OpenRouter.GuardrailBudgetPolicyAuthoringConfig
-        public var name: String
-        public let policyType: OpenRouter.BudgetAccountGuardrailPolicyRequest.PolicyType
-        public var floorReassignment: OpenRouter.BudgetAccountGuardrailPolicyRequest.FloorReassignment?
-        public var isDefault: Bool?
-        public var keepPreviousDefaultWorkspaces: Bool?
-        public var optedOutWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
-        public var releasedFloorWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
-        public var workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
+    public struct Pricing: Hashable, Sendable, JSON.Coded {
+        public var completion: String
+        public var prompt: String
+        public var audio: String?
+        public var audioOutput: String?
+        public var discount: Double?
+        public var image: String?
+        public var imageOutput: String?
+        public var imageToken: String?
+        public var inputAudioCache: String?
+        public var inputCacheRead: String?
+        public var inputCacheWrite: String?
+        @Named("input_cache_write_1h")
+        public var inputCacheWrite1H: String?
+        public var internalReasoning: String?
+        public var overrides: [OpenRouter.PricingOverride]?
+        public var request: String?
+        public var webSearch: String?
 
         public init(
-            config: OpenRouter.GuardrailBudgetPolicyAuthoringConfig,
-            name: String,
-            floorReassignment: OpenRouter.BudgetAccountGuardrailPolicyRequest.FloorReassignment? = nil,
-            isDefault: Bool? = nil,
-            keepPreviousDefaultWorkspaces: Bool? = nil,
-            optedOutWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil,
-            releasedFloorWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil,
-            workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil
+            completion: String,
+            prompt: String,
+            audio: String? = nil,
+            audioOutput: String? = nil,
+            discount: Double? = nil,
+            image: String? = nil,
+            imageOutput: String? = nil,
+            imageToken: String? = nil,
+            inputAudioCache: String? = nil,
+            inputCacheRead: String? = nil,
+            inputCacheWrite: String? = nil,
+            inputCacheWrite1H: String? = nil,
+            internalReasoning: String? = nil,
+            overrides: [OpenRouter.PricingOverride]? = nil,
+            request: String? = nil,
+            webSearch: String? = nil
         ) {
-            self.config = config
-            self.name = name
-            self.floorReassignment = floorReassignment
-            self.isDefault = isDefault
-            self.keepPreviousDefaultWorkspaces = keepPreviousDefaultWorkspaces
-            self.optedOutWorkspaceIds = optedOutWorkspaceIds
-            self.releasedFloorWorkspaceIds = releasedFloorWorkspaceIds
-            self.workspaceIds = workspaceIds
-            self.policyType = .budget
+            self.completion = completion
+            self.prompt = prompt
+            self.audio = audio
+            self.audioOutput = audioOutput
+            self.discount = discount
+            self.image = image
+            self.imageOutput = imageOutput
+            self.imageToken = imageToken
+            self.inputAudioCache = inputAudioCache
+            self.inputCacheRead = inputCacheRead
+            self.inputCacheWrite = inputCacheWrite
+            self.inputCacheWrite1H = inputCacheWrite1H
+            self.internalReasoning = internalReasoning
+            self.overrides = overrides
+            self.request = request
+            self.webSearch = webSearch
         }
-
-        private init(
-            config: OpenRouter.GuardrailBudgetPolicyAuthoringConfig,
-            name: String,
-            policyType: OpenRouter.BudgetAccountGuardrailPolicyRequest.PolicyType,
-            floorReassignment: OpenRouter.BudgetAccountGuardrailPolicyRequest.FloorReassignment?,
-            isDefault: Bool?,
-            keepPreviousDefaultWorkspaces: Bool?,
-            optedOutWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?,
-            releasedFloorWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?,
-            workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
-        ) {
-            self.config = config
-            self.name = name
-            self.policyType = policyType
-            self.floorReassignment = floorReassignment
-            self.isDefault = isDefault
-            self.keepPreviousDefaultWorkspaces = keepPreviousDefaultWorkspaces
-            self.optedOutWorkspaceIds = optedOutWorkspaceIds
-            self.releasedFloorWorkspaceIds = releasedFloorWorkspaceIds
-            self.workspaceIds = workspaceIds
-        }
-    }
-}
-
-extension OpenRouter.BudgetAccountGuardrailPolicyRequest.PolicyType {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.BudgetAccountGuardrailPolicyRequest {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct FloorReassignment: Hashable, Sendable, JSON.Coded {
-        public var policyId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]
-
-        public init(policyId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]) {
-            self.policyId = policyId
-            self.workspaceIds = workspaceIds
-        }
-    }
-}
-
-extension OpenRouter.BudgetAccountGuardrailPolicyRequest {
-    public enum PolicyType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case budget
     }
 }

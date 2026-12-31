@@ -3,76 +3,43 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatContentImage: Hashable, Sendable, JSON.Coded {
-        public var imageUrl: OpenRouter.ChatContentImage.ImageUrl
-        public let type: OpenRouter.ChatContentImage.TypeValue
+    public struct ChatContentFile: Hashable, Sendable, JSON.Coded {
+        public var file: OpenRouter.ChatContentFile.File
+        public let type: OpenRouter.ChatContentFile.TypeValue
 
-        public init(imageUrl: OpenRouter.ChatContentImage.ImageUrl) {
-            self.imageUrl = imageUrl
-            self.type = .imageUrl
+        public init(file: OpenRouter.ChatContentFile.File) {
+            self.file = file
+            self.type = .file
         }
 
-        private init(imageUrl: OpenRouter.ChatContentImage.ImageUrl, type: OpenRouter.ChatContentImage.TypeValue) {
-            self.imageUrl = imageUrl
+        private init(file: OpenRouter.ChatContentFile.File, type: OpenRouter.ChatContentFile.TypeValue) {
+            self.file = file
             self.type = type
         }
     }
 }
 
-extension OpenRouter.ChatContentImage.ImageUrl.Detail {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "auto": .auto
-            case "low": .low
-            case "high": .high
-            case "original": .original
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .auto: "auto"
-        case .low: "low"
-        case .high: "high"
-        case .original: "original"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.ChatContentImage.ImageUrl {
-    public enum Detail: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auto
-        case low
-        case high
-        case original
-        case other(String)
-    }
-}
-
-extension OpenRouter.ChatContentImage.TypeValue {
+extension OpenRouter.ChatContentFile.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ChatContentImage {
+extension OpenRouter.ChatContentFile {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ImageUrl: Hashable, Sendable, JSON.Coded {
-        public var url: String
-        public var detail: OpenRouter.ChatContentImage.ImageUrl.Detail?
+    public struct File: Hashable, Sendable, JSON.Coded {
+        public var fileData: String?
+        public var fileId: String?
+        public var filename: String?
 
-        public init(url: String, detail: OpenRouter.ChatContentImage.ImageUrl.Detail? = nil) {
-            self.url = url
-            self.detail = detail
+        public init(fileData: String? = nil, fileId: String? = nil, filename: String? = nil) {
+            self.fileData = fileData
+            self.fileId = fileId
+            self.filename = filename
         }
     }
 }
 
-extension OpenRouter.ChatContentImage {
+extension OpenRouter.ChatContentFile {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case imageUrl = "image_url"
+        case file
     }
 }

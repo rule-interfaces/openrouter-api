@@ -3,66 +3,35 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ApplyPatchCallOutputItem: Hashable, Sendable, JSON.Coded {
-        public var callId: String
-        public var status: OpenRouter.ApplyPatchCallOutputItem.Status
-        public let type: OpenRouter.ApplyPatchCallOutputItem.TypeValue
+    public struct CompactionItem: Hashable, Sendable, JSON.Coded {
+        public var encryptedContent: String
+        public let type: OpenRouter.CompactionItem.TypeValue
         public var id: String?
-        public var output: String?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(callId: String, status: OpenRouter.ApplyPatchCallOutputItem.Status, id: String? = nil, output: String? = nil) {
-            self.callId = callId
-            self.status = status
+        public init(encryptedContent: String, id: String? = nil, additional: [String: JSON] = [:]) {
+            self.encryptedContent = encryptedContent
             self.id = id
-            self.output = output
-            self.type = .applyPatchCallOutput
+            self.additional = additional
+            self.type = .compaction
         }
 
-        private init(callId: String, status: OpenRouter.ApplyPatchCallOutputItem.Status, type: OpenRouter.ApplyPatchCallOutputItem.TypeValue, id: String?, output: String?) {
-            self.callId = callId
-            self.status = status
+        private init(encryptedContent: String, type: OpenRouter.CompactionItem.TypeValue, id: String?, additional: [String: JSON]) {
+            self.encryptedContent = encryptedContent
             self.type = type
             self.id = id
-            self.output = output
+            self.additional = additional
         }
     }
 }
 
-extension OpenRouter.ApplyPatchCallOutputItem.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "completed": .completed
-            case "failed": .failed
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .completed: "completed"
-        case .failed: "failed"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.ApplyPatchCallOutputItem.TypeValue {
+extension OpenRouter.CompactionItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ApplyPatchCallOutputItem {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case completed
-        case failed
-        case other(String)
-    }
-}
-
-extension OpenRouter.ApplyPatchCallOutputItem {
+extension OpenRouter.CompactionItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case applyPatchCallOutput = "apply_patch_call_output"
+        case compaction
     }
 }

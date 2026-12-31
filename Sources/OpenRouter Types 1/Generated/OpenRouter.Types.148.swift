@@ -3,34 +3,74 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicRefusalStopDetails: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.AnthropicRefusalStopDetails.TypeValue
-        public var category: OpenRouter.AnthropicRefusalStopDetails.Category?
-        public var explanation: String?
+    public struct FunctionCallItem: Hashable, Sendable, JSON.Coded {
+        public var arguments: String
+        public var callId: String
+        public var name: String
+        public let type: OpenRouter.FunctionCallItem.TypeValue
+        public var async: Bool?
+        public var id: String?
+        public var namespace: String?
+        public var status: OpenRouter.FunctionCallItem.Status?
+        public var subagentId: String?
+        public var subagentItems: [OpenRouter.FunctionCallItem.SubagentItems]?
 
-        public init(category: OpenRouter.AnthropicRefusalStopDetails.Category? = nil, explanation: String? = nil) {
-            self.category = category
-            self.explanation = explanation
-            self.type = .refusal
+        public init(
+            arguments: String,
+            callId: String,
+            name: String,
+            async: Bool? = nil,
+            id: String? = nil,
+            namespace: String? = nil,
+            status: OpenRouter.FunctionCallItem.Status? = nil,
+            subagentId: String? = nil,
+            subagentItems: [OpenRouter.FunctionCallItem.SubagentItems]? = nil
+        ) {
+            self.arguments = arguments
+            self.callId = callId
+            self.name = name
+            self.async = async
+            self.id = id
+            self.namespace = namespace
+            self.status = status
+            self.subagentId = subagentId
+            self.subagentItems = subagentItems
+            self.type = .functionCall
         }
 
-        private init(type: OpenRouter.AnthropicRefusalStopDetails.TypeValue, category: OpenRouter.AnthropicRefusalStopDetails.Category?, explanation: String?) {
+        private init(
+            arguments: String,
+            callId: String,
+            name: String,
+            type: OpenRouter.FunctionCallItem.TypeValue,
+            async: Bool?,
+            id: String?,
+            namespace: String?,
+            status: OpenRouter.FunctionCallItem.Status?,
+            subagentId: String?,
+            subagentItems: [OpenRouter.FunctionCallItem.SubagentItems]?
+        ) {
+            self.arguments = arguments
+            self.callId = callId
+            self.name = name
             self.type = type
-            self.category = category
-            self.explanation = explanation
+            self.async = async
+            self.id = id
+            self.namespace = namespace
+            self.status = status
+            self.subagentId = subagentId
+            self.subagentItems = subagentItems
         }
     }
 }
 
-extension OpenRouter.AnthropicRefusalStopDetails.Category {
+extension OpenRouter.FunctionCallItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "cyber": .cyber
-            case "bio": .bio
-            case "frontier_llm": .frontierLlm
-            case "reasoning_extraction": .reasoningExtraction
-            case "general_harms": .generalHarms
+            case "in_progress": .inProgress
+            case "completed": .completed
+            case "incomplete": .incomplete
             default: .other(rawValue)
             }
     }
@@ -39,33 +79,43 @@ extension OpenRouter.AnthropicRefusalStopDetails.Category {
 
     public var description: String {
         switch self {
-        case .cyber: "cyber"
-        case .bio: "bio"
-        case .frontierLlm: "frontier_llm"
-        case .reasoningExtraction: "reasoning_extraction"
-        case .generalHarms: "general_harms"
+        case .inProgress: "in_progress"
+        case .completed: "completed"
+        case .incomplete: "incomplete"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.AnthropicRefusalStopDetails.TypeValue {
+extension OpenRouter.FunctionCallItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicRefusalStopDetails {
-    public enum Category: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case cyber
-        case bio
-        case frontierLlm
-        case reasoningExtraction
-        case generalHarms
+extension OpenRouter.FunctionCallItem {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case incomplete
         case other(String)
     }
 }
 
-extension OpenRouter.AnthropicRefusalStopDetails {
+extension OpenRouter.FunctionCallItem {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SubagentItems: Hashable, Sendable, JSON.Coded {
+        public var type: String
+        @Rest
+        public var additional: [String: JSON]
+
+        public init(type: String, additional: [String: JSON] = [:]) {
+            self.type = type
+            self.additional = additional
+        }
+    }
+}
+
+extension OpenRouter.FunctionCallItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case refusal
+        case functionCall = "function_call"
     }
 }

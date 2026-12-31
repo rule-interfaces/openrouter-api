@@ -1,70 +1,57 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OpenRouterFile: Hashable, Sendable, JSON.Coded {
-        @Named("_shape")
-        public let shape: OpenRouter.OpenRouterFile.Shape
-        public var createdAt: String
-        public var downloadable: Bool
-        public var filename: String
-        public var id: String
-        public var mimeType: String
-        public var sizeBytes: Int64
-        public let type: OpenRouter.OpenRouterFile.TypeValue
+    public struct SessionCostItem: Hashable, Sendable, JSON.Coded {
+        public var appName: String
+        public var appSlug: String
+        public var medianSessionCostUsd: Double
+        public var modelPermaslug: String
+        public var turnRange: OpenRouter.SessionCostItem.TurnRange
 
-        public init(createdAt: String, downloadable: Bool, filename: String, id: String, mimeType: String, sizeBytes: Int64) {
-            self.createdAt = createdAt
-            self.downloadable = downloadable
-            self.filename = filename
-            self.id = id
-            self.mimeType = mimeType
-            self.sizeBytes = sizeBytes
-            self.shape = .openrouter
-            self.type = .file
-        }
-
-        private init(
-            shape: OpenRouter.OpenRouterFile.Shape,
-            createdAt: String,
-            downloadable: Bool,
-            filename: String,
-            id: String,
-            mimeType: String,
-            sizeBytes: Int64,
-            type: OpenRouter.OpenRouterFile.TypeValue
-        ) {
-            self.shape = shape
-            self.createdAt = createdAt
-            self.downloadable = downloadable
-            self.filename = filename
-            self.id = id
-            self.mimeType = mimeType
-            self.sizeBytes = sizeBytes
-            self.type = type
+        public init(appName: String, appSlug: String, medianSessionCostUsd: Double, modelPermaslug: String, turnRange: OpenRouter.SessionCostItem.TurnRange) {
+            self.appName = appName
+            self.appSlug = appSlug
+            self.medianSessionCostUsd = medianSessionCostUsd
+            self.modelPermaslug = modelPermaslug
+            self.turnRange = turnRange
         }
     }
 }
 
-extension OpenRouter.OpenRouterFile.Shape {
-    public var description: String { rawValue }
-}
+extension OpenRouter.SessionCostItem.TurnRange {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "1-turn": ._1Turn
+            case "2-9-turns": ._29Turns
+            case "10-49-turns": ._1049Turns
+            case "50-plus-turns": ._50PlusTurns
+            default: .other(rawValue)
+            }
+    }
 
-extension OpenRouter.OpenRouterFile.TypeValue {
-    public var description: String { rawValue }
-}
+    public var rawValue: String { description }
 
-extension OpenRouter.OpenRouterFile {
-    public enum Shape: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouter
+    public var description: String {
+        switch self {
+        case ._1Turn: "1-turn"
+        case ._29Turns: "2-9-turns"
+        case ._1049Turns: "10-49-turns"
+        case ._50PlusTurns: "50-plus-turns"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenRouter.OpenRouterFile {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case file
+extension OpenRouter.SessionCostItem {
+    public enum TurnRange: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case _1Turn
+        case _29Turns
+        case _1049Turns
+        case _50PlusTurns
+        case other(String)
     }
 }

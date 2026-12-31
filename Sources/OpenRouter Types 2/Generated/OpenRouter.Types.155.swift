@@ -1,46 +1,57 @@
 public import Coder
-public import IETF_RFC_9562
+public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_9562
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ShadowRule: Hashable, Sendable, JSON.Coded {
-        public var createdAt: String
-        public var enabled: Bool
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var sourceModel: String
-        public var updatedAt: String
-        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var samplePercent: Int64?
-        public var targetByokKeyId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var targetEndpointId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var targetModel: String?
+    @Coded(keys: .snake)
+    public struct VaultEffectiveSecret: Hashable, Sendable, JSON.Coded {
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var name: String
+        public var scope: OpenRouter.VaultEffectiveSecret.Scope
+        public var fingerprint: String?
+        public var hosts: [String]?
 
-        public init(
-            createdAt: String,
-            enabled: Bool,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            sourceModel: String,
-            updatedAt: String,
-            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            samplePercent: Int64? = nil,
-            targetByokKeyId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            targetEndpointId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            targetModel: String? = nil
-        ) {
+        public init(createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, name: String, scope: OpenRouter.VaultEffectiveSecret.Scope, fingerprint: String? = nil, hosts: [String]? = nil) {
             self.createdAt = createdAt
-            self.enabled = enabled
-            self.id = id
-            self.sourceModel = sourceModel
-            self.updatedAt = updatedAt
-            self.workspaceId = workspaceId
-            self.samplePercent = samplePercent
-            self.targetByokKeyId = targetByokKeyId
-            self.targetEndpointId = targetEndpointId
-            self.targetModel = targetModel
+            self.name = name
+            self.scope = scope
+            self.fingerprint = fingerprint
+            self.hosts = hosts
         }
+    }
+}
+
+extension OpenRouter.VaultEffectiveSecret.Scope {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "intern": .intern
+            case "attached": .attached
+            case "workspace": .workspace
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .intern: "intern"
+        case .attached: "attached"
+        case .workspace: "workspace"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.VaultEffectiveSecret {
+    public enum Scope: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case intern
+        case attached
+        case workspace
+        case other(String)
     }
 }

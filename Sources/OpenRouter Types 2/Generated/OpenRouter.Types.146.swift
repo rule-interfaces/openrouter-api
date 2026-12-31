@@ -4,20 +4,20 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct McpListToolsFailedEvent: Hashable, Sendable, JSON.Coded {
+    public struct McpCallFailedEvent: Hashable, Sendable, JSON.Coded {
         public var itemId: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public let type: OpenRouter.McpListToolsFailedEvent.TypeValue
+        public let type: OpenRouter.McpCallFailedEvent.TypeValue
 
         public init(itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.type = .responseMcpListToolsFailed
+            self.type = .responseMcpCallFailed
         }
 
-        private init(itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.McpListToolsFailedEvent.TypeValue) {
+        private init(itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.McpCallFailedEvent.TypeValue) {
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
@@ -26,12 +26,12 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.McpListToolsFailedEvent.TypeValue {
+extension OpenRouter.McpCallFailedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.McpListToolsFailedEvent {
+extension OpenRouter.McpCallFailedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseMcpListToolsFailed = "response.mcp_list_tools.failed"
+        case responseMcpCallFailed = "response.mcp_call.failed"
     }
 }

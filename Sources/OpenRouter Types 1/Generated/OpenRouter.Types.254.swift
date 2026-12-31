@@ -2,52 +2,38 @@ public import JSON
 public import JSON_Macros
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicCitationPageLocation: Hashable, Sendable, JSON.Coded {
+    @Coded(keys: .snake)
+    public struct AnthropicCitationWebSearchResultLocation: Hashable, Sendable, JSON.Coded {
         public var citedText: String
-        public var documentIndex: Int64
-        public var endPageNumber: Int64
-        public var startPageNumber: Int64
-        public let type: OpenRouter.AnthropicCitationPageLocation.TypeValue
-        public var documentTitle: String?
-        public var fileId: String?
+        public var encryptedIndex: String
+        public let type: OpenRouter.AnthropicCitationWebSearchResultLocation.TypeValue
+        public var url: String
+        public var title: String?
 
-        public init(citedText: String, documentIndex: Int64, endPageNumber: Int64, startPageNumber: Int64, documentTitle: String? = nil, fileId: String? = nil) {
+        public init(citedText: String, encryptedIndex: String, url: String, title: String? = nil) {
             self.citedText = citedText
-            self.documentIndex = documentIndex
-            self.endPageNumber = endPageNumber
-            self.startPageNumber = startPageNumber
-            self.documentTitle = documentTitle
-            self.fileId = fileId
-            self.type = .pageLocation
+            self.encryptedIndex = encryptedIndex
+            self.url = url
+            self.title = title
+            self.type = .webSearchResultLocation
         }
 
-        private init(
-            citedText: String,
-            documentIndex: Int64,
-            endPageNumber: Int64,
-            startPageNumber: Int64,
-            type: OpenRouter.AnthropicCitationPageLocation.TypeValue,
-            documentTitle: String?,
-            fileId: String?
-        ) {
+        private init(citedText: String, encryptedIndex: String, type: OpenRouter.AnthropicCitationWebSearchResultLocation.TypeValue, url: String, title: String?) {
             self.citedText = citedText
-            self.documentIndex = documentIndex
-            self.endPageNumber = endPageNumber
-            self.startPageNumber = startPageNumber
+            self.encryptedIndex = encryptedIndex
             self.type = type
-            self.documentTitle = documentTitle
-            self.fileId = fileId
+            self.url = url
+            self.title = title
         }
     }
 }
 
-extension OpenRouter.AnthropicCitationPageLocation.TypeValue {
+extension OpenRouter.AnthropicCitationWebSearchResultLocation.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicCitationPageLocation {
+extension OpenRouter.AnthropicCitationWebSearchResultLocation {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case pageLocation = "page_location"
+        case webSearchResultLocation = "web_search_result_location"
     }
 }

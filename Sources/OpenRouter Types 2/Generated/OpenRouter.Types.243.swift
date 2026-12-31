@@ -4,13 +4,28 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PrivateEndpointPromptCaching: Hashable, Sendable, JSON.Coded {
-        public var cacheControl: Bool
-        public var promptCacheKey: Bool
+    public struct AnthropicToolSearchResult: Hashable, Sendable, JSON.Coded {
+        public var toolReferences: [OpenRouter.AnthropicToolReference]
+        public let type: OpenRouter.AnthropicToolSearchResult.TypeValue
 
-        public init(cacheControl: Bool, promptCacheKey: Bool) {
-            self.cacheControl = cacheControl
-            self.promptCacheKey = promptCacheKey
+        public init(toolReferences: [OpenRouter.AnthropicToolReference]) {
+            self.toolReferences = toolReferences
+            self.type = .toolSearchToolSearchResult
         }
+
+        private init(toolReferences: [OpenRouter.AnthropicToolReference], type: OpenRouter.AnthropicToolSearchResult.TypeValue) {
+            self.toolReferences = toolReferences
+            self.type = type
+        }
+    }
+}
+
+extension OpenRouter.AnthropicToolSearchResult.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.AnthropicToolSearchResult {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case toolSearchToolSearchResult = "tool_search_tool_search_result"
     }
 }

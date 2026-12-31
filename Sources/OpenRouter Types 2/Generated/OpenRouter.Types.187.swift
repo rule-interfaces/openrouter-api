@@ -4,15 +4,15 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TaskClassificationModel: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var tagTokenShare: Double
-        public var tagUsageShare: Double
+    public struct TopProviderInfo: Hashable, Sendable, JSON.Coded {
+        public var isModerated: Bool
+        public var contextLength: Int64?
+        public var maxCompletionTokens: Int64?
 
-        public init(id: String, tagTokenShare: Double, tagUsageShare: Double) {
-            self.id = id
-            self.tagTokenShare = tagTokenShare
-            self.tagUsageShare = tagUsageShare
+        public init(isModerated: Bool, contextLength: Int64? = nil, maxCompletionTokens: Int64? = nil) {
+            self.isModerated = isModerated
+            self.contextLength = contextLength
+            self.maxCompletionTokens = maxCompletionTokens
         }
     }
 }

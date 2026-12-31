@@ -1,117 +1,70 @@
-public import Coder
-import Coder_Macros
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_3
+public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ObservabilityLangsmithDestination: Hashable, Sendable, JSON.Coded {
-        public var broadcastGenerationCost: Bool
-        public var broadcastGenerationCostAllocation: Bool
-        public var broadcastGenerationIdentity: Bool
-        public var broadcastGenerationRequestContext: Bool
-        public var config: OpenRouter.ObservabilityLangsmithDestination.Config
-        public var createdAt: String
-        public var enabled: Bool
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var privacyMode: Bool
-        public var regions: [OpenRouter.ObservabilityLangsmithDestination.Regions]
-        public var samplingRate: Double
-        public let type: OpenRouter.ObservabilityLangsmithDestination.TypeValue
-        public var updatedAt: String
-        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var apiKeyHashes: [String]?
-        public var filterRules: OpenRouter.ObservabilityFilterRulesConfig?
-        public var name: String?
+    public struct WebSearchConfig: Hashable, Sendable, JSON.Coded {
+        public var allowUncappedNative: Bool?
+        public var allowedDomains: [String]?
+        public var engine: OpenRouter.WebSearchConfig.Engine?
+        public var excludeDomains: [String]?
+        public var excludedDomains: [String]?
+        public var includeDomains: [String]?
+        public var maxCharacters: Int64?
+        public var maxResults: Int64?
+        public var maxTotalResults: Int64?
+        public var maxUses: Int64?
+        public var mode: OpenRouter.WebSearchConfig.Mode?
+        public var searchContextSize: OpenRouter.WebSearchConfig.SearchContextSize?
+        public var userLocation: OpenRouter.WebSearchUserLocationServerTool?
+        public var xSearch: OpenRouter.XSearchOptions?
 
         public init(
-            broadcastGenerationCost: Bool,
-            broadcastGenerationCostAllocation: Bool,
-            broadcastGenerationIdentity: Bool,
-            broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityLangsmithDestination.Config,
-            createdAt: String,
-            enabled: Bool,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityLangsmithDestination.Regions],
-            samplingRate: Double,
-            updatedAt: String,
-            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            apiKeyHashes: [String]? = nil,
-            filterRules: OpenRouter.ObservabilityFilterRulesConfig? = nil,
-            name: String? = nil
+            allowUncappedNative: Bool? = nil,
+            allowedDomains: [String]? = nil,
+            engine: OpenRouter.WebSearchConfig.Engine? = nil,
+            excludeDomains: [String]? = nil,
+            excludedDomains: [String]? = nil,
+            includeDomains: [String]? = nil,
+            maxCharacters: Int64? = nil,
+            maxResults: Int64? = nil,
+            maxTotalResults: Int64? = nil,
+            maxUses: Int64? = nil,
+            mode: OpenRouter.WebSearchConfig.Mode? = nil,
+            searchContextSize: OpenRouter.WebSearchConfig.SearchContextSize? = nil,
+            userLocation: OpenRouter.WebSearchUserLocationServerTool? = nil,
+            xSearch: OpenRouter.XSearchOptions? = nil
         ) {
-            self.broadcastGenerationCost = broadcastGenerationCost
-            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
-            self.broadcastGenerationIdentity = broadcastGenerationIdentity
-            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
-            self.config = config
-            self.createdAt = createdAt
-            self.enabled = enabled
-            self.id = id
-            self.privacyMode = privacyMode
-            self.regions = regions
-            self.samplingRate = samplingRate
-            self.updatedAt = updatedAt
-            self.workspaceId = workspaceId
-            self.apiKeyHashes = apiKeyHashes
-            self.filterRules = filterRules
-            self.name = name
-            self.type = .langsmith
-        }
-
-        private init(
-            broadcastGenerationCost: Bool,
-            broadcastGenerationCostAllocation: Bool,
-            broadcastGenerationIdentity: Bool,
-            broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityLangsmithDestination.Config,
-            createdAt: String,
-            enabled: Bool,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityLangsmithDestination.Regions],
-            samplingRate: Double,
-            type: OpenRouter.ObservabilityLangsmithDestination.TypeValue,
-            updatedAt: String,
-            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            apiKeyHashes: [String]?,
-            filterRules: OpenRouter.ObservabilityFilterRulesConfig?,
-            name: String?
-        ) {
-            self.broadcastGenerationCost = broadcastGenerationCost
-            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
-            self.broadcastGenerationIdentity = broadcastGenerationIdentity
-            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
-            self.config = config
-            self.createdAt = createdAt
-            self.enabled = enabled
-            self.id = id
-            self.privacyMode = privacyMode
-            self.regions = regions
-            self.samplingRate = samplingRate
-            self.type = type
-            self.updatedAt = updatedAt
-            self.workspaceId = workspaceId
-            self.apiKeyHashes = apiKeyHashes
-            self.filterRules = filterRules
-            self.name = name
+            self.allowUncappedNative = allowUncappedNative
+            self.allowedDomains = allowedDomains
+            self.engine = engine
+            self.excludeDomains = excludeDomains
+            self.excludedDomains = excludedDomains
+            self.includeDomains = includeDomains
+            self.maxCharacters = maxCharacters
+            self.maxResults = maxResults
+            self.maxTotalResults = maxTotalResults
+            self.maxUses = maxUses
+            self.mode = mode
+            self.searchContextSize = searchContextSize
+            self.userLocation = userLocation
+            self.xSearch = xSearch
         }
     }
 }
 
-extension OpenRouter.ObservabilityLangsmithDestination.Regions {
+extension OpenRouter.WebSearchConfig.Engine {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "global": .global
-            case "europe": .europe
-            case "us": .us
+            case "native": .native
+            case "exa": .exa
+            case "parallel": .parallel
+            case "firecrawl": .firecrawl
+            case "perplexity": .perplexity
+            case "auto": .auto
             default: .other(rawValue)
             }
     }
@@ -120,50 +73,107 @@ extension OpenRouter.ObservabilityLangsmithDestination.Regions {
 
     public var description: String {
         switch self {
-        case .global: "global"
-        case .europe: "europe"
-        case .us: "us"
+        case .native: "native"
+        case .exa: "exa"
+        case .parallel: "parallel"
+        case .firecrawl: "firecrawl"
+        case .perplexity: "perplexity"
+        case .auto: "auto"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.ObservabilityLangsmithDestination.TypeValue {
-    public var description: String { rawValue }
-}
+extension OpenRouter.WebSearchConfig.Mode {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "instant": .instant
+            case "fast": .fast
+            case "auto": .auto
+            case "deep-lite": .deepLite
+            case "deep": .deep
+            case "deep-reasoning": .deepReasoning
+            case "turbo": .turbo
+            case "basic": .basic
+            case "advanced": .advanced
+            default: .other(rawValue)
+            }
+    }
 
-extension OpenRouter.ObservabilityLangsmithDestination {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Config: Hashable, Sendable, JSON.Coded {
-        @Named("apiKey")
-        public var apiKey: String
-        public var endpoint: String?
-        public var headers: [String: String]?
-        public var project: String?
-        @Named("workspaceId")
-        public var workspaceId: String?
+    public var rawValue: String { description }
 
-        public init(apiKey: String, endpoint: String? = nil, headers: [String: String]? = nil, project: String? = nil, workspaceId: String? = nil) {
-            self.apiKey = apiKey
-            self.endpoint = endpoint
-            self.headers = headers
-            self.project = project
-            self.workspaceId = workspaceId
+    public var description: String {
+        switch self {
+        case .instant: "instant"
+        case .fast: "fast"
+        case .auto: "auto"
+        case .deepLite: "deep-lite"
+        case .deep: "deep"
+        case .deepReasoning: "deep-reasoning"
+        case .turbo: "turbo"
+        case .basic: "basic"
+        case .advanced: "advanced"
+        case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.ObservabilityLangsmithDestination {
-    public enum Regions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case global
-        case europe
-        case us
+extension OpenRouter.WebSearchConfig.SearchContextSize {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "low": .low
+            case "medium": .medium
+            case "high": .high
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .low: "low"
+        case .medium: "medium"
+        case .high: "high"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.WebSearchConfig {
+    public enum Engine: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case native
+        case exa
+        case parallel
+        case firecrawl
+        case perplexity
+        case auto
         case other(String)
     }
 }
 
-extension OpenRouter.ObservabilityLangsmithDestination {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case langsmith
+extension OpenRouter.WebSearchConfig {
+    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case instant
+        case fast
+        case auto
+        case deepLite
+        case deep
+        case deepReasoning
+        case turbo
+        case basic
+        case advanced
+        case other(String)
+    }
+}
+
+extension OpenRouter.WebSearchConfig {
+    public enum SearchContextSize: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case low
+        case medium
+        case high
+        case other(String)
     }
 }

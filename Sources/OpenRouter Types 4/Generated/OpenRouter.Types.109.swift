@@ -1,35 +1,34 @@
 public import JSON
+public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
-public import OpenRouter_Types_3
 
 extension OpenRouter {
-    public enum MessagesToolSearchToolResultContent: Hashable, Sendable, JSON.Coded {
-        indirect case messagesToolSearchToolResultError(OpenRouter.MessagesToolSearchToolResultError)
-        indirect case messagesToolSearchToolSearchResult(OpenRouter.MessagesToolSearchToolSearchResult)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AnthropicCodeExecutionToolResult: Hashable, Sendable, JSON.Coded {
+        public var content: OpenRouter.AnthropicCodeExecutionContent
+        public var toolUseId: String
+        public let type: OpenRouter.AnthropicCodeExecutionToolResult.TypeValue
+
+        public init(content: OpenRouter.AnthropicCodeExecutionContent, toolUseId: String) {
+            self.content = content
+            self.toolUseId = toolUseId
+            self.type = .codeExecutionToolResult
+        }
+
+        private init(content: OpenRouter.AnthropicCodeExecutionContent, toolUseId: String, type: OpenRouter.AnthropicCodeExecutionToolResult.TypeValue) {
+            self.content = content
+            self.toolUseId = toolUseId
+            self.type = type
+        }
     }
 }
 
-extension OpenRouter.MessagesToolSearchToolResultContent {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("tool_search_tool_result_error") {
-                    return .messagesToolSearchToolResultError(try OpenRouter.MessagesToolSearchToolResultError.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("tool_search_tool_search_result") {
-                    return .messagesToolSearchToolSearchResult(try OpenRouter.MessagesToolSearchToolSearchResult.coder.parse(json: json))
-                }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .messagesToolSearchToolResultError(let value): try OpenRouter.MessagesToolSearchToolResultError.coder.json(value)
-                case .messagesToolSearchToolSearchResult(let value): try OpenRouter.MessagesToolSearchToolSearchResult.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenRouter.AnthropicCodeExecutionToolResult.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.AnthropicCodeExecutionToolResult {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case codeExecutionToolResult = "code_execution_tool_result"
     }
 }

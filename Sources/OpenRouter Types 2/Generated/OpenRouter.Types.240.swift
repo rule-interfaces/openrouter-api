@@ -4,31 +4,37 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct McpProtocolError: Hashable, Sendable, JSON.Coded {
-        public var code: Int64
-        public var message: String
-        public let type: OpenRouter.McpProtocolError.TypeValue
+    public struct AnthropicCodeExecutionResult: Hashable, Sendable, JSON.Coded {
+        public var content: [OpenRouter.AnthropicCodeExecutionOutput]
+        public var returnCode: Int64
+        public var stderr: String
+        public var stdout: String
+        public let type: OpenRouter.AnthropicCodeExecutionResult.TypeValue
 
-        public init(code: Int64, message: String) {
-            self.code = code
-            self.message = message
-            self.type = .mcpProtocolError
+        public init(content: [OpenRouter.AnthropicCodeExecutionOutput], returnCode: Int64, stderr: String, stdout: String) {
+            self.content = content
+            self.returnCode = returnCode
+            self.stderr = stderr
+            self.stdout = stdout
+            self.type = .codeExecutionResult
         }
 
-        private init(code: Int64, message: String, type: OpenRouter.McpProtocolError.TypeValue) {
-            self.code = code
-            self.message = message
+        private init(content: [OpenRouter.AnthropicCodeExecutionOutput], returnCode: Int64, stderr: String, stdout: String, type: OpenRouter.AnthropicCodeExecutionResult.TypeValue) {
+            self.content = content
+            self.returnCode = returnCode
+            self.stderr = stderr
+            self.stdout = stdout
             self.type = type
         }
     }
 }
 
-extension OpenRouter.McpProtocolError.TypeValue {
+extension OpenRouter.AnthropicCodeExecutionResult.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.McpProtocolError {
+extension OpenRouter.AnthropicCodeExecutionResult {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mcpProtocolError = "mcp_protocol_error"
+        case codeExecutionResult = "code_execution_result"
     }
 }

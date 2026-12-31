@@ -3,49 +3,90 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ImageGeneration: Hashable, Sendable, JSON.Coded {
-        public var latency: OpenRouter.ImageGeneration.Latency
-        public var throughput: OpenRouter.ImageGeneration.Throughput
-        public var requestCount: Int64?
+    public struct ImagePricingEntry: Hashable, Sendable, JSON.Coded {
+        public var billable: OpenRouter.ImagePricingEntry.Billable
+        public var costUsd: Double
+        public var unit: OpenRouter.ImagePricingEntry.Unit
+        public var variant: String?
 
-        public init(latency: OpenRouter.ImageGeneration.Latency, throughput: OpenRouter.ImageGeneration.Throughput, requestCount: Int64? = nil) {
-            self.latency = latency
-            self.throughput = throughput
-            self.requestCount = requestCount
+        public init(billable: OpenRouter.ImagePricingEntry.Billable, costUsd: Double, unit: OpenRouter.ImagePricingEntry.Unit, variant: String? = nil) {
+            self.billable = billable
+            self.costUsd = costUsd
+            self.unit = unit
+            self.variant = variant
         }
     }
 }
 
-extension OpenRouter.ImageGeneration {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Latency: Hashable, Sendable, JSON.Coded {
-        public var p50: Double
-        public var p75: Double
-        public var p90: Double
-        public var p99: Double
+extension OpenRouter.ImagePricingEntry.Billable {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "output_image": .outputImage
+            case "input_image": .inputImage
+            case "input_font": .inputFont
+            case "input_reference": .inputReference
+            case "input_text": .inputText
+            default: .other(rawValue)
+            }
+    }
 
-        public init(p50: Double, p75: Double, p90: Double, p99: Double) {
-            self.p50 = p50
-            self.p75 = p75
-            self.p90 = p90
-            self.p99 = p99
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .outputImage: "output_image"
+        case .inputImage: "input_image"
+        case .inputFont: "input_font"
+        case .inputReference: "input_reference"
+        case .inputText: "input_text"
+        case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.ImageGeneration {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Throughput: Hashable, Sendable, JSON.Coded {
-        public var p50: Double
-        public var p75: Double
-        public var p90: Double
-        public var p99: Double
+extension OpenRouter.ImagePricingEntry.Unit {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "request": .request
+            case "image": .image
+            case "megapixel": .megapixel
+            case "token": .token
+            default: .other(rawValue)
+            }
+    }
 
-        public init(p50: Double, p75: Double, p90: Double, p99: Double) {
-            self.p50 = p50
-            self.p75 = p75
-            self.p90 = p90
-            self.p99 = p99
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .request: "request"
+        case .image: "image"
+        case .megapixel: "megapixel"
+        case .token: "token"
+        case .other(let value): value
         }
+    }
+}
+
+extension OpenRouter.ImagePricingEntry {
+    public enum Billable: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case outputImage
+        case inputImage
+        case inputFont
+        case inputReference
+        case inputText
+        case other(String)
+    }
+}
+
+extension OpenRouter.ImagePricingEntry {
+    public enum Unit: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case request
+        case image
+        case megapixel
+        case token
+        case other(String)
     }
 }

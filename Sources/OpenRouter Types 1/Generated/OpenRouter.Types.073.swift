@@ -3,30 +3,79 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CodeInterpreterServerTool: Hashable, Sendable, JSON.Coded {
-        public var container: OpenRouter.CodeInterpreterServerTool.Container
-        public let type: OpenRouter.CodeInterpreterServerTool.TypeValue
+    public struct ImageGenerationServerTool: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.ImageGenerationServerTool.TypeValue
+        public var background: OpenRouter.ImageGenerationServerTool.Background?
+        public var inputFidelity: OpenRouter.ImageGenerationServerTool.InputFidelity?
+        public var inputImageMask: OpenRouter.ImageGenerationServerTool.InputImageMask?
+        public var model: String?
+        public var moderation: OpenRouter.ImageGenerationServerTool.Moderation?
+        public var outputCompression: Int64?
+        public var outputFormat: OpenRouter.ImageGenerationServerTool.OutputFormat?
+        public var partialImages: Int64?
+        public var quality: OpenRouter.ImageGenerationServerTool.Quality?
+        public var size: String?
 
-        public init(container: OpenRouter.CodeInterpreterServerTool.Container) {
-            self.container = container
-            self.type = .codeInterpreter
+        public init(
+            background: OpenRouter.ImageGenerationServerTool.Background? = nil,
+            inputFidelity: OpenRouter.ImageGenerationServerTool.InputFidelity? = nil,
+            inputImageMask: OpenRouter.ImageGenerationServerTool.InputImageMask? = nil,
+            model: String? = nil,
+            moderation: OpenRouter.ImageGenerationServerTool.Moderation? = nil,
+            outputCompression: Int64? = nil,
+            outputFormat: OpenRouter.ImageGenerationServerTool.OutputFormat? = nil,
+            partialImages: Int64? = nil,
+            quality: OpenRouter.ImageGenerationServerTool.Quality? = nil,
+            size: String? = nil
+        ) {
+            self.background = background
+            self.inputFidelity = inputFidelity
+            self.inputImageMask = inputImageMask
+            self.model = model
+            self.moderation = moderation
+            self.outputCompression = outputCompression
+            self.outputFormat = outputFormat
+            self.partialImages = partialImages
+            self.quality = quality
+            self.size = size
+            self.type = .imageGeneration
         }
 
-        private init(container: OpenRouter.CodeInterpreterServerTool.Container, type: OpenRouter.CodeInterpreterServerTool.TypeValue) {
-            self.container = container
+        private init(
+            type: OpenRouter.ImageGenerationServerTool.TypeValue,
+            background: OpenRouter.ImageGenerationServerTool.Background?,
+            inputFidelity: OpenRouter.ImageGenerationServerTool.InputFidelity?,
+            inputImageMask: OpenRouter.ImageGenerationServerTool.InputImageMask?,
+            model: String?,
+            moderation: OpenRouter.ImageGenerationServerTool.Moderation?,
+            outputCompression: Int64?,
+            outputFormat: OpenRouter.ImageGenerationServerTool.OutputFormat?,
+            partialImages: Int64?,
+            quality: OpenRouter.ImageGenerationServerTool.Quality?,
+            size: String?
+        ) {
             self.type = type
+            self.background = background
+            self.inputFidelity = inputFidelity
+            self.inputImageMask = inputImageMask
+            self.model = model
+            self.moderation = moderation
+            self.outputCompression = outputCompression
+            self.outputFormat = outputFormat
+            self.partialImages = partialImages
+            self.quality = quality
+            self.size = size
         }
     }
 }
 
-extension OpenRouter.CodeInterpreterServerTool.Container.Auto.MemoryLimit {
+extension OpenRouter.ImageGenerationServerTool.Background {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "1g": ._1G
-            case "4g": ._4G
-            case "16g": ._16G
-            case "64g": ._64G
+            case "transparent": .transparent
+            case "opaque": .opaque
+            case "auto": .auto
             default: .other(rawValue)
             }
     }
@@ -35,89 +84,167 @@ extension OpenRouter.CodeInterpreterServerTool.Container.Auto.MemoryLimit {
 
     public var description: String {
         switch self {
-        case ._1G: "1g"
-        case ._4G: "4g"
-        case ._16G: "16g"
-        case ._64G: "64g"
+        case .transparent: "transparent"
+        case .opaque: "opaque"
+        case .auto: "auto"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.CodeInterpreterServerTool.Container.Auto.TypeValue {
+extension OpenRouter.ImageGenerationServerTool.InputFidelity {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "high": .high
+            case "low": .low
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .high: "high"
+        case .low: "low"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ImageGenerationServerTool.Moderation {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "auto": .auto
+            case "low": .low
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .auto: "auto"
+        case .low: "low"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ImageGenerationServerTool.OutputFormat {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "png": .png
+            case "webp": .webp
+            case "jpeg": .jpeg
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .png: "png"
+        case .webp: "webp"
+        case .jpeg: "jpeg"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ImageGenerationServerTool.Quality {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "low": .low
+            case "medium": .medium
+            case "high": .high
+            case "auto": .auto
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .low: "low"
+        case .medium: "medium"
+        case .high: "high"
+        case .auto: "auto"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ImageGenerationServerTool.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.CodeInterpreterServerTool.Container.Auto {
-    public enum MemoryLimit: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case _1G
-        case _4G
-        case _16G
-        case _64G
+extension OpenRouter.ImageGenerationServerTool {
+    public enum Background: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case transparent
+        case opaque
+        case auto
         case other(String)
     }
 }
 
-extension OpenRouter.CodeInterpreterServerTool.Container.Auto {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case auto
+extension OpenRouter.ImageGenerationServerTool {
+    public enum InputFidelity: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case high
+        case low
+        case other(String)
     }
 }
 
-extension OpenRouter.CodeInterpreterServerTool.Container {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("auto") { return .auto(try OpenRouter.CodeInterpreterServerTool.Container.Auto.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .auto(let value): try OpenRouter.CodeInterpreterServerTool.Container.Auto.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouter.CodeInterpreterServerTool.Container {
+extension OpenRouter.ImageGenerationServerTool {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Auto: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.CodeInterpreterServerTool.Container.Auto.TypeValue
-        public var fileIds: [String]?
-        public var memoryLimit: OpenRouter.CodeInterpreterServerTool.Container.Auto.MemoryLimit?
+    public struct InputImageMask: Hashable, Sendable, JSON.Coded {
+        public var fileId: String?
+        public var imageUrl: String?
 
-        public init(fileIds: [String]? = nil, memoryLimit: OpenRouter.CodeInterpreterServerTool.Container.Auto.MemoryLimit? = nil) {
-            self.fileIds = fileIds
-            self.memoryLimit = memoryLimit
-            self.type = .auto
-        }
-
-        private init(type: OpenRouter.CodeInterpreterServerTool.Container.Auto.TypeValue, fileIds: [String]?, memoryLimit: OpenRouter.CodeInterpreterServerTool.Container.Auto.MemoryLimit?) {
-            self.type = type
-            self.fileIds = fileIds
-            self.memoryLimit = memoryLimit
+        public init(fileId: String? = nil, imageUrl: String? = nil) {
+            self.fileId = fileId
+            self.imageUrl = imageUrl
         }
     }
 }
 
-extension OpenRouter.CodeInterpreterServerTool.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.CodeInterpreterServerTool {
-    public enum Container: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case auto(OpenRouter.CodeInterpreterServerTool.Container.Auto)
-        case other(JSON)
+extension OpenRouter.ImageGenerationServerTool {
+    public enum Moderation: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case auto
+        case low
+        case other(String)
     }
 }
 
-extension OpenRouter.CodeInterpreterServerTool {
+extension OpenRouter.ImageGenerationServerTool {
+    public enum OutputFormat: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case png
+        case webp
+        case jpeg
+        case other(String)
+    }
+}
+
+extension OpenRouter.ImageGenerationServerTool {
+    public enum Quality: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case low
+        case medium
+        case high
+        case auto
+        case other(String)
+    }
+}
+
+extension OpenRouter.ImageGenerationServerTool {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case codeInterpreter = "code_interpreter"
+        case imageGeneration = "image_generation"
     }
 }

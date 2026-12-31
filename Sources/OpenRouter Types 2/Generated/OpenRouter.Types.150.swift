@@ -1,37 +1,46 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct McpCallCompletedEvent: Hashable, Sendable, JSON.Coded {
-        public var itemId: String
-        public var outputIndex: Int64
-        public var sequenceNumber: Int64
-        public let type: OpenRouter.McpCallCompletedEvent.TypeValue
+    @Coded(keys: .snake)
+    public struct ShadowRule: Hashable, Sendable, JSON.Coded {
+        public var createdAt: String
+        public var enabled: Bool
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var sourceModel: String
+        public var updatedAt: String
+        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var samplePercent: Int64?
+        public var targetByokKeyId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var targetEndpointId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var targetModel: String?
 
-        public init(itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
-            self.itemId = itemId
-            self.outputIndex = outputIndex
-            self.sequenceNumber = sequenceNumber
-            self.type = .responseMcpCallCompleted
+        public init(
+            createdAt: String,
+            enabled: Bool,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            sourceModel: String,
+            updatedAt: String,
+            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            samplePercent: Int64? = nil,
+            targetByokKeyId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            targetEndpointId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            targetModel: String? = nil
+        ) {
+            self.createdAt = createdAt
+            self.enabled = enabled
+            self.id = id
+            self.sourceModel = sourceModel
+            self.updatedAt = updatedAt
+            self.workspaceId = workspaceId
+            self.samplePercent = samplePercent
+            self.targetByokKeyId = targetByokKeyId
+            self.targetEndpointId = targetEndpointId
+            self.targetModel = targetModel
         }
-
-        private init(itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.McpCallCompletedEvent.TypeValue) {
-            self.itemId = itemId
-            self.outputIndex = outputIndex
-            self.sequenceNumber = sequenceNumber
-            self.type = type
-        }
-    }
-}
-
-extension OpenRouter.McpCallCompletedEvent.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.McpCallCompletedEvent {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseMcpCallCompleted = "response.mcp_call.completed"
     }
 }

@@ -1,5 +1,4 @@
 public import OpenRouter_Contracts_1
-public import OpenRouter_Types
 
 extension OpenRouter.Path {
     public struct Credits: Sendable {

@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
-public import OpenRouter_Contracts_2
-public import OpenRouter_Types
+public import OpenRouter_Contracts_1
 public import OpenRouter_Types_2
 
 extension OpenRouter.Path {
@@ -17,13 +16,13 @@ extension OpenRouter.Path {
 extension OpenRouter.Path.Feedback {
     public func create(
         details: String,
-        impact: OpenRouterContracts2.Feedback.Request.Create.Impact,
+        impact: OpenRouterContracts1.Feedback.Request.Create.Impact,
         summary: String,
-        type: OpenRouterContracts2.Feedback.Request.Create.TypeValue,
+        type: OpenRouterContracts1.Feedback.Request.Create.TypeValue,
         actual: String? = nil,
         expected: String? = nil,
         otherType: String? = nil,
-        source: OpenRouterContracts2.Feedback.Request.Create.Source? = nil,
+        source: OpenRouterContracts1.Feedback.Request.Create.Source? = nil,
         submissionId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
         task: String? = nil,
         tool: String? = nil,
@@ -31,7 +30,7 @@ extension OpenRouter.Path.Feedback {
         userConsented: Bool? = nil
     ) async throws(OpenRouter.Failure) -> OpenRouter.ProductFeedbackReceipt {
         try await self.contract.feedback.create(
-            OpenRouterContracts2.Feedback.Request.Create(
+            OpenRouterContracts1.Feedback.Request.Create(
                 details: details,
                 impact: impact,
                 summary: summary,

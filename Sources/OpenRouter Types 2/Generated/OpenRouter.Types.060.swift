@@ -4,15 +4,28 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RankingsDailyItem: Hashable, Sendable, JSON.Coded {
-        public var date: String
-        public var modelPermaslug: String
-        public var totalTokens: String
+    public struct NativeTools: Hashable, Sendable, JSON.Coded {
+        public var type: String
 
-        public init(date: String, modelPermaslug: String, totalTokens: String) {
-            self.date = date
-            self.modelPermaslug = modelPermaslug
-            self.totalTokens = totalTokens
+        public init(type: String) {
+            self.type = type
+        }
+    }
+}
+
+extension OpenRouter {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ToolChoiceSupport: Hashable, Sendable, JSON.Coded {
+        public var auto: Bool
+        public var function: Bool
+        public var none: Bool
+        public var required: Bool
+
+        public init(auto: Bool, function: Bool, none: Bool, required: Bool) {
+            self.auto = auto
+            self.function = function
+            self.none = none
+            self.required = required
         }
     }
 }

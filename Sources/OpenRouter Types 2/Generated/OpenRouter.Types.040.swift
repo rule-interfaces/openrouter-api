@@ -4,28 +4,49 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SpeechInputReferenceText: Hashable, Sendable, JSON.Coded {
+    public struct STTSegment: Hashable, Sendable, JSON.Coded {
+        public var end: Double
+        public var id: Int64
+        public var start: Double
         public var text: String
-        public let type: OpenRouter.SpeechInputReferenceText.TypeValue
+        public var avgLogprob: Double?
+        public var channel: Int64?
+        public var compressionRatio: Double?
+        public var noSpeechProb: Double?
+        public var seek: Int64?
+        public var speaker: Int64?
+        public var speakerLabel: String?
+        public var temperature: Double?
+        public var tokens: [Int64]?
 
-        public init(text: String) {
+        public init(
+            end: Double,
+            id: Int64,
+            start: Double,
+            text: String,
+            avgLogprob: Double? = nil,
+            channel: Int64? = nil,
+            compressionRatio: Double? = nil,
+            noSpeechProb: Double? = nil,
+            seek: Int64? = nil,
+            speaker: Int64? = nil,
+            speakerLabel: String? = nil,
+            temperature: Double? = nil,
+            tokens: [Int64]? = nil
+        ) {
+            self.end = end
+            self.id = id
+            self.start = start
             self.text = text
-            self.type = .text
+            self.avgLogprob = avgLogprob
+            self.channel = channel
+            self.compressionRatio = compressionRatio
+            self.noSpeechProb = noSpeechProb
+            self.seek = seek
+            self.speaker = speaker
+            self.speakerLabel = speakerLabel
+            self.temperature = temperature
+            self.tokens = tokens
         }
-
-        private init(text: String, type: OpenRouter.SpeechInputReferenceText.TypeValue) {
-            self.text = text
-            self.type = type
-        }
-    }
-}
-
-extension OpenRouter.SpeechInputReferenceText.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.SpeechInputReferenceText {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case text
     }
 }

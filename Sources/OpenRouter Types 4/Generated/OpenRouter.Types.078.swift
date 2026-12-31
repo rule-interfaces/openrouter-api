@@ -1,115 +1,66 @@
-public import Coder
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
+public import OpenRouter_Types_2
 public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ObservabilityWebhookDestination: Hashable, Sendable, JSON.Coded {
-        public var broadcastGenerationCost: Bool
-        public var broadcastGenerationCostAllocation: Bool
-        public var broadcastGenerationIdentity: Bool
-        public var broadcastGenerationRequestContext: Bool
-        public var config: OpenRouter.ObservabilityWebhookDestination.Config
-        public var createdAt: String
-        public var enabled: Bool
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var privacyMode: Bool
-        public var regions: [OpenRouter.ObservabilityWebhookDestination.Regions]
-        public var samplingRate: Double
-        public let type: OpenRouter.ObservabilityWebhookDestination.TypeValue
-        public var updatedAt: String
-        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var apiKeyHashes: [String]?
-        public var filterRules: OpenRouter.ObservabilityFilterRulesConfig?
-        public var name: String?
+    public struct AgentMessageItem: Hashable, Sendable, JSON.Coded {
+        public var author: String
+        public var content: [OpenRouter.AgentMessageItem.Content]
+        public var recipient: String
+        public let type: OpenRouter.AgentMessageItem.TypeValue
+        public var agent: OpenRouter.AgentMessageItem.Agent?
+        public var id: String?
+        @Rest
+        public var additional: [String: JSON]
 
         public init(
-            broadcastGenerationCost: Bool,
-            broadcastGenerationCostAllocation: Bool,
-            broadcastGenerationIdentity: Bool,
-            broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityWebhookDestination.Config,
-            createdAt: String,
-            enabled: Bool,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityWebhookDestination.Regions],
-            samplingRate: Double,
-            updatedAt: String,
-            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            apiKeyHashes: [String]? = nil,
-            filterRules: OpenRouter.ObservabilityFilterRulesConfig? = nil,
-            name: String? = nil
+            author: String,
+            content: [OpenRouter.AgentMessageItem.Content],
+            recipient: String,
+            agent: OpenRouter.AgentMessageItem.Agent? = nil,
+            id: String? = nil,
+            additional: [String: JSON] = [:]
         ) {
-            self.broadcastGenerationCost = broadcastGenerationCost
-            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
-            self.broadcastGenerationIdentity = broadcastGenerationIdentity
-            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
-            self.config = config
-            self.createdAt = createdAt
-            self.enabled = enabled
+            self.author = author
+            self.content = content
+            self.recipient = recipient
+            self.agent = agent
             self.id = id
-            self.privacyMode = privacyMode
-            self.regions = regions
-            self.samplingRate = samplingRate
-            self.updatedAt = updatedAt
-            self.workspaceId = workspaceId
-            self.apiKeyHashes = apiKeyHashes
-            self.filterRules = filterRules
-            self.name = name
-            self.type = .webhook
+            self.additional = additional
+            self.type = .agentMessage
         }
 
         private init(
-            broadcastGenerationCost: Bool,
-            broadcastGenerationCostAllocation: Bool,
-            broadcastGenerationIdentity: Bool,
-            broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityWebhookDestination.Config,
-            createdAt: String,
-            enabled: Bool,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityWebhookDestination.Regions],
-            samplingRate: Double,
-            type: OpenRouter.ObservabilityWebhookDestination.TypeValue,
-            updatedAt: String,
-            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            apiKeyHashes: [String]?,
-            filterRules: OpenRouter.ObservabilityFilterRulesConfig?,
-            name: String?
+            author: String,
+            content: [OpenRouter.AgentMessageItem.Content],
+            recipient: String,
+            type: OpenRouter.AgentMessageItem.TypeValue,
+            agent: OpenRouter.AgentMessageItem.Agent?,
+            id: String?,
+            additional: [String: JSON]
         ) {
-            self.broadcastGenerationCost = broadcastGenerationCost
-            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
-            self.broadcastGenerationIdentity = broadcastGenerationIdentity
-            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
-            self.config = config
-            self.createdAt = createdAt
-            self.enabled = enabled
-            self.id = id
-            self.privacyMode = privacyMode
-            self.regions = regions
-            self.samplingRate = samplingRate
+            self.author = author
+            self.content = content
+            self.recipient = recipient
             self.type = type
-            self.updatedAt = updatedAt
-            self.workspaceId = workspaceId
-            self.apiKeyHashes = apiKeyHashes
-            self.filterRules = filterRules
-            self.name = name
+            self.agent = agent
+            self.id = id
+            self.additional = additional
         }
     }
 }
 
-extension OpenRouter.ObservabilityWebhookDestination.Config.Method {
+extension OpenRouter.AgentMessageItem.Content.InputImage.Detail {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "POST": .post
-            case "PUT": .put
+            case "auto": .auto
+            case "high": .high
+            case "low": .low
+            case "original": .original
             default: .other(rawValue)
             }
     }
@@ -118,74 +69,150 @@ extension OpenRouter.ObservabilityWebhookDestination.Config.Method {
 
     public var description: String {
         switch self {
-        case .post: "POST"
-        case .put: "PUT"
+        case .auto: "auto"
+        case .high: "high"
+        case .low: "low"
+        case .original: "original"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.ObservabilityWebhookDestination.Config {
-    public enum Method: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case post
-        case put
-        case other(String)
-    }
-}
-
-extension OpenRouter.ObservabilityWebhookDestination.Regions {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "global": .global
-            case "europe": .europe
-            case "us": .us
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .global: "global"
-        case .europe: "europe"
-        case .us: "us"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.ObservabilityWebhookDestination.TypeValue {
+extension OpenRouter.AgentMessageItem.Content.InputImage.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ObservabilityWebhookDestination {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Config: Hashable, Sendable, JSON.Coded {
-        public var url: String
-        public var headers: [String: String]?
-        public var method: OpenRouter.ObservabilityWebhookDestination.Config.Method?
-
-        public init(url: String, headers: [String: String]? = nil, method: OpenRouter.ObservabilityWebhookDestination.Config.Method? = nil) {
-            self.url = url
-            self.headers = headers
-            self.method = method
-        }
-    }
-}
-
-extension OpenRouter.ObservabilityWebhookDestination {
-    public enum Regions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case global
-        case europe
-        case us
+extension OpenRouter.AgentMessageItem.Content.InputImage {
+    public enum Detail: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case auto
+        case high
+        case low
+        case original
         case other(String)
     }
 }
 
-extension OpenRouter.ObservabilityWebhookDestination {
+extension OpenRouter.AgentMessageItem.Content.InputImage {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case webhook
+        case inputImage = "input_image"
+    }
+}
+
+extension OpenRouter.AgentMessageItem.Content.EncryptedContent.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.AgentMessageItem.Content.EncryptedContent {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case encryptedContent = "encrypted_content"
+    }
+}
+
+extension OpenRouter.AgentMessageItem.Content {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("input_text") { return .inputText(try OpenRouter.InputText.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("input_image") { return .inputImage(try OpenRouter.AgentMessageItem.Content.InputImage.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("encrypted_content") { return .encryptedContent(try OpenRouter.AgentMessageItem.Content.EncryptedContent.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .inputText(let value): try OpenRouter.InputText.coder.json(value)
+                case .inputImage(let value): try OpenRouter.AgentMessageItem.Content.InputImage.coder.json(value)
+                case .encryptedContent(let value): try OpenRouter.AgentMessageItem.Content.EncryptedContent.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.AgentMessageItem.Content {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct InputImage: Hashable, Sendable, JSON.Coded {
+        public var detail: OpenRouter.AgentMessageItem.Content.InputImage.Detail
+        public let type: OpenRouter.AgentMessageItem.Content.InputImage.TypeValue
+        public var fileId: String?
+        public var imageUrl: String?
+        public var promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint?
+
+        public init(detail: OpenRouter.AgentMessageItem.Content.InputImage.Detail, fileId: String? = nil, imageUrl: String? = nil, promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint? = nil) {
+            self.detail = detail
+            self.fileId = fileId
+            self.imageUrl = imageUrl
+            self.promptCacheBreakpoint = promptCacheBreakpoint
+            self.type = .inputImage
+        }
+
+        private init(
+            detail: OpenRouter.AgentMessageItem.Content.InputImage.Detail,
+            type: OpenRouter.AgentMessageItem.Content.InputImage.TypeValue,
+            fileId: String?,
+            imageUrl: String?,
+            promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint?
+        ) {
+            self.detail = detail
+            self.type = type
+            self.fileId = fileId
+            self.imageUrl = imageUrl
+            self.promptCacheBreakpoint = promptCacheBreakpoint
+        }
+    }
+}
+
+extension OpenRouter.AgentMessageItem.Content {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct EncryptedContent: Hashable, Sendable, JSON.Coded {
+        public var encryptedContent: String
+        public let type: OpenRouter.AgentMessageItem.Content.EncryptedContent.TypeValue
+        @Rest
+        public var additional: [String: JSON]
+
+        public init(encryptedContent: String, additional: [String: JSON] = [:]) {
+            self.encryptedContent = encryptedContent
+            self.additional = additional
+            self.type = .encryptedContent
+        }
+
+        private init(encryptedContent: String, type: OpenRouter.AgentMessageItem.Content.EncryptedContent.TypeValue, additional: [String: JSON]) {
+            self.encryptedContent = encryptedContent
+            self.type = type
+            self.additional = additional
+        }
+    }
+}
+
+extension OpenRouter.AgentMessageItem.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.AgentMessageItem {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Agent: Hashable, Sendable, JSON.Coded {
+        public var agentName: String
+        @Rest
+        public var additional: [String: JSON]
+
+        public init(agentName: String, additional: [String: JSON] = [:]) {
+            self.agentName = agentName
+            self.additional = additional
+        }
+    }
+}
+
+extension OpenRouter.AgentMessageItem {
+    public enum Content: Hashable, Sendable, JSON.Coded {
+        indirect case inputText(OpenRouter.InputText)
+        indirect case inputImage(OpenRouter.AgentMessageItem.Content.InputImage)
+        indirect case encryptedContent(OpenRouter.AgentMessageItem.Content.EncryptedContent)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.AgentMessageItem {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case agentMessage = "agent_message"
     }
 }

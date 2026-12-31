@@ -3,25 +3,28 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatFormatTextConfig: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.ChatFormatTextConfig.TypeValue
+    public struct ChatFormatGrammarConfig: Hashable, Sendable, JSON.Coded {
+        public var grammar: String
+        public let type: OpenRouter.ChatFormatGrammarConfig.TypeValue
 
-        public init() {
-            self.type = .text
+        public init(grammar: String) {
+            self.grammar = grammar
+            self.type = .grammar
         }
 
-        private init(type: OpenRouter.ChatFormatTextConfig.TypeValue) {
+        private init(grammar: String, type: OpenRouter.ChatFormatGrammarConfig.TypeValue) {
+            self.grammar = grammar
             self.type = type
         }
     }
 }
 
-extension OpenRouter.ChatFormatTextConfig.TypeValue {
+extension OpenRouter.ChatFormatGrammarConfig.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ChatFormatTextConfig {
+extension OpenRouter.ChatFormatGrammarConfig {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case text
+        case grammar
     }
 }

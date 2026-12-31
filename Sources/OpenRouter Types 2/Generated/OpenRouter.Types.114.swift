@@ -4,28 +4,25 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ItemReferenceItem: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: OpenRouter.ItemReferenceItem.TypeValue
+    public struct PersistentReasoning: Hashable, Sendable, JSON.Coded {
+        public let deadline: OpenRouter.PersistentReasoning.Deadline
 
-        public init(id: String) {
-            self.id = id
-            self.type = .itemReference
+        public init() {
+            self.deadline = ._24H
         }
 
-        private init(id: String, type: OpenRouter.ItemReferenceItem.TypeValue) {
-            self.id = id
-            self.type = type
+        private init(deadline: OpenRouter.PersistentReasoning.Deadline) {
+            self.deadline = deadline
         }
     }
 }
 
-extension OpenRouter.ItemReferenceItem.TypeValue {
+extension OpenRouter.PersistentReasoning.Deadline {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ItemReferenceItem {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case itemReference = "item_reference"
+extension OpenRouter.PersistentReasoning {
+    public enum Deadline: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case _24H = "24h"
     }
 }

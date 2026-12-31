@@ -4,66 +4,37 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LocalShellCallOutputItem: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var output: String
-        public let type: OpenRouter.LocalShellCallOutputItem.TypeValue
-        public var status: OpenRouter.LocalShellCallOutputItem.Status?
+    public struct McpApprovalResponseItem: Hashable, Sendable, JSON.Coded {
+        public var approvalRequestId: String
+        public var approve: Bool
+        public let type: OpenRouter.McpApprovalResponseItem.TypeValue
+        public var id: String?
+        public var reason: String?
 
-        public init(id: String, output: String, status: OpenRouter.LocalShellCallOutputItem.Status? = nil) {
+        public init(approvalRequestId: String, approve: Bool, id: String? = nil, reason: String? = nil) {
+            self.approvalRequestId = approvalRequestId
+            self.approve = approve
             self.id = id
-            self.output = output
-            self.status = status
-            self.type = .localShellCallOutput
+            self.reason = reason
+            self.type = .mcpApprovalResponse
         }
 
-        private init(id: String, output: String, type: OpenRouter.LocalShellCallOutputItem.TypeValue, status: OpenRouter.LocalShellCallOutputItem.Status?) {
-            self.id = id
-            self.output = output
+        private init(approvalRequestId: String, approve: Bool, type: OpenRouter.McpApprovalResponseItem.TypeValue, id: String?, reason: String?) {
+            self.approvalRequestId = approvalRequestId
+            self.approve = approve
             self.type = type
-            self.status = status
+            self.id = id
+            self.reason = reason
         }
     }
 }
 
-extension OpenRouter.LocalShellCallOutputItem.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "incomplete": .incomplete
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .incomplete: "incomplete"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.LocalShellCallOutputItem.TypeValue {
+extension OpenRouter.McpApprovalResponseItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.LocalShellCallOutputItem {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
-        case incomplete
-        case other(String)
-    }
-}
-
-extension OpenRouter.LocalShellCallOutputItem {
+extension OpenRouter.McpApprovalResponseItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case localShellCallOutput = "local_shell_call_output"
+        case mcpApprovalResponse = "mcp_approval_response"
     }
 }

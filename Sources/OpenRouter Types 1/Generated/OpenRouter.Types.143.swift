@@ -3,47 +3,47 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicCitationContentBlockLocationParam: Hashable, Sendable, JSON.Coded {
-        public var citedText: String
-        public var documentIndex: Int64
-        public var endBlockIndex: Int64
-        public var startBlockIndex: Int64
-        public let type: OpenRouter.AnthropicCitationContentBlockLocationParam.TypeValue
-        public var documentTitle: String?
+    public struct ImageGenerationServerToolConfig: Hashable, Sendable, JSON.Coded {
+        public var model: String?
+        @Rest
+        public var additional: [String: OpenRouter.ImageGenerationServerToolConfig.Additional]
 
-        public init(citedText: String, documentIndex: Int64, endBlockIndex: Int64, startBlockIndex: Int64, documentTitle: String? = nil) {
-            self.citedText = citedText
-            self.documentIndex = documentIndex
-            self.endBlockIndex = endBlockIndex
-            self.startBlockIndex = startBlockIndex
-            self.documentTitle = documentTitle
-            self.type = .contentBlockLocation
-        }
-
-        private init(
-            citedText: String,
-            documentIndex: Int64,
-            endBlockIndex: Int64,
-            startBlockIndex: Int64,
-            type: OpenRouter.AnthropicCitationContentBlockLocationParam.TypeValue,
-            documentTitle: String?
-        ) {
-            self.citedText = citedText
-            self.documentIndex = documentIndex
-            self.endBlockIndex = endBlockIndex
-            self.startBlockIndex = startBlockIndex
-            self.type = type
-            self.documentTitle = documentTitle
+        public init(model: String? = nil, additional: [String: OpenRouter.ImageGenerationServerToolConfig.Additional] = [:]) {
+            self.model = model
+            self.additional = additional
         }
     }
 }
 
-extension OpenRouter.AnthropicCitationContentBlockLocationParam.TypeValue {
-    public var description: String { rawValue }
+extension OpenRouter.ImageGenerationServerToolConfig.Additional {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(JSON.coder).parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .flag(let value): try Bool.coder.json(value)
+                case .list(let value): try JSON.Array(JSON.coder).json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
 }
 
-extension OpenRouter.AnthropicCitationContentBlockLocationParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case contentBlockLocation = "content_block_location"
+extension OpenRouter.ImageGenerationServerToolConfig {
+    public enum Additional: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case number(Double)
+        indirect case flag(Bool)
+        indirect case list([JSON])
+        case other(JSON)
     }
 }

@@ -3,31 +3,48 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FilePath: Hashable, Sendable, JSON.Coded {
-        public var fileId: String
-        public var index: Int64
-        public let type: OpenRouter.FilePath.TypeValue
+    public struct ChatContentVideoInput: Hashable, Sendable, JSON.Coded {
+        public var url: String
+        public var endOffset: String?
+        public var fps: Double?
+        public var processing: OpenRouter.ChatContentVideoInput.Processing?
+        public var startOffset: String?
 
-        public init(fileId: String, index: Int64) {
-            self.fileId = fileId
-            self.index = index
-            self.type = .filePath
-        }
-
-        private init(fileId: String, index: Int64, type: OpenRouter.FilePath.TypeValue) {
-            self.fileId = fileId
-            self.index = index
-            self.type = type
+        public init(url: String, endOffset: String? = nil, fps: Double? = nil, processing: OpenRouter.ChatContentVideoInput.Processing? = nil, startOffset: String? = nil) {
+            self.url = url
+            self.endOffset = endOffset
+            self.fps = fps
+            self.processing = processing
+            self.startOffset = startOffset
         }
     }
 }
 
-extension OpenRouter.FilePath.TypeValue {
-    public var description: String { rawValue }
+extension OpenRouter.ChatContentVideoInput.Processing {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "agentic": .agentic
+            case "static": .`static`
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .agentic: "agentic"
+        case .`static`: "static"
+        case .other(let value): value
+        }
+    }
 }
 
-extension OpenRouter.FilePath {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case filePath = "file_path"
+extension OpenRouter.ChatContentVideoInput {
+    public enum Processing: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case agentic
+        case `static`
+        case other(String)
     }
 }

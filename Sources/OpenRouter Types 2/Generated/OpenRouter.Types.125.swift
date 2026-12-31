@@ -4,19 +4,13 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WebSearchUserLocation: Hashable, Sendable, JSON.Coded {
-        public var city: String?
-        public var country: String?
-        public var region: String?
-        public var timezone: String?
-        public var type: String?
+    public struct UpdatePrivateEndpointPromptCaching: Hashable, Sendable, JSON.Coded {
+        public var cacheControl: Bool?
+        public var promptCacheKey: Bool?
 
-        public init(city: String? = nil, country: String? = nil, region: String? = nil, timezone: String? = nil, type: String? = nil) {
-            self.city = city
-            self.country = country
-            self.region = region
-            self.timezone = timezone
-            self.type = type
+        public init(cacheControl: Bool? = nil, promptCacheKey: Bool? = nil) {
+            self.cacheControl = cacheControl
+            self.promptCacheKey = promptCacheKey
         }
     }
 }

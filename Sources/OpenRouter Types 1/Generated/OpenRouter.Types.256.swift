@@ -3,37 +3,31 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicCitationWebSearchResultLocation: Hashable, Sendable, JSON.Coded {
-        public var citedText: String
-        public var encryptedIndex: String
-        public let type: OpenRouter.AnthropicCitationWebSearchResultLocation.TypeValue
-        public var url: String
-        public var title: String?
+    public struct ApplyPatchCreateFileOperation: Hashable, Sendable, JSON.Coded {
+        public var diff: String
+        public var path: String
+        public let type: OpenRouter.ApplyPatchCreateFileOperation.TypeValue
 
-        public init(citedText: String, encryptedIndex: String, url: String, title: String? = nil) {
-            self.citedText = citedText
-            self.encryptedIndex = encryptedIndex
-            self.url = url
-            self.title = title
-            self.type = .webSearchResultLocation
+        public init(diff: String, path: String) {
+            self.diff = diff
+            self.path = path
+            self.type = .createFile
         }
 
-        private init(citedText: String, encryptedIndex: String, type: OpenRouter.AnthropicCitationWebSearchResultLocation.TypeValue, url: String, title: String?) {
-            self.citedText = citedText
-            self.encryptedIndex = encryptedIndex
+        private init(diff: String, path: String, type: OpenRouter.ApplyPatchCreateFileOperation.TypeValue) {
+            self.diff = diff
+            self.path = path
             self.type = type
-            self.url = url
-            self.title = title
         }
     }
 }
 
-extension OpenRouter.AnthropicCitationWebSearchResultLocation.TypeValue {
+extension OpenRouter.ApplyPatchCreateFileOperation.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicCitationWebSearchResultLocation {
+extension OpenRouter.ApplyPatchCreateFileOperation {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case webSearchResultLocation = "web_search_result_location"
+        case createFile = "create_file"
     }
 }

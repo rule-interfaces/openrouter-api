@@ -1,4 +1,4 @@
-import OpenRouter_Contracts_3
+import OpenRouter_Contracts_4
 public import OpenRouter_Types
 public import OpenRouter_Types_1
 
@@ -15,6 +15,6 @@ extension OpenRouter.Path.Workspaces.Item.Members {
 
 extension OpenRouter.Path.Workspaces.Item.Members.Remove {
     public func create(userIds: [String]) async throws(OpenRouter.Failure) -> OpenRouter.BulkRemoveWorkspaceMembersResponse {
-        try await self.contract.workspaces.members.remove.create(id: self.id, OpenRouterContracts3.Workspaces.Members.Remove.Request.Create(userIds: userIds))
+        try await self.contract.workspaces.members.remove.create(id: self.id, OpenRouterContracts4.Workspaces.Members.Remove.Request.Create(userIds: userIds))
     }
 }

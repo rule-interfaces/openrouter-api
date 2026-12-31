@@ -3,40 +3,55 @@ public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct WebFetchServerToolConfig: Hashable, Sendable, JSON.Coded {
-        public var allowedDomains: [String]?
-        public var blockedDomains: [String]?
-        public var engine: OpenRouter.WebFetchServerToolConfig.Engine?
-        public var maxContentTokens: Int64?
-        public var maxUses: Int64?
+    @Coded(keys: .snake)
+    public struct Preset: Hashable, Sendable, JSON.Coded {
+        public var createdAt: String
+        public var id: String
+        public var name: String
+        public var slug: String
+        public var status: OpenRouter.Preset.Status
+        public var updatedAt: String
+        public var creatorUserId: String?
+        public var description: String?
+        public var designatedVersionId: String?
+        public var statusUpdatedAt: String?
+        public var workspaceId: String?
 
         public init(
-            allowedDomains: [String]? = nil,
-            blockedDomains: [String]? = nil,
-            engine: OpenRouter.WebFetchServerToolConfig.Engine? = nil,
-            maxContentTokens: Int64? = nil,
-            maxUses: Int64? = nil
+            createdAt: String,
+            id: String,
+            name: String,
+            slug: String,
+            status: OpenRouter.Preset.Status,
+            updatedAt: String,
+            creatorUserId: String? = nil,
+            description: String? = nil,
+            designatedVersionId: String? = nil,
+            statusUpdatedAt: String? = nil,
+            workspaceId: String? = nil
         ) {
-            self.allowedDomains = allowedDomains
-            self.blockedDomains = blockedDomains
-            self.engine = engine
-            self.maxContentTokens = maxContentTokens
-            self.maxUses = maxUses
+            self.createdAt = createdAt
+            self.id = id
+            self.name = name
+            self.slug = slug
+            self.status = status
+            self.updatedAt = updatedAt
+            self.creatorUserId = creatorUserId
+            self.description = description
+            self.designatedVersionId = designatedVersionId
+            self.statusUpdatedAt = statusUpdatedAt
+            self.workspaceId = workspaceId
         }
     }
 }
 
-extension OpenRouter.WebFetchServerToolConfig.Engine {
+extension OpenRouter.Preset.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "auto": .auto
-            case "native": .native
-            case "openrouter": .openrouter
-            case "exa": .exa
-            case "parallel": .parallel
-            case "firecrawl": .firecrawl
+            case "active": .active
+            case "disabled": .disabled
+            case "archived": .archived
             default: .other(rawValue)
             }
     }
@@ -45,25 +60,19 @@ extension OpenRouter.WebFetchServerToolConfig.Engine {
 
     public var description: String {
         switch self {
-        case .auto: "auto"
-        case .native: "native"
-        case .openrouter: "openrouter"
-        case .exa: "exa"
-        case .parallel: "parallel"
-        case .firecrawl: "firecrawl"
+        case .active: "active"
+        case .disabled: "disabled"
+        case .archived: "archived"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.WebFetchServerToolConfig {
-    public enum Engine: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auto
-        case native
-        case openrouter
-        case exa
-        case parallel
-        case firecrawl
+extension OpenRouter.Preset {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case disabled
+        case archived
         case other(String)
     }
 }

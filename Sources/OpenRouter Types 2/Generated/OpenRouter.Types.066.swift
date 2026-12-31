@@ -1,46 +1,34 @@
-import Coder_Macros
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct OpenRouterFileDeleted: Hashable, Sendable, JSON.Coded {
-        @Named("_shape")
-        public let shape: OpenRouter.OpenRouterFileDeleted.Shape
-        public var id: String
-        public let type: OpenRouter.OpenRouterFileDeleted.TypeValue
+    @Coded(keys: .snake)
+    public struct MemberAssignment: Hashable, Sendable, JSON.Coded {
+        public var createdAt: String
+        public var guardrailId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var organizationId: String
+        public var userId: String
+        public var assignedBy: String?
 
-        public init(id: String) {
+        public init(
+            createdAt: String,
+            guardrailId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            organizationId: String,
+            userId: String,
+            assignedBy: String? = nil
+        ) {
+            self.createdAt = createdAt
+            self.guardrailId = guardrailId
             self.id = id
-            self.shape = .openrouter
-            self.type = .fileDeleted
+            self.organizationId = organizationId
+            self.userId = userId
+            self.assignedBy = assignedBy
         }
-
-        private init(shape: OpenRouter.OpenRouterFileDeleted.Shape, id: String, type: OpenRouter.OpenRouterFileDeleted.TypeValue) {
-            self.shape = shape
-            self.id = id
-            self.type = type
-        }
-    }
-}
-
-extension OpenRouter.OpenRouterFileDeleted.Shape {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.OpenRouterFileDeleted.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.OpenRouterFileDeleted {
-    public enum Shape: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouter
-    }
-}
-
-extension OpenRouter.OpenRouterFileDeleted {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case fileDeleted = "file_deleted"
     }
 }

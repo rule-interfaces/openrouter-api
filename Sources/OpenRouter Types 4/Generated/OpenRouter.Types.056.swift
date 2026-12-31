@@ -1,68 +1,81 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
+public import OpenRouter_Types_3
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicSearchResultBlockParam: Hashable, Sendable, JSON.Coded {
-        public var content: [OpenRouter.AnthropicTextBlockParam]
-        public var source: String
-        public var title: String
-        public let type: OpenRouter.AnthropicSearchResultBlockParam.TypeValue
-        public var cacheControl: OpenRouter.AnthropicCacheControlDirective?
-        public var citations: OpenRouter.AnthropicSearchResultBlockParam.Citations?
+    @Coded(keys: .snake)
+    public struct GenerationContentData: Hashable, Sendable, JSON.Coded {
+        public var input: OpenRouter.GenerationContentData.Input
+        public var output: OpenRouter.GenerationContentData.Output
+        public var error: OpenRouter.GenerationContentError?
 
-        public init(
-            content: [OpenRouter.AnthropicTextBlockParam],
-            source: String,
-            title: String,
-            cacheControl: OpenRouter.AnthropicCacheControlDirective? = nil,
-            citations: OpenRouter.AnthropicSearchResultBlockParam.Citations? = nil
-        ) {
-            self.content = content
-            self.source = source
-            self.title = title
-            self.cacheControl = cacheControl
-            self.citations = citations
-            self.type = .searchResult
-        }
-
-        private init(
-            content: [OpenRouter.AnthropicTextBlockParam],
-            source: String,
-            title: String,
-            type: OpenRouter.AnthropicSearchResultBlockParam.TypeValue,
-            cacheControl: OpenRouter.AnthropicCacheControlDirective?,
-            citations: OpenRouter.AnthropicSearchResultBlockParam.Citations?
-        ) {
-            self.content = content
-            self.source = source
-            self.title = title
-            self.type = type
-            self.cacheControl = cacheControl
-            self.citations = citations
+        public init(input: OpenRouter.GenerationContentData.Input, output: OpenRouter.GenerationContentData.Output, error: OpenRouter.GenerationContentError? = nil) {
+            self.input = input
+            self.output = output
+            self.error = error
         }
     }
 }
 
-extension OpenRouter.AnthropicSearchResultBlockParam.TypeValue {
-    public var description: String { rawValue }
+extension OpenRouter.GenerationContentData.Input {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && OpenRouter.has(json, ["prompt"]) { return .prompt(try OpenRouter.GenerationContentData.Input.Prompt.coder.parse(json: json)) }
+                if json.isObject && OpenRouter.has(json, ["messages"]) { return .messages(try OpenRouter.GenerationContentData.Input.Messages.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .prompt(let value): try OpenRouter.GenerationContentData.Input.Prompt.coder.json(value)
+                case .messages(let value): try OpenRouter.GenerationContentData.Input.Messages.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
 }
 
-extension OpenRouter.AnthropicSearchResultBlockParam {
+extension OpenRouter.GenerationContentData.Input {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Citations: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool?
+    public struct Prompt: Hashable, Sendable, JSON.Coded {
+        public var prompt: String
 
-        public init(enabled: Bool? = nil) {
-            self.enabled = enabled
+        public init(prompt: String) {
+            self.prompt = prompt
         }
     }
 }
 
-extension OpenRouter.AnthropicSearchResultBlockParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case searchResult = "search_result"
+extension OpenRouter.GenerationContentData.Input {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Messages: Hashable, Sendable, JSON.Coded {
+        public var messages: [JSON]
+
+        public init(messages: [JSON]) {
+            self.messages = messages
+        }
+    }
+}
+
+extension OpenRouter.GenerationContentData {
+    public enum Input: Hashable, Sendable, JSON.Coded {
+        indirect case prompt(OpenRouter.GenerationContentData.Input.Prompt)
+        indirect case messages(OpenRouter.GenerationContentData.Input.Messages)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.GenerationContentData {
+    @Coded(keys: .snake)
+    public struct Output: Hashable, Sendable, JSON.Coded {
+        public var completion: String?
+        public var reasoning: String?
+
+        public init(completion: String? = nil, reasoning: String? = nil) {
+            self.completion = completion
+            self.reasoning = reasoning
+        }
     }
 }

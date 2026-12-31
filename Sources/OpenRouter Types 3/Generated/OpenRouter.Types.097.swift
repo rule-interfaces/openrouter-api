@@ -5,85 +5,161 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputShellServerToolItem: Hashable, Sendable, JSON.Coded {
-        public var status: OpenRouter.OutputShellServerToolItem.Status
-        public let type: OpenRouter.OutputShellServerToolItem.TypeValue
-        public var action: OpenRouter.OutputShellServerToolItem.Action?
-        public var arguments: String?
-        public var callId: String?
-        public var containerId: String?
-        public var error: String?
-        public var files: [OpenRouter.OutputShellServerToolItem.Files]?
-        public var id: String?
-        public var output: [OpenRouter.ShellCallOutputContent]?
+    public struct OutputWebSearchCallItem: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var status: OpenRouter.OutputWebSearchCallItem.Status
+        public let type: OpenRouter.OutputWebSearchCallItem.TypeValue
+        public var action: OpenRouter.OutputWebSearchCallItem.Action?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(
-            status: OpenRouter.OutputShellServerToolItem.Status,
-            action: OpenRouter.OutputShellServerToolItem.Action? = nil,
-            arguments: String? = nil,
-            callId: String? = nil,
-            containerId: String? = nil,
-            error: String? = nil,
-            files: [OpenRouter.OutputShellServerToolItem.Files]? = nil,
-            id: String? = nil,
-            output: [OpenRouter.ShellCallOutputContent]? = nil
-        ) {
+        public init(id: String, status: OpenRouter.OutputWebSearchCallItem.Status, action: OpenRouter.OutputWebSearchCallItem.Action? = nil, additional: [String: JSON] = [:]) {
+            self.id = id
             self.status = status
             self.action = action
-            self.arguments = arguments
-            self.callId = callId
-            self.containerId = containerId
-            self.error = error
-            self.files = files
-            self.id = id
-            self.output = output
-            self.type = .openrouterShell
+            self.additional = additional
+            self.type = .webSearchCall
         }
 
         private init(
-            status: OpenRouter.OutputShellServerToolItem.Status,
-            type: OpenRouter.OutputShellServerToolItem.TypeValue,
-            action: OpenRouter.OutputShellServerToolItem.Action?,
-            arguments: String?,
-            callId: String?,
-            containerId: String?,
-            error: String?,
-            files: [OpenRouter.OutputShellServerToolItem.Files]?,
-            id: String?,
-            output: [OpenRouter.ShellCallOutputContent]?
+            id: String,
+            status: OpenRouter.OutputWebSearchCallItem.Status,
+            type: OpenRouter.OutputWebSearchCallItem.TypeValue,
+            action: OpenRouter.OutputWebSearchCallItem.Action?,
+            additional: [String: JSON]
         ) {
+            self.id = id
             self.status = status
             self.type = type
             self.action = action
-            self.arguments = arguments
-            self.callId = callId
-            self.containerId = containerId
-            self.error = error
-            self.files = files
-            self.id = id
-            self.output = output
+            self.additional = additional
         }
     }
 }
 
-extension OpenRouter.OutputShellServerToolItem.Files.TypeValue {
+extension OpenRouter.OutputWebSearchCallItem.Action.Search.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputShellServerToolItem.Files {
+extension OpenRouter.OutputWebSearchCallItem.Action.Search {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case containerFileCitation = "container_file_citation"
+        case search
     }
 }
 
-extension OpenRouter.OutputShellServerToolItem.Status {
+extension OpenRouter.OutputWebSearchCallItem.Action.OpenPage.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.OutputWebSearchCallItem.Action.OpenPage {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case openPage = "open_page"
+    }
+}
+
+extension OpenRouter.OutputWebSearchCallItem.Action.FindInPage.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.OutputWebSearchCallItem.Action.FindInPage {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case findInPage = "find_in_page"
+    }
+}
+
+extension OpenRouter.OutputWebSearchCallItem.Action {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("find_in_page") { return .findInPage(try OpenRouter.OutputWebSearchCallItem.Action.FindInPage.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("search") { return .search(try OpenRouter.OutputWebSearchCallItem.Action.Search.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("open_page") { return .openPage(try OpenRouter.OutputWebSearchCallItem.Action.OpenPage.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .search(let value): try OpenRouter.OutputWebSearchCallItem.Action.Search.coder.json(value)
+                case .openPage(let value): try OpenRouter.OutputWebSearchCallItem.Action.OpenPage.coder.json(value)
+                case .findInPage(let value): try OpenRouter.OutputWebSearchCallItem.Action.FindInPage.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.OutputWebSearchCallItem.Action {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Search: Hashable, Sendable, JSON.Coded {
+        public var query: String
+        public let type: OpenRouter.OutputWebSearchCallItem.Action.Search.TypeValue
+        public var queries: [String]?
+        public var sources: [OpenRouter.WebSearchSource]?
+
+        public init(query: String, queries: [String]? = nil, sources: [OpenRouter.WebSearchSource]? = nil) {
+            self.query = query
+            self.queries = queries
+            self.sources = sources
+            self.type = .search
+        }
+
+        private init(query: String, type: OpenRouter.OutputWebSearchCallItem.Action.Search.TypeValue, queries: [String]?, sources: [OpenRouter.WebSearchSource]?) {
+            self.query = query
+            self.type = type
+            self.queries = queries
+            self.sources = sources
+        }
+    }
+}
+
+extension OpenRouter.OutputWebSearchCallItem.Action {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct OpenPage: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.OutputWebSearchCallItem.Action.OpenPage.TypeValue
+        public var url: String?
+
+        public init(url: String? = nil) {
+            self.url = url
+            self.type = .openPage
+        }
+
+        private init(type: OpenRouter.OutputWebSearchCallItem.Action.OpenPage.TypeValue, url: String?) {
+            self.type = type
+            self.url = url
+        }
+    }
+}
+
+extension OpenRouter.OutputWebSearchCallItem.Action {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct FindInPage: Hashable, Sendable, JSON.Coded {
+        public var pattern: String
+        public let type: OpenRouter.OutputWebSearchCallItem.Action.FindInPage.TypeValue
+        public var url: String
+
+        public init(pattern: String, url: String) {
+            self.pattern = pattern
+            self.url = url
+            self.type = .findInPage
+        }
+
+        private init(pattern: String, type: OpenRouter.OutputWebSearchCallItem.Action.FindInPage.TypeValue, url: String) {
+            self.pattern = pattern
+            self.type = type
+            self.url = url
+        }
+    }
+}
+
+extension OpenRouter.OutputWebSearchCallItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "in_progress": .inProgress
             case "completed": .completed
-            case "incomplete": .incomplete
+            case "searching": .searching
+            case "in_progress": .inProgress
             case "failed": .failed
+            case "incomplete": .incomplete
             default: .other(rawValue)
             }
     }
@@ -92,76 +168,42 @@ extension OpenRouter.OutputShellServerToolItem.Status {
 
     public var description: String {
         switch self {
-        case .inProgress: "in_progress"
         case .completed: "completed"
-        case .incomplete: "incomplete"
+        case .searching: "searching"
+        case .inProgress: "in_progress"
         case .failed: "failed"
+        case .incomplete: "incomplete"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.OutputShellServerToolItem.TypeValue {
+extension OpenRouter.OutputWebSearchCallItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputShellServerToolItem {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Action: Hashable, Sendable, JSON.Coded {
-        public var commands: [String]
-        public var maxOutputLength: Int64?
-        public var timeoutMs: Int64?
-
-        public init(commands: [String], maxOutputLength: Int64? = nil, timeoutMs: Int64? = nil) {
-            self.commands = commands
-            self.maxOutputLength = maxOutputLength
-            self.timeoutMs = timeoutMs
-        }
+extension OpenRouter.OutputWebSearchCallItem {
+    public enum Action: Hashable, Sendable, JSON.Coded {
+        indirect case search(OpenRouter.OutputWebSearchCallItem.Action.Search)
+        indirect case openPage(OpenRouter.OutputWebSearchCallItem.Action.OpenPage)
+        indirect case findInPage(OpenRouter.OutputWebSearchCallItem.Action.FindInPage)
+        case other(JSON)
     }
 }
 
-extension OpenRouter.OutputShellServerToolItem {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Files: Hashable, Sendable, JSON.Coded {
-        public var containerId: String
-        public var endIndex: Int64
-        public var fileId: String
-        public var filename: String
-        public var startIndex: Int64
-        public let type: OpenRouter.OutputShellServerToolItem.Files.TypeValue
-
-        public init(containerId: String, endIndex: Int64, fileId: String, filename: String, startIndex: Int64) {
-            self.containerId = containerId
-            self.endIndex = endIndex
-            self.fileId = fileId
-            self.filename = filename
-            self.startIndex = startIndex
-            self.type = .containerFileCitation
-        }
-
-        private init(containerId: String, endIndex: Int64, fileId: String, filename: String, startIndex: Int64, type: OpenRouter.OutputShellServerToolItem.Files.TypeValue) {
-            self.containerId = containerId
-            self.endIndex = endIndex
-            self.fileId = fileId
-            self.filename = filename
-            self.startIndex = startIndex
-            self.type = type
-        }
-    }
-}
-
-extension OpenRouter.OutputShellServerToolItem {
+extension OpenRouter.OutputWebSearchCallItem {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
         case completed
-        case incomplete
+        case searching
+        case inProgress
         case failed
+        case incomplete
         case other(String)
     }
 }
 
-extension OpenRouter.OutputShellServerToolItem {
+extension OpenRouter.OutputWebSearchCallItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterShell = "openrouter:shell"
+        case webSearchCall = "web_search_call"
     }
 }

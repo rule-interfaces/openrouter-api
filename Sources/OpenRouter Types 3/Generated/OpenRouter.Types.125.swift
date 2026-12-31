@@ -4,14 +4,16 @@ public import OpenRouter_Types_1
 public import OpenRouter_Types_2
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ObservabilityFilterRulesConfig: Hashable, Sendable, JSON.Coded {
-        public var groups: [OpenRouter.ObservabilityFilterRuleGroup]
-        public var enabled: Bool?
+    @Coded(keys: .snake)
+    public struct Embeddings: Hashable, Sendable, JSON.Coded {
+        public var latency: OpenRouter.PercentileStats?
+        public var requestCount: Int64?
+        public var throughput: OpenRouter.PercentileStats?
 
-        public init(groups: [OpenRouter.ObservabilityFilterRuleGroup], enabled: Bool? = nil) {
-            self.groups = groups
-            self.enabled = enabled
+        public init(latency: OpenRouter.PercentileStats? = nil, requestCount: Int64? = nil, throughput: OpenRouter.PercentileStats? = nil) {
+            self.latency = latency
+            self.requestCount = requestCount
+            self.throughput = throughput
         }
     }
 }

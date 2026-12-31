@@ -3,53 +3,44 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ContainerFile: Hashable, Sendable, JSON.Coded {
-        public var bytes: Int64
-        public var containerId: String
-        public var createdAt: Int64
-        public var id: String
-        public let object: OpenRouter.ContainerFile.Object
-        public var path: String
-        public let source: OpenRouter.ContainerFile.Source
+    public struct DecisionsV1ExtractTextQuestion: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.DecisionsV1ExtractTextQuestion.TypeValue
+        public var criteria: OpenRouter.DecisionsV1ExtractTextQuestion.Criteria?
+        public var instructions: String?
 
-        public init(bytes: Int64, containerId: String, createdAt: Int64, id: String, path: String) {
-            self.bytes = bytes
-            self.containerId = containerId
-            self.createdAt = createdAt
-            self.id = id
-            self.path = path
-            self.object = .containerFile
-            self.source = .assistant
+        public init(criteria: OpenRouter.DecisionsV1ExtractTextQuestion.Criteria? = nil, instructions: String? = nil) {
+            self.criteria = criteria
+            self.instructions = instructions
+            self.type = .extractText
         }
 
-        private init(bytes: Int64, containerId: String, createdAt: Int64, id: String, object: OpenRouter.ContainerFile.Object, path: String, source: OpenRouter.ContainerFile.Source) {
-            self.bytes = bytes
-            self.containerId = containerId
-            self.createdAt = createdAt
-            self.id = id
-            self.object = object
-            self.path = path
-            self.source = source
+        private init(type: OpenRouter.DecisionsV1ExtractTextQuestion.TypeValue, criteria: OpenRouter.DecisionsV1ExtractTextQuestion.Criteria?, instructions: String?) {
+            self.type = type
+            self.criteria = criteria
+            self.instructions = instructions
         }
     }
 }
 
-extension OpenRouter.ContainerFile.Object {
+extension OpenRouter.DecisionsV1ExtractTextQuestion.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ContainerFile.Source {
-    public var description: String { rawValue }
-}
+extension OpenRouter.DecisionsV1ExtractTextQuestion {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Criteria: Hashable, Sendable, JSON.Coded {
+        public var nullThreshold: Double?
+        public var unit: String?
 
-extension OpenRouter.ContainerFile {
-    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case containerFile = "container.file"
+        public init(nullThreshold: Double? = nil, unit: String? = nil) {
+            self.nullThreshold = nullThreshold
+            self.unit = unit
+        }
     }
 }
 
-extension OpenRouter.ContainerFile {
-    public enum Source: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case assistant
+extension OpenRouter.DecisionsV1ExtractTextQuestion {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case extractText = "extract_text"
     }
 }

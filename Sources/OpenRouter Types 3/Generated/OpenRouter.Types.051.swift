@@ -5,10 +5,10 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ListPrivateEndpointsResponse: Hashable, Sendable, JSON.Coded {
-        public var data: [OpenRouter.PrivateEndpointListItem]
+    public struct ListShadowRulesResponse: Hashable, Sendable, JSON.Coded {
+        public var data: [OpenRouter.ShadowRule]
 
-        public init(data: [OpenRouter.PrivateEndpointListItem]) {
+        public init(data: [OpenRouter.ShadowRule]) {
             self.data = data
         }
     }
@@ -16,10 +16,10 @@ extension OpenRouter {
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ManagedPrivateEndpointResponse: Hashable, Sendable, JSON.Coded {
-        public var data: OpenRouter.ManagedPrivateEndpoint
+    public struct ShadowRuleResponse: Hashable, Sendable, JSON.Coded {
+        public var data: OpenRouter.ShadowRule
 
-        public init(data: OpenRouter.ManagedPrivateEndpoint) {
+        public init(data: OpenRouter.ShadowRule) {
             self.data = data
         }
     }

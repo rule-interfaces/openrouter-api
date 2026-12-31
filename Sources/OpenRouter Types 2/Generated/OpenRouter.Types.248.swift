@@ -4,29 +4,37 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LegacyChatContentVideoInput: Hashable, Sendable, JSON.Coded {
-        public var url: String
-        public var endOffset: String?
-        public var fps: Double?
-        public var processing: OpenRouter.LegacyChatContentVideoInput.Processing?
-        public var startOffset: String?
+    public struct OutputItemFileSearchCall: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var queries: [String]
+        public var status: OpenRouter.OutputItemFileSearchCall.Status
+        public let type: OpenRouter.OutputItemFileSearchCall.TypeValue
 
-        public init(url: String, endOffset: String? = nil, fps: Double? = nil, processing: OpenRouter.LegacyChatContentVideoInput.Processing? = nil, startOffset: String? = nil) {
-            self.url = url
-            self.endOffset = endOffset
-            self.fps = fps
-            self.processing = processing
-            self.startOffset = startOffset
+        public init(id: String, queries: [String], status: OpenRouter.OutputItemFileSearchCall.Status) {
+            self.id = id
+            self.queries = queries
+            self.status = status
+            self.type = .fileSearchCall
+        }
+
+        private init(id: String, queries: [String], status: OpenRouter.OutputItemFileSearchCall.Status, type: OpenRouter.OutputItemFileSearchCall.TypeValue) {
+            self.id = id
+            self.queries = queries
+            self.status = status
+            self.type = type
         }
     }
 }
 
-extension OpenRouter.LegacyChatContentVideoInput.Processing {
+extension OpenRouter.OutputItemFileSearchCall.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "agentic": .agentic
-            case "static": .`static`
+            case "completed": .completed
+            case "searching": .searching
+            case "in_progress": .inProgress
+            case "failed": .failed
+            case "incomplete": .incomplete
             default: .other(rawValue)
             }
     }
@@ -35,17 +43,33 @@ extension OpenRouter.LegacyChatContentVideoInput.Processing {
 
     public var description: String {
         switch self {
-        case .agentic: "agentic"
-        case .`static`: "static"
+        case .completed: "completed"
+        case .searching: "searching"
+        case .inProgress: "in_progress"
+        case .failed: "failed"
+        case .incomplete: "incomplete"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.LegacyChatContentVideoInput {
-    public enum Processing: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case agentic
-        case `static`
+extension OpenRouter.OutputItemFileSearchCall.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.OutputItemFileSearchCall {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case completed
+        case searching
+        case inProgress
+        case failed
+        case incomplete
         case other(String)
+    }
+}
+
+extension OpenRouter.OutputItemFileSearchCall {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case fileSearchCall = "file_search_call"
     }
 }

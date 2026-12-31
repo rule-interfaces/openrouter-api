@@ -4,54 +4,37 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Preset: Hashable, Sendable, JSON.Coded {
-        public var createdAt: String
+    public struct OutputFileSearchCallItem: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var name: String
-        public var slug: String
-        public var status: OpenRouter.Preset.Status
-        public var updatedAt: String
-        public var creatorUserId: String?
-        public var description: String?
-        public var designatedVersionId: String?
-        public var statusUpdatedAt: String?
-        public var workspaceId: String?
+        public var queries: [String]
+        public var status: OpenRouter.OutputFileSearchCallItem.Status
+        public let type: OpenRouter.OutputFileSearchCallItem.TypeValue
 
-        public init(
-            createdAt: String,
-            id: String,
-            name: String,
-            slug: String,
-            status: OpenRouter.Preset.Status,
-            updatedAt: String,
-            creatorUserId: String? = nil,
-            description: String? = nil,
-            designatedVersionId: String? = nil,
-            statusUpdatedAt: String? = nil,
-            workspaceId: String? = nil
-        ) {
-            self.createdAt = createdAt
+        public init(id: String, queries: [String], status: OpenRouter.OutputFileSearchCallItem.Status) {
             self.id = id
-            self.name = name
-            self.slug = slug
+            self.queries = queries
             self.status = status
-            self.updatedAt = updatedAt
-            self.creatorUserId = creatorUserId
-            self.description = description
-            self.designatedVersionId = designatedVersionId
-            self.statusUpdatedAt = statusUpdatedAt
-            self.workspaceId = workspaceId
+            self.type = .fileSearchCall
+        }
+
+        private init(id: String, queries: [String], status: OpenRouter.OutputFileSearchCallItem.Status, type: OpenRouter.OutputFileSearchCallItem.TypeValue) {
+            self.id = id
+            self.queries = queries
+            self.status = status
+            self.type = type
         }
     }
 }
 
-extension OpenRouter.Preset.Status {
+extension OpenRouter.OutputFileSearchCallItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "active": .active
-            case "disabled": .disabled
-            case "archived": .archived
+            case "completed": .completed
+            case "searching": .searching
+            case "in_progress": .inProgress
+            case "failed": .failed
+            case "incomplete": .incomplete
             default: .other(rawValue)
             }
     }
@@ -60,19 +43,33 @@ extension OpenRouter.Preset.Status {
 
     public var description: String {
         switch self {
-        case .active: "active"
-        case .disabled: "disabled"
-        case .archived: "archived"
+        case .completed: "completed"
+        case .searching: "searching"
+        case .inProgress: "in_progress"
+        case .failed: "failed"
+        case .incomplete: "incomplete"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.Preset {
+extension OpenRouter.OutputFileSearchCallItem.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.OutputFileSearchCallItem {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case active
-        case disabled
-        case archived
+        case completed
+        case searching
+        case inProgress
+        case failed
+        case incomplete
         case other(String)
+    }
+}
+
+extension OpenRouter.OutputFileSearchCallItem {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case fileSearchCall = "file_search_call"
     }
 }

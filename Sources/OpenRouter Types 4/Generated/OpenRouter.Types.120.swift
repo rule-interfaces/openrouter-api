@@ -1,85 +1,193 @@
+public import Coder
+import Coder_Macros
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
 public import OpenRouter_Types_3
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct OpenAIResponseInputMessageItem: Hashable, Sendable, JSON.Coded {
-        public var content: [OpenRouter.OpenAIResponseInputMessageItem.Content]
-        public var id: String
-        public var role: OpenRouter.OpenAIResponseInputMessageItem.Role
-        public var type: String?
+    @Coded(keys: .snake)
+    public struct ObservabilityNewrelicDestination: Hashable, Sendable, JSON.Coded {
+        public var broadcastGenerationCost: Bool
+        public var broadcastGenerationCostAllocation: Bool
+        public var broadcastGenerationIdentity: Bool
+        public var broadcastGenerationRequestContext: Bool
+        public var config: OpenRouter.ObservabilityNewrelicDestination.Config
+        public var createdAt: String
+        public var enabled: Bool
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var privacyMode: Bool
+        public var regions: [OpenRouter.ObservabilityNewrelicDestination.Regions]
+        public var samplingRate: Double
+        public let type: OpenRouter.ObservabilityNewrelicDestination.TypeValue
+        public var updatedAt: String
+        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var apiKeyHashes: [String]?
+        public var filterRules: OpenRouter.ObservabilityFilterRulesConfig?
+        public var name: String?
 
-        public init(content: [OpenRouter.OpenAIResponseInputMessageItem.Content], id: String, role: OpenRouter.OpenAIResponseInputMessageItem.Role, type: String? = nil) {
-            self.content = content
+        public init(
+            broadcastGenerationCost: Bool,
+            broadcastGenerationCostAllocation: Bool,
+            broadcastGenerationIdentity: Bool,
+            broadcastGenerationRequestContext: Bool,
+            config: OpenRouter.ObservabilityNewrelicDestination.Config,
+            createdAt: String,
+            enabled: Bool,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            privacyMode: Bool,
+            regions: [OpenRouter.ObservabilityNewrelicDestination.Regions],
+            samplingRate: Double,
+            updatedAt: String,
+            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            apiKeyHashes: [String]? = nil,
+            filterRules: OpenRouter.ObservabilityFilterRulesConfig? = nil,
+            name: String? = nil
+        ) {
+            self.broadcastGenerationCost = broadcastGenerationCost
+            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
+            self.broadcastGenerationIdentity = broadcastGenerationIdentity
+            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
+            self.config = config
+            self.createdAt = createdAt
+            self.enabled = enabled
             self.id = id
-            self.role = role
+            self.privacyMode = privacyMode
+            self.regions = regions
+            self.samplingRate = samplingRate
+            self.updatedAt = updatedAt
+            self.workspaceId = workspaceId
+            self.apiKeyHashes = apiKeyHashes
+            self.filterRules = filterRules
+            self.name = name
+            self.type = .newrelic
+        }
+
+        private init(
+            broadcastGenerationCost: Bool,
+            broadcastGenerationCostAllocation: Bool,
+            broadcastGenerationIdentity: Bool,
+            broadcastGenerationRequestContext: Bool,
+            config: OpenRouter.ObservabilityNewrelicDestination.Config,
+            createdAt: String,
+            enabled: Bool,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            privacyMode: Bool,
+            regions: [OpenRouter.ObservabilityNewrelicDestination.Regions],
+            samplingRate: Double,
+            type: OpenRouter.ObservabilityNewrelicDestination.TypeValue,
+            updatedAt: String,
+            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            apiKeyHashes: [String]?,
+            filterRules: OpenRouter.ObservabilityFilterRulesConfig?,
+            name: String?
+        ) {
+            self.broadcastGenerationCost = broadcastGenerationCost
+            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
+            self.broadcastGenerationIdentity = broadcastGenerationIdentity
+            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
+            self.config = config
+            self.createdAt = createdAt
+            self.enabled = enabled
+            self.id = id
+            self.privacyMode = privacyMode
+            self.regions = regions
+            self.samplingRate = samplingRate
             self.type = type
+            self.updatedAt = updatedAt
+            self.workspaceId = workspaceId
+            self.apiKeyHashes = apiKeyHashes
+            self.filterRules = filterRules
+            self.name = name
         }
     }
 }
 
-extension OpenRouter.OpenAIResponseInputMessageItem.Content {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("input_text") { return .inputText(try OpenRouter.InputText.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("input_image") { return .inputImage(try OpenRouter.InputImage.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("input_file") { return .inputFile(try OpenRouter.InputFile.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("input_audio") { return .inputAudio(try OpenRouter.InputAudio.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .inputText(let value): try OpenRouter.InputText.coder.json(value)
-                case .inputImage(let value): try OpenRouter.InputImage.coder.json(value)
-                case .inputFile(let value): try OpenRouter.InputFile.coder.json(value)
-                case .inputAudio(let value): try OpenRouter.InputAudio.coder.json(value)
-                case .other(let value): value
-                }
+extension OpenRouter.ObservabilityNewrelicDestination.Config.Region {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "us": .us
+            case "eu": .eu
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .us: "us"
+        case .eu: "eu"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenRouter.OpenAIResponseInputMessageItem.Role {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("user")].contains(json) { return .user(try String.coder.parse(json: json)) }
-                if json.isString && [.string("system")].contains(json) { return .system(try String.coder.parse(json: json)) }
-                if json.isString && [.string("developer")].contains(json) { return .developer(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .user(let value): try String.coder.json(value)
-                case .system(let value): try String.coder.json(value)
-                case .developer(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
+extension OpenRouter.ObservabilityNewrelicDestination.Config {
+    public enum Region: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case us
+        case eu
+        case other(String)
+    }
+}
+
+extension OpenRouter.ObservabilityNewrelicDestination.Regions {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "global": .global
+            case "europe": .europe
+            case "us": .us
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .global: "global"
+        case .europe: "europe"
+        case .us: "us"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenRouter.OpenAIResponseInputMessageItem {
-    public enum Content: Hashable, Sendable, JSON.Coded {
-        indirect case inputText(OpenRouter.InputText)
-        indirect case inputImage(OpenRouter.InputImage)
-        indirect case inputFile(OpenRouter.InputFile)
-        indirect case inputAudio(OpenRouter.InputAudio)
-        case other(JSON)
+extension OpenRouter.ObservabilityNewrelicDestination.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.ObservabilityNewrelicDestination {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Config: Hashable, Sendable, JSON.Coded {
+        @Named("licenseKey")
+        public var licenseKey: String
+        public var headers: [String: String]?
+        public var region: OpenRouter.ObservabilityNewrelicDestination.Config.Region?
+
+        public init(licenseKey: String, headers: [String: String]? = nil, region: OpenRouter.ObservabilityNewrelicDestination.Config.Region? = nil) {
+            self.licenseKey = licenseKey
+            self.headers = headers
+            self.region = region
+        }
     }
 }
 
-extension OpenRouter.OpenAIResponseInputMessageItem {
-    public enum Role: Hashable, Sendable, JSON.Coded {
-        indirect case user(String)
-        indirect case system(String)
-        indirect case developer(String)
-        case other(JSON)
+extension OpenRouter.ObservabilityNewrelicDestination {
+    public enum Regions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case global
+        case europe
+        case us
+        case other(String)
+    }
+}
+
+extension OpenRouter.ObservabilityNewrelicDestination {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case newrelic
     }
 }

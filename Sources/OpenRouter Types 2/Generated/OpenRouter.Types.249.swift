@@ -4,28 +4,34 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MessagesToolSearchToolReference: Hashable, Sendable, JSON.Coded {
-        public var toolName: String
-        public let type: OpenRouter.MessagesToolSearchToolReference.TypeValue
+    public struct OutputItemCompaction: Hashable, Sendable, JSON.Coded {
+        public var encryptedContent: String
+        public var id: String
+        public let type: OpenRouter.OutputItemCompaction.TypeValue
+        public var createdBy: String?
 
-        public init(toolName: String) {
-            self.toolName = toolName
-            self.type = .toolReference
+        public init(encryptedContent: String, id: String, createdBy: String? = nil) {
+            self.encryptedContent = encryptedContent
+            self.id = id
+            self.createdBy = createdBy
+            self.type = .compaction
         }
 
-        private init(toolName: String, type: OpenRouter.MessagesToolSearchToolReference.TypeValue) {
-            self.toolName = toolName
+        private init(encryptedContent: String, id: String, type: OpenRouter.OutputItemCompaction.TypeValue, createdBy: String?) {
+            self.encryptedContent = encryptedContent
+            self.id = id
             self.type = type
+            self.createdBy = createdBy
         }
     }
 }
 
-extension OpenRouter.MessagesToolSearchToolReference.TypeValue {
+extension OpenRouter.OutputItemCompaction.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.MessagesToolSearchToolReference {
+extension OpenRouter.OutputItemCompaction {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case toolReference = "tool_reference"
+        case compaction
     }
 }

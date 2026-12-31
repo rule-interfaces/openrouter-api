@@ -1,26 +1,16 @@
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
-public import OpenRouter_Types
 
-extension OpenRouterContracts3.Videos {
+extension OpenRouterContracts3.Vault {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Models: Models.Interface, Sendable {
+    public struct Interns: Interns.Interface, Sendable {
         public protocol Interface {
-            func list() async throws(OpenRouter.Failure) -> OpenRouter.VideoModelsListResponse
+            var connections: OpenRouterContracts3.Vault.Interns.Connections { get }
+            var effectiveSecrets: OpenRouterContracts3.Vault.Interns.EffectiveSecrets { get }
+            var secrets: OpenRouterContracts3.Vault.Interns.Secrets { get }
         }
     }
 }
 
-extension OpenRouterContracts3.Videos.Models: HTTP.Interface {}
-
-extension OpenRouterContracts3.Videos.Models.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/videos/models"
-    }
-}
+extension OpenRouterContracts3.Vault.Interns: HTTP.Interface {}

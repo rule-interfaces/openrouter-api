@@ -1,7 +1,7 @@
 public import OpenRouter_Contracts_1
-public import OpenRouter_Types
 public import OpenRouter_Types_1
 public import OpenRouter_Types_2
+public import OpenRouter_Types_4
 
 extension OpenRouter.Path.Api.Alpha {
     public struct Decisions: Sendable {
@@ -19,7 +19,7 @@ extension OpenRouter.Path.Api.Alpha.Decisions {
         questions: [String: OpenRouterContracts1.Api.Alpha.Decisions.Request.Create.Questions],
         state: OpenRouterContracts1.Api.Alpha.Decisions.Request.Create.State,
         assets: [String: OpenRouter.DecisionsImageAsset]? = nil,
-        provider: OpenRouterContracts1.Api.Alpha.Decisions.Request.Create.Provider? = nil,
+        provider: OpenRouter.ProviderPreferences? = nil,
         sessionId: String? = nil,
         trace: OpenRouter.TraceConfig? = nil,
         user: String? = nil

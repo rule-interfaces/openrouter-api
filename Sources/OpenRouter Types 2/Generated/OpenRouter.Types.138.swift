@@ -4,40 +4,34 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReasoningDoneEvent: Hashable, Sendable, JSON.Coded {
-        public var contentIndex: Int64
+    public struct WebSearchCallCompletedEvent: Hashable, Sendable, JSON.Coded {
         public var itemId: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public var text: String
-        public let type: OpenRouter.ReasoningDoneEvent.TypeValue
+        public let type: OpenRouter.WebSearchCallCompletedEvent.TypeValue
 
-        public init(contentIndex: Int64, itemId: String, outputIndex: Int64, sequenceNumber: Int64, text: String) {
-            self.contentIndex = contentIndex
+        public init(itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.text = text
-            self.type = .responseReasoningTextDone
+            self.type = .responseWebSearchCallCompleted
         }
 
-        private init(contentIndex: Int64, itemId: String, outputIndex: Int64, sequenceNumber: Int64, text: String, type: OpenRouter.ReasoningDoneEvent.TypeValue) {
-            self.contentIndex = contentIndex
+        private init(itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.WebSearchCallCompletedEvent.TypeValue) {
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.text = text
             self.type = type
         }
     }
 }
 
-extension OpenRouter.ReasoningDoneEvent.TypeValue {
+extension OpenRouter.WebSearchCallCompletedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ReasoningDoneEvent {
+extension OpenRouter.WebSearchCallCompletedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseReasoningTextDone = "response.reasoning_text.done"
+        case responseWebSearchCallCompleted = "response.web_search_call.completed"
     }
 }

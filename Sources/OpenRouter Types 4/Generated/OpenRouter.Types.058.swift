@@ -1,74 +1,40 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MessagesMcpToolResultBlock: Hashable, Sendable, JSON.Coded {
-        public var toolUseId: String
-        public let type: OpenRouter.MessagesMcpToolResultBlock.TypeValue
-        public var cacheControl: OpenRouter.AnthropicCacheControlDirective?
-        public var content: OpenRouter.MessagesMcpToolResultBlock.Content?
-        public var isError: Bool?
+    public struct CapacityGuardrailPolicy: Hashable, Sendable, JSON.Coded {
+        public var config: OpenRouter.GuardrailCapacityPolicyConfig
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var name: String
+        public let policyType: OpenRouter.CapacityGuardrailPolicy.PolicyType
 
-        public init(toolUseId: String, cacheControl: OpenRouter.AnthropicCacheControlDirective? = nil, content: OpenRouter.MessagesMcpToolResultBlock.Content? = nil, isError: Bool? = nil) {
-            self.toolUseId = toolUseId
-            self.cacheControl = cacheControl
-            self.content = content
-            self.isError = isError
-            self.type = .mcpToolResult
+        public init(config: OpenRouter.GuardrailCapacityPolicyConfig, id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, name: String) {
+            self.config = config
+            self.id = id
+            self.name = name
+            self.policyType = .rateLimit
         }
 
-        private init(
-            toolUseId: String,
-            type: OpenRouter.MessagesMcpToolResultBlock.TypeValue,
-            cacheControl: OpenRouter.AnthropicCacheControlDirective?,
-            content: OpenRouter.MessagesMcpToolResultBlock.Content?,
-            isError: Bool?
-        ) {
-            self.toolUseId = toolUseId
-            self.type = type
-            self.cacheControl = cacheControl
-            self.content = content
-            self.isError = isError
+        private init(config: OpenRouter.GuardrailCapacityPolicyConfig, id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, name: String, policyType: OpenRouter.CapacityGuardrailPolicy.PolicyType) {
+            self.config = config
+            self.id = id
+            self.name = name
+            self.policyType = policyType
         }
     }
 }
 
-extension OpenRouter.MessagesMcpToolResultBlock.Content {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(OpenRouter.AnthropicTextBlockParam.coder).parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .list(let value): try JSON.Array(OpenRouter.AnthropicTextBlockParam.coder).json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouter.MessagesMcpToolResultBlock.TypeValue {
+extension OpenRouter.CapacityGuardrailPolicy.PolicyType {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.MessagesMcpToolResultBlock {
-    public enum Content: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case list([OpenRouter.AnthropicTextBlockParam])
-        case other(JSON)
-    }
-}
-
-extension OpenRouter.MessagesMcpToolResultBlock {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mcpToolResult = "mcp_tool_result"
+extension OpenRouter.CapacityGuardrailPolicy {
+    public enum PolicyType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case rateLimit = "rate_limit"
     }
 }

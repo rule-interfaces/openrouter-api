@@ -3,28 +3,31 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicUrlPdfSource: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.AnthropicUrlPdfSource.TypeValue
-        public var url: String
+    public struct AnthropicThinkingBlock: Hashable, Sendable, JSON.Coded {
+        public var signature: String
+        public var thinking: String
+        public let type: OpenRouter.AnthropicThinkingBlock.TypeValue
 
-        public init(url: String) {
-            self.url = url
-            self.type = .url
+        public init(signature: String, thinking: String) {
+            self.signature = signature
+            self.thinking = thinking
+            self.type = .thinking
         }
 
-        private init(type: OpenRouter.AnthropicUrlPdfSource.TypeValue, url: String) {
+        private init(signature: String, thinking: String, type: OpenRouter.AnthropicThinkingBlock.TypeValue) {
+            self.signature = signature
+            self.thinking = thinking
             self.type = type
-            self.url = url
         }
     }
 }
 
-extension OpenRouter.AnthropicUrlPdfSource.TypeValue {
+extension OpenRouter.AnthropicThinkingBlock.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicUrlPdfSource {
+extension OpenRouter.AnthropicThinkingBlock {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case url
+        case thinking
     }
 }

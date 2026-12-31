@@ -1,100 +1,73 @@
 public import Coder
-public import IETF_RFC_9562
+public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_9562
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 public import OpenRouter_Types_1
 public import OpenRouter_Types_2
 public import OpenRouter_Types_3
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct PrivateEndpoint: Hashable, Sendable, JSON.Coded {
-        public var declaredParameters: [String]
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var modelPermaslug: String
-        public var pricing: OpenRouter.PrivateEndpointPricing
-        public var providerName: String
-        public var settings: OpenRouter.PrivateEndpointSettings
-        public var status: OpenRouter.PrivateEndpoint.Status
-        public var testedParameters: [String]
-        public var upstreamModelId: String
-        public var baseUrl: String?
-        public var declaredRegion: OpenRouter.PrivateEndpoint.DeclaredRegion?
-        public var declaredZdr: Bool?
-        public var maxCompletionTokens: Int64?
-        public var modelName: String?
-        public var modelSlug: String?
-        public var providerSlug: String?
+    @Coded(keys: .snake)
+    public struct ServerToolDetails: Hashable, Sendable, JSON.Coded {
+        public var aliases: [OpenRouter.ServerToolInputName]
+        public var docsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var engines: [OpenRouter.ServerToolEngine]
+        public var id: String
+        public var inputSchema: JSON
+        public var name: String
+        public var nativeSupport: OpenRouter.ServerToolDetails.NativeSupport
+        public var parametersSchema: JSON
+        public var status: OpenRouter.ServerToolDetails.Status
+        public var summary: String
+        public var supportedApiFormats: [OpenRouter.ServerToolDetails.SupportedApiFormats]
+        public var toolDescription: String
+        public var defaultEngine: String?
+        public var fallbackEngine: String?
+        public var outputSchema: JSON?
 
         public init(
-            declaredParameters: [String],
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            modelPermaslug: String,
-            pricing: OpenRouter.PrivateEndpointPricing,
-            providerName: String,
-            settings: OpenRouter.PrivateEndpointSettings,
-            status: OpenRouter.PrivateEndpoint.Status,
-            testedParameters: [String],
-            upstreamModelId: String,
-            baseUrl: String? = nil,
-            declaredRegion: OpenRouter.PrivateEndpoint.DeclaredRegion? = nil,
-            declaredZdr: Bool? = nil,
-            maxCompletionTokens: Int64? = nil,
-            modelName: String? = nil,
-            modelSlug: String? = nil,
-            providerSlug: String? = nil
+            aliases: [OpenRouter.ServerToolInputName],
+            docsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            engines: [OpenRouter.ServerToolEngine],
+            id: String,
+            inputSchema: JSON,
+            name: String,
+            nativeSupport: OpenRouter.ServerToolDetails.NativeSupport,
+            parametersSchema: JSON,
+            status: OpenRouter.ServerToolDetails.Status,
+            summary: String,
+            supportedApiFormats: [OpenRouter.ServerToolDetails.SupportedApiFormats],
+            toolDescription: String,
+            defaultEngine: String? = nil,
+            fallbackEngine: String? = nil,
+            outputSchema: JSON? = nil
         ) {
-            self.declaredParameters = declaredParameters
+            self.aliases = aliases
+            self.docsUrl = docsUrl
+            self.engines = engines
             self.id = id
-            self.modelPermaslug = modelPermaslug
-            self.pricing = pricing
-            self.providerName = providerName
-            self.settings = settings
+            self.inputSchema = inputSchema
+            self.name = name
+            self.nativeSupport = nativeSupport
+            self.parametersSchema = parametersSchema
             self.status = status
-            self.testedParameters = testedParameters
-            self.upstreamModelId = upstreamModelId
-            self.baseUrl = baseUrl
-            self.declaredRegion = declaredRegion
-            self.declaredZdr = declaredZdr
-            self.maxCompletionTokens = maxCompletionTokens
-            self.modelName = modelName
-            self.modelSlug = modelSlug
-            self.providerSlug = providerSlug
+            self.summary = summary
+            self.supportedApiFormats = supportedApiFormats
+            self.toolDescription = toolDescription
+            self.defaultEngine = defaultEngine
+            self.fallbackEngine = fallbackEngine
+            self.outputSchema = outputSchema
         }
     }
 }
 
-extension OpenRouter.PrivateEndpoint.DeclaredRegion {
+extension OpenRouter.ServerToolDetails.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "global": .global
-            case "europe": .europe
-            case "us": .us
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .global: "global"
-        case .europe: "europe"
-        case .us: "us"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.PrivateEndpoint.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "draft": .draft
             case "active": .active
-            case "disabled": .disabled
+            case "deprecated": .deprecated
             default: .other(rawValue)
             }
     }
@@ -103,28 +76,64 @@ extension OpenRouter.PrivateEndpoint.Status {
 
     public var description: String {
         switch self {
-        case .draft: "draft"
         case .active: "active"
-        case .disabled: "disabled"
+        case .deprecated: "deprecated"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.PrivateEndpoint {
-    public enum DeclaredRegion: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case global
-        case europe
-        case us
+extension OpenRouter.ServerToolDetails.SupportedApiFormats {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "responses": .responses
+            case "chat-completions": .chatCompletions
+            case "anthropic-messages": .anthropicMessages
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .responses: "responses"
+        case .chatCompletions: "chat-completions"
+        case .anthropicMessages: "anthropic-messages"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ServerToolDetails {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct NativeSupport: Hashable, Sendable, JSON.Coded {
+        public var endpointCount: Int64
+        public var modelCount: Int64
+        public var models: [OpenRouter.ServerToolNativeModel]
+
+        public init(endpointCount: Int64, modelCount: Int64, models: [OpenRouter.ServerToolNativeModel]) {
+            self.endpointCount = endpointCount
+            self.modelCount = modelCount
+            self.models = models
+        }
+    }
+}
+
+extension OpenRouter.ServerToolDetails {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case deprecated
         case other(String)
     }
 }
 
-extension OpenRouter.PrivateEndpoint {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case draft
-        case active
-        case disabled
+extension OpenRouter.ServerToolDetails {
+    public enum SupportedApiFormats: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case responses
+        case chatCompletions
+        case anthropicMessages
         case other(String)
     }
 }

@@ -3,44 +3,21 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatToolCall: Hashable, Sendable, JSON.Coded {
-        public var function: OpenRouter.ChatToolCall.Function
-        public var id: String
-        public let type: OpenRouter.ChatToolCall.TypeValue
+    public struct DefaultParameters: Hashable, Sendable, JSON.Coded {
+        public var frequencyPenalty: Double?
+        public var presencePenalty: Double?
+        public var repetitionPenalty: Double?
+        public var temperature: Double?
+        public var topK: Int64?
+        public var topP: Double?
 
-        public init(function: OpenRouter.ChatToolCall.Function, id: String) {
-            self.function = function
-            self.id = id
-            self.type = .function
+        public init(frequencyPenalty: Double? = nil, presencePenalty: Double? = nil, repetitionPenalty: Double? = nil, temperature: Double? = nil, topK: Int64? = nil, topP: Double? = nil) {
+            self.frequencyPenalty = frequencyPenalty
+            self.presencePenalty = presencePenalty
+            self.repetitionPenalty = repetitionPenalty
+            self.temperature = temperature
+            self.topK = topK
+            self.topP = topP
         }
-
-        private init(function: OpenRouter.ChatToolCall.Function, id: String, type: OpenRouter.ChatToolCall.TypeValue) {
-            self.function = function
-            self.id = id
-            self.type = type
-        }
-    }
-}
-
-extension OpenRouter.ChatToolCall.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.ChatToolCall {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Function: Hashable, Sendable, JSON.Coded {
-        public var arguments: String
-        public var name: String
-
-        public init(arguments: String, name: String) {
-            self.arguments = arguments
-            self.name = name
-        }
-    }
-}
-
-extension OpenRouter.ChatToolCall {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case function
     }
 }

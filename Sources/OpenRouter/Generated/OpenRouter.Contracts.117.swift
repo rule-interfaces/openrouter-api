@@ -1,6 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
-import OpenRouter_Contracts_2
+import OpenRouter_Contracts_3
 public import OpenRouter_Types
 public import OpenRouter_Types_3
 
@@ -18,6 +18,6 @@ extension OpenRouter.Path.Presets.Item {
 
 extension OpenRouter.Path.Presets.Item.Version {
     public func get(workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) async throws(OpenRouter.Failure) -> OpenRouter.GetPresetVersionResponse {
-        try await self.contract.presets.versions.get(slug: self.slug, version: self.version, OpenRouterContracts2.Presets.Versions.Request.GetQuery(workspaceId: workspaceId))
+        try await self.contract.presets.versions.get(slug: self.slug, version: self.version, OpenRouterContracts3.Presets.Versions.Request.GetQuery(workspaceId: workspaceId))
     }
 }

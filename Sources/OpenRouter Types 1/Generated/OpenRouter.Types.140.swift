@@ -2,50 +2,38 @@ public import JSON
 public import JSON_Macros
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicMessageOutputConfig: Hashable, Sendable, JSON.Coded {
-        public var effort: OpenRouter.AnthropicMessageOutputConfig.Effort?
+    @Coded(keys: .snake)
+    public struct AnthropicCitationWebSearchResultLocationParam: Hashable, Sendable, JSON.Coded {
+        public var citedText: String
+        public var encryptedIndex: String
+        public let type: OpenRouter.AnthropicCitationWebSearchResultLocationParam.TypeValue
+        public var url: String
+        public var title: String?
 
-        public init(effort: OpenRouter.AnthropicMessageOutputConfig.Effort? = nil) {
-            self.effort = effort
+        public init(citedText: String, encryptedIndex: String, url: String, title: String? = nil) {
+            self.citedText = citedText
+            self.encryptedIndex = encryptedIndex
+            self.url = url
+            self.title = title
+            self.type = .webSearchResultLocation
+        }
+
+        private init(citedText: String, encryptedIndex: String, type: OpenRouter.AnthropicCitationWebSearchResultLocationParam.TypeValue, url: String, title: String?) {
+            self.citedText = citedText
+            self.encryptedIndex = encryptedIndex
+            self.type = type
+            self.url = url
+            self.title = title
         }
     }
 }
 
-extension OpenRouter.AnthropicMessageOutputConfig.Effort {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "low": .low
-            case "medium": .medium
-            case "high": .high
-            case "xhigh": .xhigh
-            case "max": .max
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .low: "low"
-        case .medium: "medium"
-        case .high: "high"
-        case .xhigh: "xhigh"
-        case .max: "max"
-        case .other(let value): value
-        }
-    }
+extension OpenRouter.AnthropicCitationWebSearchResultLocationParam.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicMessageOutputConfig {
-    public enum Effort: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case low
-        case medium
-        case high
-        case xhigh
-        case max
-        case other(String)
+extension OpenRouter.AnthropicCitationWebSearchResultLocationParam {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case webSearchResultLocation = "web_search_result_location"
     }
 }

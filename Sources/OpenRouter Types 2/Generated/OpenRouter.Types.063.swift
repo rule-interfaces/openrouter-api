@@ -1,33 +1,67 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MultimodalMedia: Hashable, Sendable, JSON.Coded {
-        public var data: String
-        public var format: String?
+    public struct OpenAIFileDeleted: Hashable, Sendable, JSON.Coded {
+        @Named("_shape")
+        public let shape: OpenRouter.OpenAIFileDeleted.Shape
+        public let deleted: OpenRouter.OpenAIFileDeleted.Deleted
+        public var id: String
+        public let object: OpenRouter.OpenAIFileDeleted.Object
 
-        public init(data: String, format: String? = nil) {
-            self.data = data
-            self.format = format
+        public init(id: String) {
+            self.id = id
+            self.shape = .openai
+            self.deleted = .`true`
+            self.object = .file
+        }
+
+        private init(shape: OpenRouter.OpenAIFileDeleted.Shape, deleted: OpenRouter.OpenAIFileDeleted.Deleted, id: String, object: OpenRouter.OpenAIFileDeleted.Object) {
+            self.shape = shape
+            self.deleted = deleted
+            self.id = id
+            self.object = object
         }
     }
 }
 
-extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct PercentileStats: Hashable, Sendable, JSON.Coded {
-        public var p50: Double
-        public var p75: Double
-        public var p90: Double
-        public var p99: Double
+extension OpenRouter.OpenAIFileDeleted.Shape {
+    public var description: String { rawValue }
+}
 
-        public init(p50: Double, p75: Double, p90: Double, p99: Double) {
-            self.p50 = p50
-            self.p75 = p75
-            self.p90 = p90
-            self.p99 = p99
-        }
+extension OpenRouter.OpenAIFileDeleted.Deleted {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                guard json == .bool(true) else { throw .typeMismatch(expected: "true", got: "another value") }
+                return .`true`
+            },
+            write: { (_: Self) throws(JSON.Error) in .bool(true) }
+        )
+    }
+}
+
+extension OpenRouter.OpenAIFileDeleted.Object {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.OpenAIFileDeleted {
+    public enum Shape: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case openai
+    }
+}
+
+extension OpenRouter.OpenAIFileDeleted {
+    public enum Deleted: Hashable, Sendable, JSON.Coded {
+        case `true`
+    }
+}
+
+extension OpenRouter.OpenAIFileDeleted {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case file
     }
 }

@@ -1,5 +1,4 @@
 public import OpenRouter_Contracts_2
-public import OpenRouter_Types
 
 extension OpenRouter.Path.Models.Item {
     public struct Endpoints: Sendable {

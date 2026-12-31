@@ -1,30 +1,34 @@
 public import JSON
+public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
 
 extension OpenRouter {
-    public enum STTInputAudio: Hashable, Sendable, JSON.Coded {
-        indirect case sttInlineInputAudio(OpenRouter.STTInlineInputAudio)
-        indirect case sttUrlInputAudio(OpenRouter.STTUrlInputAudio)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct BatchDeletedObject: Hashable, Sendable, JSON.Coded {
+        public var deletion: OpenRouter.BatchDeletionTargets
+        public var id: String
+        public let object: OpenRouter.BatchDeletedObject.Object
+
+        public init(deletion: OpenRouter.BatchDeletionTargets, id: String) {
+            self.deletion = deletion
+            self.id = id
+            self.object = .batch
+        }
+
+        private init(deletion: OpenRouter.BatchDeletionTargets, id: String, object: OpenRouter.BatchDeletedObject.Object) {
+            self.deletion = deletion
+            self.id = id
+            self.object = object
+        }
     }
 }
 
-extension OpenRouter.STTInputAudio {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && OpenRouter.has(json, ["data", "format"]) { return .sttInlineInputAudio(try OpenRouter.STTInlineInputAudio.coder.parse(json: json)) }
-                if json.isObject && OpenRouter.has(json, ["url"]) { return .sttUrlInputAudio(try OpenRouter.STTUrlInputAudio.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .sttInlineInputAudio(let value): try OpenRouter.STTInlineInputAudio.coder.json(value)
-                case .sttUrlInputAudio(let value): try OpenRouter.STTUrlInputAudio.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenRouter.BatchDeletedObject.Object {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.BatchDeletedObject {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case batch
     }
 }

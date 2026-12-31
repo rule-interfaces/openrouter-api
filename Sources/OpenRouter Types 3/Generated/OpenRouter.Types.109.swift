@@ -1,31 +1,44 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
+public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicUnknownUsageIteration: Hashable, Sendable, JSON.Coded {
-        public var type: String
-        public var cacheCreation: OpenRouter.AnthropicIterationCacheCreation?
-        public var cacheCreationInputTokens: Int64?
-        public var cacheReadInputTokens: Int64?
-        public var inputTokens: Int64?
-        public var outputTokens: Int64?
+    public struct ReasoningSummaryPartAddedEvent: Hashable, Sendable, JSON.Coded {
+        public var itemId: String
+        public var outputIndex: Int64
+        public var part: OpenRouter.ReasoningSummaryText
+        public var sequenceNumber: Int64
+        public var summaryIndex: Int64
+        public let type: OpenRouter.ReasoningSummaryPartAddedEvent.TypeValue
 
-        public init(
-            type: String,
-            cacheCreation: OpenRouter.AnthropicIterationCacheCreation? = nil,
-            cacheCreationInputTokens: Int64? = nil,
-            cacheReadInputTokens: Int64? = nil,
-            inputTokens: Int64? = nil,
-            outputTokens: Int64? = nil
-        ) {
-            self.type = type
-            self.cacheCreation = cacheCreation
-            self.cacheCreationInputTokens = cacheCreationInputTokens
-            self.cacheReadInputTokens = cacheReadInputTokens
-            self.inputTokens = inputTokens
-            self.outputTokens = outputTokens
+        public init(itemId: String, outputIndex: Int64, part: OpenRouter.ReasoningSummaryText, sequenceNumber: Int64, summaryIndex: Int64) {
+            self.itemId = itemId
+            self.outputIndex = outputIndex
+            self.part = part
+            self.sequenceNumber = sequenceNumber
+            self.summaryIndex = summaryIndex
+            self.type = .responseReasoningSummaryPartAdded
         }
+
+        private init(itemId: String, outputIndex: Int64, part: OpenRouter.ReasoningSummaryText, sequenceNumber: Int64, summaryIndex: Int64, type: OpenRouter.ReasoningSummaryPartAddedEvent.TypeValue) {
+            self.itemId = itemId
+            self.outputIndex = outputIndex
+            self.part = part
+            self.sequenceNumber = sequenceNumber
+            self.summaryIndex = summaryIndex
+            self.type = type
+        }
+    }
+}
+
+extension OpenRouter.ReasoningSummaryPartAddedEvent.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.ReasoningSummaryPartAddedEvent {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case responseReasoningSummaryPartAdded = "response.reasoning_summary_part.added"
     }
 }

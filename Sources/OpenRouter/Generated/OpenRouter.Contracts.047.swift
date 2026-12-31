@@ -1,6 +1,6 @@
 public import OpenRouter_Contracts_1
-public import OpenRouter_Types
 public import OpenRouter_Types_2
+public import OpenRouter_Types_4
 
 extension OpenRouter.Path {
     public struct Embeddings: Sendable {
@@ -19,7 +19,7 @@ extension OpenRouter.Path.Embeddings {
         dimensions: Int64? = nil,
         encodingFormat: OpenRouterContracts1.Embeddings.Request.Create.EncodingFormat? = nil,
         inputType: String? = nil,
-        provider: OpenRouterContracts1.Embeddings.Request.Create.Provider? = nil,
+        provider: OpenRouter.ProviderPreferences? = nil,
         sessionId: String? = nil,
         trace: OpenRouter.TraceConfig? = nil,
         user: String? = nil

@@ -3,74 +3,99 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ExtractionListAnswer: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.ExtractionListAnswer.TypeValue
+    public struct ExtractionEstimateAnswer: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.ExtractionEstimateAnswer.TypeValue
         public var confidence: Double?
-        public var confidences: [Double]?
-        public var guess: [OpenRouter.ExtractionListAnswer.Guess]?
+        public var guess: OpenRouter.ExtractionEstimateAnswer.Guess?
+        public var mean: OpenRouter.ExtractionEstimateAnswer.Mean?
+        public var median: OpenRouter.ExtractionEstimateAnswer.Median?
+        public var pAbove: Double?
+        public var pBelow: Double?
         public var pNull: Double?
-        public var source: OpenRouter.ExtractionListAnswer.Source?
-        public var spans: [[Int64]?]?
+        public var p10: OpenRouter.ExtractionEstimateAnswer.P10?
+        public var p90: OpenRouter.ExtractionEstimateAnswer.P90?
+        public var quantiles: [OpenRouter.ExtractionEstimateAnswer.Quantiles]?
+        public var source: OpenRouter.ExtractionEstimateAnswer.Source?
         public var spellConfidence: Double?
-        public var value: [OpenRouter.ExtractionListAnswer.Value]?
+        public var value: OpenRouter.ExtractionEstimateAnswer.Value?
 
         public init(
             confidence: Double? = nil,
-            confidences: [Double]? = nil,
-            guess: [OpenRouter.ExtractionListAnswer.Guess]? = nil,
+            guess: OpenRouter.ExtractionEstimateAnswer.Guess? = nil,
+            mean: OpenRouter.ExtractionEstimateAnswer.Mean? = nil,
+            median: OpenRouter.ExtractionEstimateAnswer.Median? = nil,
+            pAbove: Double? = nil,
+            pBelow: Double? = nil,
             pNull: Double? = nil,
-            source: OpenRouter.ExtractionListAnswer.Source? = nil,
-            spans: [[Int64]?]? = nil,
+            p10: OpenRouter.ExtractionEstimateAnswer.P10? = nil,
+            p90: OpenRouter.ExtractionEstimateAnswer.P90? = nil,
+            quantiles: [OpenRouter.ExtractionEstimateAnswer.Quantiles]? = nil,
+            source: OpenRouter.ExtractionEstimateAnswer.Source? = nil,
             spellConfidence: Double? = nil,
-            value: [OpenRouter.ExtractionListAnswer.Value]? = nil
+            value: OpenRouter.ExtractionEstimateAnswer.Value? = nil
         ) {
             self.confidence = confidence
-            self.confidences = confidences
             self.guess = guess
+            self.mean = mean
+            self.median = median
+            self.pAbove = pAbove
+            self.pBelow = pBelow
             self.pNull = pNull
+            self.p10 = p10
+            self.p90 = p90
+            self.quantiles = quantiles
             self.source = source
-            self.spans = spans
             self.spellConfidence = spellConfidence
             self.value = value
-            self.type = .list
+            self.type = .estimate
         }
 
         private init(
-            type: OpenRouter.ExtractionListAnswer.TypeValue,
+            type: OpenRouter.ExtractionEstimateAnswer.TypeValue,
             confidence: Double?,
-            confidences: [Double]?,
-            guess: [OpenRouter.ExtractionListAnswer.Guess]?,
+            guess: OpenRouter.ExtractionEstimateAnswer.Guess?,
+            mean: OpenRouter.ExtractionEstimateAnswer.Mean?,
+            median: OpenRouter.ExtractionEstimateAnswer.Median?,
+            pAbove: Double?,
+            pBelow: Double?,
             pNull: Double?,
-            source: OpenRouter.ExtractionListAnswer.Source?,
-            spans: [[Int64]?]?,
+            p10: OpenRouter.ExtractionEstimateAnswer.P10?,
+            p90: OpenRouter.ExtractionEstimateAnswer.P90?,
+            quantiles: [OpenRouter.ExtractionEstimateAnswer.Quantiles]?,
+            source: OpenRouter.ExtractionEstimateAnswer.Source?,
             spellConfidence: Double?,
-            value: [OpenRouter.ExtractionListAnswer.Value]?
+            value: OpenRouter.ExtractionEstimateAnswer.Value?
         ) {
             self.type = type
             self.confidence = confidence
-            self.confidences = confidences
             self.guess = guess
+            self.mean = mean
+            self.median = median
+            self.pAbove = pAbove
+            self.pBelow = pBelow
             self.pNull = pNull
+            self.p10 = p10
+            self.p90 = p90
+            self.quantiles = quantiles
             self.source = source
-            self.spans = spans
             self.spellConfidence = spellConfidence
             self.value = value
         }
     }
 }
 
-extension OpenRouter.ExtractionListAnswer.Guess {
+extension OpenRouter.ExtractionEstimateAnswer.Guess {
     public static var coder: OpenRouter.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
                 if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .text(let value): try String.coder.json(value)
                 case .number(let value): try Double.coder.json(value)
+                case .text(let value): try String.coder.json(value)
                 case .other(let value): value
                 }
             }
@@ -78,7 +103,102 @@ extension OpenRouter.ExtractionListAnswer.Guess {
     }
 }
 
-extension OpenRouter.ExtractionListAnswer.Source {
+extension OpenRouter.ExtractionEstimateAnswer.Mean {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .number(let value): try Double.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.ExtractionEstimateAnswer.Median {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .number(let value): try Double.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.ExtractionEstimateAnswer.P10 {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .number(let value): try Double.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.ExtractionEstimateAnswer.P90 {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .number(let value): try Double.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.ExtractionEstimateAnswer.Quantiles {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .number(let value): try Double.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.ExtractionEstimateAnswer.Source {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -101,22 +221,22 @@ extension OpenRouter.ExtractionListAnswer.Source {
     }
 }
 
-extension OpenRouter.ExtractionListAnswer.TypeValue {
+extension OpenRouter.ExtractionEstimateAnswer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ExtractionListAnswer.Value {
+extension OpenRouter.ExtractionEstimateAnswer.Value {
     public static var coder: OpenRouter.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
                 if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .text(let value): try String.coder.json(value)
                 case .number(let value): try Double.coder.json(value)
+                case .text(let value): try String.coder.json(value)
                 case .other(let value): value
                 }
             }
@@ -124,15 +244,55 @@ extension OpenRouter.ExtractionListAnswer.Value {
     }
 }
 
-extension OpenRouter.ExtractionListAnswer {
+extension OpenRouter.ExtractionEstimateAnswer {
     public enum Guess: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
         indirect case number(Double)
+        indirect case text(String)
         case other(JSON)
     }
 }
 
-extension OpenRouter.ExtractionListAnswer {
+extension OpenRouter.ExtractionEstimateAnswer {
+    public enum Mean: Hashable, Sendable, JSON.Coded {
+        indirect case number(Double)
+        indirect case text(String)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.ExtractionEstimateAnswer {
+    public enum Median: Hashable, Sendable, JSON.Coded {
+        indirect case number(Double)
+        indirect case text(String)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.ExtractionEstimateAnswer {
+    public enum P10: Hashable, Sendable, JSON.Coded {
+        indirect case number(Double)
+        indirect case text(String)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.ExtractionEstimateAnswer {
+    public enum P90: Hashable, Sendable, JSON.Coded {
+        indirect case number(Double)
+        indirect case text(String)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.ExtractionEstimateAnswer {
+    public enum Quantiles: Hashable, Sendable, JSON.Coded {
+        indirect case number(Double)
+        indirect case text(String)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.ExtractionEstimateAnswer {
     public enum Source: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case state
         case image
@@ -141,16 +301,16 @@ extension OpenRouter.ExtractionListAnswer {
     }
 }
 
-extension OpenRouter.ExtractionListAnswer {
+extension OpenRouter.ExtractionEstimateAnswer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case list
+        case estimate
     }
 }
 
-extension OpenRouter.ExtractionListAnswer {
+extension OpenRouter.ExtractionEstimateAnswer {
     public enum Value: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
         indirect case number(Double)
+        indirect case text(String)
         case other(JSON)
     }
 }

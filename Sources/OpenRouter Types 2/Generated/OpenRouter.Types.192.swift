@@ -4,72 +4,31 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ModelReasoning: Hashable, Sendable, JSON.Coded {
-        public var mandatory: Bool
-        public var defaultEffort: String?
-        public var defaultEnabled: Bool?
-        public var persistent: Bool?
-        public var supportedEfforts: [OpenRouter.ModelReasoning.SupportedEfforts?]?
-        public var supportsMaxTokens: Bool?
+    public struct ORAnthropicToolSearchResult: Hashable, Sendable, JSON.Coded {
+        public var content: JSON
+        public var toolUseId: String
+        public let type: OpenRouter.ORAnthropicToolSearchResult.TypeValue
 
-        public init(
-            mandatory: Bool,
-            defaultEffort: String? = nil,
-            defaultEnabled: Bool? = nil,
-            persistent: Bool? = nil,
-            supportedEfforts: [OpenRouter.ModelReasoning.SupportedEfforts?]? = nil,
-            supportsMaxTokens: Bool? = nil
-        ) {
-            self.mandatory = mandatory
-            self.defaultEffort = defaultEffort
-            self.defaultEnabled = defaultEnabled
-            self.persistent = persistent
-            self.supportedEfforts = supportedEfforts
-            self.supportsMaxTokens = supportsMaxTokens
+        public init(content: JSON, toolUseId: String) {
+            self.content = content
+            self.toolUseId = toolUseId
+            self.type = .openrouterToolSearchResult
+        }
+
+        private init(content: JSON, toolUseId: String, type: OpenRouter.ORAnthropicToolSearchResult.TypeValue) {
+            self.content = content
+            self.toolUseId = toolUseId
+            self.type = type
         }
     }
 }
 
-extension OpenRouter.ModelReasoning.SupportedEfforts {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "max": .max
-            case "xhigh": .xhigh
-            case "high": .high
-            case "medium": .medium
-            case "low": .low
-            case "minimal": .minimal
-            case "none": .none
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .max: "max"
-        case .xhigh: "xhigh"
-        case .high: "high"
-        case .medium: "medium"
-        case .low: "low"
-        case .minimal: "minimal"
-        case .none: "none"
-        case .other(let value): value
-        }
-    }
+extension OpenRouter.ORAnthropicToolSearchResult.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenRouter.ModelReasoning {
-    public enum SupportedEfforts: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case max
-        case xhigh
-        case high
-        case medium
-        case low
-        case minimal
-        case none
-        case other(String)
+extension OpenRouter.ORAnthropicToolSearchResult {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case openrouterToolSearchResult = "openrouter_tool_search_result"
     }
 }

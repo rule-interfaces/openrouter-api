@@ -3,20 +3,20 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DeleteWorkspaceBudgetResponse: Hashable, Sendable, JSON.Coded {
-        public let deleted: OpenRouter.DeleteWorkspaceBudgetResponse.Deleted
+    public struct DeleteWorkspaceResponse: Hashable, Sendable, JSON.Coded {
+        public let deleted: OpenRouter.DeleteWorkspaceResponse.Deleted
 
         public init() {
             self.deleted = .`true`
         }
 
-        private init(deleted: OpenRouter.DeleteWorkspaceBudgetResponse.Deleted) {
+        private init(deleted: OpenRouter.DeleteWorkspaceResponse.Deleted) {
             self.deleted = deleted
         }
     }
 }
 
-extension OpenRouter.DeleteWorkspaceBudgetResponse.Deleted {
+extension OpenRouter.DeleteWorkspaceResponse.Deleted {
     public static var coder: OpenRouter.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -28,7 +28,7 @@ extension OpenRouter.DeleteWorkspaceBudgetResponse.Deleted {
     }
 }
 
-extension OpenRouter.DeleteWorkspaceBudgetResponse {
+extension OpenRouter.DeleteWorkspaceResponse {
     public enum Deleted: Hashable, Sendable, JSON.Coded {
         case `true`
     }

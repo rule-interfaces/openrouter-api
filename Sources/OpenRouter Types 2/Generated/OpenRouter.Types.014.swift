@@ -4,42 +4,44 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PromptCacheOptions: Hashable, Sendable, JSON.Coded {
-        public var mode: OpenRouter.PromptCacheOptions.Mode?
-        public var ttl: String?
+    public struct SubmitGenerationFeedbackResponse: Hashable, Sendable, JSON.Coded {
+        public var data: OpenRouter.SubmitGenerationFeedbackResponse.Data
 
-        public init(mode: OpenRouter.PromptCacheOptions.Mode? = nil, ttl: String? = nil) {
-            self.mode = mode
-            self.ttl = ttl
+        public init(data: OpenRouter.SubmitGenerationFeedbackResponse.Data) {
+            self.data = data
         }
     }
 }
 
-extension OpenRouter.PromptCacheOptions.Mode {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "explicit": .explicit
-            case "implicit": .implicit
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .explicit: "explicit"
-        case .implicit: "implicit"
-        case .other(let value): value
-        }
+extension OpenRouter.SubmitGenerationFeedbackResponse.Data.Success {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                guard json == .bool(true) else { throw .typeMismatch(expected: "true", got: "another value") }
+                return .`true`
+            },
+            write: { (_: Self) throws(JSON.Error) in .bool(true) }
+        )
     }
 }
 
-extension OpenRouter.PromptCacheOptions {
-    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case explicit
-        case implicit
-        case other(String)
+extension OpenRouter.SubmitGenerationFeedbackResponse.Data {
+    public enum Success: Hashable, Sendable, JSON.Coded {
+        case `true`
+    }
+}
+
+extension OpenRouter.SubmitGenerationFeedbackResponse {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Data: Hashable, Sendable, JSON.Coded {
+        public let success: OpenRouter.SubmitGenerationFeedbackResponse.Data.Success
+
+        public init() {
+            self.success = .`true`
+        }
+
+        private init(success: OpenRouter.SubmitGenerationFeedbackResponse.Data.Success) {
+            self.success = success
+        }
     }
 }

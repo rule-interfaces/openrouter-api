@@ -1,76 +1,30 @@
 public import JSON
-public import JSON_Macros
 public import OpenRouter_Types_1
 public import OpenRouter_Types_2
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SpeechGenerationJobResponse: Hashable, Sendable, JSON.Coded {
-        public var generationId: String
-        public var id: String
-        public var pollingUrl: String
-        public var status: OpenRouter.SpeechGenerationJobResponse.Status
-        public var error: String?
-        public var expiresAt: Int64?
-        public var mediaType: String?
-        public var url: String?
-        public var usage: OpenRouter.SpeechGenerationUsage?
-
-        public init(
-            generationId: String,
-            id: String,
-            pollingUrl: String,
-            status: OpenRouter.SpeechGenerationJobResponse.Status,
-            error: String? = nil,
-            expiresAt: Int64? = nil,
-            mediaType: String? = nil,
-            url: String? = nil,
-            usage: OpenRouter.SpeechGenerationUsage? = nil
-        ) {
-            self.generationId = generationId
-            self.id = id
-            self.pollingUrl = pollingUrl
-            self.status = status
-            self.error = error
-            self.expiresAt = expiresAt
-            self.mediaType = mediaType
-            self.url = url
-            self.usage = usage
-        }
+    public enum STTInputAudio: Hashable, Sendable, JSON.Coded {
+        indirect case sttInlineInputAudio(OpenRouter.STTInlineInputAudio)
+        indirect case sttUrlInputAudio(OpenRouter.STTUrlInputAudio)
+        case other(JSON)
     }
 }
 
-extension OpenRouter.SpeechGenerationJobResponse.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "pending": .pending
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "failed": .failed
-            default: .other(rawValue)
+extension OpenRouter.STTInputAudio {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && OpenRouter.has(json, ["data", "format"]) { return .sttInlineInputAudio(try OpenRouter.STTInlineInputAudio.coder.parse(json: json)) }
+                if json.isObject && OpenRouter.has(json, ["url"]) { return .sttUrlInputAudio(try OpenRouter.STTUrlInputAudio.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .sttInlineInputAudio(let value): try OpenRouter.STTInlineInputAudio.coder.json(value)
+                case .sttUrlInputAudio(let value): try OpenRouter.STTUrlInputAudio.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .pending: "pending"
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .failed: "failed"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.SpeechGenerationJobResponse {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case pending
-        case inProgress
-        case completed
-        case failed
-        case other(String)
+        )
     }
 }

@@ -2,38 +2,48 @@ public import JSON
 public import JSON_Macros
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicWebSearchResultBlockParam: Hashable, Sendable, JSON.Coded {
-        public var encryptedContent: String
-        public var title: String
-        public let type: OpenRouter.AnthropicWebSearchResultBlockParam.TypeValue
-        public var url: String
-        public var pageAge: String?
+    @Coded(keys: .snake)
+    public struct AnthropicCitationContentBlockLocationParam: Hashable, Sendable, JSON.Coded {
+        public var citedText: String
+        public var documentIndex: Int64
+        public var endBlockIndex: Int64
+        public var startBlockIndex: Int64
+        public let type: OpenRouter.AnthropicCitationContentBlockLocationParam.TypeValue
+        public var documentTitle: String?
 
-        public init(encryptedContent: String, title: String, url: String, pageAge: String? = nil) {
-            self.encryptedContent = encryptedContent
-            self.title = title
-            self.url = url
-            self.pageAge = pageAge
-            self.type = .webSearchResult
+        public init(citedText: String, documentIndex: Int64, endBlockIndex: Int64, startBlockIndex: Int64, documentTitle: String? = nil) {
+            self.citedText = citedText
+            self.documentIndex = documentIndex
+            self.endBlockIndex = endBlockIndex
+            self.startBlockIndex = startBlockIndex
+            self.documentTitle = documentTitle
+            self.type = .contentBlockLocation
         }
 
-        private init(encryptedContent: String, title: String, type: OpenRouter.AnthropicWebSearchResultBlockParam.TypeValue, url: String, pageAge: String?) {
-            self.encryptedContent = encryptedContent
-            self.title = title
+        private init(
+            citedText: String,
+            documentIndex: Int64,
+            endBlockIndex: Int64,
+            startBlockIndex: Int64,
+            type: OpenRouter.AnthropicCitationContentBlockLocationParam.TypeValue,
+            documentTitle: String?
+        ) {
+            self.citedText = citedText
+            self.documentIndex = documentIndex
+            self.endBlockIndex = endBlockIndex
+            self.startBlockIndex = startBlockIndex
             self.type = type
-            self.url = url
-            self.pageAge = pageAge
+            self.documentTitle = documentTitle
         }
     }
 }
 
-extension OpenRouter.AnthropicWebSearchResultBlockParam.TypeValue {
+extension OpenRouter.AnthropicCitationContentBlockLocationParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicWebSearchResultBlockParam {
+extension OpenRouter.AnthropicCitationContentBlockLocationParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case webSearchResult = "web_search_result"
+        case contentBlockLocation = "content_block_location"
     }
 }

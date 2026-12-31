@@ -3,20 +3,20 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CodeInterpreterCallInterpretingEvent: Hashable, Sendable, JSON.Coded {
+    public struct CodeInterpreterCallCompletedEvent: Hashable, Sendable, JSON.Coded {
         public var itemId: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public let type: OpenRouter.CodeInterpreterCallInterpretingEvent.TypeValue
+        public let type: OpenRouter.CodeInterpreterCallCompletedEvent.TypeValue
 
         public init(itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.type = .responseCodeInterpreterCallInterpreting
+            self.type = .responseCodeInterpreterCallCompleted
         }
 
-        private init(itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.CodeInterpreterCallInterpretingEvent.TypeValue) {
+        private init(itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.CodeInterpreterCallCompletedEvent.TypeValue) {
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
@@ -25,12 +25,12 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.CodeInterpreterCallInterpretingEvent.TypeValue {
+extension OpenRouter.CodeInterpreterCallCompletedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.CodeInterpreterCallInterpretingEvent {
+extension OpenRouter.CodeInterpreterCallCompletedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseCodeInterpreterCallInterpreting = "response.code_interpreter_call.interpreting"
+        case responseCodeInterpreterCallCompleted = "response.code_interpreter_call.completed"
     }
 }

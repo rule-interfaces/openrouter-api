@@ -4,37 +4,53 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReasoningDetailSummary: Hashable, Sendable, JSON.Coded {
-        public var summary: String
-        public let type: OpenRouter.ReasoningDetailSummary.TypeValue
-        public var format: String?
-        public var id: String?
-        public var index: Int64?
+    public struct AnthropicCompactionUsageIteration: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.AnthropicCompactionUsageIteration.TypeValue
+        public var cacheCreation: OpenRouter.AnthropicIterationCacheCreation?
+        public var cacheCreationInputTokens: Int64?
+        public var cacheReadInputTokens: Int64?
+        public var inputTokens: Int64?
+        public var outputTokens: Int64?
 
-        public init(summary: String, format: String? = nil, id: String? = nil, index: Int64? = nil) {
-            self.summary = summary
-            self.format = format
-            self.id = id
-            self.index = index
-            self.type = .reasoningSummary
+        public init(
+            cacheCreation: OpenRouter.AnthropicIterationCacheCreation? = nil,
+            cacheCreationInputTokens: Int64? = nil,
+            cacheReadInputTokens: Int64? = nil,
+            inputTokens: Int64? = nil,
+            outputTokens: Int64? = nil
+        ) {
+            self.cacheCreation = cacheCreation
+            self.cacheCreationInputTokens = cacheCreationInputTokens
+            self.cacheReadInputTokens = cacheReadInputTokens
+            self.inputTokens = inputTokens
+            self.outputTokens = outputTokens
+            self.type = .compaction
         }
 
-        private init(summary: String, type: OpenRouter.ReasoningDetailSummary.TypeValue, format: String?, id: String?, index: Int64?) {
-            self.summary = summary
+        private init(
+            type: OpenRouter.AnthropicCompactionUsageIteration.TypeValue,
+            cacheCreation: OpenRouter.AnthropicIterationCacheCreation?,
+            cacheCreationInputTokens: Int64?,
+            cacheReadInputTokens: Int64?,
+            inputTokens: Int64?,
+            outputTokens: Int64?
+        ) {
             self.type = type
-            self.format = format
-            self.id = id
-            self.index = index
+            self.cacheCreation = cacheCreation
+            self.cacheCreationInputTokens = cacheCreationInputTokens
+            self.cacheReadInputTokens = cacheReadInputTokens
+            self.inputTokens = inputTokens
+            self.outputTokens = outputTokens
         }
     }
 }
 
-extension OpenRouter.ReasoningDetailSummary.TypeValue {
+extension OpenRouter.AnthropicCompactionUsageIteration.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ReasoningDetailSummary {
+extension OpenRouter.AnthropicCompactionUsageIteration {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case reasoningSummary = "reasoning.summary"
+        case compaction
     }
 }

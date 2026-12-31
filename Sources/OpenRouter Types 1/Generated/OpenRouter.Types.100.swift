@@ -3,12 +3,12 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ExtractionDateAnswer: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.ExtractionDateAnswer.TypeValue
+    public struct ExtractionTimeAnswer: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.ExtractionTimeAnswer.TypeValue
         public var confidence: Double?
         public var guess: String?
         public var pNull: Double?
-        public var source: OpenRouter.ExtractionDateAnswer.Source?
+        public var source: OpenRouter.ExtractionTimeAnswer.Source?
         public var span: [Int64]?
         public var spellConfidence: Double?
         public var value: String?
@@ -17,7 +17,7 @@ extension OpenRouter {
             confidence: Double? = nil,
             guess: String? = nil,
             pNull: Double? = nil,
-            source: OpenRouter.ExtractionDateAnswer.Source? = nil,
+            source: OpenRouter.ExtractionTimeAnswer.Source? = nil,
             span: [Int64]? = nil,
             spellConfidence: Double? = nil,
             value: String? = nil
@@ -29,15 +29,15 @@ extension OpenRouter {
             self.span = span
             self.spellConfidence = spellConfidence
             self.value = value
-            self.type = .date
+            self.type = .time
         }
 
         private init(
-            type: OpenRouter.ExtractionDateAnswer.TypeValue,
+            type: OpenRouter.ExtractionTimeAnswer.TypeValue,
             confidence: Double?,
             guess: String?,
             pNull: Double?,
-            source: OpenRouter.ExtractionDateAnswer.Source?,
+            source: OpenRouter.ExtractionTimeAnswer.Source?,
             span: [Int64]?,
             spellConfidence: Double?,
             value: String?
@@ -54,7 +54,7 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.ExtractionDateAnswer.Source {
+extension OpenRouter.ExtractionTimeAnswer.Source {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -77,11 +77,11 @@ extension OpenRouter.ExtractionDateAnswer.Source {
     }
 }
 
-extension OpenRouter.ExtractionDateAnswer.TypeValue {
+extension OpenRouter.ExtractionTimeAnswer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ExtractionDateAnswer {
+extension OpenRouter.ExtractionTimeAnswer {
     public enum Source: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case state
         case image
@@ -90,8 +90,8 @@ extension OpenRouter.ExtractionDateAnswer {
     }
 }
 
-extension OpenRouter.ExtractionDateAnswer {
+extension OpenRouter.ExtractionTimeAnswer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case date
+        case time
     }
 }

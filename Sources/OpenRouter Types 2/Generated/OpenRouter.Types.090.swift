@@ -1,42 +1,69 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputImageGenerationCallItem: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var status: OpenRouter.OutputImageGenerationCallItem.Status
-        public let type: OpenRouter.OutputImageGenerationCallItem.TypeValue
-        public var result: String?
-        public var prompt: String?
+    public struct OutputCodeInterpreterServerToolItem: Hashable, Sendable, JSON.Coded {
+        public var status: OpenRouter.OutputCodeInterpreterServerToolItem.Status
+        public let type: OpenRouter.OutputCodeInterpreterServerToolItem.TypeValue
+        public var code: String?
+        @Named("exitCode")
+        public var exitCode: Int64?
+        public var id: String?
+        public var language: String?
+        public var stderr: String?
+        public var stdout: String?
 
-        public init(id: String, status: OpenRouter.OutputImageGenerationCallItem.Status, result: String? = nil, prompt: String? = nil) {
-            self.id = id
+        public init(
+            status: OpenRouter.OutputCodeInterpreterServerToolItem.Status,
+            code: String? = nil,
+            exitCode: Int64? = nil,
+            id: String? = nil,
+            language: String? = nil,
+            stderr: String? = nil,
+            stdout: String? = nil
+        ) {
             self.status = status
-            self.result = result
-            self.prompt = prompt
-            self.type = .imageGenerationCall
+            self.code = code
+            self.exitCode = exitCode
+            self.id = id
+            self.language = language
+            self.stderr = stderr
+            self.stdout = stdout
+            self.type = .openrouterCodeInterpreter
         }
 
-        private init(id: String, status: OpenRouter.OutputImageGenerationCallItem.Status, type: OpenRouter.OutputImageGenerationCallItem.TypeValue, result: String?, prompt: String?) {
-            self.id = id
+        private init(
+            status: OpenRouter.OutputCodeInterpreterServerToolItem.Status,
+            type: OpenRouter.OutputCodeInterpreterServerToolItem.TypeValue,
+            code: String?,
+            exitCode: Int64?,
+            id: String?,
+            language: String?,
+            stderr: String?,
+            stdout: String?
+        ) {
             self.status = status
             self.type = type
-            self.result = result
-            self.prompt = prompt
+            self.code = code
+            self.exitCode = exitCode
+            self.id = id
+            self.language = language
+            self.stderr = stderr
+            self.stdout = stdout
         }
     }
 }
 
-extension OpenRouter.OutputImageGenerationCallItem.Status {
+extension OpenRouter.OutputCodeInterpreterServerToolItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "in_progress": .inProgress
             case "completed": .completed
-            case "generating": .generating
-            case "failed": .failed
+            case "incomplete": .incomplete
             default: .other(rawValue)
             }
     }
@@ -47,29 +74,27 @@ extension OpenRouter.OutputImageGenerationCallItem.Status {
         switch self {
         case .inProgress: "in_progress"
         case .completed: "completed"
-        case .generating: "generating"
-        case .failed: "failed"
+        case .incomplete: "incomplete"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.OutputImageGenerationCallItem.TypeValue {
+extension OpenRouter.OutputCodeInterpreterServerToolItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputImageGenerationCallItem {
+extension OpenRouter.OutputCodeInterpreterServerToolItem {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed
-        case generating
-        case failed
+        case incomplete
         case other(String)
     }
 }
 
-extension OpenRouter.OutputImageGenerationCallItem {
+extension OpenRouter.OutputCodeInterpreterServerToolItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case imageGenerationCall = "image_generation_call"
+        case openrouterCodeInterpreter = "openrouter:code_interpreter"
     }
 }

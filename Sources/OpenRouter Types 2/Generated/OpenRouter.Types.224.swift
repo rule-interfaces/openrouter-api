@@ -4,34 +4,66 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputCompactionItem: Hashable, Sendable, JSON.Coded {
-        public var encryptedContent: String
-        public var id: String
-        public let type: OpenRouter.OutputCompactionItem.TypeValue
-        public var createdBy: String?
+    public struct MessagesToolSearchToolResultError: Hashable, Sendable, JSON.Coded {
+        public var errorCode: OpenRouter.MessagesToolSearchToolResultError.ErrorCode
+        public let type: OpenRouter.MessagesToolSearchToolResultError.TypeValue
+        public var errorMessage: String?
 
-        public init(encryptedContent: String, id: String, createdBy: String? = nil) {
-            self.encryptedContent = encryptedContent
-            self.id = id
-            self.createdBy = createdBy
-            self.type = .compaction
+        public init(errorCode: OpenRouter.MessagesToolSearchToolResultError.ErrorCode, errorMessage: String? = nil) {
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+            self.type = .toolSearchToolResultError
         }
 
-        private init(encryptedContent: String, id: String, type: OpenRouter.OutputCompactionItem.TypeValue, createdBy: String?) {
-            self.encryptedContent = encryptedContent
-            self.id = id
+        private init(errorCode: OpenRouter.MessagesToolSearchToolResultError.ErrorCode, type: OpenRouter.MessagesToolSearchToolResultError.TypeValue, errorMessage: String?) {
+            self.errorCode = errorCode
             self.type = type
-            self.createdBy = createdBy
+            self.errorMessage = errorMessage
         }
     }
 }
 
-extension OpenRouter.OutputCompactionItem.TypeValue {
+extension OpenRouter.MessagesToolSearchToolResultError.ErrorCode {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "invalid_tool_input": .invalidToolInput
+            case "unavailable": .unavailable
+            case "too_many_requests": .tooManyRequests
+            case "execution_time_exceeded": .executionTimeExceeded
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .invalidToolInput: "invalid_tool_input"
+        case .unavailable: "unavailable"
+        case .tooManyRequests: "too_many_requests"
+        case .executionTimeExceeded: "execution_time_exceeded"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.MessagesToolSearchToolResultError.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputCompactionItem {
+extension OpenRouter.MessagesToolSearchToolResultError {
+    public enum ErrorCode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case invalidToolInput
+        case unavailable
+        case tooManyRequests
+        case executionTimeExceeded
+        case other(String)
+    }
+}
+
+extension OpenRouter.MessagesToolSearchToolResultError {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case compaction
+        case toolSearchToolResultError = "tool_search_tool_result_error"
     }
 }

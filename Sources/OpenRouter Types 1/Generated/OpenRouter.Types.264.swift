@@ -2,49 +2,81 @@ public import JSON
 public import JSON_Macros
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatContentVideoInput: Hashable, Sendable, JSON.Coded {
-        public var url: String
-        public var endOffset: String?
-        public var fps: Double?
-        public var processing: OpenRouter.ChatContentVideoInput.Processing?
-        public var startOffset: String?
-
-        public init(url: String, endOffset: String? = nil, fps: Double? = nil, processing: OpenRouter.ChatContentVideoInput.Processing? = nil, startOffset: String? = nil) {
-            self.url = url
-            self.endOffset = endOffset
-            self.fps = fps
-            self.processing = processing
-            self.startOffset = startOffset
-        }
+    public enum ContainerNetworkPolicy: Hashable, Sendable, JSON.Coded {
+        indirect case disabled(OpenRouter.ContainerNetworkPolicy.Disabled)
+        indirect case allowlist(OpenRouter.ContainerNetworkPolicy.Allowlist)
+        case other(JSON)
     }
 }
 
-extension OpenRouter.ChatContentVideoInput.Processing {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "agentic": .agentic
-            case "static": .`static`
-            default: .other(rawValue)
+extension OpenRouter.ContainerNetworkPolicy.Disabled.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.ContainerNetworkPolicy.Disabled {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case disabled
+    }
+}
+
+extension OpenRouter.ContainerNetworkPolicy.Allowlist.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.ContainerNetworkPolicy.Allowlist {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case allowlist
+    }
+}
+
+extension OpenRouter.ContainerNetworkPolicy {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("allowlist") { return .allowlist(try OpenRouter.ContainerNetworkPolicy.Allowlist.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("disabled") { return .disabled(try OpenRouter.ContainerNetworkPolicy.Disabled.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .disabled(let value): try OpenRouter.ContainerNetworkPolicy.Disabled.coder.json(value)
+                case .allowlist(let value): try OpenRouter.ContainerNetworkPolicy.Allowlist.coder.json(value)
+                case .other(let value): value
+                }
             }
+        )
     }
+}
 
-    public var rawValue: String { description }
+extension OpenRouter.ContainerNetworkPolicy {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Disabled: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.ContainerNetworkPolicy.Disabled.TypeValue
 
-    public var description: String {
-        switch self {
-        case .agentic: "agentic"
-        case .`static`: "static"
-        case .other(let value): value
+        public init() {
+            self.type = .disabled
+        }
+
+        private init(type: OpenRouter.ContainerNetworkPolicy.Disabled.TypeValue) {
+            self.type = type
         }
     }
 }
 
-extension OpenRouter.ChatContentVideoInput {
-    public enum Processing: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case agentic
-        case `static`
-        case other(String)
+extension OpenRouter.ContainerNetworkPolicy {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Allowlist: Hashable, Sendable, JSON.Coded {
+        public var allowedDomains: [String]
+        public let type: OpenRouter.ContainerNetworkPolicy.Allowlist.TypeValue
+
+        public init(allowedDomains: [String]) {
+            self.allowedDomains = allowedDomains
+            self.type = .allowlist
+        }
+
+        private init(allowedDomains: [String], type: OpenRouter.ContainerNetworkPolicy.Allowlist.TypeValue) {
+            self.allowedDomains = allowedDomains
+            self.type = type
+        }
     }
 }

@@ -3,28 +3,61 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicCacheControlDirective: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.AnthropicCacheControlDirective.TypeValue
-        public var ttl: OpenRouter.AnthropicCacheControlDirective.Ttl?
+    public struct AutoRouterPlugin: Hashable, Sendable, JSON.Coded {
+        public let id: OpenRouter.AutoRouterPlugin.Id
+        public var allowedModels: [String]?
+        public var costQualityTradeoff: Int64?
+        public var costTier: OpenRouter.AutoRouterPlugin.CostTier?
+        public var enabled: Bool?
+        public var excludedModels: [String]?
+        public var pinModel: Bool?
 
-        public init(ttl: OpenRouter.AnthropicCacheControlDirective.Ttl? = nil) {
-            self.ttl = ttl
-            self.type = .ephemeral
+        public init(
+            allowedModels: [String]? = nil,
+            costQualityTradeoff: Int64? = nil,
+            costTier: OpenRouter.AutoRouterPlugin.CostTier? = nil,
+            enabled: Bool? = nil,
+            excludedModels: [String]? = nil,
+            pinModel: Bool? = nil
+        ) {
+            self.allowedModels = allowedModels
+            self.costQualityTradeoff = costQualityTradeoff
+            self.costTier = costTier
+            self.enabled = enabled
+            self.excludedModels = excludedModels
+            self.pinModel = pinModel
+            self.id = .autoRouter
         }
 
-        private init(type: OpenRouter.AnthropicCacheControlDirective.TypeValue, ttl: OpenRouter.AnthropicCacheControlDirective.Ttl?) {
-            self.type = type
-            self.ttl = ttl
+        private init(
+            id: OpenRouter.AutoRouterPlugin.Id,
+            allowedModels: [String]?,
+            costQualityTradeoff: Int64?,
+            costTier: OpenRouter.AutoRouterPlugin.CostTier?,
+            enabled: Bool?,
+            excludedModels: [String]?,
+            pinModel: Bool?
+        ) {
+            self.id = id
+            self.allowedModels = allowedModels
+            self.costQualityTradeoff = costQualityTradeoff
+            self.costTier = costTier
+            self.enabled = enabled
+            self.excludedModels = excludedModels
+            self.pinModel = pinModel
         }
     }
 }
 
-extension OpenRouter.AnthropicCacheControlDirective.Ttl {
+extension OpenRouter.AutoRouterPlugin.CostTier {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "5m": ._5M
-            case "1h": ._1H
+            case "low": .low
+            case "medium": .medium
+            case "high": .high
+            case "xhigh": .xhigh
+            case "max": .max
             default: .other(rawValue)
             }
     }
@@ -33,27 +66,33 @@ extension OpenRouter.AnthropicCacheControlDirective.Ttl {
 
     public var description: String {
         switch self {
-        case ._5M: "5m"
-        case ._1H: "1h"
+        case .low: "low"
+        case .medium: "medium"
+        case .high: "high"
+        case .xhigh: "xhigh"
+        case .max: "max"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.AnthropicCacheControlDirective.TypeValue {
+extension OpenRouter.AutoRouterPlugin.Id {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicCacheControlDirective {
-    public enum Ttl: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case _5M
-        case _1H
+extension OpenRouter.AutoRouterPlugin {
+    public enum CostTier: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case low
+        case medium
+        case high
+        case xhigh
+        case max
         case other(String)
     }
 }
 
-extension OpenRouter.AnthropicCacheControlDirective {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case ephemeral
+extension OpenRouter.AutoRouterPlugin {
+    public enum Id: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case autoRouter = "auto-router"
     }
 }

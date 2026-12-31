@@ -2,39 +2,49 @@ public import JSON
 public import JSON_Macros
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicTextEditorCodeExecutionToolResultError: Hashable, Sendable, JSON.Coded {
-        public var errorCode: OpenRouter.AnthropicTextEditorCodeExecutionToolResultError.ErrorCode
-        public let type: OpenRouter.AnthropicTextEditorCodeExecutionToolResultError.TypeValue
-        public var errorMessage: String?
+    @Coded(keys: .snake)
+    public struct AnthropicTextEditorCodeExecutionViewResult: Hashable, Sendable, JSON.Coded {
+        public var content: String
+        public var fileType: OpenRouter.AnthropicTextEditorCodeExecutionViewResult.FileType
+        public let type: OpenRouter.AnthropicTextEditorCodeExecutionViewResult.TypeValue
+        public var numLines: Int64?
+        public var startLine: Int64?
+        public var totalLines: Int64?
 
-        public init(errorCode: OpenRouter.AnthropicTextEditorCodeExecutionToolResultError.ErrorCode, errorMessage: String? = nil) {
-            self.errorCode = errorCode
-            self.errorMessage = errorMessage
-            self.type = .textEditorCodeExecutionToolResultError
+        public init(content: String, fileType: OpenRouter.AnthropicTextEditorCodeExecutionViewResult.FileType, numLines: Int64? = nil, startLine: Int64? = nil, totalLines: Int64? = nil) {
+            self.content = content
+            self.fileType = fileType
+            self.numLines = numLines
+            self.startLine = startLine
+            self.totalLines = totalLines
+            self.type = .textEditorCodeExecutionViewResult
         }
 
         private init(
-            errorCode: OpenRouter.AnthropicTextEditorCodeExecutionToolResultError.ErrorCode,
-            type: OpenRouter.AnthropicTextEditorCodeExecutionToolResultError.TypeValue,
-            errorMessage: String?
+            content: String,
+            fileType: OpenRouter.AnthropicTextEditorCodeExecutionViewResult.FileType,
+            type: OpenRouter.AnthropicTextEditorCodeExecutionViewResult.TypeValue,
+            numLines: Int64?,
+            startLine: Int64?,
+            totalLines: Int64?
         ) {
-            self.errorCode = errorCode
+            self.content = content
+            self.fileType = fileType
             self.type = type
-            self.errorMessage = errorMessage
+            self.numLines = numLines
+            self.startLine = startLine
+            self.totalLines = totalLines
         }
     }
 }
 
-extension OpenRouter.AnthropicTextEditorCodeExecutionToolResultError.ErrorCode {
+extension OpenRouter.AnthropicTextEditorCodeExecutionViewResult.FileType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "invalid_tool_input": .invalidToolInput
-            case "unavailable": .unavailable
-            case "too_many_requests": .tooManyRequests
-            case "execution_time_exceeded": .executionTimeExceeded
-            case "file_not_found": .fileNotFound
+            case "text": .text
+            case "image": .image
+            case "pdf": .pdf
             default: .other(rawValue)
             }
     }
@@ -43,33 +53,29 @@ extension OpenRouter.AnthropicTextEditorCodeExecutionToolResultError.ErrorCode {
 
     public var description: String {
         switch self {
-        case .invalidToolInput: "invalid_tool_input"
-        case .unavailable: "unavailable"
-        case .tooManyRequests: "too_many_requests"
-        case .executionTimeExceeded: "execution_time_exceeded"
-        case .fileNotFound: "file_not_found"
+        case .text: "text"
+        case .image: "image"
+        case .pdf: "pdf"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.AnthropicTextEditorCodeExecutionToolResultError.TypeValue {
+extension OpenRouter.AnthropicTextEditorCodeExecutionViewResult.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicTextEditorCodeExecutionToolResultError {
-    public enum ErrorCode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case invalidToolInput
-        case unavailable
-        case tooManyRequests
-        case executionTimeExceeded
-        case fileNotFound
+extension OpenRouter.AnthropicTextEditorCodeExecutionViewResult {
+    public enum FileType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case text
+        case image
+        case pdf
         case other(String)
     }
 }
 
-extension OpenRouter.AnthropicTextEditorCodeExecutionToolResultError {
+extension OpenRouter.AnthropicTextEditorCodeExecutionViewResult {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case textEditorCodeExecutionToolResultError = "text_editor_code_execution_tool_result_error"
+        case textEditorCodeExecutionViewResult = "text_editor_code_execution_view_result"
     }
 }

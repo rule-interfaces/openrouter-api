@@ -2,52 +2,52 @@ public import JSON
 public import JSON_Macros
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicCitationContentBlockLocation: Hashable, Sendable, JSON.Coded {
+    @Coded(keys: .snake)
+    public struct AnthropicCitationSearchResultLocation: Hashable, Sendable, JSON.Coded {
         public var citedText: String
-        public var documentIndex: Int64
         public var endBlockIndex: Int64
+        public var searchResultIndex: Int64
+        public var source: String
         public var startBlockIndex: Int64
-        public let type: OpenRouter.AnthropicCitationContentBlockLocation.TypeValue
-        public var documentTitle: String?
-        public var fileId: String?
+        public let type: OpenRouter.AnthropicCitationSearchResultLocation.TypeValue
+        public var title: String?
 
-        public init(citedText: String, documentIndex: Int64, endBlockIndex: Int64, startBlockIndex: Int64, documentTitle: String? = nil, fileId: String? = nil) {
+        public init(citedText: String, endBlockIndex: Int64, searchResultIndex: Int64, source: String, startBlockIndex: Int64, title: String? = nil) {
             self.citedText = citedText
-            self.documentIndex = documentIndex
             self.endBlockIndex = endBlockIndex
+            self.searchResultIndex = searchResultIndex
+            self.source = source
             self.startBlockIndex = startBlockIndex
-            self.documentTitle = documentTitle
-            self.fileId = fileId
-            self.type = .contentBlockLocation
+            self.title = title
+            self.type = .searchResultLocation
         }
 
         private init(
             citedText: String,
-            documentIndex: Int64,
             endBlockIndex: Int64,
+            searchResultIndex: Int64,
+            source: String,
             startBlockIndex: Int64,
-            type: OpenRouter.AnthropicCitationContentBlockLocation.TypeValue,
-            documentTitle: String?,
-            fileId: String?
+            type: OpenRouter.AnthropicCitationSearchResultLocation.TypeValue,
+            title: String?
         ) {
             self.citedText = citedText
-            self.documentIndex = documentIndex
             self.endBlockIndex = endBlockIndex
+            self.searchResultIndex = searchResultIndex
+            self.source = source
             self.startBlockIndex = startBlockIndex
             self.type = type
-            self.documentTitle = documentTitle
-            self.fileId = fileId
+            self.title = title
         }
     }
 }
 
-extension OpenRouter.AnthropicCitationContentBlockLocation.TypeValue {
+extension OpenRouter.AnthropicCitationSearchResultLocation.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicCitationContentBlockLocation {
+extension OpenRouter.AnthropicCitationSearchResultLocation {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case contentBlockLocation = "content_block_location"
+        case searchResultLocation = "search_result_location"
     }
 }

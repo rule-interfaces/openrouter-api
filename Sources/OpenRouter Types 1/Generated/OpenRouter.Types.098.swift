@@ -3,24 +3,24 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ExtractionTextAnswer: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.ExtractionTextAnswer.TypeValue
+    public struct ExtractionNumberAnswer: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.ExtractionNumberAnswer.TypeValue
         public var confidence: Double?
-        public var guess: String?
+        public var guess: Double?
         public var pNull: Double?
-        public var source: OpenRouter.ExtractionTextAnswer.Source?
+        public var source: OpenRouter.ExtractionNumberAnswer.Source?
         public var span: [Int64]?
         public var spellConfidence: Double?
-        public var value: String?
+        public var value: Double?
 
         public init(
             confidence: Double? = nil,
-            guess: String? = nil,
+            guess: Double? = nil,
             pNull: Double? = nil,
-            source: OpenRouter.ExtractionTextAnswer.Source? = nil,
+            source: OpenRouter.ExtractionNumberAnswer.Source? = nil,
             span: [Int64]? = nil,
             spellConfidence: Double? = nil,
-            value: String? = nil
+            value: Double? = nil
         ) {
             self.confidence = confidence
             self.guess = guess
@@ -29,18 +29,18 @@ extension OpenRouter {
             self.span = span
             self.spellConfidence = spellConfidence
             self.value = value
-            self.type = .text
+            self.type = .number
         }
 
         private init(
-            type: OpenRouter.ExtractionTextAnswer.TypeValue,
+            type: OpenRouter.ExtractionNumberAnswer.TypeValue,
             confidence: Double?,
-            guess: String?,
+            guess: Double?,
             pNull: Double?,
-            source: OpenRouter.ExtractionTextAnswer.Source?,
+            source: OpenRouter.ExtractionNumberAnswer.Source?,
             span: [Int64]?,
             spellConfidence: Double?,
-            value: String?
+            value: Double?
         ) {
             self.type = type
             self.confidence = confidence
@@ -54,7 +54,7 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.ExtractionTextAnswer.Source {
+extension OpenRouter.ExtractionNumberAnswer.Source {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -77,11 +77,11 @@ extension OpenRouter.ExtractionTextAnswer.Source {
     }
 }
 
-extension OpenRouter.ExtractionTextAnswer.TypeValue {
+extension OpenRouter.ExtractionNumberAnswer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ExtractionTextAnswer {
+extension OpenRouter.ExtractionNumberAnswer {
     public enum Source: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case state
         case image
@@ -90,8 +90,8 @@ extension OpenRouter.ExtractionTextAnswer {
     }
 }
 
-extension OpenRouter.ExtractionTextAnswer {
+extension OpenRouter.ExtractionNumberAnswer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case text
+        case number
     }
 }

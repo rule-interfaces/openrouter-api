@@ -1,283 +1,358 @@
-import Coder_Macros
+public import Coder
 public import Form
+import Form_IETF_RFC_4122
 public import Form_Macros
 public import HTTP
-public import HTTP_Router
-public import HTTP_Router_Form
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
-public import HTTP_Router_Reply
-public import HTTP_Router_Stream
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
 public import OpenRouter_Types_3
-public import OpenRouter_Types_4
 
-extension OpenRouterContracts1.Chat {
+extension OpenRouterContracts1 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Completions: Completions.Interface, Sendable {
+    public struct Byok: Byok.Interface, Sendable {
         public protocol Interface {
-            func createStream(
-                _ headers: OpenRouterContracts1.Chat.Completions.Request.CreateHeaders,
-                _ request: OpenRouterContracts1.Chat.Completions.Request.Create
-            ) async throws(OpenRouter.Failure) -> HTTP.Stream<OpenRouter.ChatStreamChunk, OpenRouter.Failure>
-            func create(
-                _ headers: OpenRouterContracts1.Chat.Completions.Request.CreateHeaders,
-                _ request: OpenRouterContracts1.Chat.Completions.Request.Create
-            ) async throws(OpenRouter.Failure) -> OpenRouter.ChatResult
+            func list(_ query: OpenRouterContracts1.Byok.Request.ListQuery) async throws(OpenRouter.Failure) -> OpenRouter.ListBYOKKeysResponse
+            func create(_ request: OpenRouterContracts1.Byok.Request.Create) async throws(OpenRouter.Failure) -> OpenRouter.CreateBYOKKeyResponse
+            func get(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(OpenRouter.Failure) -> OpenRouter.GetBYOKKeyResponse
+            func update(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, _ request: OpenRouterContracts1.Byok.Request.Update) async throws(OpenRouter.Failure) -> OpenRouter.UpdateBYOKKeyResponse
+            func delete(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(OpenRouter.Failure) -> OpenRouter.DeleteBYOKKeyResponse
         }
     }
 }
 
-extension OpenRouterContracts1.Chat.Completions: HTTP.Interface {}
+extension OpenRouterContracts1.Byok: HTTP.Interface {}
 
-extension OpenRouterContracts1.Chat.Completions.Create: HTTP.Operation {
+extension OpenRouterContracts1.Byok.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v1/chat/completions"
-        HTTP.Header.record(OpenRouterContracts1.Chat.Completions.Request.CreateHeaders.self)
-        HTTP.Body.json(OpenRouterContracts1.Chat.Completions.Request.Create.self, marking: "stream", as: false)
+        .get
+        "api/v1/byok"
+        HTTP.Query.form(OpenRouterContracts1.Byok.Request.ListQuery.self)
     }
 }
 
-extension OpenRouterContracts1.Chat.Completions.CreateStream: HTTP.Streaming {
-    public typealias Part = OpenRouter.ChatStreamChunk
-
+extension OpenRouterContracts1.Byok.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "api/v1/chat/completions"
-        HTTP.Header.Exact<HTTP.Router.Request>(.accept, .init(unchecked: "text/event-stream"))
-        HTTP.Header.record(OpenRouterContracts1.Chat.Completions.Request.CreateHeaders.self)
-        HTTP.Body.json(OpenRouterContracts1.Chat.Completions.Request.Create.self, marking: "stream", as: true)
+        "api/v1/byok"
+        HTTP.Body.json(OpenRouterContracts1.Byok.Request.Create.self)
     }
-
-    public static var stream: HTTP.Reply.Stream { .init(.events, end: .word("[DONE]")) }
 }
 
-extension OpenRouterContracts1.Chat.Completions {
+extension OpenRouterContracts1.Byok.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v1/byok"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+    }
+}
+
+extension OpenRouterContracts1.Byok.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "api/v1/byok"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        HTTP.Body.json(OpenRouterContracts1.Byok.Request.Update.self)
+    }
+}
+
+extension OpenRouterContracts1.Byok.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v1/byok"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+    }
+}
+
+extension OpenRouterContracts1.Byok {
     public enum Request {}
 }
 
-extension OpenRouterContracts1.Chat.Completions.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var xOpenRouterMetadata: OpenRouterContracts1.Chat.Completions.Request.CreateHeaders.Values.XOpenRouterMetadata?
+extension OpenRouterContracts1.Byok.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var offset: Int64?
+        public var limit: Int64?
+        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var provider: OpenRouterContracts1.Byok.Request.ListQuery.Provider?
 
-        public init(xOpenRouterMetadata: OpenRouterContracts1.Chat.Completions.Request.CreateHeaders.Values.XOpenRouterMetadata? = nil) {
-            self.xOpenRouterMetadata = xOpenRouterMetadata
+        public init(offset: Int64? = nil, limit: Int64? = nil, workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, provider: OpenRouterContracts1.Byok.Request.ListQuery.Provider? = nil) {
+            self.offset = offset
+            self.limit = limit
+            self.workspaceId = workspaceId
+            self.provider = provider
         }
     }
 }
 
-extension OpenRouterContracts1.Chat.Completions.Request {
+extension OpenRouterContracts1.Byok.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var messages: [OpenRouter.ChatMessages]
-        public var cacheControl: OpenRouter.AnthropicCacheControlDirective?
-        public var debug: OpenRouter.ChatDebugOptions?
-        public var deferredTools: OpenRouter.DeferredToolsControl?
-        public var frequencyPenalty: Double?
-        public var imageConfig: [String: OpenRouterContracts1.Chat.Completions.Request.Create.ImageConfig]?
-        public var logitBias: [String: Double]?
-        public var logprobs: Bool?
-        public var maxCompletionTokens: Int64?
-        public var maxTokens: Int64?
-        public var metadata: [String: String]?
-        public var minP: Double?
-        public var modalities: [OpenRouterContracts1.Chat.Completions.Request.Create.Modalities]?
-        public var model: String?
-        public var models: [String]?
-        public var parallelToolCalls: Bool?
-        public var plugins: [OpenRouterContracts1.Chat.Completions.Request.Create.Plugins]?
-        public var prediction: OpenRouter.Prediction?
-        public var presencePenalty: Double?
-        public var promptCacheKey: String?
-        public var promptCacheOptions: OpenRouter.PromptCacheOptions?
-        public var provider: OpenRouter.ProviderPreferences?
-        public var reasoning: OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning?
-        public var reasoningEffort: OpenRouterContracts1.Chat.Completions.Request.Create.ReasoningEffort?
-        public var repetitionPenalty: Double?
-        public var responseFormat: OpenRouterContracts1.Chat.Completions.Request.Create.ResponseFormat?
-        public var route: OpenRouterContracts1.Chat.Completions.Request.Create.Route?
-        public var seed: Int64?
-        public var serviceTier: OpenRouterContracts1.Chat.Completions.Request.Create.ServiceTier?
-        public var sessionId: String?
-        public var stop: OpenRouterContracts1.Chat.Completions.Request.Create.Stop?
-        public var stopServerToolsWhen: [OpenRouter.StopServerToolsWhenCondition]?
-        public var streamOptions: OpenRouter.ChatStreamOptions?
-        public var temperature: Double?
-        public var toolChoice: OpenRouter.ChatToolChoice?
-        public var tools: [OpenRouter.ChatFunctionTool]?
-        public var topA: Double?
-        public var topK: Int64?
-        public var topLogprobs: Int64?
-        public var topP: Double?
-        public var trace: OpenRouter.TraceConfig?
-        public var user: String?
+        public var key: String
+        public var provider: OpenRouterContracts1.Byok.Request.Create.Provider
+        public var allowedApiKeyHashes: [String]?
+        public var allowedModels: [String]?
+        public var allowedUserIds: [String]?
+        public var declaredRegion: OpenRouterContracts1.Byok.Request.Create.DeclaredRegion?
+        public var declaredZdr: Bool?
+        public var disabled: Bool?
+        public var isByokOnly: Bool?
+        public var isExclusive: Bool?
+        public var isFallback: Bool?
+        public var isRequired: Bool?
+        public var name: String?
+        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(
-            messages: [OpenRouter.ChatMessages],
-            cacheControl: OpenRouter.AnthropicCacheControlDirective? = nil,
-            debug: OpenRouter.ChatDebugOptions? = nil,
-            deferredTools: OpenRouter.DeferredToolsControl? = nil,
-            frequencyPenalty: Double? = nil,
-            imageConfig: [String: OpenRouterContracts1.Chat.Completions.Request.Create.ImageConfig]? = nil,
-            logitBias: [String: Double]? = nil,
-            logprobs: Bool? = nil,
-            maxCompletionTokens: Int64? = nil,
-            maxTokens: Int64? = nil,
-            metadata: [String: String]? = nil,
-            minP: Double? = nil,
-            modalities: [OpenRouterContracts1.Chat.Completions.Request.Create.Modalities]? = nil,
-            model: String? = nil,
-            models: [String]? = nil,
-            parallelToolCalls: Bool? = nil,
-            plugins: [OpenRouterContracts1.Chat.Completions.Request.Create.Plugins]? = nil,
-            prediction: OpenRouter.Prediction? = nil,
-            presencePenalty: Double? = nil,
-            promptCacheKey: String? = nil,
-            promptCacheOptions: OpenRouter.PromptCacheOptions? = nil,
-            provider: OpenRouter.ProviderPreferences? = nil,
-            reasoning: OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning? = nil,
-            reasoningEffort: OpenRouterContracts1.Chat.Completions.Request.Create.ReasoningEffort? = nil,
-            repetitionPenalty: Double? = nil,
-            responseFormat: OpenRouterContracts1.Chat.Completions.Request.Create.ResponseFormat? = nil,
-            route: OpenRouterContracts1.Chat.Completions.Request.Create.Route? = nil,
-            seed: Int64? = nil,
-            serviceTier: OpenRouterContracts1.Chat.Completions.Request.Create.ServiceTier? = nil,
-            sessionId: String? = nil,
-            stop: OpenRouterContracts1.Chat.Completions.Request.Create.Stop? = nil,
-            stopServerToolsWhen: [OpenRouter.StopServerToolsWhenCondition]? = nil,
-            streamOptions: OpenRouter.ChatStreamOptions? = nil,
-            temperature: Double? = nil,
-            toolChoice: OpenRouter.ChatToolChoice? = nil,
-            tools: [OpenRouter.ChatFunctionTool]? = nil,
-            topA: Double? = nil,
-            topK: Int64? = nil,
-            topLogprobs: Int64? = nil,
-            topP: Double? = nil,
-            trace: OpenRouter.TraceConfig? = nil,
-            user: String? = nil
+            key: String,
+            provider: OpenRouterContracts1.Byok.Request.Create.Provider,
+            allowedApiKeyHashes: [String]? = nil,
+            allowedModels: [String]? = nil,
+            allowedUserIds: [String]? = nil,
+            declaredRegion: OpenRouterContracts1.Byok.Request.Create.DeclaredRegion? = nil,
+            declaredZdr: Bool? = nil,
+            disabled: Bool? = nil,
+            isByokOnly: Bool? = nil,
+            isExclusive: Bool? = nil,
+            isFallback: Bool? = nil,
+            isRequired: Bool? = nil,
+            name: String? = nil,
+            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
         ) {
-            self.messages = messages
-            self.cacheControl = cacheControl
-            self.debug = debug
-            self.deferredTools = deferredTools
-            self.frequencyPenalty = frequencyPenalty
-            self.imageConfig = imageConfig
-            self.logitBias = logitBias
-            self.logprobs = logprobs
-            self.maxCompletionTokens = maxCompletionTokens
-            self.maxTokens = maxTokens
-            self.metadata = metadata
-            self.minP = minP
-            self.modalities = modalities
-            self.model = model
-            self.models = models
-            self.parallelToolCalls = parallelToolCalls
-            self.plugins = plugins
-            self.prediction = prediction
-            self.presencePenalty = presencePenalty
-            self.promptCacheKey = promptCacheKey
-            self.promptCacheOptions = promptCacheOptions
+            self.key = key
             self.provider = provider
-            self.reasoning = reasoning
-            self.reasoningEffort = reasoningEffort
-            self.repetitionPenalty = repetitionPenalty
-            self.responseFormat = responseFormat
-            self.route = route
-            self.seed = seed
-            self.serviceTier = serviceTier
-            self.sessionId = sessionId
-            self.stop = stop
-            self.stopServerToolsWhen = stopServerToolsWhen
-            self.streamOptions = streamOptions
-            self.temperature = temperature
-            self.toolChoice = toolChoice
-            self.tools = tools
-            self.topA = topA
-            self.topK = topK
-            self.topLogprobs = topLogprobs
-            self.topP = topP
-            self.trace = trace
-            self.user = user
+            self.allowedApiKeyHashes = allowedApiKeyHashes
+            self.allowedModels = allowedModels
+            self.allowedUserIds = allowedUserIds
+            self.declaredRegion = declaredRegion
+            self.declaredZdr = declaredZdr
+            self.disabled = disabled
+            self.isByokOnly = isByokOnly
+            self.isExclusive = isExclusive
+            self.isFallback = isFallback
+            self.isRequired = isRequired
+            self.name = name
+            self.workspaceId = workspaceId
         }
     }
 }
 
-extension OpenRouterContracts1.Chat.Completions.Request.CreateHeaders.Values.XOpenRouterMetadata {
+extension OpenRouterContracts1.Byok.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var allowedApiKeyHashes: [String]?
+        public var allowedModels: [String]?
+        public var allowedUserIds: [String]?
+        public var declaredRegion: OpenRouterContracts1.Byok.Request.Update.DeclaredRegion?
+        public var declaredZdr: Bool?
+        public var disabled: Bool?
+        public var isByokOnly: Bool?
+        public var isExclusive: Bool?
+        public var isFallback: Bool?
+        public var isRequired: Bool?
+        public var key: String?
+        public var name: String?
+
+        public init(
+            allowedApiKeyHashes: [String]? = nil,
+            allowedModels: [String]? = nil,
+            allowedUserIds: [String]? = nil,
+            declaredRegion: OpenRouterContracts1.Byok.Request.Update.DeclaredRegion? = nil,
+            declaredZdr: Bool? = nil,
+            disabled: Bool? = nil,
+            isByokOnly: Bool? = nil,
+            isExclusive: Bool? = nil,
+            isFallback: Bool? = nil,
+            isRequired: Bool? = nil,
+            key: String? = nil,
+            name: String? = nil
+        ) {
+            self.allowedApiKeyHashes = allowedApiKeyHashes
+            self.allowedModels = allowedModels
+            self.allowedUserIds = allowedUserIds
+            self.declaredRegion = declaredRegion
+            self.declaredZdr = declaredZdr
+            self.disabled = disabled
+            self.isByokOnly = isByokOnly
+            self.isExclusive = isExclusive
+            self.isFallback = isFallback
+            self.isRequired = isRequired
+            self.key = key
+            self.name = name
+        }
+    }
+}
+
+extension OpenRouterContracts1.Byok.Request.ListQuery.Provider {
     public var description: String { rawValue }
 }
 
-extension OpenRouterContracts1.Chat.Completions.Request.CreateHeaders.Values {
-    public enum XOpenRouterMetadata: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case disabled
-        case enabled
+extension OpenRouterContracts1.Byok.Request.ListQuery {
+    public enum Provider: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case ai21
+        case aionLabs = "aion-labs"
+        case akashml
+        case alchemy
+        case alibaba
+        case amazonBedrock = "amazon-bedrock"
+        case amazonBedrockClaudeOnAws = "amazon-bedrock/claude-on-aws"
+        case amazonNova = "amazon-nova"
+        case ambient
+        case antdigital
+        case anthropic
+        case anthropic2 = "anthropic/2"
+        case anyscale
+        case arceeAi = "arcee-ai"
+        case assemblyai
+        case atlasCloud = "atlas-cloud"
+        case avian
+        case azure
+        case baidu
+        case baseten
+        case blackForestLabs = "black-forest-labs"
+        case byteplus
+        case celeris
+        case cerebras
+        case chutes
+        case cirrascale
+        case clarifai
+        case claudeOnAws = "claude-on-aws"
+        case cloudflare
+        case cohere
+        case confidentialAi = "confidential-ai"
+        case coreweave
+        case cosine
+        case crusoe
+        case darkbloom
+        case databricks
+        case decart
+        case deepgram
+        case deepinfra
+        case deepseek
+        case dekallm
+        case digitalocean
+        case doubleword
+        case elevenlabs
+        case fal
+        case featherless
+        case fireworks
+        case fishAudio = "fish-audio"
+        case friendli
+        case gmicloud
+        case googleAiStudio = "google-ai-studio"
+        case googleVertex = "google-vertex"
+        case groq
+        case heygen
+        case hyperbolic
+        case inception
+        case inceptron
+        case inferactVllm = "inferact-vllm"
+        case inferenceNet = "inference-net"
+        case infermatic
+        case inflection
+        case inworld
+        case ioNet = "io-net"
+        case ionstream
+        case juice
+        case krea
+        case kt
+        case langchain
+        case liquid
+        case makora
+        case mancer
+        case mara
+        case meta
+        case minimax
+        case mistral
+        case modal
+        case modelrun
+        case modular
+        case moonshotai
+        case morph
+        case nearAi = "near-ai"
+        case nebius
+        case nexAgi = "nex-agi"
+        case nextbit
+        case novita
+        case nscale
+        case nvidia
+        case ollama
+        case openInference = "open-inference"
+        case openai
+        case ornn
+        case parallel
+        case parasail
+        case paretoAlpha = "pareto-alpha"
+        case paretoInference = "pareto-inference"
+        case particleAi = "particle-ai"
+        case pearlResearch = "pearl-research"
+        case perceptron
+        case perplexity
+        case phala
+        case poolside
+        case primalabs
+        case primeintellect
+        case quiver
+        case recraft
+        case recursive
+        case reflection
+        case reka
+        case relace
+        case respan
+        case river
+        case runway
+        case sailResearch = "sail-research"
+        case sakana
+        case sakanaAi = "sakana-ai"
+        case sambanova
+        case scaledown
+        case seed
+        case siliconflow
+        case sourceful
+        case speechify
+        case stepfun
+        case streamlake
+        case subquadratic
+        case switchpoint
+        case tencent
+        case tenstorrent
+        case thinkingmachines
+        case tinfoil
+        case together
+        case typesafe
+        case unbiased
+        case upstage
+        case venice
+        case voyageai
+        case wafer
+        case wandb
+        case wandbLegacy = "wandb-legacy"
+        case xai
+        case xiaomi
+        case zAi = "z-ai"
     }
 }
 
-extension OpenRouterContracts1.Chat.Completions.Request.CreateHeaders {
-    public static var names: [String] { ["X-OpenRouter-Metadata"] }
-    public static var lists: [String] { [] }
-    public static var prefixes: [String] { [] }
-
-    public init(values: Values, prefixed: [String: [String: String]]) {
-        self.init(xOpenRouterMetadata: values.xOpenRouterMetadata)
-    }
-
-    public var values: Values { .init(xOpenRouterMetadata: xOpenRouterMetadata) }
-
-    public var prefixed: [String: [String: String]] { [:] }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.CreateHeaders {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Values: Hashable, Sendable, Form.Coded {
-        @Named("X-OpenRouter-Metadata")
-        public var xOpenRouterMetadata: OpenRouterContracts1.Chat.Completions.Request.CreateHeaders.Values.XOpenRouterMetadata?
-
-        public init(xOpenRouterMetadata: OpenRouterContracts1.Chat.Completions.Request.CreateHeaders.Values.XOpenRouterMetadata? = nil) {
-            self.xOpenRouterMetadata = xOpenRouterMetadata
-        }
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create.ImageConfig {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
-                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(JSON.coder).parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .number(let value): try Double.coder.json(value)
-                case .flag(let value): try Bool.coder.json(value)
-                case .list(let value): try JSON.Array(JSON.coder).json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create.Modalities {
+extension OpenRouterContracts1.Byok.Request.Create.DeclaredRegion {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "text": .text
-            case "image": .image
-            case "audio": .audio
+            case "global": .global
+            case "europe": .europe
+            case "us": .us
             default: .other(rawValue)
             }
     }
@@ -286,64 +361,159 @@ extension OpenRouterContracts1.Chat.Completions.Request.Create.Modalities {
 
     public var description: String {
         switch self {
-        case .text: "text"
-        case .image: "image"
-        case .audio: "audio"
+        case .global: "global"
+        case .europe: "europe"
+        case .us: "us"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouterContracts1.Chat.Completions.Request.Create.Plugins {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["id"] == .string("alignment") { return .alignmentPlugin(try OpenRouter.AlignmentPlugin.coder.parse(json: json)) }
-                if json.isObject && json["id"] == .string("auto-router") { return .autoRouterPlugin(try OpenRouter.AutoRouterPlugin.coder.parse(json: json)) }
-                if json.isObject && json["id"] == .string("auto-beta-router") { return .autoBetaRouterPlugin(try OpenRouter.AutoBetaRouterPlugin.coder.parse(json: json)) }
-                if json.isObject && json["id"] == .string("moderation") { return .moderationPlugin(try OpenRouter.ModerationPlugin.coder.parse(json: json)) }
-                if json.isObject && json["id"] == .string("web") { return .webSearchPlugin(try OpenRouter.WebSearchPlugin.coder.parse(json: json)) }
-                if json.isObject && json["id"] == .string("web-fetch") { return .webFetchPlugin(try OpenRouter.WebFetchPlugin.coder.parse(json: json)) }
-                if json.isObject && json["id"] == .string("file-parser") { return .fileParserPlugin(try OpenRouter.FileParserPlugin.coder.parse(json: json)) }
-                if json.isObject && json["id"] == .string("response-healing") { return .responseHealingPlugin(try OpenRouter.ResponseHealingPlugin.coder.parse(json: json)) }
-                if json.isObject && json["id"] == .string("context-compression") { return .contextCompressionPlugin(try OpenRouter.ContextCompressionPlugin.coder.parse(json: json)) }
-                if json.isObject && json["id"] == .string("pareto-router") { return .paretoRouterPlugin(try OpenRouter.ParetoRouterPlugin.coder.parse(json: json)) }
-                if json.isObject && json["id"] == .string("fusion") { return .fusionPlugin(try OpenRouter.FusionPlugin.coder.parse(json: json)) }
-                if json.isObject && json["id"] == .string("switchyard-router") { return .switchyardRouterPlugin(try OpenRouter.SwitchyardRouterPlugin.coder.parse(json: json)) }
-                if json.isObject && json["id"] == .string("jev-router") { return .jevRouterPlugin(try OpenRouter.JevRouterPlugin.coder.parse(json: json)) }
-                if json.isObject && json["id"] == .string("armor") { return .armorPlugin(try OpenRouter.ArmorPlugin.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .autoRouterPlugin(let value): try OpenRouter.AutoRouterPlugin.coder.json(value)
-                case .autoBetaRouterPlugin(let value): try OpenRouter.AutoBetaRouterPlugin.coder.json(value)
-                case .moderationPlugin(let value): try OpenRouter.ModerationPlugin.coder.json(value)
-                case .webSearchPlugin(let value): try OpenRouter.WebSearchPlugin.coder.json(value)
-                case .webFetchPlugin(let value): try OpenRouter.WebFetchPlugin.coder.json(value)
-                case .fileParserPlugin(let value): try OpenRouter.FileParserPlugin.coder.json(value)
-                case .responseHealingPlugin(let value): try OpenRouter.ResponseHealingPlugin.coder.json(value)
-                case .contextCompressionPlugin(let value): try OpenRouter.ContextCompressionPlugin.coder.json(value)
-                case .paretoRouterPlugin(let value): try OpenRouter.ParetoRouterPlugin.coder.json(value)
-                case .fusionPlugin(let value): try OpenRouter.FusionPlugin.coder.json(value)
-                case .switchyardRouterPlugin(let value): try OpenRouter.SwitchyardRouterPlugin.coder.json(value)
-                case .jevRouterPlugin(let value): try OpenRouter.JevRouterPlugin.coder.json(value)
-                case .alignmentPlugin(let value): try OpenRouter.AlignmentPlugin.coder.json(value)
-                case .armorPlugin(let value): try OpenRouter.ArmorPlugin.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning.Context {
+extension OpenRouterContracts1.Byok.Request.Create.Provider {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "auto": .auto
-            case "all_turns": .allTurns
-            case "current_turn": .currentTurn
+            case "ai21": .ai21
+            case "aion-labs": .aionLabs
+            case "akashml": .akashml
+            case "alchemy": .alchemy
+            case "alibaba": .alibaba
+            case "amazon-bedrock": .amazonBedrock
+            case "amazon-bedrock/claude-on-aws": .amazonBedrockClaudeOnAws
+            case "amazon-nova": .amazonNova
+            case "ambient": .ambient
+            case "antdigital": .antdigital
+            case "anthropic": .anthropic
+            case "anthropic/2": .anthropic2
+            case "anyscale": .anyscale
+            case "arcee-ai": .arceeAi
+            case "assemblyai": .assemblyai
+            case "atlas-cloud": .atlasCloud
+            case "avian": .avian
+            case "azure": .azure
+            case "baidu": .baidu
+            case "baseten": .baseten
+            case "black-forest-labs": .blackForestLabs
+            case "byteplus": .byteplus
+            case "celeris": .celeris
+            case "cerebras": .cerebras
+            case "chutes": .chutes
+            case "cirrascale": .cirrascale
+            case "clarifai": .clarifai
+            case "claude-on-aws": .claudeOnAws
+            case "cloudflare": .cloudflare
+            case "cohere": .cohere
+            case "confidential-ai": .confidentialAi
+            case "coreweave": .coreweave
+            case "cosine": .cosine
+            case "crusoe": .crusoe
+            case "darkbloom": .darkbloom
+            case "databricks": .databricks
+            case "decart": .decart
+            case "deepgram": .deepgram
+            case "deepinfra": .deepinfra
+            case "deepseek": .deepseek
+            case "dekallm": .dekallm
+            case "digitalocean": .digitalocean
+            case "doubleword": .doubleword
+            case "elevenlabs": .elevenlabs
+            case "fal": .fal
+            case "featherless": .featherless
+            case "fireworks": .fireworks
+            case "fish-audio": .fishAudio
+            case "friendli": .friendli
+            case "gmicloud": .gmicloud
+            case "google-ai-studio": .googleAiStudio
+            case "google-vertex": .googleVertex
+            case "groq": .groq
+            case "heygen": .heygen
+            case "hyperbolic": .hyperbolic
+            case "inception": .inception
+            case "inceptron": .inceptron
+            case "inferact-vllm": .inferactVllm
+            case "inference-net": .inferenceNet
+            case "infermatic": .infermatic
+            case "inflection": .inflection
+            case "inworld": .inworld
+            case "io-net": .ioNet
+            case "ionstream": .ionstream
+            case "juice": .juice
+            case "krea": .krea
+            case "kt": .kt
+            case "langchain": .langchain
+            case "liquid": .liquid
+            case "makora": .makora
+            case "mancer": .mancer
+            case "mara": .mara
+            case "meta": .meta
+            case "minimax": .minimax
+            case "mistral": .mistral
+            case "modal": .modal
+            case "modelrun": .modelrun
+            case "modular": .modular
+            case "moonshotai": .moonshotai
+            case "morph": .morph
+            case "near-ai": .nearAi
+            case "nebius": .nebius
+            case "nex-agi": .nexAgi
+            case "nextbit": .nextbit
+            case "novita": .novita
+            case "nscale": .nscale
+            case "nvidia": .nvidia
+            case "ollama": .ollama
+            case "open-inference": .openInference
+            case "openai": .openai
+            case "ornn": .ornn
+            case "parallel": .parallel
+            case "parasail": .parasail
+            case "pareto-alpha": .paretoAlpha
+            case "pareto-inference": .paretoInference
+            case "particle-ai": .particleAi
+            case "pearl-research": .pearlResearch
+            case "perceptron": .perceptron
+            case "perplexity": .perplexity
+            case "phala": .phala
+            case "poolside": .poolside
+            case "primalabs": .primalabs
+            case "primeintellect": .primeintellect
+            case "quiver": .quiver
+            case "recraft": .recraft
+            case "recursive": .recursive
+            case "reflection": .reflection
+            case "reka": .reka
+            case "relace": .relace
+            case "respan": .respan
+            case "river": .river
+            case "runway": .runway
+            case "sail-research": .sailResearch
+            case "sakana": .sakana
+            case "sakana-ai": .sakanaAi
+            case "sambanova": .sambanova
+            case "scaledown": .scaledown
+            case "seed": .seed
+            case "siliconflow": .siliconflow
+            case "sourceful": .sourceful
+            case "speechify": .speechify
+            case "stepfun": .stepfun
+            case "streamlake": .streamlake
+            case "subquadratic": .subquadratic
+            case "switchpoint": .switchpoint
+            case "tencent": .tencent
+            case "tenstorrent": .tenstorrent
+            case "thinkingmachines": .thinkingmachines
+            case "tinfoil": .tinfoil
+            case "together": .together
+            case "typesafe": .typesafe
+            case "unbiased": .unbiased
+            case "upstage": .upstage
+            case "venice": .venice
+            case "voyageai": .voyageai
+            case "wafer": .wafer
+            case "wandb": .wandb
+            case "wandb-legacy": .wandbLegacy
+            case "xai": .xai
+            case "xiaomi": .xiaomi
+            case "z-ai": .zAi
             default: .other(rawValue)
             }
     }
@@ -352,25 +522,315 @@ extension OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning.Context
 
     public var description: String {
         switch self {
-        case .auto: "auto"
-        case .allTurns: "all_turns"
-        case .currentTurn: "current_turn"
+        case .ai21: "ai21"
+        case .aionLabs: "aion-labs"
+        case .akashml: "akashml"
+        case .alchemy: "alchemy"
+        case .alibaba: "alibaba"
+        case .amazonBedrock: "amazon-bedrock"
+        case .amazonBedrockClaudeOnAws: "amazon-bedrock/claude-on-aws"
+        case .amazonNova: "amazon-nova"
+        case .ambient: "ambient"
+        case .antdigital: "antdigital"
+        case .anthropic: "anthropic"
+        case .anthropic2: "anthropic/2"
+        case .anyscale: "anyscale"
+        case .arceeAi: "arcee-ai"
+        case .assemblyai: "assemblyai"
+        case .atlasCloud: "atlas-cloud"
+        case .avian: "avian"
+        case .azure: "azure"
+        case .baidu: "baidu"
+        case .baseten: "baseten"
+        case .blackForestLabs: "black-forest-labs"
+        case .byteplus: "byteplus"
+        case .celeris: "celeris"
+        case .cerebras: "cerebras"
+        case .chutes: "chutes"
+        case .cirrascale: "cirrascale"
+        case .clarifai: "clarifai"
+        case .claudeOnAws: "claude-on-aws"
+        case .cloudflare: "cloudflare"
+        case .cohere: "cohere"
+        case .confidentialAi: "confidential-ai"
+        case .coreweave: "coreweave"
+        case .cosine: "cosine"
+        case .crusoe: "crusoe"
+        case .darkbloom: "darkbloom"
+        case .databricks: "databricks"
+        case .decart: "decart"
+        case .deepgram: "deepgram"
+        case .deepinfra: "deepinfra"
+        case .deepseek: "deepseek"
+        case .dekallm: "dekallm"
+        case .digitalocean: "digitalocean"
+        case .doubleword: "doubleword"
+        case .elevenlabs: "elevenlabs"
+        case .fal: "fal"
+        case .featherless: "featherless"
+        case .fireworks: "fireworks"
+        case .fishAudio: "fish-audio"
+        case .friendli: "friendli"
+        case .gmicloud: "gmicloud"
+        case .googleAiStudio: "google-ai-studio"
+        case .googleVertex: "google-vertex"
+        case .groq: "groq"
+        case .heygen: "heygen"
+        case .hyperbolic: "hyperbolic"
+        case .inception: "inception"
+        case .inceptron: "inceptron"
+        case .inferactVllm: "inferact-vllm"
+        case .inferenceNet: "inference-net"
+        case .infermatic: "infermatic"
+        case .inflection: "inflection"
+        case .inworld: "inworld"
+        case .ioNet: "io-net"
+        case .ionstream: "ionstream"
+        case .juice: "juice"
+        case .krea: "krea"
+        case .kt: "kt"
+        case .langchain: "langchain"
+        case .liquid: "liquid"
+        case .makora: "makora"
+        case .mancer: "mancer"
+        case .mara: "mara"
+        case .meta: "meta"
+        case .minimax: "minimax"
+        case .mistral: "mistral"
+        case .modal: "modal"
+        case .modelrun: "modelrun"
+        case .modular: "modular"
+        case .moonshotai: "moonshotai"
+        case .morph: "morph"
+        case .nearAi: "near-ai"
+        case .nebius: "nebius"
+        case .nexAgi: "nex-agi"
+        case .nextbit: "nextbit"
+        case .novita: "novita"
+        case .nscale: "nscale"
+        case .nvidia: "nvidia"
+        case .ollama: "ollama"
+        case .openInference: "open-inference"
+        case .openai: "openai"
+        case .ornn: "ornn"
+        case .parallel: "parallel"
+        case .parasail: "parasail"
+        case .paretoAlpha: "pareto-alpha"
+        case .paretoInference: "pareto-inference"
+        case .particleAi: "particle-ai"
+        case .pearlResearch: "pearl-research"
+        case .perceptron: "perceptron"
+        case .perplexity: "perplexity"
+        case .phala: "phala"
+        case .poolside: "poolside"
+        case .primalabs: "primalabs"
+        case .primeintellect: "primeintellect"
+        case .quiver: "quiver"
+        case .recraft: "recraft"
+        case .recursive: "recursive"
+        case .reflection: "reflection"
+        case .reka: "reka"
+        case .relace: "relace"
+        case .respan: "respan"
+        case .river: "river"
+        case .runway: "runway"
+        case .sailResearch: "sail-research"
+        case .sakana: "sakana"
+        case .sakanaAi: "sakana-ai"
+        case .sambanova: "sambanova"
+        case .scaledown: "scaledown"
+        case .seed: "seed"
+        case .siliconflow: "siliconflow"
+        case .sourceful: "sourceful"
+        case .speechify: "speechify"
+        case .stepfun: "stepfun"
+        case .streamlake: "streamlake"
+        case .subquadratic: "subquadratic"
+        case .switchpoint: "switchpoint"
+        case .tencent: "tencent"
+        case .tenstorrent: "tenstorrent"
+        case .thinkingmachines: "thinkingmachines"
+        case .tinfoil: "tinfoil"
+        case .together: "together"
+        case .typesafe: "typesafe"
+        case .unbiased: "unbiased"
+        case .upstage: "upstage"
+        case .venice: "venice"
+        case .voyageai: "voyageai"
+        case .wafer: "wafer"
+        case .wandb: "wandb"
+        case .wandbLegacy: "wandb-legacy"
+        case .xai: "xai"
+        case .xiaomi: "xiaomi"
+        case .zAi: "z-ai"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning.Effort {
+extension OpenRouterContracts1.Byok.Request.Create {
+    public enum DeclaredRegion: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case global
+        case europe
+        case us
+        case other(String)
+    }
+}
+
+extension OpenRouterContracts1.Byok.Request.Create {
+    public enum Provider: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case ai21
+        case aionLabs
+        case akashml
+        case alchemy
+        case alibaba
+        case amazonBedrock
+        case amazonBedrockClaudeOnAws
+        case amazonNova
+        case ambient
+        case antdigital
+        case anthropic
+        case anthropic2
+        case anyscale
+        case arceeAi
+        case assemblyai
+        case atlasCloud
+        case avian
+        case azure
+        case baidu
+        case baseten
+        case blackForestLabs
+        case byteplus
+        case celeris
+        case cerebras
+        case chutes
+        case cirrascale
+        case clarifai
+        case claudeOnAws
+        case cloudflare
+        case cohere
+        case confidentialAi
+        case coreweave
+        case cosine
+        case crusoe
+        case darkbloom
+        case databricks
+        case decart
+        case deepgram
+        case deepinfra
+        case deepseek
+        case dekallm
+        case digitalocean
+        case doubleword
+        case elevenlabs
+        case fal
+        case featherless
+        case fireworks
+        case fishAudio
+        case friendli
+        case gmicloud
+        case googleAiStudio
+        case googleVertex
+        case groq
+        case heygen
+        case hyperbolic
+        case inception
+        case inceptron
+        case inferactVllm
+        case inferenceNet
+        case infermatic
+        case inflection
+        case inworld
+        case ioNet
+        case ionstream
+        case juice
+        case krea
+        case kt
+        case langchain
+        case liquid
+        case makora
+        case mancer
+        case mara
+        case meta
+        case minimax
+        case mistral
+        case modal
+        case modelrun
+        case modular
+        case moonshotai
+        case morph
+        case nearAi
+        case nebius
+        case nexAgi
+        case nextbit
+        case novita
+        case nscale
+        case nvidia
+        case ollama
+        case openInference
+        case openai
+        case ornn
+        case parallel
+        case parasail
+        case paretoAlpha
+        case paretoInference
+        case particleAi
+        case pearlResearch
+        case perceptron
+        case perplexity
+        case phala
+        case poolside
+        case primalabs
+        case primeintellect
+        case quiver
+        case recraft
+        case recursive
+        case reflection
+        case reka
+        case relace
+        case respan
+        case river
+        case runway
+        case sailResearch
+        case sakana
+        case sakanaAi
+        case sambanova
+        case scaledown
+        case seed
+        case siliconflow
+        case sourceful
+        case speechify
+        case stepfun
+        case streamlake
+        case subquadratic
+        case switchpoint
+        case tencent
+        case tenstorrent
+        case thinkingmachines
+        case tinfoil
+        case together
+        case typesafe
+        case unbiased
+        case upstage
+        case venice
+        case voyageai
+        case wafer
+        case wandb
+        case wandbLegacy
+        case xai
+        case xiaomi
+        case zAi
+        case other(String)
+    }
+}
+
+extension OpenRouterContracts1.Byok.Request.Update.DeclaredRegion {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "max": .max
-            case "xhigh": .xhigh
-            case "high": .high
-            case "medium": .medium
-            case "low": .low
-            case "minimal": .minimal
-            case "none": .none
+            case "global": .global
+            case "europe": .europe
+            case "us": .us
             default: .other(rawValue)
             }
     }
@@ -379,347 +839,19 @@ extension OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning.Effort 
 
     public var description: String {
         switch self {
-        case .max: "max"
-        case .xhigh: "xhigh"
-        case .high: "high"
-        case .medium: "medium"
-        case .low: "low"
-        case .minimal: "minimal"
-        case .none: "none"
+        case .global: "global"
+        case .europe: "europe"
+        case .us: "us"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning.Mode {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "standard": .standard
-            case "pro": .pro
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .standard: "standard"
-        case .pro: "pro"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning.Summary {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "auto": .auto
-            case "concise": .concise
-            case "detailed": .detailed
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .auto: "auto"
-        case .concise: "concise"
-        case .detailed: "detailed"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning {
-    public enum Context: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auto
-        case allTurns
-        case currentTurn
+extension OpenRouterContracts1.Byok.Request.Update {
+    public enum DeclaredRegion: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case global
+        case europe
+        case us
         case other(String)
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning {
-    public enum Effort: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case max
-        case xhigh
-        case high
-        case medium
-        case low
-        case minimal
-        case none
-        case other(String)
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning {
-    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case standard
-        case pro
-        case other(String)
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning {
-    public enum Summary: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auto
-        case concise
-        case detailed
-        case other(String)
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create.ReasoningEffort {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "max": .max
-            case "xhigh": .xhigh
-            case "high": .high
-            case "medium": .medium
-            case "low": .low
-            case "minimal": .minimal
-            case "none": .none
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .max: "max"
-        case .xhigh: "xhigh"
-        case .high: "high"
-        case .medium: "medium"
-        case .low: "low"
-        case .minimal: "minimal"
-        case .none: "none"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create.ResponseFormat {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("json_schema") { return .chatFormatJsonSchemaConfig(try OpenRouter.ChatFormatJsonSchemaConfig.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("grammar") { return .chatFormatGrammarConfig(try OpenRouter.ChatFormatGrammarConfig.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("text") { return .chatFormatTextConfig(try OpenRouter.ChatFormatTextConfig.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("json_object") { return .chatFormatJsonObjectConfig(try OpenRouter.ChatFormatJsonObjectConfig.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("python") { return .chatFormatPythonConfig(try OpenRouter.ChatFormatPythonConfig.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .chatFormatTextConfig(let value): try OpenRouter.ChatFormatTextConfig.coder.json(value)
-                case .chatFormatJsonObjectConfig(let value): try OpenRouter.ChatFormatJsonObjectConfig.coder.json(value)
-                case .chatFormatJsonSchemaConfig(let value): try OpenRouter.ChatFormatJsonSchemaConfig.coder.json(value)
-                case .chatFormatGrammarConfig(let value): try OpenRouter.ChatFormatGrammarConfig.coder.json(value)
-                case .chatFormatPythonConfig(let value): try OpenRouter.ChatFormatPythonConfig.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create.Route {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "fallback": .fallback
-            case "sort": .sort
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .fallback: "fallback"
-        case .sort: "sort"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create.ServiceTier {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "auto": .auto
-            case "default": .`default`
-            case "fast": .fast
-            case "flex": .flex
-            case "priority": .priority
-            case "scale": .scale
-            case "ultrafast": .ultrafast
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .auto: "auto"
-        case .`default`: "default"
-        case .fast: "fast"
-        case .flex: "flex"
-        case .priority: "priority"
-        case .scale: "scale"
-        case .ultrafast: "ultrafast"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create.Stop {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(String.coder).parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .list(let value): try JSON.Array(String.coder).json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create {
-    public enum ImageConfig: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case number(Double)
-        indirect case flag(Bool)
-        indirect case list([JSON])
-        case other(JSON)
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create {
-    public enum Modalities: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case text
-        case image
-        case audio
-        case other(String)
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create {
-    public enum Plugins: Hashable, Sendable, JSON.Coded {
-        indirect case autoRouterPlugin(OpenRouter.AutoRouterPlugin)
-        indirect case autoBetaRouterPlugin(OpenRouter.AutoBetaRouterPlugin)
-        indirect case moderationPlugin(OpenRouter.ModerationPlugin)
-        indirect case webSearchPlugin(OpenRouter.WebSearchPlugin)
-        indirect case webFetchPlugin(OpenRouter.WebFetchPlugin)
-        indirect case fileParserPlugin(OpenRouter.FileParserPlugin)
-        indirect case responseHealingPlugin(OpenRouter.ResponseHealingPlugin)
-        indirect case contextCompressionPlugin(OpenRouter.ContextCompressionPlugin)
-        indirect case paretoRouterPlugin(OpenRouter.ParetoRouterPlugin)
-        indirect case fusionPlugin(OpenRouter.FusionPlugin)
-        indirect case switchyardRouterPlugin(OpenRouter.SwitchyardRouterPlugin)
-        indirect case jevRouterPlugin(OpenRouter.JevRouterPlugin)
-        indirect case alignmentPlugin(OpenRouter.AlignmentPlugin)
-        indirect case armorPlugin(OpenRouter.ArmorPlugin)
-        case other(JSON)
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Reasoning: Hashable, Sendable, JSON.Coded {
-        public var context: OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning.Context?
-        public var effort: OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning.Effort?
-        public var enabled: Bool?
-        public var exclude: Bool?
-        public var maxTokens: Int64?
-        public var mode: OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning.Mode?
-        public var summary: OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning.Summary?
-
-        public init(
-            context: OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning.Context? = nil,
-            effort: OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning.Effort? = nil,
-            enabled: Bool? = nil,
-            exclude: Bool? = nil,
-            maxTokens: Int64? = nil,
-            mode: OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning.Mode? = nil,
-            summary: OpenRouterContracts1.Chat.Completions.Request.Create.Reasoning.Summary? = nil
-        ) {
-            self.context = context
-            self.effort = effort
-            self.enabled = enabled
-            self.exclude = exclude
-            self.maxTokens = maxTokens
-            self.mode = mode
-            self.summary = summary
-        }
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create {
-    public enum ReasoningEffort: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case max
-        case xhigh
-        case high
-        case medium
-        case low
-        case minimal
-        case none
-        case other(String)
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create {
-    public enum ResponseFormat: Hashable, Sendable, JSON.Coded {
-        indirect case chatFormatTextConfig(OpenRouter.ChatFormatTextConfig)
-        indirect case chatFormatJsonObjectConfig(OpenRouter.ChatFormatJsonObjectConfig)
-        indirect case chatFormatJsonSchemaConfig(OpenRouter.ChatFormatJsonSchemaConfig)
-        indirect case chatFormatGrammarConfig(OpenRouter.ChatFormatGrammarConfig)
-        indirect case chatFormatPythonConfig(OpenRouter.ChatFormatPythonConfig)
-        case other(JSON)
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create {
-    public enum Route: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case fallback
-        case sort
-        case other(String)
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create {
-    public enum ServiceTier: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auto
-        case `default`
-        case fast
-        case flex
-        case priority
-        case scale
-        case ultrafast
-        case other(String)
-    }
-}
-
-extension OpenRouterContracts1.Chat.Completions.Request.Create {
-    public enum Stop: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case list([String])
-        case other(JSON)
     }
 }

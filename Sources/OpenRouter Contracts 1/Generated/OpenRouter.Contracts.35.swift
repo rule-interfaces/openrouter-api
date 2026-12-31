@@ -12,127 +12,114 @@ public import OpenRouter_Types_3
 
 extension OpenRouterContracts1.Datasets {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct RankingsDaily: RankingsDaily.Interface, Sendable {
+    public struct AppRankings: AppRankings.Interface, Sendable {
         public protocol Interface {
-            func get(_ query: OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery) async throws(OpenRouter.Failure) -> OpenRouter.RankingsDailyResponse
+            func get(_ query: OpenRouterContracts1.Datasets.AppRankings.Request.GetQuery) async throws(OpenRouter.Failure) -> OpenRouter.AppRankingsResponse
         }
     }
 }
 
-extension OpenRouterContracts1.Datasets.RankingsDaily: HTTP.Interface {}
+extension OpenRouterContracts1.Datasets.AppRankings: HTTP.Interface {}
 
-extension OpenRouterContracts1.Datasets.RankingsDaily.Get: HTTP.Operation {
+extension OpenRouterContracts1.Datasets.AppRankings.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v1/datasets/rankings-daily"
-        HTTP.Query.form(OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery.self)
+        "api/v1/datasets/app-rankings"
+        HTTP.Query.form(OpenRouterContracts1.Datasets.AppRankings.Request.GetQuery.self)
     }
 }
 
-extension OpenRouterContracts1.Datasets.RankingsDaily {
+extension OpenRouterContracts1.Datasets.AppRankings {
     public enum Request {}
 }
 
-extension OpenRouterContracts1.Datasets.RankingsDaily.Request {
+extension OpenRouterContracts1.Datasets.AppRankings.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var category: OpenRouterContracts1.Datasets.AppRankings.Request.GetQuery.Category?
+        public var subcategory: OpenRouterContracts1.Datasets.AppRankings.Request.GetQuery.Subcategory?
+        public var sort: OpenRouterContracts1.Datasets.AppRankings.Request.GetQuery.Sort?
         public var startDate: String?
         public var endDate: String?
-        public var period: OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery.Period?
-        public var modality: OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery.Modality?
-        public var contextBucket: OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery.ContextBucket?
-        public var category: OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery.Category?
-        public var languageType: OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery.LanguageType?
+        public var limit: Int64?
+        public var offset: Int64?
 
         public init(
+            category: OpenRouterContracts1.Datasets.AppRankings.Request.GetQuery.Category? = nil,
+            subcategory: OpenRouterContracts1.Datasets.AppRankings.Request.GetQuery.Subcategory? = nil,
+            sort: OpenRouterContracts1.Datasets.AppRankings.Request.GetQuery.Sort? = nil,
             startDate: String? = nil,
             endDate: String? = nil,
-            period: OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery.Period? = nil,
-            modality: OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery.Modality? = nil,
-            contextBucket: OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery.ContextBucket? = nil,
-            category: OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery.Category? = nil,
-            languageType: OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery.LanguageType? = nil
+            limit: Int64? = nil,
+            offset: Int64? = nil
         ) {
+            self.category = category
+            self.subcategory = subcategory
+            self.sort = sort
             self.startDate = startDate
             self.endDate = endDate
-            self.period = period
-            self.modality = modality
-            self.contextBucket = contextBucket
-            self.category = category
-            self.languageType = languageType
+            self.limit = limit
+            self.offset = offset
         }
     }
 }
 
-extension OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery.Period {
+extension OpenRouterContracts1.Datasets.AppRankings.Request.GetQuery.Category {
     public var description: String { rawValue }
 }
 
-extension OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery.Modality {
+extension OpenRouterContracts1.Datasets.AppRankings.Request.GetQuery.Subcategory {
     public var description: String { rawValue }
 }
 
-extension OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery.ContextBucket {
+extension OpenRouterContracts1.Datasets.AppRankings.Request.GetQuery.Sort {
     public var description: String { rawValue }
 }
 
-extension OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery.Category {
-    public var description: String { rawValue }
-}
-
-extension OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery.LanguageType {
-    public var description: String { rawValue }
-}
-
-extension OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery {
-    public enum Period: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case day
-        case week
-        case month
-    }
-}
-
-extension OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery {
-    public enum Modality: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case text
-        case image
-        case imageOutput = "image_output"
-        case audio
-        case toolCalling = "tool_calling"
-    }
-}
-
-extension OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery {
-    public enum ContextBucket: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case _1K = "1K"
-        case _10K = "10K"
-        case _100K = "100K"
-        case _1M = "1M"
-        case _10M = "10M"
-    }
-}
-
-extension OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery {
+extension OpenRouterContracts1.Datasets.AppRankings.Request.GetQuery {
     public enum Category: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case programming
-        case roleplay
-        case marketing
-        case marketingSeo = "marketing/seo"
-        case technology
-        case science
-        case translation
-        case legal
-        case finance
-        case health
-        case trivia
-        case academia
+        case coding
+        case creative
+        case productivity
+        case entertainment
+        case business
+        case developerTools = "developer-tools"
     }
 }
 
-extension OpenRouterContracts1.Datasets.RankingsDaily.Request.GetQuery {
-    public enum LanguageType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case natural
-        case programming
+extension OpenRouterContracts1.Datasets.AppRankings.Request.GetQuery {
+    public enum Subcategory: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case cliAgent = "cli-agent"
+        case ideExtension = "ide-extension"
+        case cloudAgent = "cloud-agent"
+        case programmingApp = "programming-app"
+        case nativeAppBuilder = "native-app-builder"
+        case agentFramework = "agent-framework"
+        case security
+        case creativeWriting = "creative-writing"
+        case videoGen = "video-gen"
+        case imageGen = "image-gen"
+        case audioGen = "audio-gen"
+        case design
+        case roleplay
+        case game
+        case writingAssistant = "writing-assistant"
+        case generalChat = "general-chat"
+        case personalAgent = "personal-agent"
+        case legal
+        case research
+        case education
+        case workflowAutomation = "workflow-automation"
+        case meetingAssistant = "meeting-assistant"
+        case salesMarketing = "sales-marketing"
+        case customerSupport = "customer-support"
+    }
+}
+
+extension OpenRouterContracts1.Datasets.AppRankings.Request.GetQuery {
+    public enum Sort: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case popular
+        case trending
     }
 }

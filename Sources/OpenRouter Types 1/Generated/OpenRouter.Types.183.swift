@@ -3,25 +3,25 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FusionCallPanelReasoningDeltaEvent: Hashable, Sendable, JSON.Coded {
-        public var delta: String
+    public struct FusionCallPanelCompletedEvent: Hashable, Sendable, JSON.Coded {
+        public var content: String
         public var itemId: String
         public var model: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public let type: OpenRouter.FusionCallPanelReasoningDeltaEvent.TypeValue
+        public let type: OpenRouter.FusionCallPanelCompletedEvent.TypeValue
 
-        public init(delta: String, itemId: String, model: String, outputIndex: Int64, sequenceNumber: Int64) {
-            self.delta = delta
+        public init(content: String, itemId: String, model: String, outputIndex: Int64, sequenceNumber: Int64) {
+            self.content = content
             self.itemId = itemId
             self.model = model
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.type = .responseFusionCallPanelReasoningDelta
+            self.type = .responseFusionCallPanelCompleted
         }
 
-        private init(delta: String, itemId: String, model: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.FusionCallPanelReasoningDeltaEvent.TypeValue) {
-            self.delta = delta
+        private init(content: String, itemId: String, model: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.FusionCallPanelCompletedEvent.TypeValue) {
+            self.content = content
             self.itemId = itemId
             self.model = model
             self.outputIndex = outputIndex
@@ -31,12 +31,12 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.FusionCallPanelReasoningDeltaEvent.TypeValue {
+extension OpenRouter.FusionCallPanelCompletedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.FusionCallPanelReasoningDeltaEvent {
+extension OpenRouter.FusionCallPanelCompletedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseFusionCallPanelReasoningDelta = "response.fusion_call.panel.reasoning.delta"
+        case responseFusionCallPanelCompleted = "response.fusion_call.panel.completed"
     }
 }

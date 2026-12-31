@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_3986
 public import OpenRouter_Contracts_1
-public import OpenRouter_Types
 public import OpenRouter_Types_1
 
 extension OpenRouter.Path {
@@ -20,7 +19,7 @@ extension OpenRouter.Path.Batches {
         after: String? = nil,
         status: [OpenRouterContracts1.Batches.Request.ListQuery.Status]? = nil,
         createdAfter: OpenRouter.BatchListTimestampForm? = nil,
-        createdBefore: OpenRouterContracts1.Batches.Request.ListQuery.CreatedBefore? = nil
+        createdBefore: OpenRouter.BatchListTimestampForm? = nil
     ) async throws(OpenRouter.Failure) -> OpenRouter.BatchListResponse {
         try await self.contract.batches.list(OpenRouterContracts1.Batches.Request.ListQuery(limit: limit, after: after, status: status, createdAfter: createdAfter, createdBefore: createdBefore))
     }

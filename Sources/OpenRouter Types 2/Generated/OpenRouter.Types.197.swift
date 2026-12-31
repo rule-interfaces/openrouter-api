@@ -4,49 +4,28 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct STT: Hashable, Sendable, JSON.Coded {
-        public var latency: OpenRouter.STT.Latency
-        public var throughput: OpenRouter.STT.Throughput
-        public var requestCount: Int64?
+    public struct WebSearchSource: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.WebSearchSource.TypeValue
+        public var url: String
 
-        public init(latency: OpenRouter.STT.Latency, throughput: OpenRouter.STT.Throughput, requestCount: Int64? = nil) {
-            self.latency = latency
-            self.throughput = throughput
-            self.requestCount = requestCount
+        public init(url: String) {
+            self.url = url
+            self.type = .url
+        }
+
+        private init(type: OpenRouter.WebSearchSource.TypeValue, url: String) {
+            self.type = type
+            self.url = url
         }
     }
 }
 
-extension OpenRouter.STT {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Latency: Hashable, Sendable, JSON.Coded {
-        public var p50: Double
-        public var p75: Double
-        public var p90: Double
-        public var p99: Double
-
-        public init(p50: Double, p75: Double, p90: Double, p99: Double) {
-            self.p50 = p50
-            self.p75 = p75
-            self.p90 = p90
-            self.p99 = p99
-        }
-    }
+extension OpenRouter.WebSearchSource.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenRouter.STT {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Throughput: Hashable, Sendable, JSON.Coded {
-        public var p50: Double
-        public var p75: Double
-        public var p90: Double
-        public var p99: Double
-
-        public init(p50: Double, p75: Double, p90: Double, p99: Double) {
-            self.p50 = p50
-            self.p75 = p75
-            self.p90 = p90
-            self.p99 = p99
-        }
+extension OpenRouter.WebSearchSource {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case url
     }
 }

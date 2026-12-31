@@ -1,29 +1,24 @@
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_Reply
 import IETF_RFC_9110
 public import Interface
 public import OpenRouter_Types
 
-extension OpenRouterContracts1.Credits.Purchases {
+extension OpenRouterContracts1.Credits {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Setup: Setup.Interface, Sendable {
+    public struct Coinbase: Coinbase.Interface, Sendable {
         public protocol Interface {
-            func get() async throws(OpenRouter.Failure) -> String
+            func create() async throws(OpenRouter.Failure)
         }
     }
 }
 
-extension OpenRouterContracts1.Credits.Purchases.Setup: HTTP.Interface {}
+extension OpenRouterContracts1.Credits.Coinbase: HTTP.Interface {}
 
-extension OpenRouterContracts1.Credits.Purchases.Setup.Get: HTTP.Operation {
+extension OpenRouterContracts1.Credits.Coinbase.Create: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/credits/purchases/setup"
-    }
-
-    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Text, OpenRouter.Failure.Refusal> {
-        .init(HTTP.Reply.Text(), or: OpenRouter.Failure.refusal)
+        .post
+        "api/v1/credits/coinbase"
     }
 }

@@ -2,24 +2,31 @@ public import JSON
 public import JSON_Macros
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicBashCodeExecutionToolResultError: Hashable, Sendable, JSON.Coded {
-        public var errorCode: OpenRouter.AnthropicBashCodeExecutionToolResultError.ErrorCode
-        public let type: OpenRouter.AnthropicBashCodeExecutionToolResultError.TypeValue
+    @Coded(keys: .snake)
+    public struct AnthropicTextEditorCodeExecutionToolResultError: Hashable, Sendable, JSON.Coded {
+        public var errorCode: OpenRouter.AnthropicTextEditorCodeExecutionToolResultError.ErrorCode
+        public let type: OpenRouter.AnthropicTextEditorCodeExecutionToolResultError.TypeValue
+        public var errorMessage: String?
 
-        public init(errorCode: OpenRouter.AnthropicBashCodeExecutionToolResultError.ErrorCode) {
+        public init(errorCode: OpenRouter.AnthropicTextEditorCodeExecutionToolResultError.ErrorCode, errorMessage: String? = nil) {
             self.errorCode = errorCode
-            self.type = .bashCodeExecutionToolResultError
+            self.errorMessage = errorMessage
+            self.type = .textEditorCodeExecutionToolResultError
         }
 
-        private init(errorCode: OpenRouter.AnthropicBashCodeExecutionToolResultError.ErrorCode, type: OpenRouter.AnthropicBashCodeExecutionToolResultError.TypeValue) {
+        private init(
+            errorCode: OpenRouter.AnthropicTextEditorCodeExecutionToolResultError.ErrorCode,
+            type: OpenRouter.AnthropicTextEditorCodeExecutionToolResultError.TypeValue,
+            errorMessage: String?
+        ) {
             self.errorCode = errorCode
             self.type = type
+            self.errorMessage = errorMessage
         }
     }
 }
 
-extension OpenRouter.AnthropicBashCodeExecutionToolResultError.ErrorCode {
+extension OpenRouter.AnthropicTextEditorCodeExecutionToolResultError.ErrorCode {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -27,7 +34,7 @@ extension OpenRouter.AnthropicBashCodeExecutionToolResultError.ErrorCode {
             case "unavailable": .unavailable
             case "too_many_requests": .tooManyRequests
             case "execution_time_exceeded": .executionTimeExceeded
-            case "output_file_too_large": .outputFileTooLarge
+            case "file_not_found": .fileNotFound
             default: .other(rawValue)
             }
     }
@@ -40,29 +47,29 @@ extension OpenRouter.AnthropicBashCodeExecutionToolResultError.ErrorCode {
         case .unavailable: "unavailable"
         case .tooManyRequests: "too_many_requests"
         case .executionTimeExceeded: "execution_time_exceeded"
-        case .outputFileTooLarge: "output_file_too_large"
+        case .fileNotFound: "file_not_found"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.AnthropicBashCodeExecutionToolResultError.TypeValue {
+extension OpenRouter.AnthropicTextEditorCodeExecutionToolResultError.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicBashCodeExecutionToolResultError {
+extension OpenRouter.AnthropicTextEditorCodeExecutionToolResultError {
     public enum ErrorCode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case invalidToolInput
         case unavailable
         case tooManyRequests
         case executionTimeExceeded
-        case outputFileTooLarge
+        case fileNotFound
         case other(String)
     }
 }
 
-extension OpenRouter.AnthropicBashCodeExecutionToolResultError {
+extension OpenRouter.AnthropicTextEditorCodeExecutionToolResultError {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case bashCodeExecutionToolResultError = "bash_code_execution_tool_result_error"
+        case textEditorCodeExecutionToolResultError = "text_editor_code_execution_tool_result_error"
     }
 }

@@ -6,98 +6,113 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 public import OpenRouter_Types
 
-extension OpenRouterContracts2.Models {
+extension OpenRouterContracts2.Organization {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct User: User.Interface, Sendable {
+    public struct Members: Members.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: OpenRouterContracts2.Models.User.Request.ListQuery) async throws(OpenRouter.Failure) -> OpenRouter.ModelsListResponse
+            func list(_ query: OpenRouterContracts2.Organization.Members.Request.ListQuery) async throws(OpenRouter.Failure) -> OpenRouterContracts2.Organization.Members.Reply.List
         }
     }
 }
 
-extension OpenRouterContracts2.Models.User: HTTP.Interface {}
+extension OpenRouterContracts2.Organization.Members: HTTP.Interface {}
 
-extension OpenRouterContracts2.Models.User.List: HTTP.Operation {
+extension OpenRouterContracts2.Organization.Members.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v1/models/user"
-        HTTP.Query.form(OpenRouterContracts2.Models.User.Request.ListQuery.self)
+        "api/v1/organization/members"
+        HTTP.Query.form(OpenRouterContracts2.Organization.Members.Request.ListQuery.self)
     }
 }
 
-extension OpenRouterContracts2.Models.User {
+extension OpenRouterContracts2.Organization.Members {
     public enum Request {}
 }
 
-extension OpenRouterContracts2.Models.User.Request {
+extension OpenRouterContracts2.Organization.Members.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var offset: Int64?
         public var limit: Int64?
-        public var outputModalities: String?
-        public var sort: OpenRouterContracts2.Models.User.Request.ListQuery.Sort?
-        public var client: OpenRouterContracts2.Models.User.Request.ListQuery.Client?
 
-        public init(
-            offset: Int64? = nil,
-            limit: Int64? = nil,
-            outputModalities: String? = nil,
-            sort: OpenRouterContracts2.Models.User.Request.ListQuery.Sort? = nil,
-            client: OpenRouterContracts2.Models.User.Request.ListQuery.Client? = nil
-        ) {
+        public init(offset: Int64? = nil, limit: Int64? = nil) {
             self.offset = offset
             self.limit = limit
-            self.outputModalities = outputModalities
-            self.sort = sort
-            self.client = client
         }
     }
 }
 
-extension OpenRouterContracts2.Models.User.Request.ListQuery.Sort {
-    public var description: String { rawValue }
+extension OpenRouterContracts2.Organization.Members {
+    public enum Reply {}
 }
 
-extension OpenRouterContracts2.Models.User.Request.ListQuery.Client {
-    public var description: String { rawValue }
-}
+extension OpenRouterContracts2.Organization.Members.Reply {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct List: Hashable, Sendable, JSON.Coded {
+        public var data: [OpenRouterContracts2.Organization.Members.Reply.List.Data]
+        public var totalCount: Int64
 
-extension OpenRouterContracts2.Models.User.Request.ListQuery {
-    public enum Sort: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case mostPopular = "most-popular"
-        case newest
-        case topWeekly = "top-weekly"
-        case pricingLowToHigh = "pricing-low-to-high"
-        case pricingHighToLow = "pricing-high-to-low"
-        case contextHighToLow = "context-high-to-low"
-        case throughputHighToLow = "throughput-high-to-low"
-        case latencyLowToHigh = "latency-low-to-high"
-        case intelligenceHighToLow = "intelligence-high-to-low"
-        case codingHighToLow = "coding-high-to-low"
-        case agenticHighToLow = "agentic-high-to-low"
-        case financeAndAccountingHighToLow = "finance-and-accounting-high-to-low"
-        case strategyAndOpsHighToLow = "strategy-and-ops-high-to-low"
-        case legalHighToLow = "legal-high-to-low"
-        case healthcareAndMedicalHighToLow = "healthcare-and-medical-high-to-low"
-        case engineeringHighToLow = "engineering-high-to-low"
-        case economicsHighToLow = "economics-high-to-low"
-        case cyberHighToLow = "cyber-high-to-low"
-        case opennessHighToLow = "openness-high-to-low"
-        case multilingualHighToLow = "multilingual-high-to-low"
-        case decisionHighToLow = "decision-high-to-low"
-        case codingAgentHighToLow = "coding-agent-high-to-low"
-        case designArenaEloHighToLow = "design-arena-elo-high-to-low"
+        public init(data: [OpenRouterContracts2.Organization.Members.Reply.List.Data], totalCount: Int64) {
+            self.data = data
+            self.totalCount = totalCount
+        }
     }
 }
 
-extension OpenRouterContracts2.Models.User.Request.ListQuery {
-    public enum Client: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case claudeCode = "claude_code"
-        case claudeDesktop = "claude_desktop"
-        case codex
+extension OpenRouterContracts2.Organization.Members.Reply.List.Data.Role {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "org:admin": .orgAdmin
+            case "org:member": .orgMember
+            case "org:viewer": .orgViewer
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .orgAdmin: "org:admin"
+        case .orgMember: "org:member"
+        case .orgViewer: "org:viewer"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouterContracts2.Organization.Members.Reply.List.Data {
+    public enum Role: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case orgAdmin
+        case orgMember
+        case orgViewer
+        case other(String)
+    }
+}
+
+extension OpenRouterContracts2.Organization.Members.Reply.List {
+    @Coded(keys: .snake)
+    public struct Data: Hashable, Sendable, JSON.Coded {
+        public var email: String
+        public var id: String
+        public var role: OpenRouterContracts2.Organization.Members.Reply.List.Data.Role
+        public var externalId: String?
+        public var firstName: String?
+        public var lastName: String?
+
+        public init(email: String, id: String, role: OpenRouterContracts2.Organization.Members.Reply.List.Data.Role, externalId: String? = nil, firstName: String? = nil, lastName: String? = nil) {
+            self.email = email
+            self.id = id
+            self.role = role
+            self.externalId = externalId
+            self.firstName = firstName
+            self.lastName = lastName
+        }
     }
 }

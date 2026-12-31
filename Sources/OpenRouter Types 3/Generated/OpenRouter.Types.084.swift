@@ -7,122 +7,81 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BudgetGuardrailPolicyDetail: Hashable, Sendable, JSON.Coded {
-        public var apiKeyHashes: [String]
-        public var config: OpenRouter.GuardrailBudgetPolicyConfig
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var memberIds: [String]
+    public struct ModelAvailabilityAccountGuardrailPolicyRequest: Hashable, Sendable, JSON.Coded {
+        public var config: OpenRouter.GuardrailModelAvailabilityPolicyAuthoringConfig
         public var name: String
-        public var optedOutApiKeyHashes: [String]
-        public var overriddenApiKeyHashes: [String]
-        public let policyType: OpenRouter.BudgetGuardrailPolicyDetail.PolicyType
-        public var isWorkspaceDefault: Bool?
-        public var optedOutMemberIds: [String]?
-        public var overriddenMemberIds: [String]?
-        public var reference: OpenRouter.BudgetGuardrailPolicyDetail.Reference?
-        public var replacesLegacyDefault: Bool?
-        public var updatedAt: String?
+        public let policyType: OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequest.PolicyType
+        public var floorReassignment: OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequest.FloorReassignment?
+        public var isDefault: Bool?
+        public var keepPreviousDefaultWorkspaces: Bool?
+        public var optedOutWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
+        public var releasedFloorWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
+        public var workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
 
         public init(
-            apiKeyHashes: [String],
-            config: OpenRouter.GuardrailBudgetPolicyConfig,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            memberIds: [String],
+            config: OpenRouter.GuardrailModelAvailabilityPolicyAuthoringConfig,
             name: String,
-            optedOutApiKeyHashes: [String],
-            overriddenApiKeyHashes: [String],
-            isWorkspaceDefault: Bool? = nil,
-            optedOutMemberIds: [String]? = nil,
-            overriddenMemberIds: [String]? = nil,
-            reference: OpenRouter.BudgetGuardrailPolicyDetail.Reference? = nil,
-            replacesLegacyDefault: Bool? = nil,
-            updatedAt: String? = nil
+            floorReassignment: OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequest.FloorReassignment? = nil,
+            isDefault: Bool? = nil,
+            keepPreviousDefaultWorkspaces: Bool? = nil,
+            optedOutWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil,
+            releasedFloorWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil,
+            workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil
         ) {
-            self.apiKeyHashes = apiKeyHashes
             self.config = config
-            self.id = id
-            self.memberIds = memberIds
             self.name = name
-            self.optedOutApiKeyHashes = optedOutApiKeyHashes
-            self.overriddenApiKeyHashes = overriddenApiKeyHashes
-            self.isWorkspaceDefault = isWorkspaceDefault
-            self.optedOutMemberIds = optedOutMemberIds
-            self.overriddenMemberIds = overriddenMemberIds
-            self.reference = reference
-            self.replacesLegacyDefault = replacesLegacyDefault
-            self.updatedAt = updatedAt
-            self.policyType = .budget
+            self.floorReassignment = floorReassignment
+            self.isDefault = isDefault
+            self.keepPreviousDefaultWorkspaces = keepPreviousDefaultWorkspaces
+            self.optedOutWorkspaceIds = optedOutWorkspaceIds
+            self.releasedFloorWorkspaceIds = releasedFloorWorkspaceIds
+            self.workspaceIds = workspaceIds
+            self.policyType = .modelAvailability
         }
 
         private init(
-            apiKeyHashes: [String],
-            config: OpenRouter.GuardrailBudgetPolicyConfig,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            memberIds: [String],
+            config: OpenRouter.GuardrailModelAvailabilityPolicyAuthoringConfig,
             name: String,
-            optedOutApiKeyHashes: [String],
-            overriddenApiKeyHashes: [String],
-            policyType: OpenRouter.BudgetGuardrailPolicyDetail.PolicyType,
-            isWorkspaceDefault: Bool?,
-            optedOutMemberIds: [String]?,
-            overriddenMemberIds: [String]?,
-            reference: OpenRouter.BudgetGuardrailPolicyDetail.Reference?,
-            replacesLegacyDefault: Bool?,
-            updatedAt: String?
+            policyType: OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequest.PolicyType,
+            floorReassignment: OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequest.FloorReassignment?,
+            isDefault: Bool?,
+            keepPreviousDefaultWorkspaces: Bool?,
+            optedOutWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?,
+            releasedFloorWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?,
+            workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
         ) {
-            self.apiKeyHashes = apiKeyHashes
             self.config = config
-            self.id = id
-            self.memberIds = memberIds
             self.name = name
-            self.optedOutApiKeyHashes = optedOutApiKeyHashes
-            self.overriddenApiKeyHashes = overriddenApiKeyHashes
             self.policyType = policyType
-            self.isWorkspaceDefault = isWorkspaceDefault
-            self.optedOutMemberIds = optedOutMemberIds
-            self.overriddenMemberIds = overriddenMemberIds
-            self.reference = reference
-            self.replacesLegacyDefault = replacesLegacyDefault
-            self.updatedAt = updatedAt
+            self.floorReassignment = floorReassignment
+            self.isDefault = isDefault
+            self.keepPreviousDefaultWorkspaces = keepPreviousDefaultWorkspaces
+            self.optedOutWorkspaceIds = optedOutWorkspaceIds
+            self.releasedFloorWorkspaceIds = releasedFloorWorkspaceIds
+            self.workspaceIds = workspaceIds
         }
     }
 }
 
-extension OpenRouter.BudgetGuardrailPolicyDetail.PolicyType {
+extension OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequest.PolicyType {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.BudgetGuardrailPolicyDetail.Reference {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "legacy_mapping": .legacyMapping
-            case "account_default": .accountDefault
-            default: .other(rawValue)
-            }
-    }
+extension OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequest {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct FloorReassignment: Hashable, Sendable, JSON.Coded {
+        public var policyId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .legacyMapping: "legacy_mapping"
-        case .accountDefault: "account_default"
-        case .other(let value): value
+        public init(policyId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]) {
+            self.policyId = policyId
+            self.workspaceIds = workspaceIds
         }
     }
 }
 
-extension OpenRouter.BudgetGuardrailPolicyDetail {
+extension OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequest {
     public enum PolicyType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case budget
-    }
-}
-
-extension OpenRouter.BudgetGuardrailPolicyDetail {
-    public enum Reference: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case legacyMapping
-        case accountDefault
-        case other(String)
+        case modelAvailability = "model_availability"
     }
 }

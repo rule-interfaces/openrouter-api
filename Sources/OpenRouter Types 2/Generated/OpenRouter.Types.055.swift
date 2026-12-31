@@ -4,28 +4,34 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct StopServerToolsWhenFinishReasonIs: Hashable, Sendable, JSON.Coded {
-        public var reason: String
-        public let type: OpenRouter.StopServerToolsWhenFinishReasonIs.TypeValue
+    public struct RankingsDailyMeta: Hashable, Sendable, JSON.Coded {
+        public var asOf: String
+        public var endDate: String
+        public var startDate: String
+        public let version: OpenRouter.RankingsDailyMeta.Version
 
-        public init(reason: String) {
-            self.reason = reason
-            self.type = .finishReasonIs
+        public init(asOf: String, endDate: String, startDate: String) {
+            self.asOf = asOf
+            self.endDate = endDate
+            self.startDate = startDate
+            self.version = .v1
         }
 
-        private init(reason: String, type: OpenRouter.StopServerToolsWhenFinishReasonIs.TypeValue) {
-            self.reason = reason
-            self.type = type
+        private init(asOf: String, endDate: String, startDate: String, version: OpenRouter.RankingsDailyMeta.Version) {
+            self.asOf = asOf
+            self.endDate = endDate
+            self.startDate = startDate
+            self.version = version
         }
     }
 }
 
-extension OpenRouter.StopServerToolsWhenFinishReasonIs.TypeValue {
+extension OpenRouter.RankingsDailyMeta.Version {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.StopServerToolsWhenFinishReasonIs {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case finishReasonIs = "finish_reason_is"
+extension OpenRouter.RankingsDailyMeta {
+    public enum Version: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case v1
     }
 }

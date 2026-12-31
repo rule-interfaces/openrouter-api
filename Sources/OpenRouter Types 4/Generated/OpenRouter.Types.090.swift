@@ -1,102 +1,55 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
+public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoReadCallOutputItem: Hashable, Sendable, JSON.Coded {
-        public var callId: String
-        public let execution: OpenRouter.VideoReadCallOutputItem.Execution
-        public var output: OpenRouter.VideoReadCallOutputItem.Output
-        public let status: OpenRouter.VideoReadCallOutputItem.Status
-        public let type: OpenRouter.VideoReadCallOutputItem.TypeValue
-        public var id: String?
-        @Rest
-        public var additional: [String: JSON]
+    public struct AnnotationAddedEvent: Hashable, Sendable, JSON.Coded {
+        public var annotation: OpenRouter.OpenAIResponsesAnnotation
+        public var annotationIndex: Int64
+        public var contentIndex: Int64
+        public var itemId: String
+        public var outputIndex: Int64
+        public var sequenceNumber: Int64
+        public let type: OpenRouter.AnnotationAddedEvent.TypeValue
 
-        public init(callId: String, output: OpenRouter.VideoReadCallOutputItem.Output, id: String? = nil, additional: [String: JSON] = [:]) {
-            self.callId = callId
-            self.output = output
-            self.id = id
-            self.additional = additional
-            self.execution = .client
-            self.status = .completed
-            self.type = .videoReadCallOutput
+        public init(annotation: OpenRouter.OpenAIResponsesAnnotation, annotationIndex: Int64, contentIndex: Int64, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
+            self.annotation = annotation
+            self.annotationIndex = annotationIndex
+            self.contentIndex = contentIndex
+            self.itemId = itemId
+            self.outputIndex = outputIndex
+            self.sequenceNumber = sequenceNumber
+            self.type = .responseOutputTextAnnotationAdded
         }
 
         private init(
-            callId: String,
-            execution: OpenRouter.VideoReadCallOutputItem.Execution,
-            output: OpenRouter.VideoReadCallOutputItem.Output,
-            status: OpenRouter.VideoReadCallOutputItem.Status,
-            type: OpenRouter.VideoReadCallOutputItem.TypeValue,
-            id: String?,
-            additional: [String: JSON]
+            annotation: OpenRouter.OpenAIResponsesAnnotation,
+            annotationIndex: Int64,
+            contentIndex: Int64,
+            itemId: String,
+            outputIndex: Int64,
+            sequenceNumber: Int64,
+            type: OpenRouter.AnnotationAddedEvent.TypeValue
         ) {
-            self.callId = callId
-            self.execution = execution
-            self.output = output
-            self.status = status
+            self.annotation = annotation
+            self.annotationIndex = annotationIndex
+            self.contentIndex = contentIndex
+            self.itemId = itemId
+            self.outputIndex = outputIndex
+            self.sequenceNumber = sequenceNumber
             self.type = type
-            self.id = id
-            self.additional = additional
         }
     }
 }
 
-extension OpenRouter.VideoReadCallOutputItem.Execution {
+extension OpenRouter.AnnotationAddedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.VideoReadCallOutputItem.Output {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject { return .videoReadResult(try OpenRouter.VideoReadResult.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .videoReadResult(let value): try OpenRouter.VideoReadResult.coder.json(value)
-                case .text(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouter.VideoReadCallOutputItem.Status {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.VideoReadCallOutputItem.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.VideoReadCallOutputItem {
-    public enum Execution: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case client
-    }
-}
-
-extension OpenRouter.VideoReadCallOutputItem {
-    public enum Output: Hashable, Sendable, JSON.Coded {
-        indirect case videoReadResult(OpenRouter.VideoReadResult)
-        indirect case text(String)
-        case other(JSON)
-    }
-}
-
-extension OpenRouter.VideoReadCallOutputItem {
-    public enum Status: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case completed
-    }
-}
-
-extension OpenRouter.VideoReadCallOutputItem {
+extension OpenRouter.AnnotationAddedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case videoReadCallOutput = "video_read_call_output"
+        case responseOutputTextAnnotationAdded = "response.output_text.annotation.added"
     }
 }

@@ -4,33 +4,26 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MessagesToolSearchToolResultError: Hashable, Sendable, JSON.Coded {
-        public var errorCode: OpenRouter.MessagesToolSearchToolResultError.ErrorCode
-        public let type: OpenRouter.MessagesToolSearchToolResultError.TypeValue
-        public var errorMessage: String?
+    public struct ServerToolOutputName: Hashable, Sendable, JSON.Coded {
+        public var apiFormat: OpenRouter.ServerToolOutputName.ApiFormat
+        public var type: String
+        public var name: String?
 
-        public init(errorCode: OpenRouter.MessagesToolSearchToolResultError.ErrorCode, errorMessage: String? = nil) {
-            self.errorCode = errorCode
-            self.errorMessage = errorMessage
-            self.type = .toolSearchToolResultError
-        }
-
-        private init(errorCode: OpenRouter.MessagesToolSearchToolResultError.ErrorCode, type: OpenRouter.MessagesToolSearchToolResultError.TypeValue, errorMessage: String?) {
-            self.errorCode = errorCode
+        public init(apiFormat: OpenRouter.ServerToolOutputName.ApiFormat, type: String, name: String? = nil) {
+            self.apiFormat = apiFormat
             self.type = type
-            self.errorMessage = errorMessage
+            self.name = name
         }
     }
 }
 
-extension OpenRouter.MessagesToolSearchToolResultError.ErrorCode {
+extension OpenRouter.ServerToolOutputName.ApiFormat {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "invalid_tool_input": .invalidToolInput
-            case "unavailable": .unavailable
-            case "too_many_requests": .tooManyRequests
-            case "execution_time_exceeded": .executionTimeExceeded
+            case "responses": .responses
+            case "chat-completions": .chatCompletions
+            case "anthropic-messages": .anthropicMessages
             default: .other(rawValue)
             }
     }
@@ -39,31 +32,19 @@ extension OpenRouter.MessagesToolSearchToolResultError.ErrorCode {
 
     public var description: String {
         switch self {
-        case .invalidToolInput: "invalid_tool_input"
-        case .unavailable: "unavailable"
-        case .tooManyRequests: "too_many_requests"
-        case .executionTimeExceeded: "execution_time_exceeded"
+        case .responses: "responses"
+        case .chatCompletions: "chat-completions"
+        case .anthropicMessages: "anthropic-messages"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.MessagesToolSearchToolResultError.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.MessagesToolSearchToolResultError {
-    public enum ErrorCode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case invalidToolInput
-        case unavailable
-        case tooManyRequests
-        case executionTimeExceeded
+extension OpenRouter.ServerToolOutputName {
+    public enum ApiFormat: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case responses
+        case chatCompletions
+        case anthropicMessages
         case other(String)
-    }
-}
-
-extension OpenRouter.MessagesToolSearchToolResultError {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case toolSearchToolResultError = "tool_search_tool_result_error"
     }
 }

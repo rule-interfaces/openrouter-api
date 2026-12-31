@@ -4,15 +4,25 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct StreamLogprobTopLogprob: Hashable, Sendable, JSON.Coded {
-        public var bytes: [Int64]?
-        public var logprob: Double?
-        public var token: String?
+    public struct PersistentUpdateClockToolDefinition: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.PersistentUpdateClockToolDefinition.TypeValue
 
-        public init(bytes: [Int64]? = nil, logprob: Double? = nil, token: String? = nil) {
-            self.bytes = bytes
-            self.logprob = logprob
-            self.token = token
+        public init() {
+            self.type = .clock
         }
+
+        private init(type: OpenRouter.PersistentUpdateClockToolDefinition.TypeValue) {
+            self.type = type
+        }
+    }
+}
+
+extension OpenRouter.PersistentUpdateClockToolDefinition.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.PersistentUpdateClockToolDefinition {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case clock
     }
 }

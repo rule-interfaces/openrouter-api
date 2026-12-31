@@ -1,117 +1,50 @@
-public import Coder
-import Coder_Macros
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
+public import OpenRouter_Types_2
 public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ObservabilityPosthogDestination: Hashable, Sendable, JSON.Coded {
-        public var broadcastGenerationCost: Bool
-        public var broadcastGenerationCostAllocation: Bool
-        public var broadcastGenerationIdentity: Bool
-        public var broadcastGenerationRequestContext: Bool
-        public var config: OpenRouter.ObservabilityPosthogDestination.Config
-        public var createdAt: String
-        public var enabled: Bool
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var privacyMode: Bool
-        public var regions: [OpenRouter.ObservabilityPosthogDestination.Regions]
-        public var samplingRate: Double
-        public let type: OpenRouter.ObservabilityPosthogDestination.TypeValue
-        public var updatedAt: String
-        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var apiKeyHashes: [String]?
-        public var filterRules: OpenRouter.ObservabilityFilterRulesConfig?
-        public var name: String?
+    public struct FunctionCallOutputItem: Hashable, Sendable, JSON.Coded {
+        public var callId: String
+        public var output: OpenRouter.FunctionCallOutputItem.Output
+        public let type: OpenRouter.FunctionCallOutputItem.TypeValue
+        public var id: String?
+        public var status: OpenRouter.FunctionCallOutputItem.Status?
 
-        public init(
-            broadcastGenerationCost: Bool,
-            broadcastGenerationCostAllocation: Bool,
-            broadcastGenerationIdentity: Bool,
-            broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityPosthogDestination.Config,
-            createdAt: String,
-            enabled: Bool,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityPosthogDestination.Regions],
-            samplingRate: Double,
-            updatedAt: String,
-            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            apiKeyHashes: [String]? = nil,
-            filterRules: OpenRouter.ObservabilityFilterRulesConfig? = nil,
-            name: String? = nil
-        ) {
-            self.broadcastGenerationCost = broadcastGenerationCost
-            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
-            self.broadcastGenerationIdentity = broadcastGenerationIdentity
-            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
-            self.config = config
-            self.createdAt = createdAt
-            self.enabled = enabled
+        public init(callId: String, output: OpenRouter.FunctionCallOutputItem.Output, id: String? = nil, status: OpenRouter.FunctionCallOutputItem.Status? = nil) {
+            self.callId = callId
+            self.output = output
             self.id = id
-            self.privacyMode = privacyMode
-            self.regions = regions
-            self.samplingRate = samplingRate
-            self.updatedAt = updatedAt
-            self.workspaceId = workspaceId
-            self.apiKeyHashes = apiKeyHashes
-            self.filterRules = filterRules
-            self.name = name
-            self.type = .posthog
+            self.status = status
+            self.type = .functionCallOutput
         }
 
         private init(
-            broadcastGenerationCost: Bool,
-            broadcastGenerationCostAllocation: Bool,
-            broadcastGenerationIdentity: Bool,
-            broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityPosthogDestination.Config,
-            createdAt: String,
-            enabled: Bool,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityPosthogDestination.Regions],
-            samplingRate: Double,
-            type: OpenRouter.ObservabilityPosthogDestination.TypeValue,
-            updatedAt: String,
-            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            apiKeyHashes: [String]?,
-            filterRules: OpenRouter.ObservabilityFilterRulesConfig?,
-            name: String?
+            callId: String,
+            output: OpenRouter.FunctionCallOutputItem.Output,
+            type: OpenRouter.FunctionCallOutputItem.TypeValue,
+            id: String?,
+            status: OpenRouter.FunctionCallOutputItem.Status?
         ) {
-            self.broadcastGenerationCost = broadcastGenerationCost
-            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
-            self.broadcastGenerationIdentity = broadcastGenerationIdentity
-            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
-            self.config = config
-            self.createdAt = createdAt
-            self.enabled = enabled
-            self.id = id
-            self.privacyMode = privacyMode
-            self.regions = regions
-            self.samplingRate = samplingRate
+            self.callId = callId
+            self.output = output
             self.type = type
-            self.updatedAt = updatedAt
-            self.workspaceId = workspaceId
-            self.apiKeyHashes = apiKeyHashes
-            self.filterRules = filterRules
-            self.name = name
+            self.id = id
+            self.status = status
         }
     }
 }
 
-extension OpenRouter.ObservabilityPosthogDestination.Regions {
+extension OpenRouter.FunctionCallOutputItem.Output.List.InputImage.Detail {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "global": .global
-            case "europe": .europe
-            case "us": .us
+            case "auto": .auto
+            case "high": .high
+            case "low": .low
+            case "original": .original
             default: .other(rawValue)
             }
     }
@@ -120,45 +53,174 @@ extension OpenRouter.ObservabilityPosthogDestination.Regions {
 
     public var description: String {
         switch self {
-        case .global: "global"
-        case .europe: "europe"
-        case .us: "us"
+        case .auto: "auto"
+        case .high: "high"
+        case .low: "low"
+        case .original: "original"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.ObservabilityPosthogDestination.TypeValue {
+extension OpenRouter.FunctionCallOutputItem.Output.List.InputImage.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ObservabilityPosthogDestination {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Config: Hashable, Sendable, JSON.Coded {
-        @Named("apiKey")
-        public var apiKey: String
-        public var endpoint: String?
-        public var headers: [String: String]?
-
-        public init(apiKey: String, endpoint: String? = nil, headers: [String: String]? = nil) {
-            self.apiKey = apiKey
-            self.endpoint = endpoint
-            self.headers = headers
-        }
-    }
-}
-
-extension OpenRouter.ObservabilityPosthogDestination {
-    public enum Regions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case global
-        case europe
-        case us
+extension OpenRouter.FunctionCallOutputItem.Output.List.InputImage {
+    public enum Detail: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case auto
+        case high
+        case low
+        case original
         case other(String)
     }
 }
 
-extension OpenRouter.ObservabilityPosthogDestination {
+extension OpenRouter.FunctionCallOutputItem.Output.List.InputImage {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case posthog
+        case inputImage = "input_image"
+    }
+}
+
+extension OpenRouter.FunctionCallOutputItem.Output.List {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("input_text") { return .inputText(try OpenRouter.InputText.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("input_image") { return .inputImage(try OpenRouter.FunctionCallOutputItem.Output.List.InputImage.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("input_video") { return .inputVideo(try OpenRouter.InputVideo.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("input_file") { return .inputFile(try OpenRouter.InputFile.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("input_audio") { return .inputAudio(try OpenRouter.InputAudio.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .inputText(let value): try OpenRouter.InputText.coder.json(value)
+                case .inputImage(let value): try OpenRouter.FunctionCallOutputItem.Output.List.InputImage.coder.json(value)
+                case .inputFile(let value): try OpenRouter.InputFile.coder.json(value)
+                case .inputAudio(let value): try OpenRouter.InputAudio.coder.json(value)
+                case .inputVideo(let value): try OpenRouter.InputVideo.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.FunctionCallOutputItem.Output.List {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct InputImage: Hashable, Sendable, JSON.Coded {
+        public var detail: OpenRouter.FunctionCallOutputItem.Output.List.InputImage.Detail
+        public let type: OpenRouter.FunctionCallOutputItem.Output.List.InputImage.TypeValue
+        public var fileId: String?
+        public var imageUrl: String?
+        public var promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint?
+
+        public init(
+            detail: OpenRouter.FunctionCallOutputItem.Output.List.InputImage.Detail,
+            fileId: String? = nil,
+            imageUrl: String? = nil,
+            promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint? = nil
+        ) {
+            self.detail = detail
+            self.fileId = fileId
+            self.imageUrl = imageUrl
+            self.promptCacheBreakpoint = promptCacheBreakpoint
+            self.type = .inputImage
+        }
+
+        private init(
+            detail: OpenRouter.FunctionCallOutputItem.Output.List.InputImage.Detail,
+            type: OpenRouter.FunctionCallOutputItem.Output.List.InputImage.TypeValue,
+            fileId: String?,
+            imageUrl: String?,
+            promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint?
+        ) {
+            self.detail = detail
+            self.type = type
+            self.fileId = fileId
+            self.imageUrl = imageUrl
+            self.promptCacheBreakpoint = promptCacheBreakpoint
+        }
+    }
+}
+
+extension OpenRouter.FunctionCallOutputItem.Output {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(OpenRouter.FunctionCallOutputItem.Output.List.coder).parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .list(let value): try JSON.Array(OpenRouter.FunctionCallOutputItem.Output.List.coder).json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.FunctionCallOutputItem.Output {
+    public enum List: Hashable, Sendable, JSON.Coded {
+        indirect case inputText(OpenRouter.InputText)
+        indirect case inputImage(OpenRouter.FunctionCallOutputItem.Output.List.InputImage)
+        indirect case inputFile(OpenRouter.InputFile)
+        indirect case inputAudio(OpenRouter.InputAudio)
+        indirect case inputVideo(OpenRouter.InputVideo)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.FunctionCallOutputItem.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "in_progress": .inProgress
+            case "completed": .completed
+            case "incomplete": .incomplete
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .inProgress: "in_progress"
+        case .completed: "completed"
+        case .incomplete: "incomplete"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.FunctionCallOutputItem.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.FunctionCallOutputItem {
+    public enum Output: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case list([OpenRouter.FunctionCallOutputItem.Output.List])
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.FunctionCallOutputItem {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case incomplete
+        case other(String)
+    }
+}
+
+extension OpenRouter.FunctionCallOutputItem {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case functionCallOutput = "function_call_output"
     }
 }

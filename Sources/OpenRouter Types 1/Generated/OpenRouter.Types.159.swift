@@ -3,34 +3,43 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ClockCallOutputItem: Hashable, Sendable, JSON.Coded {
-        public var callId: String
-        public var id: String
-        public var output: String
-        public let type: OpenRouter.ClockCallOutputItem.TypeValue
+    public struct ApplyPatchServerToolConfig: Hashable, Sendable, JSON.Coded {
+        public var engine: OpenRouter.ApplyPatchServerToolConfig.Engine?
 
-        public init(callId: String, id: String, output: String) {
-            self.callId = callId
-            self.id = id
-            self.output = output
-            self.type = .clockCallOutput
-        }
-
-        private init(callId: String, id: String, output: String, type: OpenRouter.ClockCallOutputItem.TypeValue) {
-            self.callId = callId
-            self.id = id
-            self.output = output
-            self.type = type
+        public init(engine: OpenRouter.ApplyPatchServerToolConfig.Engine? = nil) {
+            self.engine = engine
         }
     }
 }
 
-extension OpenRouter.ClockCallOutputItem.TypeValue {
-    public var description: String { rawValue }
+extension OpenRouter.ApplyPatchServerToolConfig.Engine {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "auto": .auto
+            case "native": .native
+            case "openrouter": .openrouter
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .auto: "auto"
+        case .native: "native"
+        case .openrouter: "openrouter"
+        case .other(let value): value
+        }
+    }
 }
 
-extension OpenRouter.ClockCallOutputItem {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case clockCallOutput = "clock_call_output"
+extension OpenRouter.ApplyPatchServerToolConfig {
+    public enum Engine: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case auto
+        case native
+        case openrouter
+        case other(String)
     }
 }

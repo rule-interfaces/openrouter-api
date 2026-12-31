@@ -4,28 +4,34 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ToolChoiceCustom: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public let type: OpenRouter.ToolChoiceCustom.TypeValue
+    public struct AdvisorServerToolConfig: Hashable, Sendable, JSON.Coded {
+        public var forwardTranscript: Bool?
+        public var instructions: String?
+        public var maxCompletionTokens: Int64?
+        public var model: String?
+        public var name: String?
+        public var reasoning: OpenRouter.AdvisorReasoning?
+        public var stream: Bool?
+        public var temperature: Double?
 
-        public init(name: String) {
+        public init(
+            forwardTranscript: Bool? = nil,
+            instructions: String? = nil,
+            maxCompletionTokens: Int64? = nil,
+            model: String? = nil,
+            name: String? = nil,
+            reasoning: OpenRouter.AdvisorReasoning? = nil,
+            stream: Bool? = nil,
+            temperature: Double? = nil
+        ) {
+            self.forwardTranscript = forwardTranscript
+            self.instructions = instructions
+            self.maxCompletionTokens = maxCompletionTokens
+            self.model = model
             self.name = name
-            self.type = .custom
+            self.reasoning = reasoning
+            self.stream = stream
+            self.temperature = temperature
         }
-
-        private init(name: String, type: OpenRouter.ToolChoiceCustom.TypeValue) {
-            self.name = name
-            self.type = type
-        }
-    }
-}
-
-extension OpenRouter.ToolChoiceCustom.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.ToolChoiceCustom {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case custom
     }
 }

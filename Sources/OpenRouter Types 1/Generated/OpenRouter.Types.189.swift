@@ -3,39 +3,39 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ContentPartAudio: Hashable, Sendable, JSON.Coded {
-        public var audioUrl: OpenRouter.ContentPartAudio.AudioUrl
-        public let type: OpenRouter.ContentPartAudio.TypeValue
+    public struct ContentPartVideo: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.ContentPartVideo.TypeValue
+        public var videoUrl: OpenRouter.ContentPartVideo.VideoUrl
 
-        public init(audioUrl: OpenRouter.ContentPartAudio.AudioUrl) {
-            self.audioUrl = audioUrl
-            self.type = .audioUrl
+        public init(videoUrl: OpenRouter.ContentPartVideo.VideoUrl) {
+            self.videoUrl = videoUrl
+            self.type = .videoUrl
         }
 
-        private init(audioUrl: OpenRouter.ContentPartAudio.AudioUrl, type: OpenRouter.ContentPartAudio.TypeValue) {
-            self.audioUrl = audioUrl
+        private init(type: OpenRouter.ContentPartVideo.TypeValue, videoUrl: OpenRouter.ContentPartVideo.VideoUrl) {
             self.type = type
+            self.videoUrl = videoUrl
         }
     }
 }
 
-extension OpenRouter.ContentPartAudio.TypeValue {
+extension OpenRouter.ContentPartVideo.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ContentPartAudio {
+extension OpenRouter.ContentPartVideo {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case videoUrl = "video_url"
+    }
+}
+
+extension OpenRouter.ContentPartVideo {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AudioUrl: Hashable, Sendable, JSON.Coded {
+    public struct VideoUrl: Hashable, Sendable, JSON.Coded {
         public var url: String
 
         public init(url: String) {
             self.url = url
         }
-    }
-}
-
-extension OpenRouter.ContentPartAudio {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case audioUrl = "audio_url"
     }
 }

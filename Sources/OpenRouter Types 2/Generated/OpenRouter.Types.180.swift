@@ -1,21 +1,47 @@
 public import JSON
+public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
-    public enum PDFParserEngine: Hashable, Sendable, JSON.Coded {
-        indirect case choice(OpenRouter.PDFParserEngine.Choice)
-        indirect case pdfText(String)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PipelineStage: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var type: OpenRouter.PipelineStage.TypeValue
+        public var costUsd: Double?
+        public var data: JSON?
+        public var guardrailId: String?
+        public var guardrailScope: String?
+        public var summary: String?
+
+        public init(
+            name: String,
+            type: OpenRouter.PipelineStage.TypeValue,
+            costUsd: Double? = nil,
+            data: JSON? = nil,
+            guardrailId: String? = nil,
+            guardrailScope: String? = nil,
+            summary: String? = nil
+        ) {
+            self.name = name
+            self.type = type
+            self.costUsd = costUsd
+            self.data = data
+            self.guardrailId = guardrailId
+            self.guardrailScope = guardrailScope
+            self.summary = summary
+        }
     }
 }
 
-extension OpenRouter.PDFParserEngine.Choice {
+extension OpenRouter.PipelineStage.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "mistral-ocr": .mistralOcr
-            case "native": .native
-            case "cloudflare-ai": .cloudflareAi
+            case "guardrail": .guardrail
+            case "plugin": .plugin
+            case "server_tools": .serverTools
+            case "response_healing": .responseHealing
+            case "context_compression": .contextCompression
             default: .other(rawValue)
             }
     }
@@ -24,40 +50,23 @@ extension OpenRouter.PDFParserEngine.Choice {
 
     public var description: String {
         switch self {
-        case .mistralOcr: "mistral-ocr"
-        case .native: "native"
-        case .cloudflareAi: "cloudflare-ai"
+        case .guardrail: "guardrail"
+        case .plugin: "plugin"
+        case .serverTools: "server_tools"
+        case .responseHealing: "response_healing"
+        case .contextCompression: "context_compression"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.PDFParserEngine {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("mistral-ocr"), .string("native"), .string("cloudflare-ai")].contains(json) {
-                    return .choice(try OpenRouter.PDFParserEngine.Choice.coder.parse(json: json))
-                }
-                if json.isString && [.string("pdf-text")].contains(json) { return .pdfText(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .choice(let value): try OpenRouter.PDFParserEngine.Choice.coder.json(value)
-                case .pdfText(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouter.PDFParserEngine {
-    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case mistralOcr
-        case native
-        case cloudflareAi
+extension OpenRouter.PipelineStage {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case guardrail
+        case plugin
+        case serverTools
+        case responseHealing
+        case contextCompression
         case other(String)
     }
 }

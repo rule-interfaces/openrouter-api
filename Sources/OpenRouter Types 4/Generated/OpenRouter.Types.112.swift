@@ -1,35 +1,34 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicTextBlock: Hashable, Sendable, JSON.Coded {
-        public var text: String
-        public let type: OpenRouter.AnthropicTextBlock.TypeValue
-        public var citations: [OpenRouter.AnthropicTextCitation]?
+    public struct AnthropicToolSearchToolResult: Hashable, Sendable, JSON.Coded {
+        public var content: OpenRouter.AnthropicToolSearchContent
+        public var toolUseId: String
+        public let type: OpenRouter.AnthropicToolSearchToolResult.TypeValue
 
-        public init(text: String, citations: [OpenRouter.AnthropicTextCitation]? = nil) {
-            self.text = text
-            self.citations = citations
-            self.type = .text
+        public init(content: OpenRouter.AnthropicToolSearchContent, toolUseId: String) {
+            self.content = content
+            self.toolUseId = toolUseId
+            self.type = .toolSearchToolResult
         }
 
-        private init(text: String, type: OpenRouter.AnthropicTextBlock.TypeValue, citations: [OpenRouter.AnthropicTextCitation]?) {
-            self.text = text
+        private init(content: OpenRouter.AnthropicToolSearchContent, toolUseId: String, type: OpenRouter.AnthropicToolSearchToolResult.TypeValue) {
+            self.content = content
+            self.toolUseId = toolUseId
             self.type = type
-            self.citations = citations
         }
     }
 }
 
-extension OpenRouter.AnthropicTextBlock.TypeValue {
+extension OpenRouter.AnthropicToolSearchToolResult.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicTextBlock {
+extension OpenRouter.AnthropicToolSearchToolResult {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case text
+        case toolSearchToolResult = "tool_search_tool_result"
     }
 }

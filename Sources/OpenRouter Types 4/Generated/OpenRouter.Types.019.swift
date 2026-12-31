@@ -1,31 +1,26 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
+public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OpenRouterWebSearchServerTool: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.OpenRouterWebSearchServerTool.TypeValue
-        public var parameters: OpenRouter.WebSearchConfig?
+    public struct GetGuardrailResponse: Hashable, Sendable, JSON.Coded {
+        public var data: OpenRouter.Guardrail
 
-        public init(parameters: OpenRouter.WebSearchConfig? = nil) {
-            self.parameters = parameters
-            self.type = .openrouterWebSearch
-        }
-
-        private init(type: OpenRouter.OpenRouterWebSearchServerTool.TypeValue, parameters: OpenRouter.WebSearchConfig?) {
-            self.type = type
-            self.parameters = parameters
+        public init(data: OpenRouter.Guardrail) {
+            self.data = data
         }
     }
 }
 
-extension OpenRouter.OpenRouterWebSearchServerTool.TypeValue {
-    public var description: String { rawValue }
-}
+extension OpenRouter {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct UpdateGuardrailResponse: Hashable, Sendable, JSON.Coded {
+        public var data: OpenRouter.Guardrail
 
-extension OpenRouter.OpenRouterWebSearchServerTool {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterWebSearch = "openrouter:web_search"
+        public init(data: OpenRouter.Guardrail) {
+            self.data = data
+        }
     }
 }

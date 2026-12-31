@@ -1,28 +1,15 @@
 public import JSON
+public import JSON_Macros
 
 extension OpenRouter {
-    public enum GuardrailCapacityLimitModels: Hashable, Sendable, JSON.Coded {
-        indirect case all(String)
-        indirect case list([String])
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ImageGenerationLayerBoundingBox: Hashable, Sendable, JSON.Coded {
+        public var absolute: [Int64]
+        public var normalized: [Int64]
 
-extension OpenRouter.GuardrailCapacityLimitModels {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("all")].contains(json) { return .all(try String.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(String.coder).parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .all(let value): try String.coder.json(value)
-                case .list(let value): try JSON.Array(String.coder).json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(absolute: [Int64], normalized: [Int64]) {
+            self.absolute = absolute
+            self.normalized = normalized
+        }
     }
 }

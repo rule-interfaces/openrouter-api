@@ -3,63 +3,82 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ExtractionDurationAnswer: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.ExtractionDurationAnswer.TypeValue
+    public struct ExtractionListAnswer: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.ExtractionListAnswer.TypeValue
         public var confidence: Double?
-        public var guess: Double?
+        public var confidences: [Double]?
+        public var guess: [OpenRouter.ExtractionListAnswer.Guess]?
         public var pNull: Double?
-        public var source: OpenRouter.ExtractionDurationAnswer.Source?
-        public var span: [Int64]?
+        public var source: OpenRouter.ExtractionListAnswer.Source?
+        public var spans: [[Int64]?]?
         public var spellConfidence: Double?
-        public var unit: String?
-        public var value: Double?
+        public var value: [OpenRouter.ExtractionListAnswer.Value]?
 
         public init(
             confidence: Double? = nil,
-            guess: Double? = nil,
+            confidences: [Double]? = nil,
+            guess: [OpenRouter.ExtractionListAnswer.Guess]? = nil,
             pNull: Double? = nil,
-            source: OpenRouter.ExtractionDurationAnswer.Source? = nil,
-            span: [Int64]? = nil,
+            source: OpenRouter.ExtractionListAnswer.Source? = nil,
+            spans: [[Int64]?]? = nil,
             spellConfidence: Double? = nil,
-            unit: String? = nil,
-            value: Double? = nil
+            value: [OpenRouter.ExtractionListAnswer.Value]? = nil
         ) {
             self.confidence = confidence
+            self.confidences = confidences
             self.guess = guess
             self.pNull = pNull
             self.source = source
-            self.span = span
+            self.spans = spans
             self.spellConfidence = spellConfidence
-            self.unit = unit
             self.value = value
-            self.type = .duration
+            self.type = .list
         }
 
         private init(
-            type: OpenRouter.ExtractionDurationAnswer.TypeValue,
+            type: OpenRouter.ExtractionListAnswer.TypeValue,
             confidence: Double?,
-            guess: Double?,
+            confidences: [Double]?,
+            guess: [OpenRouter.ExtractionListAnswer.Guess]?,
             pNull: Double?,
-            source: OpenRouter.ExtractionDurationAnswer.Source?,
-            span: [Int64]?,
+            source: OpenRouter.ExtractionListAnswer.Source?,
+            spans: [[Int64]?]?,
             spellConfidence: Double?,
-            unit: String?,
-            value: Double?
+            value: [OpenRouter.ExtractionListAnswer.Value]?
         ) {
             self.type = type
             self.confidence = confidence
+            self.confidences = confidences
             self.guess = guess
             self.pNull = pNull
             self.source = source
-            self.span = span
+            self.spans = spans
             self.spellConfidence = spellConfidence
-            self.unit = unit
             self.value = value
         }
     }
 }
 
-extension OpenRouter.ExtractionDurationAnswer.Source {
+extension OpenRouter.ExtractionListAnswer.Guess {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.ExtractionListAnswer.Source {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -82,11 +101,38 @@ extension OpenRouter.ExtractionDurationAnswer.Source {
     }
 }
 
-extension OpenRouter.ExtractionDurationAnswer.TypeValue {
+extension OpenRouter.ExtractionListAnswer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ExtractionDurationAnswer {
+extension OpenRouter.ExtractionListAnswer.Value {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.ExtractionListAnswer {
+    public enum Guess: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case number(Double)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.ExtractionListAnswer {
     public enum Source: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case state
         case image
@@ -95,8 +141,16 @@ extension OpenRouter.ExtractionDurationAnswer {
     }
 }
 
-extension OpenRouter.ExtractionDurationAnswer {
+extension OpenRouter.ExtractionListAnswer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case duration
+        case list
+    }
+}
+
+extension OpenRouter.ExtractionListAnswer {
+    public enum Value: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case number(Double)
+        case other(JSON)
     }
 }

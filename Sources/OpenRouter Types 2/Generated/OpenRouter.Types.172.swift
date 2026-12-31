@@ -4,37 +4,58 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReasoningDetailEncrypted: Hashable, Sendable, JSON.Coded {
-        public var data: String
-        public let type: OpenRouter.ReasoningDetailEncrypted.TypeValue
-        public var format: String?
-        public var id: String?
-        public var index: Int64?
+    public struct AnthropicMessageUsageIteration: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.AnthropicMessageUsageIteration.TypeValue
+        public var cacheCreation: OpenRouter.AnthropicIterationCacheCreation?
+        public var cacheCreationInputTokens: Int64?
+        public var cacheReadInputTokens: Int64?
+        public var inputTokens: Int64?
+        public var outputTokens: Int64?
+        public var model: String?
 
-        public init(data: String, format: String? = nil, id: String? = nil, index: Int64? = nil) {
-            self.data = data
-            self.format = format
-            self.id = id
-            self.index = index
-            self.type = .reasoningEncrypted
+        public init(
+            cacheCreation: OpenRouter.AnthropicIterationCacheCreation? = nil,
+            cacheCreationInputTokens: Int64? = nil,
+            cacheReadInputTokens: Int64? = nil,
+            inputTokens: Int64? = nil,
+            outputTokens: Int64? = nil,
+            model: String? = nil
+        ) {
+            self.cacheCreation = cacheCreation
+            self.cacheCreationInputTokens = cacheCreationInputTokens
+            self.cacheReadInputTokens = cacheReadInputTokens
+            self.inputTokens = inputTokens
+            self.outputTokens = outputTokens
+            self.model = model
+            self.type = .message
         }
 
-        private init(data: String, type: OpenRouter.ReasoningDetailEncrypted.TypeValue, format: String?, id: String?, index: Int64?) {
-            self.data = data
+        private init(
+            type: OpenRouter.AnthropicMessageUsageIteration.TypeValue,
+            cacheCreation: OpenRouter.AnthropicIterationCacheCreation?,
+            cacheCreationInputTokens: Int64?,
+            cacheReadInputTokens: Int64?,
+            inputTokens: Int64?,
+            outputTokens: Int64?,
+            model: String?
+        ) {
             self.type = type
-            self.format = format
-            self.id = id
-            self.index = index
+            self.cacheCreation = cacheCreation
+            self.cacheCreationInputTokens = cacheCreationInputTokens
+            self.cacheReadInputTokens = cacheReadInputTokens
+            self.inputTokens = inputTokens
+            self.outputTokens = outputTokens
+            self.model = model
         }
     }
 }
 
-extension OpenRouter.ReasoningDetailEncrypted.TypeValue {
+extension OpenRouter.AnthropicMessageUsageIteration.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ReasoningDetailEncrypted {
+extension OpenRouter.AnthropicMessageUsageIteration {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case reasoningEncrypted = "reasoning.encrypted"
+        case message
     }
 }

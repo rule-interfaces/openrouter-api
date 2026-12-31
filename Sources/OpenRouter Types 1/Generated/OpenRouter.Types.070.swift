@@ -3,33 +3,15 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DeleteObservabilityDestinationResponse: Hashable, Sendable, JSON.Coded {
-        public let deleted: OpenRouter.DeleteObservabilityDestinationResponse.Deleted
+    public struct ApiKeyTagPolicyRequest: Hashable, Sendable, JSON.Coded {
+        public var isAdminDefinedKeysOnly: Bool
+        public var isTagsRequiredOnNewKeys: Bool
+        public var requiredTagKeys: [String]
 
-        public init() {
-            self.deleted = .`true`
+        public init(isAdminDefinedKeysOnly: Bool, isTagsRequiredOnNewKeys: Bool, requiredTagKeys: [String]) {
+            self.isAdminDefinedKeysOnly = isAdminDefinedKeysOnly
+            self.isTagsRequiredOnNewKeys = isTagsRequiredOnNewKeys
+            self.requiredTagKeys = requiredTagKeys
         }
-
-        private init(deleted: OpenRouter.DeleteObservabilityDestinationResponse.Deleted) {
-            self.deleted = deleted
-        }
-    }
-}
-
-extension OpenRouter.DeleteObservabilityDestinationResponse.Deleted {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                guard json == .bool(true) else { throw .typeMismatch(expected: "true", got: "another value") }
-                return .`true`
-            },
-            write: { (_: Self) throws(JSON.Error) in .bool(true) }
-        )
-    }
-}
-
-extension OpenRouter.DeleteObservabilityDestinationResponse {
-    public enum Deleted: Hashable, Sendable, JSON.Coded {
-        case `true`
     }
 }

@@ -8,6 +8,7 @@ extension OpenRouter {
     public struct GenerationResponse: Hashable, Sendable, JSON.Coded {
         public var data: OpenRouter.GenerationResponse.Data
 
+        @inline(never)
         public init(data: OpenRouter.GenerationResponse.Data) {
             self.data = data
         }
@@ -159,6 +160,7 @@ extension OpenRouter.GenerationResponse {
         public var webSearchEngine: String?
         public var workspaceId: String?
 
+        @inline(never)
         public init(
             createdAt: String,
             dataRegion: OpenRouter.GenerationResponse.Data.DataRegion,

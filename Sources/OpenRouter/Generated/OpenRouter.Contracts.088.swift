@@ -1,5 +1,7 @@
 public import OpenRouter_Contracts_2
-public import OpenRouter_Types
+public import OpenRouter_Types_1
+public import OpenRouter_Types_2
+public import OpenRouter_Types_3
 
 extension OpenRouter.Path.Images {
     public struct Jobs: Sendable {
@@ -13,9 +15,56 @@ extension OpenRouter.Path.Images {
 
 extension OpenRouter.Path.Images.Jobs {
     public func create(
-        _ headers: OpenRouterContracts2.Images.Jobs.Request.CreateHeaders,
-        _ request: OpenRouterContracts2.Images.Jobs.Request.Create
+        model: String,
+        aspectRatio: OpenRouterContracts2.Images.Jobs.Request.Create.AspectRatio? = nil,
+        background: OpenRouterContracts2.Images.Jobs.Request.Create.Background? = nil,
+        frameCount: Int64? = nil,
+        frameDurationMs: Int64? = nil,
+        imageEditDetails: [OpenRouter.ImageEditDetail]? = nil,
+        inputReferences: [OpenRouter.ContentPartImage]? = nil,
+        markup: OpenRouterContracts2.Images.Jobs.Request.Create.Markup? = nil,
+        n: Int64? = nil,
+        outputCompression: Int64? = nil,
+        outputFormat: OpenRouterContracts2.Images.Jobs.Request.Create.OutputFormat? = nil,
+        prompt: String? = nil,
+        provider: OpenRouter.ImageGenerationProviderPreferences? = nil,
+        quality: OpenRouterContracts2.Images.Jobs.Request.Create.Quality? = nil,
+        resolution: OpenRouterContracts2.Images.Jobs.Request.Create.Resolution? = nil,
+        responseFormat: OpenRouterContracts2.Images.Jobs.Request.Create.ResponseFormat? = nil,
+        seed: Int64? = nil,
+        sessionId: String? = nil,
+        size: String? = nil,
+        stream: Bool? = nil,
+        trace: OpenRouter.TraceConfig? = nil,
+        user: String? = nil,
+        idempotencyKey: String? = nil
     ) async throws(OpenRouter.Failure) -> OpenRouter.ImageGenerationJobResponse {
-        try await self.contract.images.jobs.create(headers, request)
+        try await self.contract.images.jobs.create(
+            OpenRouterContracts2.Images.Jobs.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            OpenRouterContracts2.Images.Jobs.Request.Create(
+                model: model,
+                aspectRatio: aspectRatio,
+                background: background,
+                frameCount: frameCount,
+                frameDurationMs: frameDurationMs,
+                imageEditDetails: imageEditDetails,
+                inputReferences: inputReferences,
+                markup: markup,
+                n: n,
+                outputCompression: outputCompression,
+                outputFormat: outputFormat,
+                prompt: prompt,
+                provider: provider,
+                quality: quality,
+                resolution: resolution,
+                responseFormat: responseFormat,
+                seed: seed,
+                sessionId: sessionId,
+                size: size,
+                stream: stream,
+                trace: trace,
+                user: user
+            )
+        )
     }
 }

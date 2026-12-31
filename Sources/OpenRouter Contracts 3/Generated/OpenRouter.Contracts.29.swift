@@ -1,46 +1,53 @@
+public import Byte
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router
+import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
+public import HTTP_Router_Reply
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
 public import OpenRouter_Types
-public import OpenRouter_Types_1
 
-extension OpenRouterContracts3.Workspaces.Members {
+extension OpenRouterContracts3.Videos {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Remove: Remove.Interface, Sendable {
+    public struct Content: Content.Interface, Sendable {
         public protocol Interface {
-            func create(id: String, _ request: OpenRouterContracts3.Workspaces.Members.Remove.Request.Create) async throws(OpenRouter.Failure) -> OpenRouter.BulkRemoveWorkspaceMembersResponse
+            func get(jobId: String, _ query: OpenRouterContracts3.Videos.Content.Request.GetQuery) async throws(OpenRouter.Failure) -> [Byte]
         }
     }
 }
 
-extension OpenRouterContracts3.Workspaces.Members.Remove: HTTP.Interface {}
+extension OpenRouterContracts3.Videos.Content: HTTP.Interface {}
 
-extension OpenRouterContracts3.Workspaces.Members.Remove.Create: HTTP.Operation {
+extension OpenRouterContracts3.Videos.Content.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "api/v1/workspaces"
-        \.id
-        "members/remove"
-        HTTP.Body.json(OpenRouterContracts3.Workspaces.Members.Remove.Request.Create.self)
+        .get
+        "api/v1/videos"
+        \.jobId
+        "content"
+        HTTP.Header.Exact<HTTP.Router.Request>(.accept, .init(unchecked: "video/mp4"))
+        HTTP.Query.form(OpenRouterContracts3.Videos.Content.Request.GetQuery.self)
+    }
+
+    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Octets, OpenRouter.Failure.Refusal> {
+        .init(HTTP.Reply.Octets(type: "video", subtype: "mp4"), or: OpenRouter.Failure.refusal)
     }
 }
 
-extension OpenRouterContracts3.Workspaces.Members.Remove {
+extension OpenRouterContracts3.Videos.Content {
     public enum Request {}
 }
 
-extension OpenRouterContracts3.Workspaces.Members.Remove.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var userIds: [String]
+extension OpenRouterContracts3.Videos.Content.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var index: Int64?
 
-        public init(userIds: [String]) {
-            self.userIds = userIds
+        public init(index: Int64? = nil) {
+            self.index = index
         }
     }
 }

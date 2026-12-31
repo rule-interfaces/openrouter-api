@@ -1,6 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
-import OpenRouter_Contracts_2
+import OpenRouter_Contracts_3
 public import OpenRouter_Types
 public import OpenRouter_Types_3
 
@@ -16,6 +16,6 @@ extension OpenRouter.Path {
 
 extension OpenRouter.Path.Presets {
     public func list(offset: Int64? = nil, limit: Int64? = nil, workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) async throws(OpenRouter.Failure) -> OpenRouter.ListPresetsResponse {
-        try await self.contract.presets.list(OpenRouterContracts2.Presets.Request.ListQuery(offset: offset, limit: limit, workspaceId: workspaceId))
+        try await self.contract.presets.list(OpenRouterContracts3.Presets.Request.ListQuery(offset: offset, limit: limit, workspaceId: workspaceId))
     }
 }

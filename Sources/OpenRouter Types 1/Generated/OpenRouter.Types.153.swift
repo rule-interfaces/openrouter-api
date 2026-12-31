@@ -3,87 +3,35 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomToolCallItem: Hashable, Sendable, JSON.Coded {
-        public var callId: String
-        public var input: String
-        public var name: String
-        public let type: OpenRouter.CustomToolCallItem.TypeValue
-        public var async: Bool?
+    public struct ContextCompactionItem: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.ContextCompactionItem.TypeValue
+        public var encryptedContent: String?
         public var id: String?
-        public var namespace: String?
-        public var status: OpenRouter.CustomToolCallItem.Status?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(callId: String, input: String, name: String, async: Bool? = nil, id: String? = nil, namespace: String? = nil, status: OpenRouter.CustomToolCallItem.Status? = nil) {
-            self.callId = callId
-            self.input = input
-            self.name = name
-            self.async = async
+        public init(encryptedContent: String? = nil, id: String? = nil, additional: [String: JSON] = [:]) {
+            self.encryptedContent = encryptedContent
             self.id = id
-            self.namespace = namespace
-            self.status = status
-            self.type = .customToolCall
+            self.additional = additional
+            self.type = .contextCompaction
         }
 
-        private init(
-            callId: String,
-            input: String,
-            name: String,
-            type: OpenRouter.CustomToolCallItem.TypeValue,
-            async: Bool?,
-            id: String?,
-            namespace: String?,
-            status: OpenRouter.CustomToolCallItem.Status?
-        ) {
-            self.callId = callId
-            self.input = input
-            self.name = name
+        private init(type: OpenRouter.ContextCompactionItem.TypeValue, encryptedContent: String?, id: String?, additional: [String: JSON]) {
             self.type = type
-            self.async = async
+            self.encryptedContent = encryptedContent
             self.id = id
-            self.namespace = namespace
-            self.status = status
+            self.additional = additional
         }
     }
 }
 
-extension OpenRouter.CustomToolCallItem.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "incomplete": .incomplete
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .incomplete: "incomplete"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.CustomToolCallItem.TypeValue {
+extension OpenRouter.ContextCompactionItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.CustomToolCallItem {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
-        case incomplete
-        case other(String)
-    }
-}
-
-extension OpenRouter.CustomToolCallItem {
+extension OpenRouter.ContextCompactionItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case customToolCall = "custom_tool_call"
+        case contextCompaction = "context_compaction"
     }
 }

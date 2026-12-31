@@ -3,25 +3,22 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CostDetails: Hashable, Sendable, JSON.Coded {
-        public var upstreamInferenceCompletionsCost: Double
-        public var upstreamInferencePromptCost: Double
-        public var serverToolCost: Double?
-        public var upstreamInferenceCost: Double?
-        public var upstreamInferenceRequestCost: Double?
+    public struct BulkUnassignMembersResponse: Hashable, Sendable, JSON.Coded {
+        public var unassignedCount: Int64
 
-        public init(
-            upstreamInferenceCompletionsCost: Double,
-            upstreamInferencePromptCost: Double,
-            serverToolCost: Double? = nil,
-            upstreamInferenceCost: Double? = nil,
-            upstreamInferenceRequestCost: Double? = nil
-        ) {
-            self.upstreamInferenceCompletionsCost = upstreamInferenceCompletionsCost
-            self.upstreamInferencePromptCost = upstreamInferencePromptCost
-            self.serverToolCost = serverToolCost
-            self.upstreamInferenceCost = upstreamInferenceCost
-            self.upstreamInferenceRequestCost = upstreamInferenceRequestCost
+        public init(unassignedCount: Int64) {
+            self.unassignedCount = unassignedCount
+        }
+    }
+}
+
+extension OpenRouter {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct BulkAssignMembersResponse: Hashable, Sendable, JSON.Coded {
+        public var assignedCount: Int64
+
+        public init(assignedCount: Int64) {
+            self.assignedCount = assignedCount
         }
     }
 }

@@ -3,43 +3,48 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DecisionsUrlCitationAnnotation: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.DecisionsUrlCitationAnnotation.TypeValue
-        public var urlCitation: OpenRouter.DecisionsUrlCitationAnnotation.UrlCitation
+    public struct DecisionsBoxAnswer: Hashable, Sendable, JSON.Coded {
+        public var box: OpenRouter.DecisionsBoxAnswer.Box
+        public let type: OpenRouter.DecisionsBoxAnswer.TypeValue
+        public var confidence: Double?
 
-        public init(urlCitation: OpenRouter.DecisionsUrlCitationAnnotation.UrlCitation) {
-            self.urlCitation = urlCitation
-            self.type = .urlCitation
+        public init(box: OpenRouter.DecisionsBoxAnswer.Box, confidence: Double? = nil) {
+            self.box = box
+            self.confidence = confidence
+            self.type = .box
         }
 
-        private init(type: OpenRouter.DecisionsUrlCitationAnnotation.TypeValue, urlCitation: OpenRouter.DecisionsUrlCitationAnnotation.UrlCitation) {
+        private init(box: OpenRouter.DecisionsBoxAnswer.Box, type: OpenRouter.DecisionsBoxAnswer.TypeValue, confidence: Double?) {
+            self.box = box
             self.type = type
-            self.urlCitation = urlCitation
+            self.confidence = confidence
         }
     }
 }
 
-extension OpenRouter.DecisionsUrlCitationAnnotation.TypeValue {
+extension OpenRouter.DecisionsBoxAnswer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.DecisionsUrlCitationAnnotation {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case urlCitation = "url_citation"
+extension OpenRouter.DecisionsBoxAnswer {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Box: Hashable, Sendable, JSON.Coded {
+        public var bottom: Double
+        public var left: Double
+        public var right: Double
+        public var top: Double
+
+        public init(bottom: Double, left: Double, right: Double, top: Double) {
+            self.bottom = bottom
+            self.left = left
+            self.right = right
+            self.top = top
+        }
     }
 }
 
-extension OpenRouter.DecisionsUrlCitationAnnotation {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct UrlCitation: Hashable, Sendable, JSON.Coded {
-        public var url: String
-        public var content: String?
-        public var title: String?
-
-        public init(url: String, content: String? = nil, title: String? = nil) {
-            self.url = url
-            self.content = content
-            self.title = title
-        }
+extension OpenRouter.DecisionsBoxAnswer {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case box
     }
 }

@@ -3,31 +3,28 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicAdvisorToolResult: Hashable, Sendable, JSON.Coded {
-        public var content: JSON
-        public var toolUseId: String
-        public let type: OpenRouter.AnthropicAdvisorToolResult.TypeValue
+    public struct CodeInterpreterImageOutput: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.CodeInterpreterImageOutput.TypeValue
+        public var url: String
 
-        public init(content: JSON, toolUseId: String) {
-            self.content = content
-            self.toolUseId = toolUseId
-            self.type = .advisorToolResult
+        public init(url: String) {
+            self.url = url
+            self.type = .image
         }
 
-        private init(content: JSON, toolUseId: String, type: OpenRouter.AnthropicAdvisorToolResult.TypeValue) {
-            self.content = content
-            self.toolUseId = toolUseId
+        private init(type: OpenRouter.CodeInterpreterImageOutput.TypeValue, url: String) {
             self.type = type
+            self.url = url
         }
     }
 }
 
-extension OpenRouter.AnthropicAdvisorToolResult.TypeValue {
+extension OpenRouter.CodeInterpreterImageOutput.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicAdvisorToolResult {
+extension OpenRouter.CodeInterpreterImageOutput {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case advisorToolResult = "advisor_tool_result"
+        case image
     }
 }

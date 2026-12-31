@@ -3,31 +3,37 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CurrentTimeReminderItem: Hashable, Sendable, JSON.Coded {
-        public var currentTime: String
-        public var id: String
-        public let type: OpenRouter.CurrentTimeReminderItem.TypeValue
+    public struct InputFile: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.InputFile.TypeValue
+        public var fileData: String?
+        public var fileId: String?
+        public var fileUrl: String?
+        public var filename: String?
 
-        public init(currentTime: String, id: String) {
-            self.currentTime = currentTime
-            self.id = id
-            self.type = .currentTimeReminder
+        public init(fileData: String? = nil, fileId: String? = nil, fileUrl: String? = nil, filename: String? = nil) {
+            self.fileData = fileData
+            self.fileId = fileId
+            self.fileUrl = fileUrl
+            self.filename = filename
+            self.type = .inputFile
         }
 
-        private init(currentTime: String, id: String, type: OpenRouter.CurrentTimeReminderItem.TypeValue) {
-            self.currentTime = currentTime
-            self.id = id
+        private init(type: OpenRouter.InputFile.TypeValue, fileData: String?, fileId: String?, fileUrl: String?, filename: String?) {
             self.type = type
+            self.fileData = fileData
+            self.fileId = fileId
+            self.fileUrl = fileUrl
+            self.filename = filename
         }
     }
 }
 
-extension OpenRouter.CurrentTimeReminderItem.TypeValue {
+extension OpenRouter.InputFile.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.CurrentTimeReminderItem {
+extension OpenRouter.InputFile {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case currentTimeReminder = "current_time_reminder"
+        case inputFile = "input_file"
     }
 }

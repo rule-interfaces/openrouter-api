@@ -1,28 +1,34 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ShellServerTool: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.ShellServerTool.TypeValue
+    public struct PrivateEndpointActivation: Hashable, Sendable, JSON.Coded {
+        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
 
-        public init() {
-            self.type = .shell
-        }
-
-        private init(type: OpenRouter.ShellServerTool.TypeValue) {
-            self.type = type
+        public init(workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
+            self.workspaceId = workspaceId
         }
     }
 }
 
-extension OpenRouter.ShellServerTool.TypeValue {
-    public var description: String { rawValue }
-}
+extension OpenRouter {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PrivateEndpointPricing: Hashable, Sendable, JSON.Coded {
+        public var completion: String
+        public var prompt: String
+        public var cacheRead: String?
+        public var cacheWrite: String?
 
-extension OpenRouter.ShellServerTool {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case shell
+        public init(completion: String, prompt: String, cacheRead: String? = nil, cacheWrite: String? = nil) {
+            self.completion = completion
+            self.prompt = prompt
+            self.cacheRead = cacheRead
+            self.cacheWrite = cacheWrite
+        }
     }
 }

@@ -3,23 +3,20 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ApplyPatchCallOperationDiffDoneEvent: Hashable, Sendable, JSON.Coded {
-        public var diff: String
+    public struct FusionCallInProgressEvent: Hashable, Sendable, JSON.Coded {
         public var itemId: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public let type: OpenRouter.ApplyPatchCallOperationDiffDoneEvent.TypeValue
+        public let type: OpenRouter.FusionCallInProgressEvent.TypeValue
 
-        public init(diff: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
-            self.diff = diff
+        public init(itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.type = .responseApplyPatchCallOperationDiffDone
+            self.type = .responseFusionCallInProgress
         }
 
-        private init(diff: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.ApplyPatchCallOperationDiffDoneEvent.TypeValue) {
-            self.diff = diff
+        private init(itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.FusionCallInProgressEvent.TypeValue) {
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
@@ -28,12 +25,12 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.ApplyPatchCallOperationDiffDoneEvent.TypeValue {
+extension OpenRouter.FusionCallInProgressEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ApplyPatchCallOperationDiffDoneEvent {
+extension OpenRouter.FusionCallInProgressEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseApplyPatchCallOperationDiffDone = "response.apply_patch_call_operation_diff.done"
+        case responseFusionCallInProgress = "response.fusion_call.in_progress"
     }
 }

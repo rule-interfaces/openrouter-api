@@ -3,28 +3,16 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicThinkingTurns: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.AnthropicThinkingTurns.TypeValue
-        public var value: Int64
+    public struct AnthropicSafeguard: Hashable, Sendable, JSON.Coded {
+        public var type: String
+        public var classifierContext: JSON?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(value: Int64) {
-            self.value = value
-            self.type = .thinkingTurns
-        }
-
-        private init(type: OpenRouter.AnthropicThinkingTurns.TypeValue, value: Int64) {
+        public init(type: String, classifierContext: JSON? = nil, additional: [String: JSON] = [:]) {
             self.type = type
-            self.value = value
+            self.classifierContext = classifierContext
+            self.additional = additional
         }
-    }
-}
-
-extension OpenRouter.AnthropicThinkingTurns.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.AnthropicThinkingTurns {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case thinkingTurns = "thinking_turns"
     }
 }

@@ -3,22 +3,18 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DecisionsV1PredicateQuestion: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.DecisionsV1PredicateQuestion.TypeValue
-        public var criteria: OpenRouter.DecisionsV1PredicateQuestion.Criteria?
-        public var instructions: OpenRouter.DecisionsV1PredicateQuestion.Instructions?
+    public struct DecisionsV1ExtractNumberQuestion: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.DecisionsV1ExtractNumberQuestion.TypeValue
+        public var criteria: OpenRouter.DecisionsV1ExtractNumberQuestion.Criteria?
+        public var instructions: String?
 
-        public init(criteria: OpenRouter.DecisionsV1PredicateQuestion.Criteria? = nil, instructions: OpenRouter.DecisionsV1PredicateQuestion.Instructions? = nil) {
+        public init(criteria: OpenRouter.DecisionsV1ExtractNumberQuestion.Criteria? = nil, instructions: String? = nil) {
             self.criteria = criteria
             self.instructions = instructions
-            self.type = .predicate
+            self.type = .extractNumber
         }
 
-        private init(
-            type: OpenRouter.DecisionsV1PredicateQuestion.TypeValue,
-            criteria: OpenRouter.DecisionsV1PredicateQuestion.Criteria?,
-            instructions: OpenRouter.DecisionsV1PredicateQuestion.Instructions?
-        ) {
+        private init(type: OpenRouter.DecisionsV1ExtractNumberQuestion.TypeValue, criteria: OpenRouter.DecisionsV1ExtractNumberQuestion.Criteria?, instructions: String?) {
             self.type = type
             self.criteria = criteria
             self.instructions = instructions
@@ -26,115 +22,29 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.DecisionsV1PredicateQuestion.Criteria.False {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isObject { return .object(try JSON.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(JSON.coder).parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .object(let value): try JSON.coder.json(value)
-                case .list(let value): try JSON.Array(JSON.coder).json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouter.DecisionsV1PredicateQuestion.Criteria.True {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isObject { return .object(try JSON.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(JSON.coder).parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .object(let value): try JSON.coder.json(value)
-                case .list(let value): try JSON.Array(JSON.coder).json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouter.DecisionsV1PredicateQuestion.Criteria {
-    public enum False: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case object(JSON)
-        indirect case list([JSON])
-        case other(JSON)
-    }
-}
-
-extension OpenRouter.DecisionsV1PredicateQuestion.Criteria {
-    public enum True: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case object(JSON)
-        indirect case list([JSON])
-        case other(JSON)
-    }
-}
-
-extension OpenRouter.DecisionsV1PredicateQuestion.Instructions {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isObject { return .object(try JSON.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(JSON.coder).parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .object(let value): try JSON.coder.json(value)
-                case .list(let value): try JSON.Array(JSON.coder).json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouter.DecisionsV1PredicateQuestion.TypeValue {
+extension OpenRouter.DecisionsV1ExtractNumberQuestion.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.DecisionsV1PredicateQuestion {
+extension OpenRouter.DecisionsV1ExtractNumberQuestion {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Criteria: Hashable, Sendable, JSON.Coded {
-        public var `false`: OpenRouter.DecisionsV1PredicateQuestion.Criteria.False?
-        public var `true`: OpenRouter.DecisionsV1PredicateQuestion.Criteria.True?
+        public var decimals: Int64?
+        public var integer: Bool?
+        public var nullThreshold: Double?
+        public var unit: String?
 
-        public init(false: OpenRouter.DecisionsV1PredicateQuestion.Criteria.False? = nil, true: OpenRouter.DecisionsV1PredicateQuestion.Criteria.True? = nil) {
-            self.`false` = `false`
-            self.`true` = `true`
+        public init(decimals: Int64? = nil, integer: Bool? = nil, nullThreshold: Double? = nil, unit: String? = nil) {
+            self.decimals = decimals
+            self.integer = integer
+            self.nullThreshold = nullThreshold
+            self.unit = unit
         }
     }
 }
 
-extension OpenRouter.DecisionsV1PredicateQuestion {
-    public enum Instructions: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case object(JSON)
-        indirect case list([JSON])
-        case other(JSON)
-    }
-}
-
-extension OpenRouter.DecisionsV1PredicateQuestion {
+extension OpenRouter.DecisionsV1ExtractNumberQuestion {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case predicate
+        case extractNumber = "extract_number"
     }
 }

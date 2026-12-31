@@ -3,25 +3,31 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CompactionTriggerItem: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.CompactionTriggerItem.TypeValue
+    public struct CurrentTimeReminderItem: Hashable, Sendable, JSON.Coded {
+        public var currentTime: String
+        public var id: String
+        public let type: OpenRouter.CurrentTimeReminderItem.TypeValue
 
-        public init() {
-            self.type = .compactionTrigger
+        public init(currentTime: String, id: String) {
+            self.currentTime = currentTime
+            self.id = id
+            self.type = .currentTimeReminder
         }
 
-        private init(type: OpenRouter.CompactionTriggerItem.TypeValue) {
+        private init(currentTime: String, id: String, type: OpenRouter.CurrentTimeReminderItem.TypeValue) {
+            self.currentTime = currentTime
+            self.id = id
             self.type = type
         }
     }
 }
 
-extension OpenRouter.CompactionTriggerItem.TypeValue {
+extension OpenRouter.CurrentTimeReminderItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.CompactionTriggerItem {
+extension OpenRouter.CurrentTimeReminderItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case compactionTrigger = "compaction_trigger"
+        case currentTimeReminder = "current_time_reminder"
     }
 }

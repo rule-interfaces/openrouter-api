@@ -1,86 +1,43 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputWebSearchServerToolItem: Hashable, Sendable, JSON.Coded {
-        public var status: OpenRouter.OutputWebSearchServerToolItem.Status
-        public let type: OpenRouter.OutputWebSearchServerToolItem.TypeValue
-        public var action: OpenRouter.OutputWebSearchServerToolItem.Action?
-        public var error: String?
+    public struct OutputBrowserUseServerToolItem: Hashable, Sendable, JSON.Coded {
+        public var status: OpenRouter.OutputBrowserUseServerToolItem.Status
+        public let type: OpenRouter.OutputBrowserUseServerToolItem.TypeValue
+        public var action: String?
         public var id: String?
+        @Named("screenshotB64")
+        public var screenshotB64: String?
 
-        public init(status: OpenRouter.OutputWebSearchServerToolItem.Status, action: OpenRouter.OutputWebSearchServerToolItem.Action? = nil, error: String? = nil, id: String? = nil) {
+        public init(status: OpenRouter.OutputBrowserUseServerToolItem.Status, action: String? = nil, id: String? = nil, screenshotB64: String? = nil) {
             self.status = status
             self.action = action
-            self.error = error
             self.id = id
-            self.type = .openrouterWebSearch
+            self.screenshotB64 = screenshotB64
+            self.type = .openrouterBrowserUse
         }
 
-        private init(
-            status: OpenRouter.OutputWebSearchServerToolItem.Status,
-            type: OpenRouter.OutputWebSearchServerToolItem.TypeValue,
-            action: OpenRouter.OutputWebSearchServerToolItem.Action?,
-            error: String?,
-            id: String?
-        ) {
+        private init(status: OpenRouter.OutputBrowserUseServerToolItem.Status, type: OpenRouter.OutputBrowserUseServerToolItem.TypeValue, action: String?, id: String?, screenshotB64: String?) {
             self.status = status
             self.type = type
             self.action = action
-            self.error = error
             self.id = id
+            self.screenshotB64 = screenshotB64
         }
     }
 }
 
-extension OpenRouter.OutputWebSearchServerToolItem.Action.Sources.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.OutputWebSearchServerToolItem.Action.Sources {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case url
-    }
-}
-
-extension OpenRouter.OutputWebSearchServerToolItem.Action.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.OutputWebSearchServerToolItem.Action {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Sources: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.OutputWebSearchServerToolItem.Action.Sources.TypeValue
-        public var url: String
-
-        public init(url: String) {
-            self.url = url
-            self.type = .url
-        }
-
-        private init(type: OpenRouter.OutputWebSearchServerToolItem.Action.Sources.TypeValue, url: String) {
-            self.type = type
-            self.url = url
-        }
-    }
-}
-
-extension OpenRouter.OutputWebSearchServerToolItem.Action {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case search
-    }
-}
-
-extension OpenRouter.OutputWebSearchServerToolItem.Status {
+extension OpenRouter.OutputBrowserUseServerToolItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "in_progress": .inProgress
             case "completed": .completed
             case "incomplete": .incomplete
-            case "failed": .failed
             default: .other(rawValue)
             }
     }
@@ -92,49 +49,26 @@ extension OpenRouter.OutputWebSearchServerToolItem.Status {
         case .inProgress: "in_progress"
         case .completed: "completed"
         case .incomplete: "incomplete"
-        case .failed: "failed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.OutputWebSearchServerToolItem.TypeValue {
+extension OpenRouter.OutputBrowserUseServerToolItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputWebSearchServerToolItem {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Action: Hashable, Sendable, JSON.Coded {
-        public var query: String
-        public let type: OpenRouter.OutputWebSearchServerToolItem.Action.TypeValue
-        public var sources: [OpenRouter.OutputWebSearchServerToolItem.Action.Sources]?
-
-        public init(query: String, sources: [OpenRouter.OutputWebSearchServerToolItem.Action.Sources]? = nil) {
-            self.query = query
-            self.sources = sources
-            self.type = .search
-        }
-
-        private init(query: String, type: OpenRouter.OutputWebSearchServerToolItem.Action.TypeValue, sources: [OpenRouter.OutputWebSearchServerToolItem.Action.Sources]?) {
-            self.query = query
-            self.type = type
-            self.sources = sources
-        }
-    }
-}
-
-extension OpenRouter.OutputWebSearchServerToolItem {
+extension OpenRouter.OutputBrowserUseServerToolItem {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed
         case incomplete
-        case failed
         case other(String)
     }
 }
 
-extension OpenRouter.OutputWebSearchServerToolItem {
+extension OpenRouter.OutputBrowserUseServerToolItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterWebSearch = "openrouter:web_search"
+        case openrouterBrowserUse = "openrouter:browser_use"
     }
 }

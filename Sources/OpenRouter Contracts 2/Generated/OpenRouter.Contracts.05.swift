@@ -1,4 +1,3 @@
-public import Byte
 public import Coder
 public import Form
 import Form_IETF_RFC_4122
@@ -6,62 +5,107 @@ public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_Reply
+public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import IETF_RFC_9562
 public import Interface
+public import JSON
+import JSON_IETF_RFC_9562
+public import JSON_Macros
 public import OpenRouter_Types
+public import OpenRouter_Types_1
+public import OpenRouter_Types_3
 
-extension OpenRouterContracts2.Files {
+extension OpenRouterContracts2.Guardrails.Assignments {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Content: Content.Interface, Sendable {
+    public struct Keys: Keys.Interface, Sendable {
         public protocol Interface {
-            func get(fileId: String, _ query: OpenRouterContracts2.Files.Content.Request.GetQuery) async throws(OpenRouter.Failure) -> [Byte]
+            var remove: OpenRouterContracts2.Guardrails.Assignments.Keys.Remove { get }
+            func list(
+                id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                _ query: OpenRouterContracts2.Guardrails.Assignments.Keys.Request.ListIdQuery
+            ) async throws(OpenRouter.Failure) -> OpenRouter.ListKeyAssignmentsResponse
+            func create(
+                id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+                _ request: OpenRouterContracts2.Guardrails.Assignments.Keys.Request.Create
+            ) async throws(OpenRouter.Failure) -> OpenRouter.BulkAssignKeysResponse
+            func list(_ query: OpenRouterContracts2.Guardrails.Assignments.Keys.Request.ListQuery) async throws(OpenRouter.Failure) -> OpenRouter.ListKeyAssignmentsResponse
         }
     }
 }
 
-extension OpenRouterContracts2.Files.Content: HTTP.Interface {}
+extension OpenRouterContracts2.Guardrails.Assignments.Keys: HTTP.Interface {}
 
-extension OpenRouterContracts2.Files.Content.Get: HTTP.Operation {
+extension OpenRouterContracts2.Guardrails.Assignments.Keys.ListId: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v1/files"
-        \.fileId
-        "content"
-        HTTP.Query.form(OpenRouterContracts2.Files.Content.Request.GetQuery.self)
-    }
-
-    public static var reply: HTTP.Reply.Answer<HTTP.Reply.Octets, OpenRouter.Failure.Refusal> {
-        .init(HTTP.Reply.Octets(), or: OpenRouter.Failure.refusal)
+        "api/v1/guardrails"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        "assignments/keys"
+        HTTP.Query.form(OpenRouterContracts2.Guardrails.Assignments.Keys.Request.ListIdQuery.self)
     }
 }
 
-extension OpenRouterContracts2.Files.Content {
+extension OpenRouterContracts2.Guardrails.Assignments.Keys.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "api/v1/guardrails"
+        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        "assignments/keys"
+        HTTP.Body.json(OpenRouterContracts2.Guardrails.Assignments.Keys.Request.Create.self)
+    }
+}
+
+extension OpenRouterContracts2.Guardrails.Assignments.Keys.ListQuery: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "api/v1/guardrails/assignments/keys"
+        HTTP.Query.form(OpenRouterContracts2.Guardrails.Assignments.Keys.Request.ListQuery.self)
+    }
+}
+
+extension OpenRouterContracts2.Guardrails.Assignments.Keys {
     public enum Request {}
 }
 
-extension OpenRouterContracts2.Files.Content.Request {
+extension OpenRouterContracts2.Guardrails.Assignments.Keys.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var provider: OpenRouterContracts2.Files.Content.Request.GetQuery.Provider?
+    public struct ListIdQuery: Hashable, Sendable, Form.Coded {
+        public var offset: Int64?
+        public var limit: Int64?
 
-        public init(workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, provider: OpenRouterContracts2.Files.Content.Request.GetQuery.Provider? = nil) {
-            self.workspaceId = workspaceId
-            self.provider = provider
+        public init(offset: Int64? = nil, limit: Int64? = nil) {
+            self.offset = offset
+            self.limit = limit
         }
     }
 }
 
-extension OpenRouterContracts2.Files.Content.Request.GetQuery.Provider {
-    public var description: String { rawValue }
+extension OpenRouterContracts2.Guardrails.Assignments.Keys.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var keyHashes: [String]
+
+        public init(keyHashes: [String]) {
+            self.keyHashes = keyHashes
+        }
+    }
 }
 
-extension OpenRouterContracts2.Files.Content.Request.GetQuery {
-    public enum Provider: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case openai
-        case anthropic
+extension OpenRouterContracts2.Guardrails.Assignments.Keys.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var offset: Int64?
+        public var limit: Int64?
+        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+
+        public init(offset: Int64? = nil, limit: Int64? = nil, workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
+            self.offset = offset
+            self.limit = limit
+            self.workspaceId = workspaceId
+        }
     }
 }

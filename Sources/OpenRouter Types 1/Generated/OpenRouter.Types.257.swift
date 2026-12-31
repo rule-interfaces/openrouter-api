@@ -3,51 +3,31 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicCitationSearchResultLocation: Hashable, Sendable, JSON.Coded {
-        public var citedText: String
-        public var endBlockIndex: Int64
-        public var searchResultIndex: Int64
-        public var source: String
-        public var startBlockIndex: Int64
-        public let type: OpenRouter.AnthropicCitationSearchResultLocation.TypeValue
-        public var title: String?
+    public struct ApplyPatchUpdateFileOperation: Hashable, Sendable, JSON.Coded {
+        public var diff: String
+        public var path: String
+        public let type: OpenRouter.ApplyPatchUpdateFileOperation.TypeValue
 
-        public init(citedText: String, endBlockIndex: Int64, searchResultIndex: Int64, source: String, startBlockIndex: Int64, title: String? = nil) {
-            self.citedText = citedText
-            self.endBlockIndex = endBlockIndex
-            self.searchResultIndex = searchResultIndex
-            self.source = source
-            self.startBlockIndex = startBlockIndex
-            self.title = title
-            self.type = .searchResultLocation
+        public init(diff: String, path: String) {
+            self.diff = diff
+            self.path = path
+            self.type = .updateFile
         }
 
-        private init(
-            citedText: String,
-            endBlockIndex: Int64,
-            searchResultIndex: Int64,
-            source: String,
-            startBlockIndex: Int64,
-            type: OpenRouter.AnthropicCitationSearchResultLocation.TypeValue,
-            title: String?
-        ) {
-            self.citedText = citedText
-            self.endBlockIndex = endBlockIndex
-            self.searchResultIndex = searchResultIndex
-            self.source = source
-            self.startBlockIndex = startBlockIndex
+        private init(diff: String, path: String, type: OpenRouter.ApplyPatchUpdateFileOperation.TypeValue) {
+            self.diff = diff
+            self.path = path
             self.type = type
-            self.title = title
         }
     }
 }
 
-extension OpenRouter.AnthropicCitationSearchResultLocation.TypeValue {
+extension OpenRouter.ApplyPatchUpdateFileOperation.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicCitationSearchResultLocation {
+extension OpenRouter.ApplyPatchUpdateFileOperation {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case searchResultLocation = "search_result_location"
+        case updateFile = "update_file"
     }
 }

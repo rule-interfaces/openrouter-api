@@ -4,31 +4,13 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AlignmentAllowedCallRecord: Hashable, Sendable, JSON.Coded {
-        public var call: Int64
-        public let outcome: OpenRouter.AlignmentAllowedCallRecord.Outcome
-        public var rules: [OpenRouter.AlignmentRuleRecord]
+    public struct PerRequestLimits: Hashable, Sendable, JSON.Coded {
+        public var completionTokens: Double
+        public var promptTokens: Double
 
-        public init(call: Int64, rules: [OpenRouter.AlignmentRuleRecord]) {
-            self.call = call
-            self.rules = rules
-            self.outcome = .allowed
+        public init(completionTokens: Double, promptTokens: Double) {
+            self.completionTokens = completionTokens
+            self.promptTokens = promptTokens
         }
-
-        private init(call: Int64, outcome: OpenRouter.AlignmentAllowedCallRecord.Outcome, rules: [OpenRouter.AlignmentRuleRecord]) {
-            self.call = call
-            self.outcome = outcome
-            self.rules = rules
-        }
-    }
-}
-
-extension OpenRouter.AlignmentAllowedCallRecord.Outcome {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.AlignmentAllowedCallRecord {
-    public enum Outcome: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case allowed
     }
 }

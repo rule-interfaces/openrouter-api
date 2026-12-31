@@ -3,37 +3,13 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicWebSearchResult: Hashable, Sendable, JSON.Coded {
-        public var encryptedContent: String
-        public var title: String
-        public let type: OpenRouter.AnthropicWebSearchResult.TypeValue
-        public var url: String
-        public var pageAge: String?
+    public struct AnthropicServerToolUsage: Hashable, Sendable, JSON.Coded {
+        public var webFetchRequests: Int64
+        public var webSearchRequests: Int64
 
-        public init(encryptedContent: String, title: String, url: String, pageAge: String? = nil) {
-            self.encryptedContent = encryptedContent
-            self.title = title
-            self.url = url
-            self.pageAge = pageAge
-            self.type = .webSearchResult
+        public init(webFetchRequests: Int64, webSearchRequests: Int64) {
+            self.webFetchRequests = webFetchRequests
+            self.webSearchRequests = webSearchRequests
         }
-
-        private init(encryptedContent: String, title: String, type: OpenRouter.AnthropicWebSearchResult.TypeValue, url: String, pageAge: String?) {
-            self.encryptedContent = encryptedContent
-            self.title = title
-            self.type = type
-            self.url = url
-            self.pageAge = pageAge
-        }
-    }
-}
-
-extension OpenRouter.AnthropicWebSearchResult.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.AnthropicWebSearchResult {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case webSearchResult = "web_search_result"
     }
 }

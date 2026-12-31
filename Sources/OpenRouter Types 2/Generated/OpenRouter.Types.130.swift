@@ -1,110 +1,43 @@
-public import Coder
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ManagedPrivateEndpoint: Hashable, Sendable, JSON.Coded {
-        public var createdAt: String
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var modelPermaslug: String
-        public var providerName: String
-        public var status: OpenRouter.ManagedPrivateEndpoint.Status
-        public var modelName: String?
-        public var modelSlug: String?
-        public var declaredRegion: OpenRouter.ManagedPrivateEndpoint.DeclaredRegion?
-        public var declaredZdr: Bool?
-        public var maxCompletionTokens: Int64?
+    public struct RefusalDeltaEvent: Hashable, Sendable, JSON.Coded {
+        public var contentIndex: Int64
+        public var delta: String
+        public var itemId: String
+        public var outputIndex: Int64
+        public var sequenceNumber: Int64
+        public let type: OpenRouter.RefusalDeltaEvent.TypeValue
 
-        public init(
-            createdAt: String,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            modelPermaslug: String,
-            providerName: String,
-            status: OpenRouter.ManagedPrivateEndpoint.Status,
-            modelName: String? = nil,
-            modelSlug: String? = nil,
-            declaredRegion: OpenRouter.ManagedPrivateEndpoint.DeclaredRegion? = nil,
-            declaredZdr: Bool? = nil,
-            maxCompletionTokens: Int64? = nil
-        ) {
-            self.createdAt = createdAt
-            self.id = id
-            self.modelPermaslug = modelPermaslug
-            self.providerName = providerName
-            self.status = status
-            self.modelName = modelName
-            self.modelSlug = modelSlug
-            self.declaredRegion = declaredRegion
-            self.declaredZdr = declaredZdr
-            self.maxCompletionTokens = maxCompletionTokens
+        public init(contentIndex: Int64, delta: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
+            self.contentIndex = contentIndex
+            self.delta = delta
+            self.itemId = itemId
+            self.outputIndex = outputIndex
+            self.sequenceNumber = sequenceNumber
+            self.type = .responseRefusalDelta
+        }
+
+        private init(contentIndex: Int64, delta: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.RefusalDeltaEvent.TypeValue) {
+            self.contentIndex = contentIndex
+            self.delta = delta
+            self.itemId = itemId
+            self.outputIndex = outputIndex
+            self.sequenceNumber = sequenceNumber
+            self.type = type
         }
     }
 }
 
-extension OpenRouter.ManagedPrivateEndpoint.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "draft": .draft
-            case "active": .active
-            case "disabled": .disabled
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .draft: "draft"
-        case .active: "active"
-        case .disabled: "disabled"
-        case .other(let value): value
-        }
-    }
+extension OpenRouter.RefusalDeltaEvent.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenRouter.ManagedPrivateEndpoint.DeclaredRegion {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "global": .global
-            case "europe": .europe
-            case "us": .us
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .global: "global"
-        case .europe: "europe"
-        case .us: "us"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.ManagedPrivateEndpoint {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case draft
-        case active
-        case disabled
-        case other(String)
-    }
-}
-
-extension OpenRouter.ManagedPrivateEndpoint {
-    public enum DeclaredRegion: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case global
-        case europe
-        case us
-        case other(String)
+extension OpenRouter.RefusalDeltaEvent {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case responseRefusalDelta = "response.refusal.delta"
     }
 }

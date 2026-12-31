@@ -1,7 +1,7 @@
 public import OpenRouter_Contracts_1
-public import OpenRouter_Types
 public import OpenRouter_Types_1
 public import OpenRouter_Types_2
+public import OpenRouter_Types_4
 
 extension OpenRouter.Path {
     public struct Decisions: Sendable {
@@ -18,7 +18,7 @@ extension OpenRouter.Path.Decisions {
         model: String,
         questions: [String: OpenRouterContracts1.Decisions.Request.Create.Questions],
         assets: [String: OpenRouter.ExtractionAsset]? = nil,
-        provider: OpenRouterContracts1.Decisions.Request.Create.Provider? = nil,
+        provider: OpenRouter.ProviderPreferences? = nil,
         referenceDate: String? = nil,
         sessionId: String? = nil,
         state: OpenRouterContracts1.Decisions.Request.Create.State? = nil,

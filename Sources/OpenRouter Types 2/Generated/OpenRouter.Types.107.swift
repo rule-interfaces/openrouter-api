@@ -4,105 +4,54 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputFilesServerToolItem: Hashable, Sendable, JSON.Coded {
-        public var status: OpenRouter.OutputFilesServerToolItem.Status
-        public let type: OpenRouter.OutputFilesServerToolItem.TypeValue
-        public var arguments: String?
-        public var callId: String?
+    public struct McpListToolsItem: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var serverLabel: String
+        public var tools: [OpenRouter.McpListToolsItem.Tools]
+        public let type: OpenRouter.McpListToolsItem.TypeValue
         public var error: String?
-        public var fileId: String?
-        public var filename: String?
-        public var id: String?
-        public var operation: String?
-        public var result: String?
 
-        public init(
-            status: OpenRouter.OutputFilesServerToolItem.Status,
-            arguments: String? = nil,
-            callId: String? = nil,
-            error: String? = nil,
-            fileId: String? = nil,
-            filename: String? = nil,
-            id: String? = nil,
-            operation: String? = nil,
-            result: String? = nil
-        ) {
-            self.status = status
-            self.arguments = arguments
-            self.callId = callId
-            self.error = error
-            self.fileId = fileId
-            self.filename = filename
+        public init(id: String, serverLabel: String, tools: [OpenRouter.McpListToolsItem.Tools], error: String? = nil) {
             self.id = id
-            self.operation = operation
-            self.result = result
-            self.type = .openrouterFiles
+            self.serverLabel = serverLabel
+            self.tools = tools
+            self.error = error
+            self.type = .mcpListTools
         }
 
-        private init(
-            status: OpenRouter.OutputFilesServerToolItem.Status,
-            type: OpenRouter.OutputFilesServerToolItem.TypeValue,
-            arguments: String?,
-            callId: String?,
-            error: String?,
-            fileId: String?,
-            filename: String?,
-            id: String?,
-            operation: String?,
-            result: String?
-        ) {
-            self.status = status
+        private init(id: String, serverLabel: String, tools: [OpenRouter.McpListToolsItem.Tools], type: OpenRouter.McpListToolsItem.TypeValue, error: String?) {
+            self.id = id
+            self.serverLabel = serverLabel
+            self.tools = tools
             self.type = type
-            self.arguments = arguments
-            self.callId = callId
             self.error = error
-            self.fileId = fileId
-            self.filename = filename
-            self.id = id
-            self.operation = operation
-            self.result = result
         }
     }
 }
 
-extension OpenRouter.OutputFilesServerToolItem.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "incomplete": .incomplete
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .incomplete: "incomplete"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.OutputFilesServerToolItem.TypeValue {
+extension OpenRouter.McpListToolsItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputFilesServerToolItem {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
-        case incomplete
-        case other(String)
+extension OpenRouter.McpListToolsItem {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Tools: Hashable, Sendable, JSON.Coded {
+        public var inputSchema: JSON
+        public var name: String
+        public var annotations: JSON?
+        public var description: String?
+
+        public init(inputSchema: JSON, name: String, annotations: JSON? = nil, description: String? = nil) {
+            self.inputSchema = inputSchema
+            self.name = name
+            self.annotations = annotations
+            self.description = description
+        }
     }
 }
 
-extension OpenRouter.OutputFilesServerToolItem {
+extension OpenRouter.McpListToolsItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterFiles = "openrouter:files"
+        case mcpListTools = "mcp_list_tools"
     }
 }

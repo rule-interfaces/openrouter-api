@@ -4,40 +4,56 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InputVideo: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.InputVideo.TypeValue
-        public var videoUrl: String
-        public var endOffset: String?
-        public var fps: Double?
-        public var processing: OpenRouter.InputVideo.Processing?
-        public var startOffset: String?
+    public struct OutputCustomToolCallItem: Hashable, Sendable, JSON.Coded {
+        public var callId: String
+        public var input: String
+        public var name: String
+        public let type: OpenRouter.OutputCustomToolCallItem.TypeValue
+        public var async: Bool?
+        public var id: String?
+        public var namespace: String?
+        public var status: OpenRouter.OutputCustomToolCallItem.Status?
 
-        public init(videoUrl: String, endOffset: String? = nil, fps: Double? = nil, processing: OpenRouter.InputVideo.Processing? = nil, startOffset: String? = nil) {
-            self.videoUrl = videoUrl
-            self.endOffset = endOffset
-            self.fps = fps
-            self.processing = processing
-            self.startOffset = startOffset
-            self.type = .inputVideo
+        public init(callId: String, input: String, name: String, async: Bool? = nil, id: String? = nil, namespace: String? = nil, status: OpenRouter.OutputCustomToolCallItem.Status? = nil) {
+            self.callId = callId
+            self.input = input
+            self.name = name
+            self.async = async
+            self.id = id
+            self.namespace = namespace
+            self.status = status
+            self.type = .customToolCall
         }
 
-        private init(type: OpenRouter.InputVideo.TypeValue, videoUrl: String, endOffset: String?, fps: Double?, processing: OpenRouter.InputVideo.Processing?, startOffset: String?) {
+        private init(
+            callId: String,
+            input: String,
+            name: String,
+            type: OpenRouter.OutputCustomToolCallItem.TypeValue,
+            async: Bool?,
+            id: String?,
+            namespace: String?,
+            status: OpenRouter.OutputCustomToolCallItem.Status?
+        ) {
+            self.callId = callId
+            self.input = input
+            self.name = name
             self.type = type
-            self.videoUrl = videoUrl
-            self.endOffset = endOffset
-            self.fps = fps
-            self.processing = processing
-            self.startOffset = startOffset
+            self.async = async
+            self.id = id
+            self.namespace = namespace
+            self.status = status
         }
     }
 }
 
-extension OpenRouter.InputVideo.Processing {
+extension OpenRouter.OutputCustomToolCallItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "agentic": .agentic
-            case "static": .`static`
+            case "in_progress": .inProgress
+            case "completed": .completed
+            case "incomplete": .incomplete
             default: .other(rawValue)
             }
     }
@@ -46,27 +62,29 @@ extension OpenRouter.InputVideo.Processing {
 
     public var description: String {
         switch self {
-        case .agentic: "agentic"
-        case .`static`: "static"
+        case .inProgress: "in_progress"
+        case .completed: "completed"
+        case .incomplete: "incomplete"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.InputVideo.TypeValue {
+extension OpenRouter.OutputCustomToolCallItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.InputVideo {
-    public enum Processing: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case agentic
-        case `static`
+extension OpenRouter.OutputCustomToolCallItem {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case incomplete
         case other(String)
     }
 }
 
-extension OpenRouter.InputVideo {
+extension OpenRouter.OutputCustomToolCallItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputVideo = "input_video"
+        case customToolCall = "custom_tool_call"
     }
 }

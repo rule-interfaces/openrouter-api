@@ -1,236 +1,183 @@
 public import Coder
-public import Form
-import Form_IETF_RFC_4122
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
+public import IETF_RFC_3339
 import IETF_RFC_9110
-public import IETF_RFC_9562
 public import Interface
 public import JSON
-import JSON_IETF_RFC_9562
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import OpenRouter_Types
 public import OpenRouter_Types_1
+public import OpenRouter_Types_2
+public import OpenRouter_Types_3
 
-extension OpenRouterContracts2.Guardrails.Policies {
+extension OpenRouterContracts2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Moderation: Moderation.Interface, Sendable {
+    public struct Key: Key.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: OpenRouterContracts2.Guardrails.Policies.Moderation.Request.ListQuery) async throws(OpenRouter.Failure) -> OpenRouter.ListModerationGuardrailPoliciesResponse
-            func create(_ request: OpenRouterContracts2.Guardrails.Policies.Moderation.Request.Create) async throws(OpenRouter.Failure) -> OpenRouter.ModerationGuardrailPolicyResponse
-            func get(
-                id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-                _ query: OpenRouterContracts2.Guardrails.Policies.Moderation.Request.GetQuery
-            ) async throws(OpenRouter.Failure) -> OpenRouter.ModerationGuardrailPolicyDetailResponse
-            func replace(
-                id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-                _ request: OpenRouterContracts2.Guardrails.Policies.Moderation.Request.Replace
-            ) async throws(OpenRouter.Failure) -> OpenRouter.ModerationGuardrailPolicyResponse
-            func delete(
-                id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-                _ query: OpenRouterContracts2.Guardrails.Policies.Moderation.Request.DeleteQuery
-            ) async throws(OpenRouter.Failure) -> OpenRouter.DeleteGuardrailPolicyResponse
+            func get() async throws(OpenRouter.Failure) -> OpenRouterContracts2.Key.Reply.Get
         }
     }
 }
 
-extension OpenRouterContracts2.Guardrails.Policies.Moderation: HTTP.Interface {}
+extension OpenRouterContracts2.Key: HTTP.Interface {}
 
-extension OpenRouterContracts2.Guardrails.Policies.Moderation.List: HTTP.Operation {
+extension OpenRouterContracts2.Key.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v1/guardrails/policies/moderation"
-        HTTP.Query.form(OpenRouterContracts2.Guardrails.Policies.Moderation.Request.ListQuery.self)
+        "api/v1/key"
     }
 }
 
-extension OpenRouterContracts2.Guardrails.Policies.Moderation.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v1/guardrails/policies/moderation"
-        HTTP.Body.json(OpenRouterContracts2.Guardrails.Policies.Moderation.Request.Create.self)
+extension OpenRouterContracts2.Key {
+    public enum Reply {}
+}
+
+extension OpenRouterContracts2.Key.Reply {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Get: Hashable, Sendable, JSON.Coded {
+        public var data: OpenRouterContracts2.Key.Reply.Get.Data
+
+        public init(data: OpenRouterContracts2.Key.Reply.Get.Data) {
+            self.data = data
+        }
     }
 }
 
-extension OpenRouterContracts2.Guardrails.Policies.Moderation.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/guardrails/policies/moderation"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        HTTP.Query.form(OpenRouterContracts2.Guardrails.Policies.Moderation.Request.GetQuery.self)
+extension OpenRouterContracts2.Key.Reply.Get.Data.AllowedDataRegions {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "global": .global
+            case "europe": .europe
+            case "us": .us
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .global: "global"
+        case .europe: "europe"
+        case .us: "us"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenRouterContracts2.Guardrails.Policies.Moderation.Replace: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .put
-        "api/v1/guardrails/policies/moderation"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        HTTP.Body.json(OpenRouterContracts2.Guardrails.Policies.Moderation.Request.Replace.self)
+extension OpenRouterContracts2.Key.Reply.Get.Data {
+    public enum AllowedDataRegions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case global
+        case europe
+        case us
+        case other(String)
     }
 }
 
-extension OpenRouterContracts2.Guardrails.Policies.Moderation.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "api/v1/guardrails/policies/moderation"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        HTTP.Query.form(OpenRouterContracts2.Guardrails.Policies.Moderation.Request.DeleteQuery.self)
+extension OpenRouterContracts2.Key.Reply.Get.Data {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct RateLimit: Hashable, Sendable, JSON.Coded {
+        public var interval: String
+        public var note: String
+        public var requests: Int64
+
+        public init(interval: String, note: String, requests: Int64) {
+            self.interval = interval
+            self.note = note
+            self.requests = requests
+        }
     }
 }
 
-extension OpenRouterContracts2.Guardrails.Policies.Moderation {
-    public enum Request {}
-}
+extension OpenRouterContracts2.Key.Reply.Get {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Data: Hashable, Sendable, JSON.Coded {
+        public var allowedDataRegions: [OpenRouterContracts2.Key.Reply.Get.Data.AllowedDataRegions]
+        public var budgets: [OpenRouter.KeyBudget]
+        public var byokUsage: Double
+        public var byokUsageDaily: Double
+        public var byokUsageMonthly: Double
+        public var byokUsageWeekly: Double
+        public var freeModelDailyRequests: OpenRouter.FreeModelDailyRequests
+        public var includeByokInLimit: Bool
+        public var isFreeTier: Bool
+        public var isManagementKey: Bool
+        public var isProvisioningKey: Bool
+        public var label: String
+        public var rateLimit: OpenRouterContracts2.Key.Reply.Get.Data.RateLimit
+        public var usage: Double
+        public var usageDaily: Double
+        public var usageMonthly: Double
+        public var usageWeekly: Double
+        public var creatorUserId: String?
+        public var dataPolicy: OpenRouter.KeyDataPolicy?
+        public var effectiveBudget: OpenRouter.KeyBudget?
+        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var limit: Double?
+        public var limitRemaining: Double?
+        public var limitReset: String?
+        public var organizationId: String?
+        public var workspaceId: String?
 
-extension OpenRouterContracts2.Guardrails.Policies.Moderation.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
-        public var offset: Int64?
-        public var limit: Int64?
-        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-
-        public init(offset: Int64? = nil, limit: Int64? = nil, workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
-            self.offset = offset
+        public init(
+            allowedDataRegions: [OpenRouterContracts2.Key.Reply.Get.Data.AllowedDataRegions],
+            budgets: [OpenRouter.KeyBudget],
+            byokUsage: Double,
+            byokUsageDaily: Double,
+            byokUsageMonthly: Double,
+            byokUsageWeekly: Double,
+            freeModelDailyRequests: OpenRouter.FreeModelDailyRequests,
+            includeByokInLimit: Bool,
+            isFreeTier: Bool,
+            isManagementKey: Bool,
+            isProvisioningKey: Bool,
+            label: String,
+            rateLimit: OpenRouterContracts2.Key.Reply.Get.Data.RateLimit,
+            usage: Double,
+            usageDaily: Double,
+            usageMonthly: Double,
+            usageWeekly: Double,
+            creatorUserId: String? = nil,
+            dataPolicy: OpenRouter.KeyDataPolicy? = nil,
+            effectiveBudget: OpenRouter.KeyBudget? = nil,
+            expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            limit: Double? = nil,
+            limitRemaining: Double? = nil,
+            limitReset: String? = nil,
+            organizationId: String? = nil,
+            workspaceId: String? = nil
+        ) {
+            self.allowedDataRegions = allowedDataRegions
+            self.budgets = budgets
+            self.byokUsage = byokUsage
+            self.byokUsageDaily = byokUsageDaily
+            self.byokUsageMonthly = byokUsageMonthly
+            self.byokUsageWeekly = byokUsageWeekly
+            self.freeModelDailyRequests = freeModelDailyRequests
+            self.includeByokInLimit = includeByokInLimit
+            self.isFreeTier = isFreeTier
+            self.isManagementKey = isManagementKey
+            self.isProvisioningKey = isProvisioningKey
+            self.label = label
+            self.rateLimit = rateLimit
+            self.usage = usage
+            self.usageDaily = usageDaily
+            self.usageMonthly = usageMonthly
+            self.usageWeekly = usageWeekly
+            self.creatorUserId = creatorUserId
+            self.dataPolicy = dataPolicy
+            self.effectiveBudget = effectiveBudget
+            self.expiresAt = expiresAt
             self.limit = limit
+            self.limitRemaining = limitRemaining
+            self.limitReset = limitReset
+            self.organizationId = organizationId
             self.workspaceId = workspaceId
         }
-    }
-}
-
-extension OpenRouterContracts2.Guardrails.Policies.Moderation.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var config: OpenRouter.GuardrailModerationPolicyConfig
-        public var name: String
-        public let policyType: OpenRouterContracts2.Guardrails.Policies.Moderation.Request.Create.PolicyType
-        public var apiKeyHashes: [String]?
-        public var isWorkspaceDefault: Bool?
-        public var memberIds: [String]?
-        public var moveExistingAssignments: Bool?
-        public var optedOutApiKeyHashes: [String]?
-        public var optedOutMemberIds: [String]?
-        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-
-        public init(
-            config: OpenRouter.GuardrailModerationPolicyConfig,
-            name: String,
-            apiKeyHashes: [String]? = nil,
-            isWorkspaceDefault: Bool? = nil,
-            memberIds: [String]? = nil,
-            moveExistingAssignments: Bool? = nil,
-            optedOutApiKeyHashes: [String]? = nil,
-            optedOutMemberIds: [String]? = nil,
-            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
-        ) {
-            self.config = config
-            self.name = name
-            self.apiKeyHashes = apiKeyHashes
-            self.isWorkspaceDefault = isWorkspaceDefault
-            self.memberIds = memberIds
-            self.moveExistingAssignments = moveExistingAssignments
-            self.optedOutApiKeyHashes = optedOutApiKeyHashes
-            self.optedOutMemberIds = optedOutMemberIds
-            self.workspaceId = workspaceId
-            self.policyType = .moderation
-        }
-
-        private init(
-            config: OpenRouter.GuardrailModerationPolicyConfig,
-            name: String,
-            policyType: OpenRouterContracts2.Guardrails.Policies.Moderation.Request.Create.PolicyType,
-            apiKeyHashes: [String]?,
-            isWorkspaceDefault: Bool?,
-            memberIds: [String]?,
-            moveExistingAssignments: Bool?,
-            optedOutApiKeyHashes: [String]?,
-            optedOutMemberIds: [String]?,
-            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        ) {
-            self.config = config
-            self.name = name
-            self.policyType = policyType
-            self.apiKeyHashes = apiKeyHashes
-            self.isWorkspaceDefault = isWorkspaceDefault
-            self.memberIds = memberIds
-            self.moveExistingAssignments = moveExistingAssignments
-            self.optedOutApiKeyHashes = optedOutApiKeyHashes
-            self.optedOutMemberIds = optedOutMemberIds
-            self.workspaceId = workspaceId
-        }
-    }
-}
-
-extension OpenRouterContracts2.Guardrails.Policies.Moderation.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-
-        public init(workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
-            self.workspaceId = workspaceId
-        }
-    }
-}
-
-extension OpenRouterContracts2.Guardrails.Policies.Moderation.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Replace: Hashable, Sendable, JSON.Coded {
-        public var config: OpenRouter.GuardrailModerationPolicyConfig
-        public var name: String
-        public var apiKeyHashes: [String]?
-        public var isWorkspaceDefault: Bool?
-        public var memberIds: [String]?
-        public var optedOutApiKeyHashes: [String]?
-        public var optedOutMemberIds: [String]?
-        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-
-        public init(
-            config: OpenRouter.GuardrailModerationPolicyConfig,
-            name: String,
-            apiKeyHashes: [String]? = nil,
-            isWorkspaceDefault: Bool? = nil,
-            memberIds: [String]? = nil,
-            optedOutApiKeyHashes: [String]? = nil,
-            optedOutMemberIds: [String]? = nil,
-            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil
-        ) {
-            self.config = config
-            self.name = name
-            self.apiKeyHashes = apiKeyHashes
-            self.isWorkspaceDefault = isWorkspaceDefault
-            self.memberIds = memberIds
-            self.optedOutApiKeyHashes = optedOutApiKeyHashes
-            self.optedOutMemberIds = optedOutMemberIds
-            self.workspaceId = workspaceId
-        }
-    }
-}
-
-extension OpenRouterContracts2.Guardrails.Policies.Moderation.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-
-        public init(workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {
-            self.workspaceId = workspaceId
-        }
-    }
-}
-
-extension OpenRouterContracts2.Guardrails.Policies.Moderation.Request.Create.PolicyType {
-    public var description: String { rawValue }
-}
-
-extension OpenRouterContracts2.Guardrails.Policies.Moderation.Request.Create {
-    public enum PolicyType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case moderation
     }
 }

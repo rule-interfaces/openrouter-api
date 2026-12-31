@@ -4,18 +4,18 @@ public import JSON_Macros
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
     public struct DecisionsChoiceQuestion: Hashable, Sendable, JSON.Coded {
-        public var criteria: [String: OpenRouter.DecisionsChoiceQuestion.Criteria]
+        public var criteria: [String: OpenRouter.DecisionsChoiceQuestion.Criteria?]
         public let type: OpenRouter.DecisionsChoiceQuestion.TypeValue
         public var instructions: OpenRouter.DecisionsChoiceQuestion.Instructions?
 
-        public init(criteria: [String: OpenRouter.DecisionsChoiceQuestion.Criteria], instructions: OpenRouter.DecisionsChoiceQuestion.Instructions? = nil) {
+        public init(criteria: [String: OpenRouter.DecisionsChoiceQuestion.Criteria?], instructions: OpenRouter.DecisionsChoiceQuestion.Instructions? = nil) {
             self.criteria = criteria
             self.instructions = instructions
             self.type = .choice
         }
 
         private init(
-            criteria: [String: OpenRouter.DecisionsChoiceQuestion.Criteria],
+            criteria: [String: OpenRouter.DecisionsChoiceQuestion.Criteria?],
             type: OpenRouter.DecisionsChoiceQuestion.TypeValue,
             instructions: OpenRouter.DecisionsChoiceQuestion.Instructions?
         ) {

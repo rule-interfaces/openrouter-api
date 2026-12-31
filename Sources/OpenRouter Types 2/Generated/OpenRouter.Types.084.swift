@@ -4,25 +4,28 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PresetDesignatedVersion: Hashable, Sendable, JSON.Coded {
-        public var config: JSON
-        public var createdAt: String
-        public var creatorId: String
-        public var id: String
-        public var presetId: String
-        public var updatedAt: String
-        public var version: Int64
-        public var systemPrompt: String?
+    public struct ReasoningSummaryText: Hashable, Sendable, JSON.Coded {
+        public var text: String
+        public let type: OpenRouter.ReasoningSummaryText.TypeValue
 
-        public init(config: JSON, createdAt: String, creatorId: String, id: String, presetId: String, updatedAt: String, version: Int64, systemPrompt: String? = nil) {
-            self.config = config
-            self.createdAt = createdAt
-            self.creatorId = creatorId
-            self.id = id
-            self.presetId = presetId
-            self.updatedAt = updatedAt
-            self.version = version
-            self.systemPrompt = systemPrompt
+        public init(text: String) {
+            self.text = text
+            self.type = .summaryText
         }
+
+        private init(text: String, type: OpenRouter.ReasoningSummaryText.TypeValue) {
+            self.text = text
+            self.type = type
+        }
+    }
+}
+
+extension OpenRouter.ReasoningSummaryText.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.ReasoningSummaryText {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case summaryText = "summary_text"
     }
 }

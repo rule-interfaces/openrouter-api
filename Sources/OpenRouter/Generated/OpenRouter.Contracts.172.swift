@@ -1,7 +1,8 @@
-import OpenRouter_Contracts_3
+import OpenRouter_Contracts_4
 public import OpenRouter_Types
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
+public import OpenRouter_Types_3
+public import OpenRouter_Types_4
 
 extension OpenRouter.Path.Workspace {
     public struct Budget: Sendable {
@@ -24,7 +25,7 @@ extension OpenRouter.Path.Workspace.Budget {
         try await self.contract.workspaces.budgets.replace(
             workspaceRef: self.workspaceRef,
             interval: self.interval,
-            OpenRouterContracts3.Workspaces.Budgets.Request.Replace(limitUsd: limitUsd, includeByokInBudgets: includeByokInBudgets)
+            OpenRouterContracts4.Workspaces.Budgets.Request.Replace(limitUsd: limitUsd, includeByokInBudgets: includeByokInBudgets)
         )
     }
 

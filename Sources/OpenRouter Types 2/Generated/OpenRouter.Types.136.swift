@@ -4,40 +4,34 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RefusalDoneEvent: Hashable, Sendable, JSON.Coded {
-        public var contentIndex: Int64
+    public struct WebSearchCallInProgressEvent: Hashable, Sendable, JSON.Coded {
         public var itemId: String
         public var outputIndex: Int64
-        public var refusal: String
         public var sequenceNumber: Int64
-        public let type: OpenRouter.RefusalDoneEvent.TypeValue
+        public let type: OpenRouter.WebSearchCallInProgressEvent.TypeValue
 
-        public init(contentIndex: Int64, itemId: String, outputIndex: Int64, refusal: String, sequenceNumber: Int64) {
-            self.contentIndex = contentIndex
+        public init(itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
             self.itemId = itemId
             self.outputIndex = outputIndex
-            self.refusal = refusal
             self.sequenceNumber = sequenceNumber
-            self.type = .responseRefusalDone
+            self.type = .responseWebSearchCallInProgress
         }
 
-        private init(contentIndex: Int64, itemId: String, outputIndex: Int64, refusal: String, sequenceNumber: Int64, type: OpenRouter.RefusalDoneEvent.TypeValue) {
-            self.contentIndex = contentIndex
+        private init(itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.WebSearchCallInProgressEvent.TypeValue) {
             self.itemId = itemId
             self.outputIndex = outputIndex
-            self.refusal = refusal
             self.sequenceNumber = sequenceNumber
             self.type = type
         }
     }
 }
 
-extension OpenRouter.RefusalDoneEvent.TypeValue {
+extension OpenRouter.WebSearchCallInProgressEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.RefusalDoneEvent {
+extension OpenRouter.WebSearchCallInProgressEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseRefusalDone = "response.refusal.done"
+        case responseWebSearchCallInProgress = "response.web_search_call.in_progress"
     }
 }

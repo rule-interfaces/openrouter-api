@@ -1,71 +1,101 @@
-public import Form
-public import Form_Macros
+public import Coder
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
+public import IETF_RFC_9562
 public import Interface
-import JSON
+public import JSON
+import JSON_IETF_RFC_9562
+public import JSON_Macros
 public import OpenRouter_Types
+public import OpenRouter_Types_1
+public import OpenRouter_Types_3
 
-extension OpenRouterContracts3 {
+extension OpenRouterContracts3.Scim {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Tools: Tools.Interface, Sendable {
+    public struct OrganizationRoleMappings: OrganizationRoleMappings.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: OpenRouterContracts3.Tools.Request.ListQuery) async throws(OpenRouter.Failure) -> OpenRouter.ListToolsResponse
-            func get(name: String) async throws(OpenRouter.Failure) -> OpenRouter.GetToolResponse
+            func list() async throws(OpenRouter.Failure) -> OpenRouter.ListScimOrganizationRoleMappingsResponse
+            func create(_ request: OpenRouterContracts3.Scim.OrganizationRoleMappings.Request.Create) async throws(OpenRouter.Failure) -> OpenRouter.CreateScimOrganizationRoleMappingResponse
+            func delete(id: String) async throws(OpenRouter.Failure) -> OpenRouter.DeleteScimOrganizationRoleMappingResponse
         }
     }
 }
 
-extension OpenRouterContracts3.Tools: HTTP.Interface {}
+extension OpenRouterContracts3.Scim.OrganizationRoleMappings: HTTP.Interface {}
 
-extension OpenRouterContracts3.Tools.List: HTTP.Operation {
+extension OpenRouterContracts3.Scim.OrganizationRoleMappings.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v1/tools"
-        HTTP.Query.form(OpenRouterContracts3.Tools.Request.ListQuery.self)
+        "api/v1/scim/organization-role-mappings"
     }
 }
 
-extension OpenRouterContracts3.Tools.Get: HTTP.Operation {
+extension OpenRouterContracts3.Scim.OrganizationRoleMappings.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/tools"
-        \.name
+        .post
+        "api/v1/scim/organization-role-mappings"
+        HTTP.Body.json(OpenRouterContracts3.Scim.OrganizationRoleMappings.Request.Create.self)
     }
 }
 
-extension OpenRouterContracts3.Tools {
+extension OpenRouterContracts3.Scim.OrganizationRoleMappings.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "api/v1/scim/organization-role-mappings"
+        \.id
+    }
+}
+
+extension OpenRouterContracts3.Scim.OrganizationRoleMappings {
     public enum Request {}
 }
 
-extension OpenRouterContracts3.Tools.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
-        public var offset: Int64?
-        public var limit: Int64?
-        public var apiFormat: OpenRouterContracts3.Tools.Request.ListQuery.ApiFormat?
+extension OpenRouterContracts3.Scim.OrganizationRoleMappings.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var role: OpenRouterContracts3.Scim.OrganizationRoleMappings.Request.Create.Role
+        public var scimGroupId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
 
-        public init(offset: Int64? = nil, limit: Int64? = nil, apiFormat: OpenRouterContracts3.Tools.Request.ListQuery.ApiFormat? = nil) {
-            self.offset = offset
-            self.limit = limit
-            self.apiFormat = apiFormat
+        public init(role: OpenRouterContracts3.Scim.OrganizationRoleMappings.Request.Create.Role, scimGroupId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
+            self.role = role
+            self.scimGroupId = scimGroupId
         }
     }
 }
 
-extension OpenRouterContracts3.Tools.Request.ListQuery.ApiFormat {
-    public var description: String { rawValue }
+extension OpenRouterContracts3.Scim.OrganizationRoleMappings.Request.Create.Role {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "admin": .admin
+            case "member": .member
+            case "viewer": .viewer
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .admin: "admin"
+        case .member: "member"
+        case .viewer: "viewer"
+        case .other(let value): value
+        }
+    }
 }
 
-extension OpenRouterContracts3.Tools.Request.ListQuery {
-    public enum ApiFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case responses
-        case chatCompletions = "chat-completions"
-        case anthropicMessages = "anthropic-messages"
+extension OpenRouterContracts3.Scim.OrganizationRoleMappings.Request.Create {
+    public enum Role: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case admin
+        case member
+        case viewer
+        case other(String)
     }
 }

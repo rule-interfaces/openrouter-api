@@ -4,15 +4,18 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UnifiedBenchmarksSearchRunConfig: Hashable, Sendable, JSON.Coded {
-        public var maxAgentTurns: Int64?
-        public var reasoningEffort: String?
-        public var temperature: Double?
+    public struct RouterParams: Hashable, Sendable, JSON.Coded {
+        public var qualityFloor: Double?
+        public var throughputFloor: Double?
+        public var versionGroup: String?
+        @Rest
+        public var additional: [String: JSON]
 
-        public init(maxAgentTurns: Int64? = nil, reasoningEffort: String? = nil, temperature: Double? = nil) {
-            self.maxAgentTurns = maxAgentTurns
-            self.reasoningEffort = reasoningEffort
-            self.temperature = temperature
+        public init(qualityFloor: Double? = nil, throughputFloor: Double? = nil, versionGroup: String? = nil, additional: [String: JSON] = [:]) {
+            self.qualityFloor = qualityFloor
+            self.throughputFloor = throughputFloor
+            self.versionGroup = versionGroup
+            self.additional = additional
         }
     }
 }

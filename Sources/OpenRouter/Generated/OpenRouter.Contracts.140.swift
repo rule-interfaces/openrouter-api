@@ -1,7 +1,7 @@
 public import OpenRouter_Contracts_3
-public import OpenRouter_Types
 public import OpenRouter_Types_1
 public import OpenRouter_Types_2
+public import OpenRouter_Types_4
 
 extension OpenRouter.Path {
     public struct Systemone: Sendable {
@@ -19,7 +19,7 @@ extension OpenRouter.Path.Systemone {
         questions: [String: OpenRouterContracts3.Systemone.Request.Create.Questions],
         state: OpenRouterContracts3.Systemone.Request.Create.State,
         assets: [String: OpenRouter.DecisionsImageAsset]? = nil,
-        provider: OpenRouterContracts3.Systemone.Request.Create.Provider? = nil,
+        provider: OpenRouter.ProviderPreferences? = nil,
         sessionId: String? = nil,
         trace: OpenRouter.TraceConfig? = nil,
         user: String? = nil

@@ -3,55 +3,25 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ConfigurationUpdateReasoning: Hashable, Sendable, JSON.Coded {
-        public var effort: OpenRouter.ConfigurationUpdateReasoning.Effort
+    public struct FormatJsonObjectConfig: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.FormatJsonObjectConfig.TypeValue
 
-        public init(effort: OpenRouter.ConfigurationUpdateReasoning.Effort) {
-            self.effort = effort
+        public init() {
+            self.type = .jsonObject
+        }
+
+        private init(type: OpenRouter.FormatJsonObjectConfig.TypeValue) {
+            self.type = type
         }
     }
 }
 
-extension OpenRouter.ConfigurationUpdateReasoning.Effort {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "max": .max
-            case "xhigh": .xhigh
-            case "high": .high
-            case "medium": .medium
-            case "low": .low
-            case "minimal": .minimal
-            case "none": .none
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .max: "max"
-        case .xhigh: "xhigh"
-        case .high: "high"
-        case .medium: "medium"
-        case .low: "low"
-        case .minimal: "minimal"
-        case .none: "none"
-        case .other(let value): value
-        }
-    }
+extension OpenRouter.FormatJsonObjectConfig.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenRouter.ConfigurationUpdateReasoning {
-    public enum Effort: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case max
-        case xhigh
-        case high
-        case medium
-        case low
-        case minimal
-        case none
-        case other(String)
+extension OpenRouter.FormatJsonObjectConfig {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case jsonObject = "json_object"
     }
 }

@@ -3,19 +3,28 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DABenchmarkEntry: Hashable, Sendable, JSON.Coded {
-        public var arena: String
-        public var category: String
-        public var elo: Double
-        public var rank: Int64
-        public var winRate: Double
+    public struct EnumCapability: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.EnumCapability.TypeValue
+        public var values: [String]
 
-        public init(arena: String, category: String, elo: Double, rank: Int64, winRate: Double) {
-            self.arena = arena
-            self.category = category
-            self.elo = elo
-            self.rank = rank
-            self.winRate = winRate
+        public init(values: [String]) {
+            self.values = values
+            self.type = .`enum`
         }
+
+        private init(type: OpenRouter.EnumCapability.TypeValue, values: [String]) {
+            self.type = type
+            self.values = values
+        }
+    }
+}
+
+extension OpenRouter.EnumCapability.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.EnumCapability {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case `enum`
     }
 }

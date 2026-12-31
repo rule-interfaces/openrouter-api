@@ -1,152 +1,120 @@
 public import Coder
+import Coder_Macros
 public import Form
-import Form_IETF_RFC_4122
+import Form_IETF_RFC_3339
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
+public import IETF_RFC_3339
 import IETF_RFC_9110
-public import IETF_RFC_9562
 public import Interface
 public import JSON
-import JSON_IETF_RFC_9562
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import OpenRouter_Types
 public import OpenRouter_Types_1
 public import OpenRouter_Types_3
-public import OpenRouter_Types_4
 
-extension OpenRouterContracts3.Scim {
+extension OpenRouterContracts3.Routing {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct GroupMappings: GroupMappings.Interface, Sendable {
+    public struct ProviderConfigs: ProviderConfigs.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: OpenRouterContracts3.Scim.GroupMappings.Request.ListQuery) async throws(OpenRouter.Failure) -> OpenRouter.ListScimGroupMappingsResponse
-            func create(_ request: OpenRouterContracts3.Scim.GroupMappings.Request.Create) async throws(OpenRouter.Failure) -> OpenRouter.CreateScimGroupMappingResponse
-            func get(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) async throws(OpenRouter.Failure) -> OpenRouter.GetScimGroupMappingResponse
-            func update(
-                id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-                _ request: OpenRouterContracts3.Scim.GroupMappings.Request.Update
-            ) async throws(OpenRouter.Failure) -> OpenRouter.UpdateScimGroupMappingResponse
+            func list() async throws(OpenRouter.Failure) -> OpenRouter.ListProviderRoutingConfigsResponse
+            func get(workspaceId: String) async throws(OpenRouter.Failure) -> OpenRouter.ProviderRoutingConfigResponse
+            func update(workspaceId: String, _ request: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update) async throws(OpenRouter.Failure) -> OpenRouter.ProviderRoutingConfigResponse
             func delete(
-                id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-                _ query: OpenRouterContracts3.Scim.GroupMappings.Request.DeleteQuery
-            ) async throws(OpenRouter.Failure) -> OpenRouter.DeleteScimGroupMappingResponse
+                workspaceId: String,
+                _ query: OpenRouterContracts3.Routing.ProviderConfigs.Request.DeleteQuery
+            ) async throws(OpenRouter.Failure) -> OpenRouter.DeleteProviderRoutingConfigResponse
         }
     }
 }
 
-extension OpenRouterContracts3.Scim.GroupMappings: HTTP.Interface {}
+extension OpenRouterContracts3.Routing.ProviderConfigs: HTTP.Interface {}
 
-extension OpenRouterContracts3.Scim.GroupMappings.List: HTTP.Operation {
+extension OpenRouterContracts3.Routing.ProviderConfigs.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v1/scim/group-mappings"
-        HTTP.Query.form(OpenRouterContracts3.Scim.GroupMappings.Request.ListQuery.self)
+        "api/v1/routing/provider-configs"
     }
 }
 
-extension OpenRouterContracts3.Scim.GroupMappings.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "api/v1/scim/group-mappings"
-        HTTP.Body.json(OpenRouterContracts3.Scim.GroupMappings.Request.Create.self)
-    }
-}
-
-extension OpenRouterContracts3.Scim.GroupMappings.Get: HTTP.Operation {
+extension OpenRouterContracts3.Routing.ProviderConfigs.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "api/v1/scim/group-mappings"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
+        "api/v1/routing/provider-configs"
+        \.workspaceId
     }
 }
 
-extension OpenRouterContracts3.Scim.GroupMappings.Update: HTTP.Operation {
+extension OpenRouterContracts3.Routing.ProviderConfigs.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .patch
-        "api/v1/scim/group-mappings"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        HTTP.Body.json(OpenRouterContracts3.Scim.GroupMappings.Request.Update.self)
+        "api/v1/routing/provider-configs"
+        \.workspaceId
+        HTTP.Body.json(OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.self)
     }
 }
 
-extension OpenRouterContracts3.Scim.GroupMappings.Delete: HTTP.Operation {
+extension OpenRouterContracts3.Routing.ProviderConfigs.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "api/v1/scim/group-mappings"
-        HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
-        HTTP.Query.form(OpenRouterContracts3.Scim.GroupMappings.Request.DeleteQuery.self)
+        "api/v1/routing/provider-configs"
+        \.workspaceId
+        HTTP.Query.form(OpenRouterContracts3.Routing.ProviderConfigs.Request.DeleteQuery.self)
     }
 }
 
-extension OpenRouterContracts3.Scim.GroupMappings {
+extension OpenRouterContracts3.Routing.ProviderConfigs {
     public enum Request {}
 }
 
-extension OpenRouterContracts3.Scim.GroupMappings.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
-        public var offset: Int64?
-        public var limit: Int64?
-
-        public init(offset: Int64? = nil, limit: Int64? = nil) {
-            self.offset = offset
-            self.limit = limit
-        }
-    }
-}
-
-extension OpenRouterContracts3.Scim.GroupMappings.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var role: OpenRouterContracts3.Scim.GroupMappings.Request.Create.Role
-        public var scimGroupId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-
-        public init(role: OpenRouterContracts3.Scim.GroupMappings.Request.Create.Role, scimGroupId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
-            self.role = role
-            self.scimGroupId = scimGroupId
-            self.workspaceId = workspaceId
-        }
-    }
-}
-
-extension OpenRouterContracts3.Scim.GroupMappings.Request {
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
-        public var role: OpenRouterContracts3.Scim.GroupMappings.Request.Update.Role
+        public var `default`: [OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default]?
+        public var models: [String: [OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models]]?
+        public var requestOverrides: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides?
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
-        public init(role: OpenRouterContracts3.Scim.GroupMappings.Request.Update.Role) {
-            self.role = role
+        public init(
+            default: [OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default]? = nil,
+            models: [String: [OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models]]? = nil,
+            requestOverrides: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides? = nil,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+        ) {
+            self.`default` = `default`
+            self.models = models
+            self.requestOverrides = requestOverrides
+            self.updatedAt = updatedAt
         }
     }
 }
 
-extension OpenRouterContracts3.Scim.GroupMappings.Request {
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var keepMembers: OpenRouterContracts3.Scim.GroupMappings.Request.DeleteQuery.KeepMembers
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
-        public init(keepMembers: OpenRouterContracts3.Scim.GroupMappings.Request.DeleteQuery.KeepMembers) {
-            self.keepMembers = keepMembers
+        public init(updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
+            self.updatedAt = updatedAt
         }
     }
 }
 
-extension OpenRouterContracts3.Scim.GroupMappings.Request.Create.Role {
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default.Provider.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "admin": .admin
-            case "member": .member
-            case "viewer": .viewer
-            case "restricted_viewer": .restrictedViewer
+            case "public": .`public`
+            case "byok": .byok
+            case "onprem": .onprem
             default: .other(rawValue)
             }
     }
@@ -155,33 +123,30 @@ extension OpenRouterContracts3.Scim.GroupMappings.Request.Create.Role {
 
     public var description: String {
         switch self {
-        case .admin: "admin"
-        case .member: "member"
-        case .viewer: "viewer"
-        case .restrictedViewer: "restricted_viewer"
+        case .`public`: "public"
+        case .byok: "byok"
+        case .onprem: "onprem"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouterContracts3.Scim.GroupMappings.Request.Create {
-    public enum Role: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case admin
-        case member
-        case viewer
-        case restrictedViewer
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default.Provider {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case `public`
+        case byok
+        case onprem
         case other(String)
     }
 }
 
-extension OpenRouterContracts3.Scim.GroupMappings.Request.Update.Role {
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default.Split.SplitValue.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "admin": .admin
-            case "member": .member
-            case "viewer": .viewer
-            case "restricted_viewer": .restrictedViewer
+            case "public": .`public`
+            case "byok": .byok
+            case "onprem": .onprem
             default: .other(rawValue)
             }
     }
@@ -190,60 +155,454 @@ extension OpenRouterContracts3.Scim.GroupMappings.Request.Update.Role {
 
     public var description: String {
         switch self {
-        case .admin: "admin"
-        case .member: "member"
-        case .viewer: "viewer"
-        case .restrictedViewer: "restricted_viewer"
+        case .`public`: "public"
+        case .byok: "byok"
+        case .onprem: "onprem"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouterContracts3.Scim.GroupMappings.Request.Update {
-    public enum Role: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case admin
-        case member
-        case viewer
-        case restrictedViewer
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default.Split.SplitValue {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case `public`
+        case byok
+        case onprem
         case other(String)
     }
 }
 
-extension OpenRouterContracts3.Scim.GroupMappings.Request.DeleteQuery.KeepMembers.Choice {
-    public var description: String { rawValue }
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default.Split {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SplitValue: Hashable, Sendable, JSON.Coded {
+        public var provider: String
+        public var share: Int64
+        public var type: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default.Split.SplitValue.TypeValue
+
+        public init(provider: String, share: Int64, type: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default.Split.SplitValue.TypeValue) {
+            self.provider = provider
+            self.share = share
+            self.type = type
+        }
+    }
 }
 
-extension OpenRouterContracts3.Scim.GroupMappings.Request.DeleteQuery.KeepMembers {
-    public static var fields: OpenRouter.Choices<Self> {
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default {
+    public static var coder: OpenRouter.Alternatives<Self> {
         .init(
-            read: { (node: Form.Node) throws(Form.Error) in
-                if let value = OpenRouter.read(OpenRouterContracts3.Scim.GroupMappings.Request.DeleteQuery.KeepMembers.Choice.fields, node) { return .choice(value) }
-                if let value = OpenRouter.read(Bool.fields, node) { return .flag(value) }
-                if case .value(let text) = node { return .other(text) }
-                throw .shape(path: [], expected: "one of 2 forms")
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && OpenRouter.has(json, ["provider", "type"]) {
+                    return .provider(try OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default.Provider.coder.parse(json: json))
+                }
+                if json.isObject && OpenRouter.has(json, ["split"]) { return .split(try OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default.Split.coder.parse(json: json)) }
+                return .other(json)
             },
-            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+            write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .choice(let value): try OpenRouterContracts3.Scim.GroupMappings.Request.DeleteQuery.KeepMembers.Choice.fields.serialize(value, into: &node)
-                case .flag(let value): try Bool.fields.serialize(value, into: &node)
-                case .other(let value): node = .value(value)
+                case .provider(let value): try OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default.Provider.coder.json(value)
+                case .split(let value): try OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default.Split.coder.json(value)
+                case .other(let value): value
                 }
             }
         )
     }
 }
 
-extension OpenRouterContracts3.Scim.GroupMappings.Request.DeleteQuery.KeepMembers {
-    public enum Choice: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case `true`
-        case `false`
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Provider: Hashable, Sendable, JSON.Coded {
+        public var provider: String
+        public var type: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default.Provider.TypeValue
+
+        public init(provider: String, type: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default.Provider.TypeValue) {
+            self.provider = provider
+            self.type = type
+        }
     }
 }
 
-extension OpenRouterContracts3.Scim.GroupMappings.Request.DeleteQuery {
-    public indirect enum KeepMembers: Hashable, Sendable, Form.Coded {
-        case choice(OpenRouterContracts3.Scim.GroupMappings.Request.DeleteQuery.KeepMembers.Choice)
-        case flag(Bool)
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Split: Hashable, Sendable, JSON.Coded {
+        public var split: [OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default.Split.SplitValue]
+
+        public init(split: [OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default.Split.SplitValue]) {
+            self.split = split
+        }
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models.Provider.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "public": .`public`
+            case "byok": .byok
+            case "onprem": .onprem
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .`public`: "public"
+        case .byok: "byok"
+        case .onprem: "onprem"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models.Provider {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case `public`
+        case byok
+        case onprem
         case other(String)
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models.Split.SplitValue.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "public": .`public`
+            case "byok": .byok
+            case "onprem": .onprem
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .`public`: "public"
+        case .byok: "byok"
+        case .onprem: "onprem"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models.Split.SplitValue {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case `public`
+        case byok
+        case onprem
+        case other(String)
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models.Split {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SplitValue: Hashable, Sendable, JSON.Coded {
+        public var provider: String
+        public var share: Int64
+        public var type: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models.Split.SplitValue.TypeValue
+
+        public init(provider: String, share: Int64, type: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models.Split.SplitValue.TypeValue) {
+            self.provider = provider
+            self.share = share
+            self.type = type
+        }
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && OpenRouter.has(json, ["provider", "type"]) {
+                    return .provider(try OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models.Provider.coder.parse(json: json))
+                }
+                if json.isObject && OpenRouter.has(json, ["split"]) { return .split(try OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models.Split.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .provider(let value): try OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models.Provider.coder.json(value)
+                case .split(let value): try OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models.Split.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Provider: Hashable, Sendable, JSON.Coded {
+        public var provider: String
+        public var type: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models.Provider.TypeValue
+
+        public init(provider: String, type: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models.Provider.TypeValue) {
+            self.provider = provider
+            self.type = type
+        }
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Split: Hashable, Sendable, JSON.Coded {
+        public var split: [OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models.Split.SplitValue]
+
+        public init(split: [OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models.Split.SplitValue]) {
+            self.split = split
+        }
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.DefaultAction {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ignore": .ignore
+            case "reject": .reject
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .ignore: "ignore"
+        case .reject: "reject"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields.ProviderAllowFallbacks {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "allow": .allow
+            case "ignore": .ignore
+            case "reject": .reject
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .allow: "allow"
+        case .ignore: "ignore"
+        case .reject: "reject"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields.ProviderIgnore {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "allow": .allow
+            case "ignore": .ignore
+            case "reject": .reject
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .allow: "allow"
+        case .ignore: "ignore"
+        case .reject: "reject"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields.ProviderOnly {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "allow": .allow
+            case "ignore": .ignore
+            case "reject": .reject
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .allow: "allow"
+        case .ignore: "ignore"
+        case .reject: "reject"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields.ProviderOrder {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "allow": .allow
+            case "ignore": .ignore
+            case "reject": .reject
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .allow: "allow"
+        case .ignore: "ignore"
+        case .reject: "reject"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields.ProviderSort {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "allow": .allow
+            case "ignore": .ignore
+            case "reject": .reject
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .allow: "allow"
+        case .ignore: "ignore"
+        case .reject: "reject"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields {
+    public enum ProviderAllowFallbacks: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case allow
+        case ignore
+        case reject
+        case other(String)
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields {
+    public enum ProviderIgnore: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case allow
+        case ignore
+        case reject
+        case other(String)
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields {
+    public enum ProviderOnly: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case allow
+        case ignore
+        case reject
+        case other(String)
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields {
+    public enum ProviderOrder: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case allow
+        case ignore
+        case reject
+        case other(String)
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields {
+    public enum ProviderSort: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case allow
+        case ignore
+        case reject
+        case other(String)
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides {
+    public enum DefaultAction: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case ignore
+        case reject
+        case other(String)
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Fields: Hashable, Sendable, JSON.Coded {
+        @Named("provider.allow_fallbacks")
+        public var providerAllowFallbacks: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields.ProviderAllowFallbacks?
+        @Named("provider.ignore")
+        public var providerIgnore: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields.ProviderIgnore?
+        @Named("provider.only")
+        public var providerOnly: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields.ProviderOnly?
+        @Named("provider.order")
+        public var providerOrder: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields.ProviderOrder?
+        @Named("provider.sort")
+        public var providerSort: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields.ProviderSort?
+
+        public init(
+            providerAllowFallbacks: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields.ProviderAllowFallbacks? = nil,
+            providerIgnore: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields.ProviderIgnore? = nil,
+            providerOnly: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields.ProviderOnly? = nil,
+            providerOrder: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields.ProviderOrder? = nil,
+            providerSort: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields.ProviderSort? = nil
+        ) {
+            self.providerAllowFallbacks = providerAllowFallbacks
+            self.providerIgnore = providerIgnore
+            self.providerOnly = providerOnly
+            self.providerOrder = providerOrder
+            self.providerSort = providerSort
+        }
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update {
+    public enum Default: Hashable, Sendable, JSON.Coded {
+        indirect case provider(OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default.Provider)
+        indirect case split(OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Default.Split)
+        case other(JSON)
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update {
+    public enum Models: Hashable, Sendable, JSON.Coded {
+        indirect case provider(OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models.Provider)
+        indirect case split(OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.Models.Split)
+        case other(JSON)
+    }
+}
+
+extension OpenRouterContracts3.Routing.ProviderConfigs.Request.Update {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct RequestOverrides: Hashable, Sendable, JSON.Coded {
+        public var defaultAction: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.DefaultAction
+        public var fields: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields
+
+        public init(
+            defaultAction: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.DefaultAction,
+            fields: OpenRouterContracts3.Routing.ProviderConfigs.Request.Update.RequestOverrides.Fields
+        ) {
+            self.defaultAction = defaultAction
+            self.fields = fields
+        }
     }
 }

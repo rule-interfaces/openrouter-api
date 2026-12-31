@@ -3,13 +3,13 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FusionCallPanelDeltaEvent: Hashable, Sendable, JSON.Coded {
+    public struct FusionCallPanelReasoningDeltaEvent: Hashable, Sendable, JSON.Coded {
         public var delta: String
         public var itemId: String
         public var model: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public let type: OpenRouter.FusionCallPanelDeltaEvent.TypeValue
+        public let type: OpenRouter.FusionCallPanelReasoningDeltaEvent.TypeValue
 
         public init(delta: String, itemId: String, model: String, outputIndex: Int64, sequenceNumber: Int64) {
             self.delta = delta
@@ -17,10 +17,10 @@ extension OpenRouter {
             self.model = model
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.type = .responseFusionCallPanelDelta
+            self.type = .responseFusionCallPanelReasoningDelta
         }
 
-        private init(delta: String, itemId: String, model: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.FusionCallPanelDeltaEvent.TypeValue) {
+        private init(delta: String, itemId: String, model: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.FusionCallPanelReasoningDeltaEvent.TypeValue) {
             self.delta = delta
             self.itemId = itemId
             self.model = model
@@ -31,12 +31,12 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.FusionCallPanelDeltaEvent.TypeValue {
+extension OpenRouter.FusionCallPanelReasoningDeltaEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.FusionCallPanelDeltaEvent {
+extension OpenRouter.FusionCallPanelReasoningDeltaEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseFusionCallPanelDelta = "response.fusion_call.panel.delta"
+        case responseFusionCallPanelReasoningDelta = "response.fusion_call.panel.reasoning.delta"
     }
 }

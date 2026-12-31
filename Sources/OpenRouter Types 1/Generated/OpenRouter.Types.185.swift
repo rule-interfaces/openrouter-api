@@ -3,43 +3,40 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FusionCallPanelFailedEvent: Hashable, Sendable, JSON.Coded {
-        public var error: String
+    public struct FusionCallAnalysisInProgressEvent: Hashable, Sendable, JSON.Coded {
+        public var analystModel: String
         public var itemId: String
-        public var model: String
+        public var judgeModel: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public let type: OpenRouter.FusionCallPanelFailedEvent.TypeValue
-        public var statusCode: Int64?
+        public let type: OpenRouter.FusionCallAnalysisInProgressEvent.TypeValue
 
-        public init(error: String, itemId: String, model: String, outputIndex: Int64, sequenceNumber: Int64, statusCode: Int64? = nil) {
-            self.error = error
+        public init(analystModel: String, itemId: String, judgeModel: String, outputIndex: Int64, sequenceNumber: Int64) {
+            self.analystModel = analystModel
             self.itemId = itemId
-            self.model = model
+            self.judgeModel = judgeModel
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.statusCode = statusCode
-            self.type = .responseFusionCallPanelFailed
+            self.type = .responseFusionCallAnalysisInProgress
         }
 
-        private init(error: String, itemId: String, model: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.FusionCallPanelFailedEvent.TypeValue, statusCode: Int64?) {
-            self.error = error
+        private init(analystModel: String, itemId: String, judgeModel: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.FusionCallAnalysisInProgressEvent.TypeValue) {
+            self.analystModel = analystModel
             self.itemId = itemId
-            self.model = model
+            self.judgeModel = judgeModel
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
             self.type = type
-            self.statusCode = statusCode
         }
     }
 }
 
-extension OpenRouter.FusionCallPanelFailedEvent.TypeValue {
+extension OpenRouter.FusionCallAnalysisInProgressEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.FusionCallPanelFailedEvent {
+extension OpenRouter.FusionCallAnalysisInProgressEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseFusionCallPanelFailed = "response.fusion_call.panel.failed"
+        case responseFusionCallAnalysisInProgress = "response.fusion_call.analysis.in_progress"
     }
 }

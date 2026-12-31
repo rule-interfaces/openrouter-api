@@ -3,28 +3,28 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicBashCodeExecutionOutput: Hashable, Sendable, JSON.Coded {
-        public var fileId: String
-        public let type: OpenRouter.AnthropicBashCodeExecutionOutput.TypeValue
+    public struct AnthropicToolReference: Hashable, Sendable, JSON.Coded {
+        public var toolName: String
+        public let type: OpenRouter.AnthropicToolReference.TypeValue
 
-        public init(fileId: String) {
-            self.fileId = fileId
-            self.type = .bashCodeExecutionOutput
+        public init(toolName: String) {
+            self.toolName = toolName
+            self.type = .toolReference
         }
 
-        private init(fileId: String, type: OpenRouter.AnthropicBashCodeExecutionOutput.TypeValue) {
-            self.fileId = fileId
+        private init(toolName: String, type: OpenRouter.AnthropicToolReference.TypeValue) {
+            self.toolName = toolName
             self.type = type
         }
     }
 }
 
-extension OpenRouter.AnthropicBashCodeExecutionOutput.TypeValue {
+extension OpenRouter.AnthropicToolReference.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicBashCodeExecutionOutput {
+extension OpenRouter.AnthropicToolReference {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case bashCodeExecutionOutput = "bash_code_execution_output"
+        case toolReference = "tool_reference"
     }
 }

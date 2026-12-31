@@ -4,28 +4,28 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PredictionContentText: Hashable, Sendable, JSON.Coded {
-        public var text: String
-        public let type: OpenRouter.PredictionContentText.TypeValue
+    public struct StopServerToolsWhenMaxCost: Hashable, Sendable, JSON.Coded {
+        public var maxCostInDollars: Double
+        public let type: OpenRouter.StopServerToolsWhenMaxCost.TypeValue
 
-        public init(text: String) {
-            self.text = text
-            self.type = .text
+        public init(maxCostInDollars: Double) {
+            self.maxCostInDollars = maxCostInDollars
+            self.type = .maxCost
         }
 
-        private init(text: String, type: OpenRouter.PredictionContentText.TypeValue) {
-            self.text = text
+        private init(maxCostInDollars: Double, type: OpenRouter.StopServerToolsWhenMaxCost.TypeValue) {
+            self.maxCostInDollars = maxCostInDollars
             self.type = type
         }
     }
 }
 
-extension OpenRouter.PredictionContentText.TypeValue {
+extension OpenRouter.StopServerToolsWhenMaxCost.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.PredictionContentText {
+extension OpenRouter.StopServerToolsWhenMaxCost {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case text
+        case maxCost = "max_cost"
     }
 }

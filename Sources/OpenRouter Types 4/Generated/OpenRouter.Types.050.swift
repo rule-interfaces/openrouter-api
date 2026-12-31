@@ -2,121 +2,76 @@ public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
 public import OpenRouter_Types_2
-public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EmbeddingsModel: Hashable, Sendable, JSON.Coded {
-        public var architecture: OpenRouter.ModelArchitecture
-        public var canonicalSlug: String
-        public var created: Int64
-        public var endpoints: [String]
-        public var id: String
-        public var links: OpenRouter.ModelLinks
-        public var name: String
-        public var pricing: OpenRouter.PublicPricing
-        public var supportedParameters: [OpenRouter.EmbeddingsModel.SupportedParameters]
-        public var topProvider: OpenRouter.TopProviderInfo
-        public var aliasTarget: OpenRouter.ModelAliasTarget?
-        public var benchmarks: OpenRouter.ModelBenchmarks?
-        public var contextLength: Int64?
-        public var defaultParameters: OpenRouter.DefaultParameters?
-        public var description: String?
-        public var expirationDate: String?
-        public var huggingFaceId: String?
-        public var isOpenWeight: Bool?
-        public var knowledgeCutoff: String?
-        public var perRequestLimits: OpenRouter.PerRequestLimits?
-        public var reasoning: OpenRouter.ModelReasoning?
-        public var supportedVoices: [String]?
-        public var inputModalities: [OpenRouter.ModelInputModalityV2]?
-        public var outputModalities: [OpenRouter.ModelOutputModalityV2]?
+    public struct ChatWebSearchShorthand: Hashable, Sendable, JSON.Coded {
+        public var type: OpenRouter.ChatWebSearchShorthand.TypeValue
+        public var allowUncappedNative: Bool?
+        public var allowedDomains: [String]?
+        public var engine: OpenRouter.ChatWebSearchShorthand.Engine?
+        public var excludeDomains: [String]?
+        public var excludedDomains: [String]?
+        public var includeDomains: [String]?
+        public var maxCharacters: Int64?
+        public var maxResults: Int64?
+        public var maxTotalResults: Int64?
+        public var maxUses: Int64?
+        public var mode: OpenRouter.ChatWebSearchShorthand.Mode?
+        public var parameters: OpenRouter.WebSearchConfig?
+        public var searchContextSize: OpenRouter.ChatWebSearchShorthand.SearchContextSize?
+        public var userLocation: OpenRouter.WebSearchUserLocationServerTool?
+        public var xSearch: OpenRouter.XSearchOptions?
 
+        @inline(never)
         public init(
-            architecture: OpenRouter.ModelArchitecture,
-            canonicalSlug: String,
-            created: Int64,
-            endpoints: [String],
-            id: String,
-            links: OpenRouter.ModelLinks,
-            name: String,
-            pricing: OpenRouter.PublicPricing,
-            supportedParameters: [OpenRouter.EmbeddingsModel.SupportedParameters],
-            topProvider: OpenRouter.TopProviderInfo,
-            aliasTarget: OpenRouter.ModelAliasTarget? = nil,
-            benchmarks: OpenRouter.ModelBenchmarks? = nil,
-            contextLength: Int64? = nil,
-            defaultParameters: OpenRouter.DefaultParameters? = nil,
-            description: String? = nil,
-            expirationDate: String? = nil,
-            huggingFaceId: String? = nil,
-            isOpenWeight: Bool? = nil,
-            knowledgeCutoff: String? = nil,
-            perRequestLimits: OpenRouter.PerRequestLimits? = nil,
-            reasoning: OpenRouter.ModelReasoning? = nil,
-            supportedVoices: [String]? = nil,
-            inputModalities: [OpenRouter.ModelInputModalityV2]? = nil,
-            outputModalities: [OpenRouter.ModelOutputModalityV2]? = nil
+            type: OpenRouter.ChatWebSearchShorthand.TypeValue,
+            allowUncappedNative: Bool? = nil,
+            allowedDomains: [String]? = nil,
+            engine: OpenRouter.ChatWebSearchShorthand.Engine? = nil,
+            excludeDomains: [String]? = nil,
+            excludedDomains: [String]? = nil,
+            includeDomains: [String]? = nil,
+            maxCharacters: Int64? = nil,
+            maxResults: Int64? = nil,
+            maxTotalResults: Int64? = nil,
+            maxUses: Int64? = nil,
+            mode: OpenRouter.ChatWebSearchShorthand.Mode? = nil,
+            parameters: OpenRouter.WebSearchConfig? = nil,
+            searchContextSize: OpenRouter.ChatWebSearchShorthand.SearchContextSize? = nil,
+            userLocation: OpenRouter.WebSearchUserLocationServerTool? = nil,
+            xSearch: OpenRouter.XSearchOptions? = nil
         ) {
-            self.architecture = architecture
-            self.canonicalSlug = canonicalSlug
-            self.created = created
-            self.endpoints = endpoints
-            self.id = id
-            self.links = links
-            self.name = name
-            self.pricing = pricing
-            self.supportedParameters = supportedParameters
-            self.topProvider = topProvider
-            self.aliasTarget = aliasTarget
-            self.benchmarks = benchmarks
-            self.contextLength = contextLength
-            self.defaultParameters = defaultParameters
-            self.description = description
-            self.expirationDate = expirationDate
-            self.huggingFaceId = huggingFaceId
-            self.isOpenWeight = isOpenWeight
-            self.knowledgeCutoff = knowledgeCutoff
-            self.perRequestLimits = perRequestLimits
-            self.reasoning = reasoning
-            self.supportedVoices = supportedVoices
-            self.inputModalities = inputModalities
-            self.outputModalities = outputModalities
+            self.type = type
+            self.allowUncappedNative = allowUncappedNative
+            self.allowedDomains = allowedDomains
+            self.engine = engine
+            self.excludeDomains = excludeDomains
+            self.excludedDomains = excludedDomains
+            self.includeDomains = includeDomains
+            self.maxCharacters = maxCharacters
+            self.maxResults = maxResults
+            self.maxTotalResults = maxTotalResults
+            self.maxUses = maxUses
+            self.mode = mode
+            self.parameters = parameters
+            self.searchContextSize = searchContextSize
+            self.userLocation = userLocation
+            self.xSearch = xSearch
         }
     }
 }
 
-extension OpenRouter.EmbeddingsModel.SupportedParameters {
+extension OpenRouter.ChatWebSearchShorthand.Engine {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "temperature": .temperature
-            case "top_p": .topP
-            case "top_k": .topK
-            case "min_p": .minP
-            case "top_a": .topA
-            case "frequency_penalty": .frequencyPenalty
-            case "presence_penalty": .presencePenalty
-            case "repetition_penalty": .repetitionPenalty
-            case "max_tokens": .maxTokens
-            case "max_completion_tokens": .maxCompletionTokens
-            case "logit_bias": .logitBias
-            case "logprobs": .logprobs
-            case "top_logprobs": .topLogprobs
-            case "prediction": .prediction
-            case "seed": .seed
-            case "response_format": .responseFormat
-            case "structured_outputs": .structuredOutputs
-            case "strict_tool_schemas": .strictToolSchemas
-            case "stop": .stop
-            case "tools": .tools
-            case "tool_choice": .toolChoice
-            case "parallel_tool_calls": .parallelToolCalls
-            case "include_reasoning": .includeReasoning
-            case "reasoning": .reasoning
-            case "reasoning_effort": .reasoningEffort
-            case "web_search_options": .webSearchOptions
-            case "verbosity": .verbosity
+            case "native": .native
+            case "exa": .exa
+            case "parallel": .parallel
+            case "firecrawl": .firecrawl
+            case "perplexity": .perplexity
+            case "auto": .auto
             default: .other(rawValue)
             }
     }
@@ -125,67 +80,142 @@ extension OpenRouter.EmbeddingsModel.SupportedParameters {
 
     public var description: String {
         switch self {
-        case .temperature: "temperature"
-        case .topP: "top_p"
-        case .topK: "top_k"
-        case .minP: "min_p"
-        case .topA: "top_a"
-        case .frequencyPenalty: "frequency_penalty"
-        case .presencePenalty: "presence_penalty"
-        case .repetitionPenalty: "repetition_penalty"
-        case .maxTokens: "max_tokens"
-        case .maxCompletionTokens: "max_completion_tokens"
-        case .logitBias: "logit_bias"
-        case .logprobs: "logprobs"
-        case .topLogprobs: "top_logprobs"
-        case .prediction: "prediction"
-        case .seed: "seed"
-        case .responseFormat: "response_format"
-        case .structuredOutputs: "structured_outputs"
-        case .strictToolSchemas: "strict_tool_schemas"
-        case .stop: "stop"
-        case .tools: "tools"
-        case .toolChoice: "tool_choice"
-        case .parallelToolCalls: "parallel_tool_calls"
-        case .includeReasoning: "include_reasoning"
-        case .reasoning: "reasoning"
-        case .reasoningEffort: "reasoning_effort"
-        case .webSearchOptions: "web_search_options"
-        case .verbosity: "verbosity"
+        case .native: "native"
+        case .exa: "exa"
+        case .parallel: "parallel"
+        case .firecrawl: "firecrawl"
+        case .perplexity: "perplexity"
+        case .auto: "auto"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.EmbeddingsModel {
-    public enum SupportedParameters: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case temperature
-        case topP
-        case topK
-        case minP
-        case topA
-        case frequencyPenalty
-        case presencePenalty
-        case repetitionPenalty
-        case maxTokens
-        case maxCompletionTokens
-        case logitBias
-        case logprobs
-        case topLogprobs
-        case prediction
-        case seed
-        case responseFormat
-        case structuredOutputs
-        case strictToolSchemas
-        case stop
-        case tools
-        case toolChoice
-        case parallelToolCalls
-        case includeReasoning
-        case reasoning
-        case reasoningEffort
-        case webSearchOptions
-        case verbosity
+extension OpenRouter.ChatWebSearchShorthand.Mode {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "instant": .instant
+            case "fast": .fast
+            case "auto": .auto
+            case "deep-lite": .deepLite
+            case "deep": .deep
+            case "deep-reasoning": .deepReasoning
+            case "turbo": .turbo
+            case "basic": .basic
+            case "advanced": .advanced
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .instant: "instant"
+        case .fast: "fast"
+        case .auto: "auto"
+        case .deepLite: "deep-lite"
+        case .deep: "deep"
+        case .deepReasoning: "deep-reasoning"
+        case .turbo: "turbo"
+        case .basic: "basic"
+        case .advanced: "advanced"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ChatWebSearchShorthand.SearchContextSize {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "low": .low
+            case "medium": .medium
+            case "high": .high
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .low: "low"
+        case .medium: "medium"
+        case .high: "high"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ChatWebSearchShorthand.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "web_search": .webSearch
+            case "web_search_preview": .webSearchPreview
+            case "web_search_preview_2025_03_11": .webSearchPreview20250311
+            case "web_search_2025_08_26": .webSearch20250826
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .webSearch: "web_search"
+        case .webSearchPreview: "web_search_preview"
+        case .webSearchPreview20250311: "web_search_preview_2025_03_11"
+        case .webSearch20250826: "web_search_2025_08_26"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ChatWebSearchShorthand {
+    public enum Engine: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case native
+        case exa
+        case parallel
+        case firecrawl
+        case perplexity
+        case auto
+        case other(String)
+    }
+}
+
+extension OpenRouter.ChatWebSearchShorthand {
+    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case instant
+        case fast
+        case auto
+        case deepLite
+        case deep
+        case deepReasoning
+        case turbo
+        case basic
+        case advanced
+        case other(String)
+    }
+}
+
+extension OpenRouter.ChatWebSearchShorthand {
+    public enum SearchContextSize: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case low
+        case medium
+        case high
+        case other(String)
+    }
+}
+
+extension OpenRouter.ChatWebSearchShorthand {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case webSearch
+        case webSearchPreview
+        case webSearchPreview20250311
+        case webSearch20250826
         case other(String)
     }
 }

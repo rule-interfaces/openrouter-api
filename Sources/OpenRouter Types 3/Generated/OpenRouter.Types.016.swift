@@ -3,7 +3,7 @@ public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ContainerFileListResponse: Hashable, Sendable, JSON.Coded {
         public var data: [OpenRouter.ContainerFile]
         public var hasMore: Bool

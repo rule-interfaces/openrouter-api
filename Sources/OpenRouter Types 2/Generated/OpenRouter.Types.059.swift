@@ -4,34 +4,30 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RankingsDailyMeta: Hashable, Sendable, JSON.Coded {
-        public var asOf: String
-        public var endDate: String
-        public var startDate: String
-        public let version: OpenRouter.RankingsDailyMeta.Version
+    public struct MultimodalMedia: Hashable, Sendable, JSON.Coded {
+        public var data: String
+        public var format: String?
 
-        public init(asOf: String, endDate: String, startDate: String) {
-            self.asOf = asOf
-            self.endDate = endDate
-            self.startDate = startDate
-            self.version = .v1
-        }
-
-        private init(asOf: String, endDate: String, startDate: String, version: OpenRouter.RankingsDailyMeta.Version) {
-            self.asOf = asOf
-            self.endDate = endDate
-            self.startDate = startDate
-            self.version = version
+        public init(data: String, format: String? = nil) {
+            self.data = data
+            self.format = format
         }
     }
 }
 
-extension OpenRouter.RankingsDailyMeta.Version {
-    public var description: String { rawValue }
-}
+extension OpenRouter {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PercentileStats: Hashable, Sendable, JSON.Coded {
+        public var p50: Double
+        public var p75: Double
+        public var p90: Double
+        public var p99: Double
 
-extension OpenRouter.RankingsDailyMeta {
-    public enum Version: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case v1
+        public init(p50: Double, p75: Double, p90: Double, p99: Double) {
+            self.p50 = p50
+            self.p75 = p75
+            self.p90 = p90
+            self.p99 = p99
+        }
     }
 }

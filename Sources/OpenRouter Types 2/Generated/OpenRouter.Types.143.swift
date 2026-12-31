@@ -4,20 +4,23 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WebSearchCallCompletedEvent: Hashable, Sendable, JSON.Coded {
+    public struct McpCallArgumentsDeltaEvent: Hashable, Sendable, JSON.Coded {
+        public var delta: String
         public var itemId: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public let type: OpenRouter.WebSearchCallCompletedEvent.TypeValue
+        public let type: OpenRouter.McpCallArgumentsDeltaEvent.TypeValue
 
-        public init(itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
+        public init(delta: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
+            self.delta = delta
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.type = .responseWebSearchCallCompleted
+            self.type = .responseMcpCallArgumentsDelta
         }
 
-        private init(itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.WebSearchCallCompletedEvent.TypeValue) {
+        private init(delta: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.McpCallArgumentsDeltaEvent.TypeValue) {
+            self.delta = delta
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
@@ -26,12 +29,12 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.WebSearchCallCompletedEvent.TypeValue {
+extension OpenRouter.McpCallArgumentsDeltaEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.WebSearchCallCompletedEvent {
+extension OpenRouter.McpCallArgumentsDeltaEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseWebSearchCallCompleted = "response.web_search_call.completed"
+        case responseMcpCallArgumentsDelta = "response.mcp_call_arguments.delta"
     }
 }

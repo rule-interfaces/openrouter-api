@@ -1,7 +1,6 @@
 public import HTTP
 public import HTTP_Router_Reply
 public import OpenRouter_Contracts_3
-public import OpenRouter_Types
 public import OpenRouter_Types_3
 
 extension OpenRouter.Path.Scim {

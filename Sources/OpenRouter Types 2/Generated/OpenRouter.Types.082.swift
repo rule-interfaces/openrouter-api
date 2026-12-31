@@ -4,26 +4,28 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ToolSearchServerToolConfig: Hashable, Sendable, JSON.Coded {
-        public var maxResults: Int64?
+    public struct OpenAIResponsesRefusalContent: Hashable, Sendable, JSON.Coded {
+        public var refusal: String
+        public let type: OpenRouter.OpenAIResponsesRefusalContent.TypeValue
 
-        public init(maxResults: Int64? = nil) {
-            self.maxResults = maxResults
+        public init(refusal: String) {
+            self.refusal = refusal
+            self.type = .refusal
+        }
+
+        private init(refusal: String, type: OpenRouter.OpenAIResponsesRefusalContent.TypeValue) {
+            self.refusal = refusal
+            self.type = type
         }
     }
 }
 
-extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicContainer: Hashable, Sendable, JSON.Coded {
-        public var expiresAt: String
-        public var id: String
-        public var skills: [OpenRouter.AnthropicContainerSkill]?
+extension OpenRouter.OpenAIResponsesRefusalContent.TypeValue {
+    public var description: String { rawValue }
+}
 
-        public init(expiresAt: String, id: String, skills: [OpenRouter.AnthropicContainerSkill]? = nil) {
-            self.expiresAt = expiresAt
-            self.id = id
-            self.skills = skills
-        }
+extension OpenRouter.OpenAIResponsesRefusalContent {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case refusal
     }
 }

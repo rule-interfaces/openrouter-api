@@ -1,92 +1,43 @@
 public import JSON
-public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputToolSearchCallItem: Hashable, Sendable, JSON.Coded {
-        public var callId: String
-        public let execution: OpenRouter.OutputToolSearchCallItem.Execution
-        public var status: OpenRouter.OutputToolSearchCallItem.Status
-        public let type: OpenRouter.OutputToolSearchCallItem.TypeValue
-        public var arguments: JSON?
-        public var id: String?
-
-        public init(callId: String, status: OpenRouter.OutputToolSearchCallItem.Status, arguments: JSON? = nil, id: String? = nil) {
-            self.callId = callId
-            self.status = status
-            self.arguments = arguments
-            self.id = id
-            self.execution = .client
-            self.type = .toolSearchCall
-        }
-
-        private init(
-            callId: String,
-            execution: OpenRouter.OutputToolSearchCallItem.Execution,
-            status: OpenRouter.OutputToolSearchCallItem.Status,
-            type: OpenRouter.OutputToolSearchCallItem.TypeValue,
-            arguments: JSON?,
-            id: String?
-        ) {
-            self.callId = callId
-            self.execution = execution
-            self.status = status
-            self.type = type
-            self.arguments = arguments
-            self.id = id
-        }
+    public enum AnthropicTextEditorCodeExecutionContent: Hashable, Sendable, JSON.Coded {
+        indirect case anthropicTextEditorCodeExecutionToolResultError(OpenRouter.AnthropicTextEditorCodeExecutionToolResultError)
+        indirect case anthropicTextEditorCodeExecutionViewResult(OpenRouter.AnthropicTextEditorCodeExecutionViewResult)
+        indirect case anthropicTextEditorCodeExecutionCreateResult(OpenRouter.AnthropicTextEditorCodeExecutionCreateResult)
+        indirect case anthropicTextEditorCodeExecutionStrReplaceResult(OpenRouter.AnthropicTextEditorCodeExecutionStrReplaceResult)
+        case other(JSON)
     }
 }
 
-extension OpenRouter.OutputToolSearchCallItem.Execution {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.OutputToolSearchCallItem.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "incomplete": .incomplete
-            default: .other(rawValue)
+extension OpenRouter.AnthropicTextEditorCodeExecutionContent {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("text_editor_code_execution_view_result") {
+                    return .anthropicTextEditorCodeExecutionViewResult(try OpenRouter.AnthropicTextEditorCodeExecutionViewResult.coder.parse(json: json))
+                }
+                if json.isObject && json["type"] == .string("text_editor_code_execution_tool_result_error") {
+                    return .anthropicTextEditorCodeExecutionToolResultError(try OpenRouter.AnthropicTextEditorCodeExecutionToolResultError.coder.parse(json: json))
+                }
+                if json.isObject && json["type"] == .string("text_editor_code_execution_create_result") {
+                    return .anthropicTextEditorCodeExecutionCreateResult(try OpenRouter.AnthropicTextEditorCodeExecutionCreateResult.coder.parse(json: json))
+                }
+                if json.isObject && json["type"] == .string("text_editor_code_execution_str_replace_result") {
+                    return .anthropicTextEditorCodeExecutionStrReplaceResult(try OpenRouter.AnthropicTextEditorCodeExecutionStrReplaceResult.coder.parse(json: json))
+                }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .anthropicTextEditorCodeExecutionToolResultError(let value): try OpenRouter.AnthropicTextEditorCodeExecutionToolResultError.coder.json(value)
+                case .anthropicTextEditorCodeExecutionViewResult(let value): try OpenRouter.AnthropicTextEditorCodeExecutionViewResult.coder.json(value)
+                case .anthropicTextEditorCodeExecutionCreateResult(let value): try OpenRouter.AnthropicTextEditorCodeExecutionCreateResult.coder.json(value)
+                case .anthropicTextEditorCodeExecutionStrReplaceResult(let value): try OpenRouter.AnthropicTextEditorCodeExecutionStrReplaceResult.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .incomplete: "incomplete"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.OutputToolSearchCallItem.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.OutputToolSearchCallItem {
-    public enum Execution: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case client
-    }
-}
-
-extension OpenRouter.OutputToolSearchCallItem {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
-        case incomplete
-        case other(String)
-    }
-}
-
-extension OpenRouter.OutputToolSearchCallItem {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case toolSearchCall = "tool_search_call"
+        )
     }
 }

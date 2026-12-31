@@ -3,23 +3,23 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomToolCallInputDoneEvent: Hashable, Sendable, JSON.Coded {
-        public var input: String
+    public struct ApplyPatchCallOperationDiffDeltaEvent: Hashable, Sendable, JSON.Coded {
+        public var delta: String
         public var itemId: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public let type: OpenRouter.CustomToolCallInputDoneEvent.TypeValue
+        public let type: OpenRouter.ApplyPatchCallOperationDiffDeltaEvent.TypeValue
 
-        public init(input: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
-            self.input = input
+        public init(delta: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
+            self.delta = delta
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.type = .responseCustomToolCallInputDone
+            self.type = .responseApplyPatchCallOperationDiffDelta
         }
 
-        private init(input: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.CustomToolCallInputDoneEvent.TypeValue) {
-            self.input = input
+        private init(delta: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.ApplyPatchCallOperationDiffDeltaEvent.TypeValue) {
+            self.delta = delta
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
@@ -28,12 +28,12 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.CustomToolCallInputDoneEvent.TypeValue {
+extension OpenRouter.ApplyPatchCallOperationDiffDeltaEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.CustomToolCallInputDoneEvent {
+extension OpenRouter.ApplyPatchCallOperationDiffDeltaEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseCustomToolCallInputDone = "response.custom_tool_call_input.done"
+        case responseApplyPatchCallOperationDiffDelta = "response.apply_patch_call_operation_diff.delta"
     }
 }

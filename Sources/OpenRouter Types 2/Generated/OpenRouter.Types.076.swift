@@ -4,77 +4,66 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MessagesShellToolResultBlock: Hashable, Sendable, JSON.Coded {
-        public var content: JSON
-        public var toolUseId: String
-        public let type: OpenRouter.MessagesShellToolResultBlock.TypeValue
-        public var containerId: String?
-        public var files: [OpenRouter.MessagesShellToolResultBlock.Files]?
+    public struct WebFetchServerToolConfig: Hashable, Sendable, JSON.Coded {
+        public var allowedDomains: [String]?
+        public var blockedDomains: [String]?
+        public var engine: OpenRouter.WebFetchServerToolConfig.Engine?
+        public var maxContentTokens: Int64?
+        public var maxUses: Int64?
 
-        public init(content: JSON, toolUseId: String, containerId: String? = nil, files: [OpenRouter.MessagesShellToolResultBlock.Files]? = nil) {
-            self.content = content
-            self.toolUseId = toolUseId
-            self.containerId = containerId
-            self.files = files
-            self.type = .openrouterShellToolResult
-        }
-
-        private init(content: JSON, toolUseId: String, type: OpenRouter.MessagesShellToolResultBlock.TypeValue, containerId: String?, files: [OpenRouter.MessagesShellToolResultBlock.Files]?) {
-            self.content = content
-            self.toolUseId = toolUseId
-            self.type = type
-            self.containerId = containerId
-            self.files = files
+        public init(
+            allowedDomains: [String]? = nil,
+            blockedDomains: [String]? = nil,
+            engine: OpenRouter.WebFetchServerToolConfig.Engine? = nil,
+            maxContentTokens: Int64? = nil,
+            maxUses: Int64? = nil
+        ) {
+            self.allowedDomains = allowedDomains
+            self.blockedDomains = blockedDomains
+            self.engine = engine
+            self.maxContentTokens = maxContentTokens
+            self.maxUses = maxUses
         }
     }
 }
 
-extension OpenRouter.MessagesShellToolResultBlock.Files.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.MessagesShellToolResultBlock.Files {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case containerFileCitation = "container_file_citation"
+extension OpenRouter.WebFetchServerToolConfig.Engine {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "auto": .auto
+            case "native": .native
+            case "openrouter": .openrouter
+            case "exa": .exa
+            case "parallel": .parallel
+            case "firecrawl": .firecrawl
+            default: .other(rawValue)
+            }
     }
-}
 
-extension OpenRouter.MessagesShellToolResultBlock.TypeValue {
-    public var description: String { rawValue }
-}
+    public var rawValue: String { description }
 
-extension OpenRouter.MessagesShellToolResultBlock {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Files: Hashable, Sendable, JSON.Coded {
-        public var containerId: String
-        public var endIndex: Int64
-        public var fileId: String
-        public var filename: String
-        public var startIndex: Int64
-        public let type: OpenRouter.MessagesShellToolResultBlock.Files.TypeValue
-
-        public init(containerId: String, endIndex: Int64, fileId: String, filename: String, startIndex: Int64) {
-            self.containerId = containerId
-            self.endIndex = endIndex
-            self.fileId = fileId
-            self.filename = filename
-            self.startIndex = startIndex
-            self.type = .containerFileCitation
-        }
-
-        private init(containerId: String, endIndex: Int64, fileId: String, filename: String, startIndex: Int64, type: OpenRouter.MessagesShellToolResultBlock.Files.TypeValue) {
-            self.containerId = containerId
-            self.endIndex = endIndex
-            self.fileId = fileId
-            self.filename = filename
-            self.startIndex = startIndex
-            self.type = type
+    public var description: String {
+        switch self {
+        case .auto: "auto"
+        case .native: "native"
+        case .openrouter: "openrouter"
+        case .exa: "exa"
+        case .parallel: "parallel"
+        case .firecrawl: "firecrawl"
+        case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.MessagesShellToolResultBlock {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterShellToolResult = "openrouter_shell_tool_result"
+extension OpenRouter.WebFetchServerToolConfig {
+    public enum Engine: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case auto
+        case native
+        case openrouter
+        case exa
+        case parallel
+        case firecrawl
+        case other(String)
     }
 }

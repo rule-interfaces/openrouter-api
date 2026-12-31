@@ -4,37 +4,54 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicCodeExecutionResult: Hashable, Sendable, JSON.Coded {
-        public var content: [OpenRouter.AnthropicCodeExecutionOutput]
-        public var returnCode: Int64
-        public var stderr: String
-        public var stdout: String
-        public let type: OpenRouter.AnthropicCodeExecutionResult.TypeValue
+    public struct OutputItemMcpListTools: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var serverLabel: String
+        public var tools: [OpenRouter.OutputItemMcpListTools.Tools]
+        public let type: OpenRouter.OutputItemMcpListTools.TypeValue
+        public var error: String?
 
-        public init(content: [OpenRouter.AnthropicCodeExecutionOutput], returnCode: Int64, stderr: String, stdout: String) {
-            self.content = content
-            self.returnCode = returnCode
-            self.stderr = stderr
-            self.stdout = stdout
-            self.type = .codeExecutionResult
+        public init(id: String, serverLabel: String, tools: [OpenRouter.OutputItemMcpListTools.Tools], error: String? = nil) {
+            self.id = id
+            self.serverLabel = serverLabel
+            self.tools = tools
+            self.error = error
+            self.type = .mcpListTools
         }
 
-        private init(content: [OpenRouter.AnthropicCodeExecutionOutput], returnCode: Int64, stderr: String, stdout: String, type: OpenRouter.AnthropicCodeExecutionResult.TypeValue) {
-            self.content = content
-            self.returnCode = returnCode
-            self.stderr = stderr
-            self.stdout = stdout
+        private init(id: String, serverLabel: String, tools: [OpenRouter.OutputItemMcpListTools.Tools], type: OpenRouter.OutputItemMcpListTools.TypeValue, error: String?) {
+            self.id = id
+            self.serverLabel = serverLabel
+            self.tools = tools
             self.type = type
+            self.error = error
         }
     }
 }
 
-extension OpenRouter.AnthropicCodeExecutionResult.TypeValue {
+extension OpenRouter.OutputItemMcpListTools.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicCodeExecutionResult {
+extension OpenRouter.OutputItemMcpListTools {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Tools: Hashable, Sendable, JSON.Coded {
+        public var inputSchema: JSON
+        public var name: String
+        public var annotations: JSON?
+        public var description: String?
+
+        public init(inputSchema: JSON, name: String, annotations: JSON? = nil, description: String? = nil) {
+            self.inputSchema = inputSchema
+            self.name = name
+            self.annotations = annotations
+            self.description = description
+        }
+    }
+}
+
+extension OpenRouter.OutputItemMcpListTools {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case codeExecutionResult = "code_execution_result"
+        case mcpListTools = "mcp_list_tools"
     }
 }

@@ -1,7 +1,6 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
 public import OpenRouter_Types_3
 
 extension OpenRouter {
@@ -17,10 +16,10 @@ extension OpenRouter {
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdateScimGroupMappingResponse: Hashable, Sendable, JSON.Coded {
-        public var data: OpenRouter.ScimGroupMapping
+    public struct GetToolResponse: Hashable, Sendable, JSON.Coded {
+        public var data: OpenRouter.ServerToolDetails
 
-        public init(data: OpenRouter.ScimGroupMapping) {
+        public init(data: OpenRouter.ServerToolDetails) {
             self.data = data
         }
     }

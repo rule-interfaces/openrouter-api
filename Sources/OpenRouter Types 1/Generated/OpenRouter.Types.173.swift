@@ -3,20 +3,23 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CodeInterpreterCallCompletedEvent: Hashable, Sendable, JSON.Coded {
+    public struct CodeInterpreterCallCodeDeltaEvent: Hashable, Sendable, JSON.Coded {
+        public var delta: String
         public var itemId: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public let type: OpenRouter.CodeInterpreterCallCompletedEvent.TypeValue
+        public let type: OpenRouter.CodeInterpreterCallCodeDeltaEvent.TypeValue
 
-        public init(itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
+        public init(delta: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
+            self.delta = delta
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.type = .responseCodeInterpreterCallCompleted
+            self.type = .responseCodeInterpreterCallCodeDelta
         }
 
-        private init(itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.CodeInterpreterCallCompletedEvent.TypeValue) {
+        private init(delta: String, itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.CodeInterpreterCallCodeDeltaEvent.TypeValue) {
+            self.delta = delta
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
@@ -25,12 +28,12 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.CodeInterpreterCallCompletedEvent.TypeValue {
+extension OpenRouter.CodeInterpreterCallCodeDeltaEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.CodeInterpreterCallCompletedEvent {
+extension OpenRouter.CodeInterpreterCallCodeDeltaEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseCodeInterpreterCallCompleted = "response.code_interpreter_call.completed"
+        case responseCodeInterpreterCallCodeDelta = "response.code_interpreter_call_code.delta"
     }
 }

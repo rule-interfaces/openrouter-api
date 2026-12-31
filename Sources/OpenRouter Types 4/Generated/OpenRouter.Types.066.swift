@@ -1,168 +1,74 @@
-public import Coder
-import Coder_Macros
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_3
+public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ObservabilityGrafanaDestination: Hashable, Sendable, JSON.Coded {
-        public var broadcastGenerationCost: Bool
-        public var broadcastGenerationCostAllocation: Bool
-        public var broadcastGenerationIdentity: Bool
-        public var broadcastGenerationRequestContext: Bool
-        public var config: OpenRouter.ObservabilityGrafanaDestination.Config
-        public var createdAt: String
-        public var enabled: Bool
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var privacyMode: Bool
-        public var regions: [OpenRouter.ObservabilityGrafanaDestination.Regions]
-        public var samplingRate: Double
-        public let type: OpenRouter.ObservabilityGrafanaDestination.TypeValue
-        public var updatedAt: String
-        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var apiKeyHashes: [String]?
-        public var filterRules: OpenRouter.ObservabilityFilterRulesConfig?
-        public var name: String?
+    public struct MessagesMcpToolResultBlock: Hashable, Sendable, JSON.Coded {
+        public var toolUseId: String
+        public let type: OpenRouter.MessagesMcpToolResultBlock.TypeValue
+        public var cacheControl: OpenRouter.AnthropicCacheControlDirective?
+        public var content: OpenRouter.MessagesMcpToolResultBlock.Content?
+        public var isError: Bool?
 
-        public init(
-            broadcastGenerationCost: Bool,
-            broadcastGenerationCostAllocation: Bool,
-            broadcastGenerationIdentity: Bool,
-            broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityGrafanaDestination.Config,
-            createdAt: String,
-            enabled: Bool,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityGrafanaDestination.Regions],
-            samplingRate: Double,
-            updatedAt: String,
-            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            apiKeyHashes: [String]? = nil,
-            filterRules: OpenRouter.ObservabilityFilterRulesConfig? = nil,
-            name: String? = nil
-        ) {
-            self.broadcastGenerationCost = broadcastGenerationCost
-            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
-            self.broadcastGenerationIdentity = broadcastGenerationIdentity
-            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
-            self.config = config
-            self.createdAt = createdAt
-            self.enabled = enabled
-            self.id = id
-            self.privacyMode = privacyMode
-            self.regions = regions
-            self.samplingRate = samplingRate
-            self.updatedAt = updatedAt
-            self.workspaceId = workspaceId
-            self.apiKeyHashes = apiKeyHashes
-            self.filterRules = filterRules
-            self.name = name
-            self.type = .grafana
+        public init(toolUseId: String, cacheControl: OpenRouter.AnthropicCacheControlDirective? = nil, content: OpenRouter.MessagesMcpToolResultBlock.Content? = nil, isError: Bool? = nil) {
+            self.toolUseId = toolUseId
+            self.cacheControl = cacheControl
+            self.content = content
+            self.isError = isError
+            self.type = .mcpToolResult
         }
 
         private init(
-            broadcastGenerationCost: Bool,
-            broadcastGenerationCostAllocation: Bool,
-            broadcastGenerationIdentity: Bool,
-            broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityGrafanaDestination.Config,
-            createdAt: String,
-            enabled: Bool,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityGrafanaDestination.Regions],
-            samplingRate: Double,
-            type: OpenRouter.ObservabilityGrafanaDestination.TypeValue,
-            updatedAt: String,
-            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            apiKeyHashes: [String]?,
-            filterRules: OpenRouter.ObservabilityFilterRulesConfig?,
-            name: String?
+            toolUseId: String,
+            type: OpenRouter.MessagesMcpToolResultBlock.TypeValue,
+            cacheControl: OpenRouter.AnthropicCacheControlDirective?,
+            content: OpenRouter.MessagesMcpToolResultBlock.Content?,
+            isError: Bool?
         ) {
-            self.broadcastGenerationCost = broadcastGenerationCost
-            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
-            self.broadcastGenerationIdentity = broadcastGenerationIdentity
-            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
-            self.config = config
-            self.createdAt = createdAt
-            self.enabled = enabled
-            self.id = id
-            self.privacyMode = privacyMode
-            self.regions = regions
-            self.samplingRate = samplingRate
+            self.toolUseId = toolUseId
             self.type = type
-            self.updatedAt = updatedAt
-            self.workspaceId = workspaceId
-            self.apiKeyHashes = apiKeyHashes
-            self.filterRules = filterRules
-            self.name = name
+            self.cacheControl = cacheControl
+            self.content = content
+            self.isError = isError
         }
     }
 }
 
-extension OpenRouter.ObservabilityGrafanaDestination.Regions {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "global": .global
-            case "europe": .europe
-            case "us": .us
-            default: .other(rawValue)
+extension OpenRouter.MessagesMcpToolResultBlock.Content {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(OpenRouter.AnthropicTextBlockParam.coder).parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .list(let value): try JSON.Array(OpenRouter.AnthropicTextBlockParam.coder).json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .global: "global"
-        case .europe: "europe"
-        case .us: "us"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension OpenRouter.ObservabilityGrafanaDestination.TypeValue {
+extension OpenRouter.MessagesMcpToolResultBlock.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ObservabilityGrafanaDestination {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Config: Hashable, Sendable, JSON.Coded {
-        @Named("apiKey")
-        public var apiKey: String
-        @Named("instanceId")
-        public var instanceId: String
-        @Named("baseUrl")
-        public var baseUrl: String?
-        public var headers: [String: String]?
-
-        public init(apiKey: String, instanceId: String, baseUrl: String? = nil, headers: [String: String]? = nil) {
-            self.apiKey = apiKey
-            self.instanceId = instanceId
-            self.baseUrl = baseUrl
-            self.headers = headers
-        }
+extension OpenRouter.MessagesMcpToolResultBlock {
+    public enum Content: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case list([OpenRouter.AnthropicTextBlockParam])
+        case other(JSON)
     }
 }
 
-extension OpenRouter.ObservabilityGrafanaDestination {
-    public enum Regions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case global
-        case europe
-        case us
-        case other(String)
-    }
-}
-
-extension OpenRouter.ObservabilityGrafanaDestination {
+extension OpenRouter.MessagesMcpToolResultBlock {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case grafana
+        case mcpToolResult = "mcp_tool_result"
     }
 }

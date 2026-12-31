@@ -1,46 +1,86 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
 
 extension OpenRouter {
-    public enum OpenAIResponsesToolChoice: Hashable, Sendable, JSON.Coded {
-        indirect case auto(String)
-        indirect case none(String)
-        indirect case required(String)
-        indirect case function(OpenRouter.OpenAIResponsesToolChoice.Function)
-        indirect case object(OpenRouter.OpenAIResponsesToolChoice.Object)
-        indirect case toolChoiceAllowed(OpenRouter.ToolChoiceAllowed)
-        indirect case applyPatch(OpenRouter.OpenAIResponsesToolChoice.ApplyPatch)
-        indirect case shell(OpenRouter.OpenAIResponsesToolChoice.Shell)
-        indirect case toolChoiceMcp(OpenRouter.ToolChoiceMcp)
-        indirect case toolChoiceCustom(OpenRouter.ToolChoiceCustom)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct FileSearchServerTool: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.FileSearchServerTool.TypeValue
+        public var vectorStoreIds: [String]
+        public var filters: OpenRouter.FileSearchServerTool.Filters?
+        public var maxNumResults: Int64?
+        public var rankingOptions: OpenRouter.FileSearchServerTool.RankingOptions?
+
+        public init(
+            vectorStoreIds: [String],
+            filters: OpenRouter.FileSearchServerTool.Filters? = nil,
+            maxNumResults: Int64? = nil,
+            rankingOptions: OpenRouter.FileSearchServerTool.RankingOptions? = nil
+        ) {
+            self.vectorStoreIds = vectorStoreIds
+            self.filters = filters
+            self.maxNumResults = maxNumResults
+            self.rankingOptions = rankingOptions
+            self.type = .fileSearch
+        }
+
+        private init(
+            type: OpenRouter.FileSearchServerTool.TypeValue,
+            vectorStoreIds: [String],
+            filters: OpenRouter.FileSearchServerTool.Filters?,
+            maxNumResults: Int64?,
+            rankingOptions: OpenRouter.FileSearchServerTool.RankingOptions?
+        ) {
+            self.type = type
+            self.vectorStoreIds = vectorStoreIds
+            self.filters = filters
+            self.maxNumResults = maxNumResults
+            self.rankingOptions = rankingOptions
+        }
     }
 }
 
-extension OpenRouter.OpenAIResponsesToolChoice.Function.TypeValue {
-    public var description: String { rawValue }
-}
+extension OpenRouter.FileSearchServerTool.Filters.Key.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "eq": .eq
+            case "ne": .ne
+            case "gt": .gt
+            case "gte": .gte
+            case "lt": .lt
+            case "lte": .lte
+            default: .other(rawValue)
+            }
+    }
 
-extension OpenRouter.OpenAIResponsesToolChoice.Function {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case function
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .eq: "eq"
+        case .ne: "ne"
+        case .gt: "gt"
+        case .gte: "gte"
+        case .lt: "lt"
+        case .lte: "lte"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenRouter.OpenAIResponsesToolChoice.Object.TypeValue {
+extension OpenRouter.FileSearchServerTool.Filters.Key.Value.List {
     public static var coder: OpenRouter.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("web_search_preview_2025_03_11")].contains(json) { return .webSearchPreview20250311(try String.coder.parse(json: json)) }
-                if json.isString && [.string("web_search_preview")].contains(json) { return .webSearchPreview(try String.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .webSearchPreview20250311(let value): try String.coder.json(value)
-                case .webSearchPreview(let value): try String.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
                 case .other(let value): value
                 }
             }
@@ -48,62 +88,22 @@ extension OpenRouter.OpenAIResponsesToolChoice.Object.TypeValue {
     }
 }
 
-extension OpenRouter.OpenAIResponsesToolChoice.Object {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded {
-        indirect case webSearchPreview20250311(String)
-        indirect case webSearchPreview(String)
-        case other(JSON)
-    }
-}
-
-extension OpenRouter.OpenAIResponsesToolChoice.ApplyPatch.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.OpenAIResponsesToolChoice.ApplyPatch {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case applyPatch = "apply_patch"
-    }
-}
-
-extension OpenRouter.OpenAIResponsesToolChoice.Shell.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.OpenAIResponsesToolChoice.Shell {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case shell
-    }
-}
-
-extension OpenRouter.OpenAIResponsesToolChoice {
+extension OpenRouter.FileSearchServerTool.Filters.Key.Value {
     public static var coder: OpenRouter.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("allowed_tools") { return .toolChoiceAllowed(try OpenRouter.ToolChoiceAllowed.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("function") { return .function(try OpenRouter.OpenAIResponsesToolChoice.Function.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("mcp") { return .toolChoiceMcp(try OpenRouter.ToolChoiceMcp.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("custom") { return .toolChoiceCustom(try OpenRouter.ToolChoiceCustom.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("apply_patch") { return .applyPatch(try OpenRouter.OpenAIResponsesToolChoice.ApplyPatch.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("shell") { return .shell(try OpenRouter.OpenAIResponsesToolChoice.Shell.coder.parse(json: json)) }
-                if json.isString && [.string("auto")].contains(json) { return .auto(try String.coder.parse(json: json)) }
-                if json.isString && [.string("none")].contains(json) { return .none(try String.coder.parse(json: json)) }
-                if json.isString && [.string("required")].contains(json) { return .required(try String.coder.parse(json: json)) }
-                if json.isObject && OpenRouter.has(json, ["type"]) { return .object(try OpenRouter.OpenAIResponsesToolChoice.Object.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(OpenRouter.FileSearchServerTool.Filters.Key.Value.List.coder).parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .auto(let value): try String.coder.json(value)
-                case .none(let value): try String.coder.json(value)
-                case .required(let value): try String.coder.json(value)
-                case .function(let value): try OpenRouter.OpenAIResponsesToolChoice.Function.coder.json(value)
-                case .object(let value): try OpenRouter.OpenAIResponsesToolChoice.Object.coder.json(value)
-                case .toolChoiceAllowed(let value): try OpenRouter.ToolChoiceAllowed.coder.json(value)
-                case .applyPatch(let value): try OpenRouter.OpenAIResponsesToolChoice.ApplyPatch.coder.json(value)
-                case .shell(let value): try OpenRouter.OpenAIResponsesToolChoice.Shell.coder.json(value)
-                case .toolChoiceMcp(let value): try OpenRouter.ToolChoiceMcp.coder.json(value)
-                case .toolChoiceCustom(let value): try OpenRouter.ToolChoiceCustom.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .flag(let value): try Bool.coder.json(value)
+                case .list(let value): try JSON.Array(OpenRouter.FileSearchServerTool.Filters.Key.Value.List.coder).json(value)
                 case .other(let value): value
                 }
             }
@@ -111,61 +111,126 @@ extension OpenRouter.OpenAIResponsesToolChoice {
     }
 }
 
-extension OpenRouter.OpenAIResponsesToolChoice {
+extension OpenRouter.FileSearchServerTool.Filters.Key.Value {
+    public enum List: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case number(Double)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.FileSearchServerTool.Filters.Key {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case eq
+        case ne
+        case gt
+        case gte
+        case lt
+        case lte
+        case other(String)
+    }
+}
+
+extension OpenRouter.FileSearchServerTool.Filters.Key {
+    public enum Value: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case number(Double)
+        indirect case flag(Bool)
+        indirect case list([OpenRouter.FileSearchServerTool.Filters.Key.Value.List])
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.FileSearchServerTool.Filters {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && OpenRouter.has(json, ["key", "type", "value"]) { return .key(try OpenRouter.FileSearchServerTool.Filters.Key.coder.parse(json: json)) }
+                if json.isObject && OpenRouter.has(json, ["type", "filters"]) { return .compoundFilter(try OpenRouter.CompoundFilter.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .key(let value): try OpenRouter.FileSearchServerTool.Filters.Key.coder.json(value)
+                case .compoundFilter(let value): try OpenRouter.CompoundFilter.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.FileSearchServerTool.Filters {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Function: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public let type: OpenRouter.OpenAIResponsesToolChoice.Function.TypeValue
+    public struct Key: Hashable, Sendable, JSON.Coded {
+        public var key: String
+        public var type: OpenRouter.FileSearchServerTool.Filters.Key.TypeValue
+        public var value: OpenRouter.FileSearchServerTool.Filters.Key.Value
 
-        public init(name: String) {
-            self.name = name
-            self.type = .function
-        }
-
-        private init(name: String, type: OpenRouter.OpenAIResponsesToolChoice.Function.TypeValue) {
-            self.name = name
+        public init(key: String, type: OpenRouter.FileSearchServerTool.Filters.Key.TypeValue, value: OpenRouter.FileSearchServerTool.Filters.Key.Value) {
+            self.key = key
             self.type = type
+            self.value = value
         }
     }
 }
 
-extension OpenRouter.OpenAIResponsesToolChoice {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Object: Hashable, Sendable, JSON.Coded {
-        public var type: OpenRouter.OpenAIResponsesToolChoice.Object.TypeValue
+extension OpenRouter.FileSearchServerTool.RankingOptions.Ranker {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "auto": .auto
+            case "default-2024-11-15": .default2024MinusOne1minusOne5
+            default: .other(rawValue)
+            }
+    }
 
-        public init(type: OpenRouter.OpenAIResponsesToolChoice.Object.TypeValue) {
-            self.type = type
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .auto: "auto"
+        case .default2024MinusOne1minusOne5: "default-2024-11-15"
+        case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.OpenAIResponsesToolChoice {
+extension OpenRouter.FileSearchServerTool.RankingOptions {
+    public enum Ranker: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case auto
+        case default2024MinusOne1minusOne5
+        case other(String)
+    }
+}
+
+extension OpenRouter.FileSearchServerTool.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.FileSearchServerTool {
+    public enum Filters: Hashable, Sendable, JSON.Coded {
+        indirect case key(OpenRouter.FileSearchServerTool.Filters.Key)
+        indirect case compoundFilter(OpenRouter.CompoundFilter)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.FileSearchServerTool {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ApplyPatch: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.OpenAIResponsesToolChoice.ApplyPatch.TypeValue
+    public struct RankingOptions: Hashable, Sendable, JSON.Coded {
+        public var ranker: OpenRouter.FileSearchServerTool.RankingOptions.Ranker?
+        public var scoreThreshold: Double?
 
-        public init() {
-            self.type = .applyPatch
-        }
-
-        private init(type: OpenRouter.OpenAIResponsesToolChoice.ApplyPatch.TypeValue) {
-            self.type = type
+        public init(ranker: OpenRouter.FileSearchServerTool.RankingOptions.Ranker? = nil, scoreThreshold: Double? = nil) {
+            self.ranker = ranker
+            self.scoreThreshold = scoreThreshold
         }
     }
 }
 
-extension OpenRouter.OpenAIResponsesToolChoice {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Shell: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.OpenAIResponsesToolChoice.Shell.TypeValue
-
-        public init() {
-            self.type = .shell
-        }
-
-        private init(type: OpenRouter.OpenAIResponsesToolChoice.Shell.TypeValue) {
-            self.type = type
-        }
+extension OpenRouter.FileSearchServerTool {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case fileSearch = "file_search"
     }
 }

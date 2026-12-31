@@ -6,50 +6,60 @@ public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ImageEndpoint: Hashable, Sendable, JSON.Coded {
-        public var allowedPassthroughParameters: [String]
-        public var pricing: [OpenRouter.ImagePricingEntry]
-        public var providerName: String
-        public var providerSlug: String
-        public var supportedParameters: [String: OpenRouter.CapabilityDescriptor]
-        public var supportsStreaming: Bool
-        public var inputImageRole: OpenRouter.ImageEndpoint.InputImageRole?
-        public var inputModalities: [OpenRouter.ModelInputModalityV2]?
-        public var outputModalities: [OpenRouter.ModelOutputModalityV2]?
-        public var providerTag: String?
+    public struct OpenRouterMetadata: Hashable, Sendable, JSON.Coded {
+        public var attempt: Int64
+        public var endpoints: OpenRouter.EndpointsMetadata
+        public var isByok: Bool
+        public var requested: String
+        public var strategy: OpenRouter.OpenRouterMetadata.Strategy
+        public var summary: String
+        public var attempts: [OpenRouter.RouterAttempt]?
+        public var generationTime: Int64?
+        public var params: OpenRouter.RouterParams?
+        public var pipeline: [OpenRouter.PipelineStage]?
+        public var region: String?
 
         public init(
-            allowedPassthroughParameters: [String],
-            pricing: [OpenRouter.ImagePricingEntry],
-            providerName: String,
-            providerSlug: String,
-            supportedParameters: [String: OpenRouter.CapabilityDescriptor],
-            supportsStreaming: Bool,
-            inputImageRole: OpenRouter.ImageEndpoint.InputImageRole? = nil,
-            inputModalities: [OpenRouter.ModelInputModalityV2]? = nil,
-            outputModalities: [OpenRouter.ModelOutputModalityV2]? = nil,
-            providerTag: String? = nil
+            attempt: Int64,
+            endpoints: OpenRouter.EndpointsMetadata,
+            isByok: Bool,
+            requested: String,
+            strategy: OpenRouter.OpenRouterMetadata.Strategy,
+            summary: String,
+            attempts: [OpenRouter.RouterAttempt]? = nil,
+            generationTime: Int64? = nil,
+            params: OpenRouter.RouterParams? = nil,
+            pipeline: [OpenRouter.PipelineStage]? = nil,
+            region: String? = nil
         ) {
-            self.allowedPassthroughParameters = allowedPassthroughParameters
-            self.pricing = pricing
-            self.providerName = providerName
-            self.providerSlug = providerSlug
-            self.supportedParameters = supportedParameters
-            self.supportsStreaming = supportsStreaming
-            self.inputImageRole = inputImageRole
-            self.inputModalities = inputModalities
-            self.outputModalities = outputModalities
-            self.providerTag = providerTag
+            self.attempt = attempt
+            self.endpoints = endpoints
+            self.isByok = isByok
+            self.requested = requested
+            self.strategy = strategy
+            self.summary = summary
+            self.attempts = attempts
+            self.generationTime = generationTime
+            self.params = params
+            self.pipeline = pipeline
+            self.region = region
         }
     }
 }
 
-extension OpenRouter.ImageEndpoint.InputImageRole {
+extension OpenRouter.OpenRouterMetadata.Strategy {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "edit": .edit
-            case "reference": .reference
+            case "direct": .direct
+            case "auto": .auto
+            case "free": .free
+            case "latest": .latest
+            case "alias": .alias
+            case "fallback": .fallback
+            case "pareto": .pareto
+            case "bodybuilder": .bodybuilder
+            case "fusion": .fusion
             default: .other(rawValue)
             }
     }
@@ -58,17 +68,31 @@ extension OpenRouter.ImageEndpoint.InputImageRole {
 
     public var description: String {
         switch self {
-        case .edit: "edit"
-        case .reference: "reference"
+        case .direct: "direct"
+        case .auto: "auto"
+        case .free: "free"
+        case .latest: "latest"
+        case .alias: "alias"
+        case .fallback: "fallback"
+        case .pareto: "pareto"
+        case .bodybuilder: "bodybuilder"
+        case .fusion: "fusion"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.ImageEndpoint {
-    public enum InputImageRole: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case edit
-        case reference
+extension OpenRouter.OpenRouterMetadata {
+    public enum Strategy: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case direct
+        case auto
+        case free
+        case latest
+        case alias
+        case fallback
+        case pareto
+        case bodybuilder
+        case fusion
         case other(String)
     }
 }

@@ -4,28 +4,28 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct StopServerToolsWhenStepCountIs: Hashable, Sendable, JSON.Coded {
-        public var stepCount: Int64
-        public let type: OpenRouter.StopServerToolsWhenStepCountIs.TypeValue
+    public struct StopServerToolsWhenFinishReasonIs: Hashable, Sendable, JSON.Coded {
+        public var reason: String
+        public let type: OpenRouter.StopServerToolsWhenFinishReasonIs.TypeValue
 
-        public init(stepCount: Int64) {
-            self.stepCount = stepCount
-            self.type = .stepCountIs
+        public init(reason: String) {
+            self.reason = reason
+            self.type = .finishReasonIs
         }
 
-        private init(stepCount: Int64, type: OpenRouter.StopServerToolsWhenStepCountIs.TypeValue) {
-            self.stepCount = stepCount
+        private init(reason: String, type: OpenRouter.StopServerToolsWhenFinishReasonIs.TypeValue) {
+            self.reason = reason
             self.type = type
         }
     }
 }
 
-extension OpenRouter.StopServerToolsWhenStepCountIs.TypeValue {
+extension OpenRouter.StopServerToolsWhenFinishReasonIs.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.StopServerToolsWhenStepCountIs {
+extension OpenRouter.StopServerToolsWhenFinishReasonIs {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case stepCountIs = "step_count_is"
+        case finishReasonIs = "finish_reason_is"
     }
 }

@@ -1,84 +1,56 @@
-public import Coder
-public import IETF_RFC_9562
+import Coder_Macros
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
+public import OpenRouter_Types_2
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct BudgetGuardrailPolicySummary: Hashable, Sendable, JSON.Coded {
-        public var apiKeyCount: Int64
-        public var config: OpenRouter.GuardrailBudgetPolicyConfig
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var memberCount: Int64
-        public var name: String
-        public let policyType: OpenRouter.BudgetGuardrailPolicySummary.PolicyType
-        public var isLegacyMapped: Bool?
-        public var isWorkspaceDefault: Bool?
-        public var legacyGuardrailIds: [String]?
-        public var replacedLegacyGuardrailIds: [String]?
-        public var updatedAt: String?
+    @Coded(keys: .snake)
+    public struct OpenAIFileList: Hashable, Sendable, JSON.Coded {
+        @Named("_shape")
+        public let shape: OpenRouter.OpenAIFileList.Shape
+        public var data: [OpenRouter.OpenAIFile]
+        public var hasMore: Bool
+        public let object: OpenRouter.OpenAIFileList.Object
+        public var firstId: String?
+        public var lastId: String?
 
-        public init(
-            apiKeyCount: Int64,
-            config: OpenRouter.GuardrailBudgetPolicyConfig,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            memberCount: Int64,
-            name: String,
-            isLegacyMapped: Bool? = nil,
-            isWorkspaceDefault: Bool? = nil,
-            legacyGuardrailIds: [String]? = nil,
-            replacedLegacyGuardrailIds: [String]? = nil,
-            updatedAt: String? = nil
-        ) {
-            self.apiKeyCount = apiKeyCount
-            self.config = config
-            self.id = id
-            self.memberCount = memberCount
-            self.name = name
-            self.isLegacyMapped = isLegacyMapped
-            self.isWorkspaceDefault = isWorkspaceDefault
-            self.legacyGuardrailIds = legacyGuardrailIds
-            self.replacedLegacyGuardrailIds = replacedLegacyGuardrailIds
-            self.updatedAt = updatedAt
-            self.policyType = .budget
+        public init(data: [OpenRouter.OpenAIFile], hasMore: Bool, firstId: String? = nil, lastId: String? = nil) {
+            self.data = data
+            self.hasMore = hasMore
+            self.firstId = firstId
+            self.lastId = lastId
+            self.shape = .openai
+            self.object = .list
         }
 
-        private init(
-            apiKeyCount: Int64,
-            config: OpenRouter.GuardrailBudgetPolicyConfig,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            memberCount: Int64,
-            name: String,
-            policyType: OpenRouter.BudgetGuardrailPolicySummary.PolicyType,
-            isLegacyMapped: Bool?,
-            isWorkspaceDefault: Bool?,
-            legacyGuardrailIds: [String]?,
-            replacedLegacyGuardrailIds: [String]?,
-            updatedAt: String?
-        ) {
-            self.apiKeyCount = apiKeyCount
-            self.config = config
-            self.id = id
-            self.memberCount = memberCount
-            self.name = name
-            self.policyType = policyType
-            self.isLegacyMapped = isLegacyMapped
-            self.isWorkspaceDefault = isWorkspaceDefault
-            self.legacyGuardrailIds = legacyGuardrailIds
-            self.replacedLegacyGuardrailIds = replacedLegacyGuardrailIds
-            self.updatedAt = updatedAt
+        private init(shape: OpenRouter.OpenAIFileList.Shape, data: [OpenRouter.OpenAIFile], hasMore: Bool, object: OpenRouter.OpenAIFileList.Object, firstId: String?, lastId: String?) {
+            self.shape = shape
+            self.data = data
+            self.hasMore = hasMore
+            self.object = object
+            self.firstId = firstId
+            self.lastId = lastId
         }
     }
 }
 
-extension OpenRouter.BudgetGuardrailPolicySummary.PolicyType {
+extension OpenRouter.OpenAIFileList.Shape {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.BudgetGuardrailPolicySummary {
-    public enum PolicyType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case budget
+extension OpenRouter.OpenAIFileList.Object {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.OpenAIFileList {
+    public enum Shape: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case openai
+    }
+}
+
+extension OpenRouter.OpenAIFileList {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case list
     }
 }

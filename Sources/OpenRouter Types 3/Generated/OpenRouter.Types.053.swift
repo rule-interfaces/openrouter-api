@@ -5,24 +5,22 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ListShadowRuleTargetsResponse: Hashable, Sendable, JSON.Coded {
-        public var data: OpenRouter.ListShadowRuleTargetsResponse.Data
+    public struct GetScimGroupMappingResponse: Hashable, Sendable, JSON.Coded {
+        public var data: OpenRouter.ScimGroupMapping
 
-        public init(data: OpenRouter.ListShadowRuleTargetsResponse.Data) {
+        public init(data: OpenRouter.ScimGroupMapping) {
             self.data = data
         }
     }
 }
 
-extension OpenRouter.ListShadowRuleTargetsResponse {
+extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Data: Hashable, Sendable, JSON.Coded {
-        public var byokKeys: [OpenRouter.ShadowRuleByokKeyTarget]
-        public var endpoints: [OpenRouter.ShadowRuleEndpointTarget]
+    public struct UpdateScimGroupMappingResponse: Hashable, Sendable, JSON.Coded {
+        public var data: OpenRouter.ScimGroupMapping
 
-        public init(byokKeys: [OpenRouter.ShadowRuleByokKeyTarget], endpoints: [OpenRouter.ShadowRuleEndpointTarget]) {
-            self.byokKeys = byokKeys
-            self.endpoints = endpoints
+        public init(data: OpenRouter.ScimGroupMapping) {
+            self.data = data
         }
     }
 }

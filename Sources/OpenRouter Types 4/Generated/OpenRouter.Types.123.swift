@@ -1,47 +1,117 @@
+public import Coder
+import Coder_Macros
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
 public import OpenRouter_Types_3
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputApplyPatchCallItem: Hashable, Sendable, JSON.Coded {
-        public var callId: String
-        public var id: String
-        public var operation: OpenRouter.ApplyPatchCallOperation
-        public var status: OpenRouter.OutputApplyPatchCallItem.Status
-        public let type: OpenRouter.OutputApplyPatchCallItem.TypeValue
+    @Coded(keys: .snake)
+    public struct ObservabilityPosthogDestination: Hashable, Sendable, JSON.Coded {
+        public var broadcastGenerationCost: Bool
+        public var broadcastGenerationCostAllocation: Bool
+        public var broadcastGenerationIdentity: Bool
+        public var broadcastGenerationRequestContext: Bool
+        public var config: OpenRouter.ObservabilityPosthogDestination.Config
+        public var createdAt: String
+        public var enabled: Bool
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var privacyMode: Bool
+        public var regions: [OpenRouter.ObservabilityPosthogDestination.Regions]
+        public var samplingRate: Double
+        public let type: OpenRouter.ObservabilityPosthogDestination.TypeValue
+        public var updatedAt: String
+        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var apiKeyHashes: [String]?
+        public var filterRules: OpenRouter.ObservabilityFilterRulesConfig?
+        public var name: String?
 
-        public init(callId: String, id: String, operation: OpenRouter.ApplyPatchCallOperation, status: OpenRouter.OutputApplyPatchCallItem.Status) {
-            self.callId = callId
+        public init(
+            broadcastGenerationCost: Bool,
+            broadcastGenerationCostAllocation: Bool,
+            broadcastGenerationIdentity: Bool,
+            broadcastGenerationRequestContext: Bool,
+            config: OpenRouter.ObservabilityPosthogDestination.Config,
+            createdAt: String,
+            enabled: Bool,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            privacyMode: Bool,
+            regions: [OpenRouter.ObservabilityPosthogDestination.Regions],
+            samplingRate: Double,
+            updatedAt: String,
+            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            apiKeyHashes: [String]? = nil,
+            filterRules: OpenRouter.ObservabilityFilterRulesConfig? = nil,
+            name: String? = nil
+        ) {
+            self.broadcastGenerationCost = broadcastGenerationCost
+            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
+            self.broadcastGenerationIdentity = broadcastGenerationIdentity
+            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
+            self.config = config
+            self.createdAt = createdAt
+            self.enabled = enabled
             self.id = id
-            self.operation = operation
-            self.status = status
-            self.type = .applyPatchCall
+            self.privacyMode = privacyMode
+            self.regions = regions
+            self.samplingRate = samplingRate
+            self.updatedAt = updatedAt
+            self.workspaceId = workspaceId
+            self.apiKeyHashes = apiKeyHashes
+            self.filterRules = filterRules
+            self.name = name
+            self.type = .posthog
         }
 
         private init(
-            callId: String,
-            id: String,
-            operation: OpenRouter.ApplyPatchCallOperation,
-            status: OpenRouter.OutputApplyPatchCallItem.Status,
-            type: OpenRouter.OutputApplyPatchCallItem.TypeValue
+            broadcastGenerationCost: Bool,
+            broadcastGenerationCostAllocation: Bool,
+            broadcastGenerationIdentity: Bool,
+            broadcastGenerationRequestContext: Bool,
+            config: OpenRouter.ObservabilityPosthogDestination.Config,
+            createdAt: String,
+            enabled: Bool,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            privacyMode: Bool,
+            regions: [OpenRouter.ObservabilityPosthogDestination.Regions],
+            samplingRate: Double,
+            type: OpenRouter.ObservabilityPosthogDestination.TypeValue,
+            updatedAt: String,
+            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            apiKeyHashes: [String]?,
+            filterRules: OpenRouter.ObservabilityFilterRulesConfig?,
+            name: String?
         ) {
-            self.callId = callId
+            self.broadcastGenerationCost = broadcastGenerationCost
+            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
+            self.broadcastGenerationIdentity = broadcastGenerationIdentity
+            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
+            self.config = config
+            self.createdAt = createdAt
+            self.enabled = enabled
             self.id = id
-            self.operation = operation
-            self.status = status
+            self.privacyMode = privacyMode
+            self.regions = regions
+            self.samplingRate = samplingRate
             self.type = type
+            self.updatedAt = updatedAt
+            self.workspaceId = workspaceId
+            self.apiKeyHashes = apiKeyHashes
+            self.filterRules = filterRules
+            self.name = name
         }
     }
 }
 
-extension OpenRouter.OutputApplyPatchCallItem.Status {
+extension OpenRouter.ObservabilityPosthogDestination.Regions {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
+            case "global": .global
+            case "europe": .europe
+            case "us": .us
             default: .other(rawValue)
             }
     }
@@ -50,27 +120,45 @@ extension OpenRouter.OutputApplyPatchCallItem.Status {
 
     public var description: String {
         switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
+        case .global: "global"
+        case .europe: "europe"
+        case .us: "us"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.OutputApplyPatchCallItem.TypeValue {
+extension OpenRouter.ObservabilityPosthogDestination.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputApplyPatchCallItem {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
+extension OpenRouter.ObservabilityPosthogDestination {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Config: Hashable, Sendable, JSON.Coded {
+        @Named("apiKey")
+        public var apiKey: String
+        public var endpoint: String?
+        public var headers: [String: String]?
+
+        public init(apiKey: String, endpoint: String? = nil, headers: [String: String]? = nil) {
+            self.apiKey = apiKey
+            self.endpoint = endpoint
+            self.headers = headers
+        }
+    }
+}
+
+extension OpenRouter.ObservabilityPosthogDestination {
+    public enum Regions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case global
+        case europe
+        case us
         case other(String)
     }
 }
 
-extension OpenRouter.OutputApplyPatchCallItem {
+extension OpenRouter.ObservabilityPosthogDestination {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case applyPatchCall = "apply_patch_call"
+        case posthog
     }
 }

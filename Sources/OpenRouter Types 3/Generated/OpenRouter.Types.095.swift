@@ -1,86 +1,61 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
+public import OpenRouter_Types_2
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputCodeInterpreterCallItem: Hashable, Sendable, JSON.Coded {
+    @Coded(keys: .snake)
+    public struct PresetWithDesignatedVersion: Hashable, Sendable, JSON.Coded {
+        public var createdAt: String
         public var id: String
-        public var status: OpenRouter.OutputCodeInterpreterCallItem.Status
-        public let type: OpenRouter.OutputCodeInterpreterCallItem.TypeValue
-        public var code: String?
-        public var containerId: String?
-        public var outputs: [OpenRouter.OutputCodeInterpreterCallItem.Outputs]?
-        @Rest
-        public var additional: [String: JSON]
+        public var name: String
+        public var slug: String
+        public var status: OpenRouter.PresetWithDesignatedVersion.Status
+        public var updatedAt: String
+        public var creatorUserId: String?
+        public var description: String?
+        public var designatedVersionId: String?
+        public var statusUpdatedAt: String?
+        public var workspaceId: String?
+        public var designatedVersion: OpenRouter.PresetDesignatedVersion?
 
         public init(
+            createdAt: String,
             id: String,
-            status: OpenRouter.OutputCodeInterpreterCallItem.Status,
-            code: String? = nil,
-            containerId: String? = nil,
-            outputs: [OpenRouter.OutputCodeInterpreterCallItem.Outputs]? = nil,
-            additional: [String: JSON] = [:]
+            name: String,
+            slug: String,
+            status: OpenRouter.PresetWithDesignatedVersion.Status,
+            updatedAt: String,
+            creatorUserId: String? = nil,
+            description: String? = nil,
+            designatedVersionId: String? = nil,
+            statusUpdatedAt: String? = nil,
+            workspaceId: String? = nil,
+            designatedVersion: OpenRouter.PresetDesignatedVersion? = nil
         ) {
+            self.createdAt = createdAt
             self.id = id
+            self.name = name
+            self.slug = slug
             self.status = status
-            self.code = code
-            self.containerId = containerId
-            self.outputs = outputs
-            self.additional = additional
-            self.type = .codeInterpreterCall
-        }
-
-        private init(
-            id: String,
-            status: OpenRouter.OutputCodeInterpreterCallItem.Status,
-            type: OpenRouter.OutputCodeInterpreterCallItem.TypeValue,
-            code: String?,
-            containerId: String?,
-            outputs: [OpenRouter.OutputCodeInterpreterCallItem.Outputs]?,
-            additional: [String: JSON]
-        ) {
-            self.id = id
-            self.status = status
-            self.type = type
-            self.code = code
-            self.containerId = containerId
-            self.outputs = outputs
-            self.additional = additional
+            self.updatedAt = updatedAt
+            self.creatorUserId = creatorUserId
+            self.description = description
+            self.designatedVersionId = designatedVersionId
+            self.statusUpdatedAt = statusUpdatedAt
+            self.workspaceId = workspaceId
+            self.designatedVersion = designatedVersion
         }
     }
 }
 
-extension OpenRouter.OutputCodeInterpreterCallItem.Outputs {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("logs") { return .codeInterpreterLogsOutput(try OpenRouter.CodeInterpreterLogsOutput.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("image") { return .codeInterpreterImageOutput(try OpenRouter.CodeInterpreterImageOutput.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("file") { return .codeInterpreterFileOutput(try OpenRouter.CodeInterpreterFileOutput.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .codeInterpreterLogsOutput(let value): try OpenRouter.CodeInterpreterLogsOutput.coder.json(value)
-                case .codeInterpreterImageOutput(let value): try OpenRouter.CodeInterpreterImageOutput.coder.json(value)
-                case .codeInterpreterFileOutput(let value): try OpenRouter.CodeInterpreterFileOutput.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouter.OutputCodeInterpreterCallItem.Status {
+extension OpenRouter.PresetWithDesignatedVersion.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "incomplete": .incomplete
-            case "interpreting": .interpreting
-            case "failed": .failed
+            case "active": .active
+            case "disabled": .disabled
+            case "archived": .archived
             default: .other(rawValue)
             }
     }
@@ -89,42 +64,19 @@ extension OpenRouter.OutputCodeInterpreterCallItem.Status {
 
     public var description: String {
         switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .incomplete: "incomplete"
-        case .interpreting: "interpreting"
-        case .failed: "failed"
+        case .active: "active"
+        case .disabled: "disabled"
+        case .archived: "archived"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.OutputCodeInterpreterCallItem.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.OutputCodeInterpreterCallItem {
-    public enum Outputs: Hashable, Sendable, JSON.Coded {
-        indirect case codeInterpreterLogsOutput(OpenRouter.CodeInterpreterLogsOutput)
-        indirect case codeInterpreterImageOutput(OpenRouter.CodeInterpreterImageOutput)
-        indirect case codeInterpreterFileOutput(OpenRouter.CodeInterpreterFileOutput)
-        case other(JSON)
-    }
-}
-
-extension OpenRouter.OutputCodeInterpreterCallItem {
+extension OpenRouter.PresetWithDesignatedVersion {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
-        case incomplete
-        case interpreting
-        case failed
+        case active
+        case disabled
+        case archived
         case other(String)
-    }
-}
-
-extension OpenRouter.OutputCodeInterpreterCallItem {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case codeInterpreterCall = "code_interpreter_call"
     }
 }

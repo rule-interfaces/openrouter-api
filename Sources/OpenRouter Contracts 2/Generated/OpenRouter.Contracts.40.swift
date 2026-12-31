@@ -1,27 +1,15 @@
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
-public import OpenRouter_Types
-public import OpenRouter_Types_2
 
-extension OpenRouterContracts2.Oauth {
+extension OpenRouterContracts2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Jwks: Jwks.Interface, Sendable {
+    public struct Organization: Organization.Interface, Sendable {
         public protocol Interface {
-            func get() async throws(OpenRouter.Failure) -> OpenRouter.OAuthJwks
+            var members: OpenRouterContracts2.Organization.Members { get }
+            var settings: OpenRouterContracts2.Organization.Settings { get }
         }
     }
 }
 
-extension OpenRouterContracts2.Oauth.Jwks: HTTP.Interface {}
-
-extension OpenRouterContracts2.Oauth.Jwks.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "api/v1/oauth/jwks"
-    }
-}
+extension OpenRouterContracts2.Organization: HTTP.Interface {}

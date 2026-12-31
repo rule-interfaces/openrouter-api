@@ -3,49 +3,71 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ActivityItem: Hashable, Sendable, JSON.Coded {
-        public var byokUsageInference: Double
-        public var cachedTokens: Int64
-        public var completionTokens: Int64
-        public var date: String
-        public var endpointId: String
-        public var model: String
-        public var modelPermaslug: String
-        public var promptTokens: Int64
-        public var providerName: String
-        public var reasoningTokens: Int64
-        public var requests: Int64
-        public var usage: Double
-        public var workspaceId: String?
+    public struct ClassifierScalarFilter: Hashable, Sendable, JSON.Coded {
+        public var field: String
+        public var `operator`: OpenRouter.ClassifierScalarFilter.Operator
+        public var value: OpenRouter.ClassifierScalarFilter.Value
 
-        public init(
-            byokUsageInference: Double,
-            cachedTokens: Int64,
-            completionTokens: Int64,
-            date: String,
-            endpointId: String,
-            model: String,
-            modelPermaslug: String,
-            promptTokens: Int64,
-            providerName: String,
-            reasoningTokens: Int64,
-            requests: Int64,
-            usage: Double,
-            workspaceId: String? = nil
-        ) {
-            self.byokUsageInference = byokUsageInference
-            self.cachedTokens = cachedTokens
-            self.completionTokens = completionTokens
-            self.date = date
-            self.endpointId = endpointId
-            self.model = model
-            self.modelPermaslug = modelPermaslug
-            self.promptTokens = promptTokens
-            self.providerName = providerName
-            self.reasoningTokens = reasoningTokens
-            self.requests = requests
-            self.usage = usage
-            self.workspaceId = workspaceId
+        public init(field: String, operator: OpenRouter.ClassifierScalarFilter.Operator, value: OpenRouter.ClassifierScalarFilter.Value) {
+            self.field = field
+            self.`operator` = `operator`
+            self.value = value
         }
+    }
+}
+
+extension OpenRouter.ClassifierScalarFilter.Operator {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "eq": .eq
+            case "neq": .neq
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .eq: "eq"
+        case .neq: "neq"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ClassifierScalarFilter.Value {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.ClassifierScalarFilter {
+    public enum Operator: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case eq
+        case neq
+        case other(String)
+    }
+}
+
+extension OpenRouter.ClassifierScalarFilter {
+    public enum Value: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case number(Double)
+        case other(JSON)
     }
 }

@@ -4,43 +4,28 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct URLCitation: Hashable, Sendable, JSON.Coded {
-        public var endIndex: Int64
-        public var startIndex: Int64
-        public var title: String
-        public let type: OpenRouter.URLCitation.TypeValue
-        public var url: String
-        public var content: String?
-        public var uncited: Bool?
+    public struct MessagesToolSearchToolReference: Hashable, Sendable, JSON.Coded {
+        public var toolName: String
+        public let type: OpenRouter.MessagesToolSearchToolReference.TypeValue
 
-        public init(endIndex: Int64, startIndex: Int64, title: String, url: String, content: String? = nil, uncited: Bool? = nil) {
-            self.endIndex = endIndex
-            self.startIndex = startIndex
-            self.title = title
-            self.url = url
-            self.content = content
-            self.uncited = uncited
-            self.type = .urlCitation
+        public init(toolName: String) {
+            self.toolName = toolName
+            self.type = .toolReference
         }
 
-        private init(endIndex: Int64, startIndex: Int64, title: String, type: OpenRouter.URLCitation.TypeValue, url: String, content: String?, uncited: Bool?) {
-            self.endIndex = endIndex
-            self.startIndex = startIndex
-            self.title = title
+        private init(toolName: String, type: OpenRouter.MessagesToolSearchToolReference.TypeValue) {
+            self.toolName = toolName
             self.type = type
-            self.url = url
-            self.content = content
-            self.uncited = uncited
         }
     }
 }
 
-extension OpenRouter.URLCitation.TypeValue {
+extension OpenRouter.MessagesToolSearchToolReference.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.URLCitation {
+extension OpenRouter.MessagesToolSearchToolReference {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case urlCitation = "url_citation"
+        case toolReference = "tool_reference"
     }
 }

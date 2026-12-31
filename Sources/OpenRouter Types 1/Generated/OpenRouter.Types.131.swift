@@ -1,22 +1,45 @@
-public import Coder
-public import IETF_RFC_3339
+import Coder_Macros
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ExternalUser: Hashable, Sendable, JSON.Coded {
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var isActive: Bool
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var user: String
+    public struct AnthropicFileDeleted: Hashable, Sendable, JSON.Coded {
+        @Named("_shape")
+        public let shape: OpenRouter.AnthropicFileDeleted.Shape
+        public var id: String
+        public let type: OpenRouter.AnthropicFileDeleted.TypeValue
 
-        public init(createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, isActive: Bool, updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, user: String) {
-            self.createdAt = createdAt
-            self.isActive = isActive
-            self.updatedAt = updatedAt
-            self.user = user
+        public init(id: String) {
+            self.id = id
+            self.shape = .anthropic
+            self.type = .fileDeleted
         }
+
+        private init(shape: OpenRouter.AnthropicFileDeleted.Shape, id: String, type: OpenRouter.AnthropicFileDeleted.TypeValue) {
+            self.shape = shape
+            self.id = id
+            self.type = type
+        }
+    }
+}
+
+extension OpenRouter.AnthropicFileDeleted.Shape {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.AnthropicFileDeleted.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.AnthropicFileDeleted {
+    public enum Shape: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case anthropic
+    }
+}
+
+extension OpenRouter.AnthropicFileDeleted {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case fileDeleted = "file_deleted"
     }
 }

@@ -4,22 +4,25 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TraceConfig: Hashable, Sendable, JSON.Coded {
-        public var generationName: String?
-        public var parentSpanId: String?
-        public var spanName: String?
-        public var traceId: String?
-        public var traceName: String?
-        @Rest
-        public var additional: [String: JSON]
+    public struct ModerationPlugin: Hashable, Sendable, JSON.Coded {
+        public let id: OpenRouter.ModerationPlugin.Id
 
-        public init(generationName: String? = nil, parentSpanId: String? = nil, spanName: String? = nil, traceId: String? = nil, traceName: String? = nil, additional: [String: JSON] = [:]) {
-            self.generationName = generationName
-            self.parentSpanId = parentSpanId
-            self.spanName = spanName
-            self.traceId = traceId
-            self.traceName = traceName
-            self.additional = additional
+        public init() {
+            self.id = .moderation
         }
+
+        private init(id: OpenRouter.ModerationPlugin.Id) {
+            self.id = id
+        }
+    }
+}
+
+extension OpenRouter.ModerationPlugin.Id {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.ModerationPlugin {
+    public enum Id: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case moderation
     }
 }

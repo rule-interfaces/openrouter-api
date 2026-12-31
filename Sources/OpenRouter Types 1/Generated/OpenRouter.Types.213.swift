@@ -3,44 +3,28 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicContainerSkill: Hashable, Sendable, JSON.Coded {
-        public var skillId: String
-        public var type: OpenRouter.AnthropicContainerSkill.TypeValue
-        public var version: String
+    public struct AnthropicRedactedThinkingBlock: Hashable, Sendable, JSON.Coded {
+        public var data: String
+        public let type: OpenRouter.AnthropicRedactedThinkingBlock.TypeValue
 
-        public init(skillId: String, type: OpenRouter.AnthropicContainerSkill.TypeValue, version: String) {
-            self.skillId = skillId
+        public init(data: String) {
+            self.data = data
+            self.type = .redactedThinking
+        }
+
+        private init(data: String, type: OpenRouter.AnthropicRedactedThinkingBlock.TypeValue) {
+            self.data = data
             self.type = type
-            self.version = version
         }
     }
 }
 
-extension OpenRouter.AnthropicContainerSkill.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "anthropic": .anthropic
-            case "custom": .custom
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .anthropic: "anthropic"
-        case .custom: "custom"
-        case .other(let value): value
-        }
-    }
+extension OpenRouter.AnthropicRedactedThinkingBlock.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicContainerSkill {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case anthropic
-        case custom
-        case other(String)
+extension OpenRouter.AnthropicRedactedThinkingBlock {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case redactedThinking = "redacted_thinking"
     }
 }

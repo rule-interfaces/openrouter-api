@@ -5,22 +5,15 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateScimGroupMappingResponse: Hashable, Sendable, JSON.Coded {
-        public var data: OpenRouter.ScimGroupMapping
+    public struct ListScimOrganizationRoleMappingsResponse: Hashable, Sendable, JSON.Coded {
+        public var data: [OpenRouter.ScimOrganizationRoleMapping]
+        public var roleMappingEnabled: Bool
+        public var totalCount: Int64
 
-        public init(data: OpenRouter.ScimGroupMapping) {
+        public init(data: [OpenRouter.ScimOrganizationRoleMapping], roleMappingEnabled: Bool, totalCount: Int64) {
             self.data = data
-        }
-    }
-}
-
-extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct GetScimGroupMappingResponse: Hashable, Sendable, JSON.Coded {
-        public var data: OpenRouter.ScimGroupMapping
-
-        public init(data: OpenRouter.ScimGroupMapping) {
-            self.data = data
+            self.roleMappingEnabled = roleMappingEnabled
+            self.totalCount = totalCount
         }
     }
 }

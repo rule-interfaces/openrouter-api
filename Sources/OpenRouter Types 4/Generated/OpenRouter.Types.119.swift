@@ -1,59 +1,169 @@
+public import Coder
+import Coder_Macros
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
+public import OpenRouter_Types_3
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoReadResult: Hashable, Sendable, JSON.Coded {
-        public var audio: OpenRouter.VideoReadResult.Audio?
-        public var frames: [OpenRouter.VideoReadResult.Frames]?
-        public var promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint?
-        @Rest
-        public var additional: [String: JSON]
+    @Coded(keys: .snake)
+    public struct ObservabilityLangsmithDestination: Hashable, Sendable, JSON.Coded {
+        public var broadcastGenerationCost: Bool
+        public var broadcastGenerationCostAllocation: Bool
+        public var broadcastGenerationIdentity: Bool
+        public var broadcastGenerationRequestContext: Bool
+        public var config: OpenRouter.ObservabilityLangsmithDestination.Config
+        public var createdAt: String
+        public var enabled: Bool
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var privacyMode: Bool
+        public var regions: [OpenRouter.ObservabilityLangsmithDestination.Regions]
+        public var samplingRate: Double
+        public let type: OpenRouter.ObservabilityLangsmithDestination.TypeValue
+        public var updatedAt: String
+        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var apiKeyHashes: [String]?
+        public var filterRules: OpenRouter.ObservabilityFilterRulesConfig?
+        public var name: String?
 
         public init(
-            audio: OpenRouter.VideoReadResult.Audio? = nil,
-            frames: [OpenRouter.VideoReadResult.Frames]? = nil,
-            promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint? = nil,
-            additional: [String: JSON] = [:]
+            broadcastGenerationCost: Bool,
+            broadcastGenerationCostAllocation: Bool,
+            broadcastGenerationIdentity: Bool,
+            broadcastGenerationRequestContext: Bool,
+            config: OpenRouter.ObservabilityLangsmithDestination.Config,
+            createdAt: String,
+            enabled: Bool,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            privacyMode: Bool,
+            regions: [OpenRouter.ObservabilityLangsmithDestination.Regions],
+            samplingRate: Double,
+            updatedAt: String,
+            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            apiKeyHashes: [String]? = nil,
+            filterRules: OpenRouter.ObservabilityFilterRulesConfig? = nil,
+            name: String? = nil
         ) {
-            self.audio = audio
-            self.frames = frames
-            self.promptCacheBreakpoint = promptCacheBreakpoint
-            self.additional = additional
+            self.broadcastGenerationCost = broadcastGenerationCost
+            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
+            self.broadcastGenerationIdentity = broadcastGenerationIdentity
+            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
+            self.config = config
+            self.createdAt = createdAt
+            self.enabled = enabled
+            self.id = id
+            self.privacyMode = privacyMode
+            self.regions = regions
+            self.samplingRate = samplingRate
+            self.updatedAt = updatedAt
+            self.workspaceId = workspaceId
+            self.apiKeyHashes = apiKeyHashes
+            self.filterRules = filterRules
+            self.name = name
+            self.type = .langsmith
+        }
+
+        private init(
+            broadcastGenerationCost: Bool,
+            broadcastGenerationCostAllocation: Bool,
+            broadcastGenerationIdentity: Bool,
+            broadcastGenerationRequestContext: Bool,
+            config: OpenRouter.ObservabilityLangsmithDestination.Config,
+            createdAt: String,
+            enabled: Bool,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            privacyMode: Bool,
+            regions: [OpenRouter.ObservabilityLangsmithDestination.Regions],
+            samplingRate: Double,
+            type: OpenRouter.ObservabilityLangsmithDestination.TypeValue,
+            updatedAt: String,
+            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            apiKeyHashes: [String]?,
+            filterRules: OpenRouter.ObservabilityFilterRulesConfig?,
+            name: String?
+        ) {
+            self.broadcastGenerationCost = broadcastGenerationCost
+            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
+            self.broadcastGenerationIdentity = broadcastGenerationIdentity
+            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
+            self.config = config
+            self.createdAt = createdAt
+            self.enabled = enabled
+            self.id = id
+            self.privacyMode = privacyMode
+            self.regions = regions
+            self.samplingRate = samplingRate
+            self.type = type
+            self.updatedAt = updatedAt
+            self.workspaceId = workspaceId
+            self.apiKeyHashes = apiKeyHashes
+            self.filterRules = filterRules
+            self.name = name
         }
     }
 }
 
-extension OpenRouter.VideoReadResult {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Audio: Hashable, Sendable, JSON.Coded {
-        public var audioUrl: String
-        public var startSeconds: Double
-        @Rest
-        public var additional: [String: JSON]
+extension OpenRouter.ObservabilityLangsmithDestination.Regions {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "global": .global
+            case "europe": .europe
+            case "us": .us
+            default: .other(rawValue)
+            }
+    }
 
-        public init(audioUrl: String, startSeconds: Double, additional: [String: JSON] = [:]) {
-            self.audioUrl = audioUrl
-            self.startSeconds = startSeconds
-            self.additional = additional
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .global: "global"
+        case .europe: "europe"
+        case .us: "us"
+        case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.VideoReadResult {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Frames: Hashable, Sendable, JSON.Coded {
-        public var imageUrl: String
-        public var timestampSeconds: Double
-        @Rest
-        public var additional: [String: JSON]
+extension OpenRouter.ObservabilityLangsmithDestination.TypeValue {
+    public var description: String { rawValue }
+}
 
-        public init(imageUrl: String, timestampSeconds: Double, additional: [String: JSON] = [:]) {
-            self.imageUrl = imageUrl
-            self.timestampSeconds = timestampSeconds
-            self.additional = additional
+extension OpenRouter.ObservabilityLangsmithDestination {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Config: Hashable, Sendable, JSON.Coded {
+        @Named("apiKey")
+        public var apiKey: String
+        public var endpoint: String?
+        public var headers: [String: String]?
+        public var project: String?
+        @Named("workspaceId")
+        public var workspaceId: String?
+
+        public init(apiKey: String, endpoint: String? = nil, headers: [String: String]? = nil, project: String? = nil, workspaceId: String? = nil) {
+            self.apiKey = apiKey
+            self.endpoint = endpoint
+            self.headers = headers
+            self.project = project
+            self.workspaceId = workspaceId
         }
+    }
+}
+
+extension OpenRouter.ObservabilityLangsmithDestination {
+    public enum Regions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case global
+        case europe
+        case us
+        case other(String)
+    }
+}
+
+extension OpenRouter.ObservabilityLangsmithDestination {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case langsmith
     }
 }

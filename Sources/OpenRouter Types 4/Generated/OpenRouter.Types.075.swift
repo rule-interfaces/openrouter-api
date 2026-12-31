@@ -1,117 +1,53 @@
-public import Coder
-import Coder_Macros
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
 public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ObservabilitySentryDestination: Hashable, Sendable, JSON.Coded {
-        public var broadcastGenerationCost: Bool
-        public var broadcastGenerationCostAllocation: Bool
-        public var broadcastGenerationIdentity: Bool
-        public var broadcastGenerationRequestContext: Bool
-        public var config: OpenRouter.ObservabilitySentryDestination.Config
-        public var createdAt: String
-        public var enabled: Bool
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var privacyMode: Bool
-        public var regions: [OpenRouter.ObservabilitySentryDestination.Regions]
-        public var samplingRate: Double
-        public let type: OpenRouter.ObservabilitySentryDestination.TypeValue
-        public var updatedAt: String
-        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var apiKeyHashes: [String]?
-        public var filterRules: OpenRouter.ObservabilityFilterRulesConfig?
-        public var name: String?
+    public struct OutputApplyPatchServerToolItem: Hashable, Sendable, JSON.Coded {
+        public var status: OpenRouter.OutputApplyPatchServerToolItem.Status
+        public let type: OpenRouter.OutputApplyPatchServerToolItem.TypeValue
+        public var callId: String?
+        public var error: String?
+        public var id: String?
+        public var operation: OpenRouter.ApplyPatchCallOperation?
 
-        public init(
-            broadcastGenerationCost: Bool,
-            broadcastGenerationCostAllocation: Bool,
-            broadcastGenerationIdentity: Bool,
-            broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilitySentryDestination.Config,
-            createdAt: String,
-            enabled: Bool,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            privacyMode: Bool,
-            regions: [OpenRouter.ObservabilitySentryDestination.Regions],
-            samplingRate: Double,
-            updatedAt: String,
-            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            apiKeyHashes: [String]? = nil,
-            filterRules: OpenRouter.ObservabilityFilterRulesConfig? = nil,
-            name: String? = nil
-        ) {
-            self.broadcastGenerationCost = broadcastGenerationCost
-            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
-            self.broadcastGenerationIdentity = broadcastGenerationIdentity
-            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
-            self.config = config
-            self.createdAt = createdAt
-            self.enabled = enabled
+        public init(status: OpenRouter.OutputApplyPatchServerToolItem.Status, callId: String? = nil, error: String? = nil, id: String? = nil, operation: OpenRouter.ApplyPatchCallOperation? = nil) {
+            self.status = status
+            self.callId = callId
+            self.error = error
             self.id = id
-            self.privacyMode = privacyMode
-            self.regions = regions
-            self.samplingRate = samplingRate
-            self.updatedAt = updatedAt
-            self.workspaceId = workspaceId
-            self.apiKeyHashes = apiKeyHashes
-            self.filterRules = filterRules
-            self.name = name
-            self.type = .sentry
+            self.operation = operation
+            self.type = .openrouterApplyPatch
         }
 
         private init(
-            broadcastGenerationCost: Bool,
-            broadcastGenerationCostAllocation: Bool,
-            broadcastGenerationIdentity: Bool,
-            broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilitySentryDestination.Config,
-            createdAt: String,
-            enabled: Bool,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            privacyMode: Bool,
-            regions: [OpenRouter.ObservabilitySentryDestination.Regions],
-            samplingRate: Double,
-            type: OpenRouter.ObservabilitySentryDestination.TypeValue,
-            updatedAt: String,
-            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            apiKeyHashes: [String]?,
-            filterRules: OpenRouter.ObservabilityFilterRulesConfig?,
-            name: String?
+            status: OpenRouter.OutputApplyPatchServerToolItem.Status,
+            type: OpenRouter.OutputApplyPatchServerToolItem.TypeValue,
+            callId: String?,
+            error: String?,
+            id: String?,
+            operation: OpenRouter.ApplyPatchCallOperation?
         ) {
-            self.broadcastGenerationCost = broadcastGenerationCost
-            self.broadcastGenerationCostAllocation = broadcastGenerationCostAllocation
-            self.broadcastGenerationIdentity = broadcastGenerationIdentity
-            self.broadcastGenerationRequestContext = broadcastGenerationRequestContext
-            self.config = config
-            self.createdAt = createdAt
-            self.enabled = enabled
-            self.id = id
-            self.privacyMode = privacyMode
-            self.regions = regions
-            self.samplingRate = samplingRate
+            self.status = status
             self.type = type
-            self.updatedAt = updatedAt
-            self.workspaceId = workspaceId
-            self.apiKeyHashes = apiKeyHashes
-            self.filterRules = filterRules
-            self.name = name
+            self.callId = callId
+            self.error = error
+            self.id = id
+            self.operation = operation
         }
     }
 }
 
-extension OpenRouter.ObservabilitySentryDestination.Regions {
+extension OpenRouter.OutputApplyPatchServerToolItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "global": .global
-            case "europe": .europe
-            case "us": .us
+            case "in_progress": .inProgress
+            case "completed": .completed
+            case "incomplete": .incomplete
+            case "failed": .failed
             default: .other(rawValue)
             }
     }
@@ -120,45 +56,31 @@ extension OpenRouter.ObservabilitySentryDestination.Regions {
 
     public var description: String {
         switch self {
-        case .global: "global"
-        case .europe: "europe"
-        case .us: "us"
+        case .inProgress: "in_progress"
+        case .completed: "completed"
+        case .incomplete: "incomplete"
+        case .failed: "failed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.ObservabilitySentryDestination.TypeValue {
+extension OpenRouter.OutputApplyPatchServerToolItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ObservabilitySentryDestination {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Config: Hashable, Sendable, JSON.Coded {
-        public var dsn: String
-        @Named("otlpEndpoint")
-        public var otlpEndpoint: String
-        public var headers: [String: String]?
-
-        public init(dsn: String, otlpEndpoint: String, headers: [String: String]? = nil) {
-            self.dsn = dsn
-            self.otlpEndpoint = otlpEndpoint
-            self.headers = headers
-        }
-    }
-}
-
-extension OpenRouter.ObservabilitySentryDestination {
-    public enum Regions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case global
-        case europe
-        case us
+extension OpenRouter.OutputApplyPatchServerToolItem {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case incomplete
+        case failed
         case other(String)
     }
 }
 
-extension OpenRouter.ObservabilitySentryDestination {
+extension OpenRouter.OutputApplyPatchServerToolItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case sentry
+        case openrouterApplyPatch = "openrouter:apply_patch"
     }
 }

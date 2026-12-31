@@ -3,30 +3,19 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatStreamToolCall: Hashable, Sendable, JSON.Coded {
-        public var index: Int64
-        public var function: OpenRouter.ChatStreamToolCall.Function?
-        public var id: String?
-        public var type: String?
+    public struct DABenchmarkEntry: Hashable, Sendable, JSON.Coded {
+        public var arena: String
+        public var category: String
+        public var elo: Double
+        public var rank: Int64
+        public var winRate: Double
 
-        public init(index: Int64, function: OpenRouter.ChatStreamToolCall.Function? = nil, id: String? = nil, type: String? = nil) {
-            self.index = index
-            self.function = function
-            self.id = id
-            self.type = type
-        }
-    }
-}
-
-extension OpenRouter.ChatStreamToolCall {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Function: Hashable, Sendable, JSON.Coded {
-        public var arguments: String?
-        public var name: String?
-
-        public init(arguments: String? = nil, name: String? = nil) {
-            self.arguments = arguments
-            self.name = name
+        public init(arena: String, category: String, elo: Double, rank: Int64, winRate: Double) {
+            self.arena = arena
+            self.category = category
+            self.elo = elo
+            self.rank = rank
+            self.winRate = winRate
         }
     }
 }

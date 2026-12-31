@@ -4,71 +4,80 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputMemoryServerToolItem: Hashable, Sendable, JSON.Coded {
-        public var status: OpenRouter.OutputMemoryServerToolItem.Status
-        public let type: OpenRouter.OutputMemoryServerToolItem.TypeValue
-        public var action: OpenRouter.OutputMemoryServerToolItem.Action?
+    public struct OutputSubagentServerToolItem: Hashable, Sendable, JSON.Coded {
+        public var status: OpenRouter.OutputSubagentServerToolItem.Status
+        public let type: OpenRouter.OutputSubagentServerToolItem.TypeValue
+        public var callId: String?
+        public var error: String?
         public var id: String?
-        public var key: String?
-        public var value: JSON?
+        public var instanceName: String?
+        public var model: String?
+        public var name: String?
+        public var outcome: String?
+        public var taskDescription: String?
+        public var taskName: String?
 
-        public init(status: OpenRouter.OutputMemoryServerToolItem.Status, action: OpenRouter.OutputMemoryServerToolItem.Action? = nil, id: String? = nil, key: String? = nil, value: JSON? = nil) {
+        public init(
+            status: OpenRouter.OutputSubagentServerToolItem.Status,
+            callId: String? = nil,
+            error: String? = nil,
+            id: String? = nil,
+            instanceName: String? = nil,
+            model: String? = nil,
+            name: String? = nil,
+            outcome: String? = nil,
+            taskDescription: String? = nil,
+            taskName: String? = nil
+        ) {
             self.status = status
-            self.action = action
+            self.callId = callId
+            self.error = error
             self.id = id
-            self.key = key
-            self.value = value
-            self.type = .openrouterMemory
+            self.instanceName = instanceName
+            self.model = model
+            self.name = name
+            self.outcome = outcome
+            self.taskDescription = taskDescription
+            self.taskName = taskName
+            self.type = .openrouterSubagent
         }
 
         private init(
-            status: OpenRouter.OutputMemoryServerToolItem.Status,
-            type: OpenRouter.OutputMemoryServerToolItem.TypeValue,
-            action: OpenRouter.OutputMemoryServerToolItem.Action?,
+            status: OpenRouter.OutputSubagentServerToolItem.Status,
+            type: OpenRouter.OutputSubagentServerToolItem.TypeValue,
+            callId: String?,
+            error: String?,
             id: String?,
-            key: String?,
-            value: JSON?
+            instanceName: String?,
+            model: String?,
+            name: String?,
+            outcome: String?,
+            taskDescription: String?,
+            taskName: String?
         ) {
             self.status = status
             self.type = type
-            self.action = action
+            self.callId = callId
+            self.error = error
             self.id = id
-            self.key = key
-            self.value = value
+            self.instanceName = instanceName
+            self.model = model
+            self.name = name
+            self.outcome = outcome
+            self.taskDescription = taskDescription
+            self.taskName = taskName
         }
     }
 }
 
-extension OpenRouter.OutputMemoryServerToolItem.Action {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "read": .read
-            case "write": .write
-            case "delete": .delete
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .read: "read"
-        case .write: "write"
-        case .delete: "delete"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.OutputMemoryServerToolItem.Status {
+extension OpenRouter.OutputSubagentServerToolItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "in_progress": .inProgress
             case "completed": .completed
             case "incomplete": .incomplete
+            case "failed": .failed
             default: .other(rawValue)
             }
     }
@@ -80,35 +89,28 @@ extension OpenRouter.OutputMemoryServerToolItem.Status {
         case .inProgress: "in_progress"
         case .completed: "completed"
         case .incomplete: "incomplete"
+        case .failed: "failed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.OutputMemoryServerToolItem.TypeValue {
+extension OpenRouter.OutputSubagentServerToolItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputMemoryServerToolItem {
-    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case read
-        case write
-        case delete
-        case other(String)
-    }
-}
-
-extension OpenRouter.OutputMemoryServerToolItem {
+extension OpenRouter.OutputSubagentServerToolItem {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed
         case incomplete
+        case failed
         case other(String)
     }
 }
 
-extension OpenRouter.OutputMemoryServerToolItem {
+extension OpenRouter.OutputSubagentServerToolItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterMemory = "openrouter:memory"
+        case openrouterSubagent = "openrouter:subagent"
     }
 }

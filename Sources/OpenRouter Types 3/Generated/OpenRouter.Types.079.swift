@@ -1,56 +1,280 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OpenAIFileList: Hashable, Sendable, JSON.Coded {
-        @Named("_shape")
-        public let shape: OpenRouter.OpenAIFileList.Shape
-        public var data: [OpenRouter.OpenAIFile]
-        public var hasMore: Bool
-        public let object: OpenRouter.OpenAIFileList.Object
-        public var firstId: String?
-        public var lastId: String?
+    public struct DecisionsV1ExtractForecastAnswer: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.DecisionsV1ExtractForecastAnswer.TypeValue
+        public var confidence: Double?
+        public var guess: [OpenRouter.DecisionsV1ExtractForecastAnswer.Guess]?
+        public var mean: [OpenRouter.DecisionsV1ExtractForecastAnswer.Mean]?
+        public var median: [OpenRouter.DecisionsV1ExtractForecastAnswer.Median]?
+        public var pNull: Double?
+        public var p10: [OpenRouter.DecisionsV1ExtractForecastAnswer.P10]?
+        public var p90: [OpenRouter.DecisionsV1ExtractForecastAnswer.P90]?
+        public var source: OpenRouter.DecisionsV1ExtractForecastAnswer.Source?
+        public var spellConfidence: Double?
+        public var steps: [OpenRouter.ExtractionForecastStep]?
+        public var value: [OpenRouter.DecisionsV1ExtractForecastAnswer.Value]?
 
-        public init(data: [OpenRouter.OpenAIFile], hasMore: Bool, firstId: String? = nil, lastId: String? = nil) {
-            self.data = data
-            self.hasMore = hasMore
-            self.firstId = firstId
-            self.lastId = lastId
-            self.shape = .openai
-            self.object = .list
+        public init(
+            confidence: Double? = nil,
+            guess: [OpenRouter.DecisionsV1ExtractForecastAnswer.Guess]? = nil,
+            mean: [OpenRouter.DecisionsV1ExtractForecastAnswer.Mean]? = nil,
+            median: [OpenRouter.DecisionsV1ExtractForecastAnswer.Median]? = nil,
+            pNull: Double? = nil,
+            p10: [OpenRouter.DecisionsV1ExtractForecastAnswer.P10]? = nil,
+            p90: [OpenRouter.DecisionsV1ExtractForecastAnswer.P90]? = nil,
+            source: OpenRouter.DecisionsV1ExtractForecastAnswer.Source? = nil,
+            spellConfidence: Double? = nil,
+            steps: [OpenRouter.ExtractionForecastStep]? = nil,
+            value: [OpenRouter.DecisionsV1ExtractForecastAnswer.Value]? = nil
+        ) {
+            self.confidence = confidence
+            self.guess = guess
+            self.mean = mean
+            self.median = median
+            self.pNull = pNull
+            self.p10 = p10
+            self.p90 = p90
+            self.source = source
+            self.spellConfidence = spellConfidence
+            self.steps = steps
+            self.value = value
+            self.type = .extractForecast
         }
 
-        private init(shape: OpenRouter.OpenAIFileList.Shape, data: [OpenRouter.OpenAIFile], hasMore: Bool, object: OpenRouter.OpenAIFileList.Object, firstId: String?, lastId: String?) {
-            self.shape = shape
-            self.data = data
-            self.hasMore = hasMore
-            self.object = object
-            self.firstId = firstId
-            self.lastId = lastId
+        private init(
+            type: OpenRouter.DecisionsV1ExtractForecastAnswer.TypeValue,
+            confidence: Double?,
+            guess: [OpenRouter.DecisionsV1ExtractForecastAnswer.Guess]?,
+            mean: [OpenRouter.DecisionsV1ExtractForecastAnswer.Mean]?,
+            median: [OpenRouter.DecisionsV1ExtractForecastAnswer.Median]?,
+            pNull: Double?,
+            p10: [OpenRouter.DecisionsV1ExtractForecastAnswer.P10]?,
+            p90: [OpenRouter.DecisionsV1ExtractForecastAnswer.P90]?,
+            source: OpenRouter.DecisionsV1ExtractForecastAnswer.Source?,
+            spellConfidence: Double?,
+            steps: [OpenRouter.ExtractionForecastStep]?,
+            value: [OpenRouter.DecisionsV1ExtractForecastAnswer.Value]?
+        ) {
+            self.type = type
+            self.confidence = confidence
+            self.guess = guess
+            self.mean = mean
+            self.median = median
+            self.pNull = pNull
+            self.p10 = p10
+            self.p90 = p90
+            self.source = source
+            self.spellConfidence = spellConfidence
+            self.steps = steps
+            self.value = value
         }
     }
 }
 
-extension OpenRouter.OpenAIFileList.Shape {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.OpenAIFileList.Object {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.OpenAIFileList {
-    public enum Shape: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openai
+extension OpenRouter.DecisionsV1ExtractForecastAnswer.Guess {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .number(let value): try Double.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }
 
-extension OpenRouter.OpenAIFileList {
-    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case list
+extension OpenRouter.DecisionsV1ExtractForecastAnswer.Mean {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .number(let value): try Double.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.DecisionsV1ExtractForecastAnswer.Median {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .number(let value): try Double.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.DecisionsV1ExtractForecastAnswer.P10 {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .number(let value): try Double.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.DecisionsV1ExtractForecastAnswer.P90 {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .number(let value): try Double.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.DecisionsV1ExtractForecastAnswer.Source {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "state": .state
+            case "image": .image
+            case "document": .document
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .state: "state"
+        case .image: "image"
+        case .document: "document"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.DecisionsV1ExtractForecastAnswer.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.DecisionsV1ExtractForecastAnswer.Value {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .number(let value): try Double.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.DecisionsV1ExtractForecastAnswer {
+    public enum Guess: Hashable, Sendable, JSON.Coded {
+        indirect case number(Double)
+        indirect case text(String)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.DecisionsV1ExtractForecastAnswer {
+    public enum Mean: Hashable, Sendable, JSON.Coded {
+        indirect case number(Double)
+        indirect case text(String)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.DecisionsV1ExtractForecastAnswer {
+    public enum Median: Hashable, Sendable, JSON.Coded {
+        indirect case number(Double)
+        indirect case text(String)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.DecisionsV1ExtractForecastAnswer {
+    public enum P10: Hashable, Sendable, JSON.Coded {
+        indirect case number(Double)
+        indirect case text(String)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.DecisionsV1ExtractForecastAnswer {
+    public enum P90: Hashable, Sendable, JSON.Coded {
+        indirect case number(Double)
+        indirect case text(String)
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.DecisionsV1ExtractForecastAnswer {
+    public enum Source: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case state
+        case image
+        case document
+        case other(String)
+    }
+}
+
+extension OpenRouter.DecisionsV1ExtractForecastAnswer {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case extractForecast = "extract_forecast"
+    }
+}
+
+extension OpenRouter.DecisionsV1ExtractForecastAnswer {
+    public enum Value: Hashable, Sendable, JSON.Coded {
+        indirect case number(Double)
+        indirect case text(String)
+        case other(JSON)
     }
 }

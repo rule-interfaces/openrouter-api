@@ -1,45 +1,18 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ApplyPatchServerToolConfig: Hashable, Sendable, JSON.Coded {
-        public var engine: OpenRouter.ApplyPatchServerToolConfig.Engine?
+    public struct CacheWriteTokensDetails: Hashable, Sendable, JSON.Coded {
+        @Named("ttl_12h_tokens")
+        public var ttl12HTokens: Int64?
+        @Named("ttl_30m_tokens")
+        public var ttl30MTokens: Int64?
 
-        public init(engine: OpenRouter.ApplyPatchServerToolConfig.Engine? = nil) {
-            self.engine = engine
+        public init(ttl12HTokens: Int64? = nil, ttl30MTokens: Int64? = nil) {
+            self.ttl12HTokens = ttl12HTokens
+            self.ttl30MTokens = ttl30MTokens
         }
-    }
-}
-
-extension OpenRouter.ApplyPatchServerToolConfig.Engine {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "auto": .auto
-            case "native": .native
-            case "openrouter": .openrouter
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .auto: "auto"
-        case .native: "native"
-        case .openrouter: "openrouter"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.ApplyPatchServerToolConfig {
-    public enum Engine: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auto
-        case native
-        case openrouter
-        case other(String)
     }
 }

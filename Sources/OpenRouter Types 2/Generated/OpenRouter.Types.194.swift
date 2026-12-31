@@ -4,49 +4,25 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ThreeDGeneration: Hashable, Sendable, JSON.Coded {
-        public var latency: OpenRouter.ThreeDGeneration.Latency
-        public var throughput: OpenRouter.ThreeDGeneration.Throughput
-        public var requestCount: Int64?
+    public struct MessagesPingEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.MessagesPingEvent.TypeValue
 
-        public init(latency: OpenRouter.ThreeDGeneration.Latency, throughput: OpenRouter.ThreeDGeneration.Throughput, requestCount: Int64? = nil) {
-            self.latency = latency
-            self.throughput = throughput
-            self.requestCount = requestCount
+        public init() {
+            self.type = .ping
+        }
+
+        private init(type: OpenRouter.MessagesPingEvent.TypeValue) {
+            self.type = type
         }
     }
 }
 
-extension OpenRouter.ThreeDGeneration {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Latency: Hashable, Sendable, JSON.Coded {
-        public var p50: Double
-        public var p75: Double
-        public var p90: Double
-        public var p99: Double
-
-        public init(p50: Double, p75: Double, p90: Double, p99: Double) {
-            self.p50 = p50
-            self.p75 = p75
-            self.p90 = p90
-            self.p99 = p99
-        }
-    }
+extension OpenRouter.MessagesPingEvent.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenRouter.ThreeDGeneration {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Throughput: Hashable, Sendable, JSON.Coded {
-        public var p50: Double
-        public var p75: Double
-        public var p90: Double
-        public var p99: Double
-
-        public init(p50: Double, p75: Double, p90: Double, p99: Double) {
-            self.p50 = p50
-            self.p75 = p75
-            self.p90 = p90
-            self.p99 = p99
-        }
+extension OpenRouter.MessagesPingEvent {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case ping
     }
 }

@@ -2,6 +2,7 @@ public import Coder
 public import IETF_RFC_9562
 import OpenRouter_Contracts_2
 public import OpenRouter_Types
+public import OpenRouter_Types_4
 
 extension OpenRouter.Path.Guardrails.Policies {
     public struct Moderation: Sendable {

@@ -3,82 +3,133 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GuardrailModelAvailabilityPolicyAuthoringConfig: Hashable, Sendable, JSON.Coded {
-        public var allowProvisionalProviders: Bool?
-        public var allowSafetyRetentionGoogle: Bool?
-        public var allowSafetyRetentionOpenai: Bool?
-        public var allowSafetyRetentionOther: Bool?
-        public var allowedDataRegions: [String]?
-        public var allowedModels: [String]?
-        public var allowedProviders: [String]?
-        public var enableFreeModelPublication: Bool?
-        public var enableFreeModelTraining: Bool?
-        public var enablePaidModelTraining: Bool?
-        public var enforceFirstPartyHarnessModels: Bool?
-        public var enforceVerifiedZdr: Bool?
-        public var enforceZdr: Bool?
-        public var enforceZdrAnthropic: Bool?
-        public var enforceZdrGoogle: Bool?
-        public var enforceZdrOpenai: Bool?
-        public var enforceZdrOther: Bool?
-        public var enforceZdrXai: Bool?
-        public var ignoredModels: [String]?
-        public var ignoredProviders: [String]?
-        public var platformBannedAuthors: [String]?
-        public var platformBannedModels: [String]?
-        public var platformBannedProviders: [String]?
-        public var requireEuDataRegion: Bool?
+    public struct ContentFilterBuiltinEntryInput: Hashable, Sendable, JSON.Coded {
+        public var action: OpenRouter.ContentFilterBuiltinEntryInput.Action
+        public var slug: OpenRouter.ContentFilterBuiltinEntryInput.Slug
+        public var label: String?
+        public var scanScope: OpenRouter.ContentFilterBuiltinEntryInput.ScanScope?
 
         public init(
-            allowProvisionalProviders: Bool? = nil,
-            allowSafetyRetentionGoogle: Bool? = nil,
-            allowSafetyRetentionOpenai: Bool? = nil,
-            allowSafetyRetentionOther: Bool? = nil,
-            allowedDataRegions: [String]? = nil,
-            allowedModels: [String]? = nil,
-            allowedProviders: [String]? = nil,
-            enableFreeModelPublication: Bool? = nil,
-            enableFreeModelTraining: Bool? = nil,
-            enablePaidModelTraining: Bool? = nil,
-            enforceFirstPartyHarnessModels: Bool? = nil,
-            enforceVerifiedZdr: Bool? = nil,
-            enforceZdr: Bool? = nil,
-            enforceZdrAnthropic: Bool? = nil,
-            enforceZdrGoogle: Bool? = nil,
-            enforceZdrOpenai: Bool? = nil,
-            enforceZdrOther: Bool? = nil,
-            enforceZdrXai: Bool? = nil,
-            ignoredModels: [String]? = nil,
-            ignoredProviders: [String]? = nil,
-            platformBannedAuthors: [String]? = nil,
-            platformBannedModels: [String]? = nil,
-            platformBannedProviders: [String]? = nil,
-            requireEuDataRegion: Bool? = nil
+            action: OpenRouter.ContentFilterBuiltinEntryInput.Action,
+            slug: OpenRouter.ContentFilterBuiltinEntryInput.Slug,
+            label: String? = nil,
+            scanScope: OpenRouter.ContentFilterBuiltinEntryInput.ScanScope? = nil
         ) {
-            self.allowProvisionalProviders = allowProvisionalProviders
-            self.allowSafetyRetentionGoogle = allowSafetyRetentionGoogle
-            self.allowSafetyRetentionOpenai = allowSafetyRetentionOpenai
-            self.allowSafetyRetentionOther = allowSafetyRetentionOther
-            self.allowedDataRegions = allowedDataRegions
-            self.allowedModels = allowedModels
-            self.allowedProviders = allowedProviders
-            self.enableFreeModelPublication = enableFreeModelPublication
-            self.enableFreeModelTraining = enableFreeModelTraining
-            self.enablePaidModelTraining = enablePaidModelTraining
-            self.enforceFirstPartyHarnessModels = enforceFirstPartyHarnessModels
-            self.enforceVerifiedZdr = enforceVerifiedZdr
-            self.enforceZdr = enforceZdr
-            self.enforceZdrAnthropic = enforceZdrAnthropic
-            self.enforceZdrGoogle = enforceZdrGoogle
-            self.enforceZdrOpenai = enforceZdrOpenai
-            self.enforceZdrOther = enforceZdrOther
-            self.enforceZdrXai = enforceZdrXai
-            self.ignoredModels = ignoredModels
-            self.ignoredProviders = ignoredProviders
-            self.platformBannedAuthors = platformBannedAuthors
-            self.platformBannedModels = platformBannedModels
-            self.platformBannedProviders = platformBannedProviders
-            self.requireEuDataRegion = requireEuDataRegion
+            self.action = action
+            self.slug = slug
+            self.label = label
+            self.scanScope = scanScope
         }
+    }
+}
+
+extension OpenRouter.ContentFilterBuiltinEntryInput.Action {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "redact": .redact
+            case "block": .block
+            case "flag": .flag
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .redact: "redact"
+        case .block: "block"
+        case .flag: "flag"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ContentFilterBuiltinEntryInput.ScanScope {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "user_only": .userOnly
+            case "all_messages": .allMessages
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .userOnly: "user_only"
+        case .allMessages: "all_messages"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ContentFilterBuiltinEntryInput.Slug {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "email": .email
+            case "phone": .phone
+            case "ssn": .ssn
+            case "credit-card": .creditCard
+            case "ip-address": .ipAddress
+            case "secrets": .secrets
+            case "person-name": .personName
+            case "address": .address
+            case "regex-prompt-injection": .regexPromptInjection
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .email: "email"
+        case .phone: "phone"
+        case .ssn: "ssn"
+        case .creditCard: "credit-card"
+        case .ipAddress: "ip-address"
+        case .secrets: "secrets"
+        case .personName: "person-name"
+        case .address: "address"
+        case .regexPromptInjection: "regex-prompt-injection"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ContentFilterBuiltinEntryInput {
+    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case redact
+        case block
+        case flag
+        case other(String)
+    }
+}
+
+extension OpenRouter.ContentFilterBuiltinEntryInput {
+    public enum ScanScope: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case userOnly
+        case allMessages
+        case other(String)
+    }
+}
+
+extension OpenRouter.ContentFilterBuiltinEntryInput {
+    public enum Slug: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case email
+        case phone
+        case ssn
+        case creditCard
+        case ipAddress
+        case secrets
+        case personName
+        case address
+        case regexPromptInjection
+        case other(String)
     }
 }

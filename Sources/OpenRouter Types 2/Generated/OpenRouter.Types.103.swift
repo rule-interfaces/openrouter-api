@@ -4,69 +4,105 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputArmorBlockedItem: Hashable, Sendable, JSON.Coded {
-        public var arguments: String
-        public var callId: String
-        public var explanation: String
-        public var id: String
-        public var name: String
-        public var reason: String
-        public let status: OpenRouter.OutputArmorBlockedItem.Status
-        public let type: OpenRouter.OutputArmorBlockedItem.TypeValue
-        public var namespace: String?
+    public struct OutputFilesServerToolItem: Hashable, Sendable, JSON.Coded {
+        public var status: OpenRouter.OutputFilesServerToolItem.Status
+        public let type: OpenRouter.OutputFilesServerToolItem.TypeValue
+        public var arguments: String?
+        public var callId: String?
+        public var error: String?
+        public var fileId: String?
+        public var filename: String?
+        public var id: String?
+        public var operation: String?
+        public var result: String?
 
-        public init(arguments: String, callId: String, explanation: String, id: String, name: String, reason: String, namespace: String? = nil) {
+        public init(
+            status: OpenRouter.OutputFilesServerToolItem.Status,
+            arguments: String? = nil,
+            callId: String? = nil,
+            error: String? = nil,
+            fileId: String? = nil,
+            filename: String? = nil,
+            id: String? = nil,
+            operation: String? = nil,
+            result: String? = nil
+        ) {
+            self.status = status
             self.arguments = arguments
             self.callId = callId
-            self.explanation = explanation
+            self.error = error
+            self.fileId = fileId
+            self.filename = filename
             self.id = id
-            self.name = name
-            self.reason = reason
-            self.namespace = namespace
-            self.status = .completed
-            self.type = .openrouterArmorBlocked
+            self.operation = operation
+            self.result = result
+            self.type = .openrouterFiles
         }
 
         private init(
-            arguments: String,
-            callId: String,
-            explanation: String,
-            id: String,
-            name: String,
-            reason: String,
-            status: OpenRouter.OutputArmorBlockedItem.Status,
-            type: OpenRouter.OutputArmorBlockedItem.TypeValue,
-            namespace: String?
+            status: OpenRouter.OutputFilesServerToolItem.Status,
+            type: OpenRouter.OutputFilesServerToolItem.TypeValue,
+            arguments: String?,
+            callId: String?,
+            error: String?,
+            fileId: String?,
+            filename: String?,
+            id: String?,
+            operation: String?,
+            result: String?
         ) {
-            self.arguments = arguments
-            self.callId = callId
-            self.explanation = explanation
-            self.id = id
-            self.name = name
-            self.reason = reason
             self.status = status
             self.type = type
-            self.namespace = namespace
+            self.arguments = arguments
+            self.callId = callId
+            self.error = error
+            self.fileId = fileId
+            self.filename = filename
+            self.id = id
+            self.operation = operation
+            self.result = result
         }
     }
 }
 
-extension OpenRouter.OutputArmorBlockedItem.Status {
-    public var description: String { rawValue }
-}
+extension OpenRouter.OutputFilesServerToolItem.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "in_progress": .inProgress
+            case "completed": .completed
+            case "incomplete": .incomplete
+            default: .other(rawValue)
+            }
+    }
 
-extension OpenRouter.OutputArmorBlockedItem.TypeValue {
-    public var description: String { rawValue }
-}
+    public var rawValue: String { description }
 
-extension OpenRouter.OutputArmorBlockedItem {
-    public enum Status: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case completed
+    public var description: String {
+        switch self {
+        case .inProgress: "in_progress"
+        case .completed: "completed"
+        case .incomplete: "incomplete"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenRouter.OutputArmorBlockedItem {
+extension OpenRouter.OutputFilesServerToolItem.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.OutputFilesServerToolItem {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case incomplete
+        case other(String)
+    }
+}
+
+extension OpenRouter.OutputFilesServerToolItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterArmorBlocked = "openrouter:armor_blocked"
+        case openrouterFiles = "openrouter:files"
     }
 }

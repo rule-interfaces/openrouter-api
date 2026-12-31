@@ -4,49 +4,48 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputSearchModelsServerToolItem: Hashable, Sendable, JSON.Coded {
-        public var status: OpenRouter.OutputSearchModelsServerToolItem.Status
-        public let type: OpenRouter.OutputSearchModelsServerToolItem.TypeValue
-        public var arguments: String?
-        public var error: String?
-        public var id: String?
-        public var query: String?
+    public struct LocalShellCallItem: Hashable, Sendable, JSON.Coded {
+        public var action: OpenRouter.LocalShellCallItem.Action
+        public var callId: String
+        public var id: String
+        public var status: OpenRouter.LocalShellCallItem.Status
+        public let type: OpenRouter.LocalShellCallItem.TypeValue
 
-        public init(status: OpenRouter.OutputSearchModelsServerToolItem.Status, arguments: String? = nil, error: String? = nil, id: String? = nil, query: String? = nil) {
-            self.status = status
-            self.arguments = arguments
-            self.error = error
+        public init(action: OpenRouter.LocalShellCallItem.Action, callId: String, id: String, status: OpenRouter.LocalShellCallItem.Status) {
+            self.action = action
+            self.callId = callId
             self.id = id
-            self.query = query
-            self.type = .openrouterExperimentalSearchModels
+            self.status = status
+            self.type = .localShellCall
         }
 
-        private init(
-            status: OpenRouter.OutputSearchModelsServerToolItem.Status,
-            type: OpenRouter.OutputSearchModelsServerToolItem.TypeValue,
-            arguments: String?,
-            error: String?,
-            id: String?,
-            query: String?
-        ) {
+        private init(action: OpenRouter.LocalShellCallItem.Action, callId: String, id: String, status: OpenRouter.LocalShellCallItem.Status, type: OpenRouter.LocalShellCallItem.TypeValue) {
+            self.action = action
+            self.callId = callId
+            self.id = id
             self.status = status
             self.type = type
-            self.arguments = arguments
-            self.error = error
-            self.id = id
-            self.query = query
         }
     }
 }
 
-extension OpenRouter.OutputSearchModelsServerToolItem.Status {
+extension OpenRouter.LocalShellCallItem.Action.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.LocalShellCallItem.Action {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case exec
+    }
+}
+
+extension OpenRouter.LocalShellCallItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "in_progress": .inProgress
             case "completed": .completed
             case "incomplete": .incomplete
-            case "failed": .failed
             default: .other(rawValue)
             }
     }
@@ -58,28 +57,56 @@ extension OpenRouter.OutputSearchModelsServerToolItem.Status {
         case .inProgress: "in_progress"
         case .completed: "completed"
         case .incomplete: "incomplete"
-        case .failed: "failed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.OutputSearchModelsServerToolItem.TypeValue {
+extension OpenRouter.LocalShellCallItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputSearchModelsServerToolItem {
+extension OpenRouter.LocalShellCallItem {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Action: Hashable, Sendable, JSON.Coded {
+        public var command: [String]
+        public var env: [String: String]
+        public let type: OpenRouter.LocalShellCallItem.Action.TypeValue
+        public var timeoutMs: Int64?
+        public var user: String?
+        public var workingDirectory: String?
+
+        public init(command: [String], env: [String: String], timeoutMs: Int64? = nil, user: String? = nil, workingDirectory: String? = nil) {
+            self.command = command
+            self.env = env
+            self.timeoutMs = timeoutMs
+            self.user = user
+            self.workingDirectory = workingDirectory
+            self.type = .exec
+        }
+
+        private init(command: [String], env: [String: String], type: OpenRouter.LocalShellCallItem.Action.TypeValue, timeoutMs: Int64?, user: String?, workingDirectory: String?) {
+            self.command = command
+            self.env = env
+            self.type = type
+            self.timeoutMs = timeoutMs
+            self.user = user
+            self.workingDirectory = workingDirectory
+        }
+    }
+}
+
+extension OpenRouter.LocalShellCallItem {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed
         case incomplete
-        case failed
         case other(String)
     }
 }
 
-extension OpenRouter.OutputSearchModelsServerToolItem {
+extension OpenRouter.LocalShellCallItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterExperimentalSearchModels = "openrouter:experimental__search_models"
+        case localShellCall = "local_shell_call"
     }
 }

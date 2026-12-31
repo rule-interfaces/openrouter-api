@@ -1,5 +1,4 @@
 public import OpenRouter_Contracts_1
-public import OpenRouter_Types
 public import OpenRouter_Types_1
 public import OpenRouter_Types_2
 public import OpenRouter_Types_4
@@ -19,7 +18,7 @@ extension OpenRouter.Path.Api.Alpha.Extractions {
         fields: [String: OpenRouterContracts1.Api.Alpha.Extractions.Request.Create.Fields],
         model: String,
         assets: [String: OpenRouter.ExtractionAsset]? = nil,
-        provider: OpenRouterContracts1.Api.Alpha.Extractions.Request.Create.Provider? = nil,
+        provider: OpenRouter.ProviderPreferences? = nil,
         referenceDate: String? = nil,
         sessionId: String? = nil,
         state: String? = nil,

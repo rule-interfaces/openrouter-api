@@ -71,7 +71,7 @@ extension `OpenRouter.API Tests` {
             #"{"choices":[{"delta":{"content":"Hello","role":"assistant"},"finish_reason":null,"index":0}],"created":1677652288,"id":"chatcmpl-123","model":"openai/gpt-4","object":"chat.completion.chunk"}"#
         let router = Self.answering(.ok, "data: \(chunk)\n\ndata: [DONE]\n\n", type: "text/event-stream")
         var texts: [Swift.String] = []
-        for try await part in try await router.chat.completions.createStream(.init(), Self.question) {
+        for try await part in try await router.chat.completions.createStream(messages: Self.question.messages, model: "openai/gpt-4") {
             texts.append(part.choices.first?.delta.content ?? "")
         }
 
@@ -85,7 +85,7 @@ extension `OpenRouter.API Tests` {
         let router = Self.answering(.ok, "data: \(chunk)\n\n", type: "text/event-stream")
 
         await #expect(throws: OpenRouter.Failure.unreachable) {
-            for try await _ in try await router.chat.completions.createStream(.init(), Self.question) {}
+            for try await _ in try await router.chat.completions.createStream(messages: Self.question.messages, model: "openai/gpt-4") {}
         }
     }
 
@@ -102,7 +102,7 @@ extension `OpenRouter.API Tests` {
             """
         let router = Self.answering(.ok, body, type: "text/event-stream")
         var names: [Swift.String] = []
-        for try await part in try await router.messages.createStream(.init(), .init(model: "anthropic/claude-sonnet-4", messages: [])) {
+        for try await part in try await router.messages.createStream(model: "anthropic/claude-sonnet-4", messages: []) {
             names.append(part.event)
         }
 

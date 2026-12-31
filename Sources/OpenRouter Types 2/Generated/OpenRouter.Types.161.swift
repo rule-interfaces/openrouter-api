@@ -1,23 +1,20 @@
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VaultSecret: Hashable, Sendable, JSON.Coded {
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var name: String
-        public var fingerprint: String?
-        public var hosts: [String]?
+    public struct PercentileThroughputCutoffs: Hashable, Sendable, JSON.Coded {
+        public var p50: Double?
+        public var p75: Double?
+        public var p90: Double?
+        public var p99: Double?
 
-        public init(createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, name: String, fingerprint: String? = nil, hosts: [String]? = nil) {
-            self.createdAt = createdAt
-            self.name = name
-            self.fingerprint = fingerprint
-            self.hosts = hosts
+        public init(p50: Double? = nil, p75: Double? = nil, p90: Double? = nil, p99: Double? = nil) {
+            self.p50 = p50
+            self.p75 = p75
+            self.p90 = p90
+            self.p99 = p99
         }
     }
 }

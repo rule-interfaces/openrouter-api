@@ -1,32 +1,68 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputFileSearchServerToolItem: Hashable, Sendable, JSON.Coded {
-        public var status: OpenRouter.OutputFileSearchServerToolItem.Status
-        public let type: OpenRouter.OutputFileSearchServerToolItem.TypeValue
+    public struct OutputTextEditorServerToolItem: Hashable, Sendable, JSON.Coded {
+        public var status: OpenRouter.OutputTextEditorServerToolItem.Status
+        public let type: OpenRouter.OutputTextEditorServerToolItem.TypeValue
+        public var command: OpenRouter.OutputTextEditorServerToolItem.Command?
+        @Named("filePath")
+        public var filePath: String?
         public var id: String?
-        public var queries: [String]?
 
-        public init(status: OpenRouter.OutputFileSearchServerToolItem.Status, id: String? = nil, queries: [String]? = nil) {
+        public init(status: OpenRouter.OutputTextEditorServerToolItem.Status, command: OpenRouter.OutputTextEditorServerToolItem.Command? = nil, filePath: String? = nil, id: String? = nil) {
             self.status = status
+            self.command = command
+            self.filePath = filePath
             self.id = id
-            self.queries = queries
-            self.type = .openrouterFileSearch
+            self.type = .openrouterTextEditor
         }
 
-        private init(status: OpenRouter.OutputFileSearchServerToolItem.Status, type: OpenRouter.OutputFileSearchServerToolItem.TypeValue, id: String?, queries: [String]?) {
+        private init(
+            status: OpenRouter.OutputTextEditorServerToolItem.Status,
+            type: OpenRouter.OutputTextEditorServerToolItem.TypeValue,
+            command: OpenRouter.OutputTextEditorServerToolItem.Command?,
+            filePath: String?,
+            id: String?
+        ) {
             self.status = status
             self.type = type
+            self.command = command
+            self.filePath = filePath
             self.id = id
-            self.queries = queries
         }
     }
 }
 
-extension OpenRouter.OutputFileSearchServerToolItem.Status {
+extension OpenRouter.OutputTextEditorServerToolItem.Command {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "view": .view
+            case "create": .create
+            case "str_replace": .strReplace
+            case "insert": .insert
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .view: "view"
+        case .create: "create"
+        case .strReplace: "str_replace"
+        case .insert: "insert"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.OutputTextEditorServerToolItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -49,11 +85,21 @@ extension OpenRouter.OutputFileSearchServerToolItem.Status {
     }
 }
 
-extension OpenRouter.OutputFileSearchServerToolItem.TypeValue {
+extension OpenRouter.OutputTextEditorServerToolItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputFileSearchServerToolItem {
+extension OpenRouter.OutputTextEditorServerToolItem {
+    public enum Command: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case view
+        case create
+        case strReplace
+        case insert
+        case other(String)
+    }
+}
+
+extension OpenRouter.OutputTextEditorServerToolItem {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed
@@ -62,8 +108,8 @@ extension OpenRouter.OutputFileSearchServerToolItem {
     }
 }
 
-extension OpenRouter.OutputFileSearchServerToolItem {
+extension OpenRouter.OutputTextEditorServerToolItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterFileSearch = "openrouter:file_search"
+        case openrouterTextEditor = "openrouter:text_editor"
     }
 }

@@ -1,83 +1,86 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ShellCallOutputItem: Hashable, Sendable, JSON.Coded {
-        public var callId: String
-        public var output: [OpenRouter.ShellCallOutputContent]
-        public let type: OpenRouter.ShellCallOutputItem.TypeValue
+    public struct OutputCodeInterpreterCallItem: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var status: OpenRouter.OutputCodeInterpreterCallItem.Status
+        public let type: OpenRouter.OutputCodeInterpreterCallItem.TypeValue
+        public var code: String?
         public var containerId: String?
-        public var error: String?
-        public var files: [OpenRouter.ShellCallOutputItem.Files]?
-        public var id: String?
-        public var maxOutputLength: Int64?
-        public var status: OpenRouter.ShellCallOutputItem.Status?
+        public var outputs: [OpenRouter.OutputCodeInterpreterCallItem.Outputs]?
+        @Rest
+        public var additional: [String: JSON]
 
         public init(
-            callId: String,
-            output: [OpenRouter.ShellCallOutputContent],
+            id: String,
+            status: OpenRouter.OutputCodeInterpreterCallItem.Status,
+            code: String? = nil,
             containerId: String? = nil,
-            error: String? = nil,
-            files: [OpenRouter.ShellCallOutputItem.Files]? = nil,
-            id: String? = nil,
-            maxOutputLength: Int64? = nil,
-            status: OpenRouter.ShellCallOutputItem.Status? = nil
+            outputs: [OpenRouter.OutputCodeInterpreterCallItem.Outputs]? = nil,
+            additional: [String: JSON] = [:]
         ) {
-            self.callId = callId
-            self.output = output
-            self.containerId = containerId
-            self.error = error
-            self.files = files
             self.id = id
-            self.maxOutputLength = maxOutputLength
             self.status = status
-            self.type = .shellCallOutput
+            self.code = code
+            self.containerId = containerId
+            self.outputs = outputs
+            self.additional = additional
+            self.type = .codeInterpreterCall
         }
 
         private init(
-            callId: String,
-            output: [OpenRouter.ShellCallOutputContent],
-            type: OpenRouter.ShellCallOutputItem.TypeValue,
+            id: String,
+            status: OpenRouter.OutputCodeInterpreterCallItem.Status,
+            type: OpenRouter.OutputCodeInterpreterCallItem.TypeValue,
+            code: String?,
             containerId: String?,
-            error: String?,
-            files: [OpenRouter.ShellCallOutputItem.Files]?,
-            id: String?,
-            maxOutputLength: Int64?,
-            status: OpenRouter.ShellCallOutputItem.Status?
+            outputs: [OpenRouter.OutputCodeInterpreterCallItem.Outputs]?,
+            additional: [String: JSON]
         ) {
-            self.callId = callId
-            self.output = output
-            self.type = type
-            self.containerId = containerId
-            self.error = error
-            self.files = files
             self.id = id
-            self.maxOutputLength = maxOutputLength
             self.status = status
+            self.type = type
+            self.code = code
+            self.containerId = containerId
+            self.outputs = outputs
+            self.additional = additional
         }
     }
 }
 
-extension OpenRouter.ShellCallOutputItem.Files.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.ShellCallOutputItem.Files {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case containerFileCitation = "container_file_citation"
+extension OpenRouter.OutputCodeInterpreterCallItem.Outputs {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("logs") { return .codeInterpreterLogsOutput(try OpenRouter.CodeInterpreterLogsOutput.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("image") { return .codeInterpreterImageOutput(try OpenRouter.CodeInterpreterImageOutput.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("file") { return .codeInterpreterFileOutput(try OpenRouter.CodeInterpreterFileOutput.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .codeInterpreterLogsOutput(let value): try OpenRouter.CodeInterpreterLogsOutput.coder.json(value)
+                case .codeInterpreterImageOutput(let value): try OpenRouter.CodeInterpreterImageOutput.coder.json(value)
+                case .codeInterpreterFileOutput(let value): try OpenRouter.CodeInterpreterFileOutput.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }
 
-extension OpenRouter.ShellCallOutputItem.Status {
+extension OpenRouter.OutputCodeInterpreterCallItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "in_progress": .inProgress
             case "completed": .completed
             case "incomplete": .incomplete
+            case "interpreting": .interpreting
+            case "failed": .failed
             default: .other(rawValue)
             }
     }
@@ -89,56 +92,39 @@ extension OpenRouter.ShellCallOutputItem.Status {
         case .inProgress: "in_progress"
         case .completed: "completed"
         case .incomplete: "incomplete"
+        case .interpreting: "interpreting"
+        case .failed: "failed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.ShellCallOutputItem.TypeValue {
+extension OpenRouter.OutputCodeInterpreterCallItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ShellCallOutputItem {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Files: Hashable, Sendable, JSON.Coded {
-        public var containerId: String
-        public var endIndex: Int64
-        public var fileId: String
-        public var filename: String
-        public var startIndex: Int64
-        public let type: OpenRouter.ShellCallOutputItem.Files.TypeValue
-
-        public init(containerId: String, endIndex: Int64, fileId: String, filename: String, startIndex: Int64) {
-            self.containerId = containerId
-            self.endIndex = endIndex
-            self.fileId = fileId
-            self.filename = filename
-            self.startIndex = startIndex
-            self.type = .containerFileCitation
-        }
-
-        private init(containerId: String, endIndex: Int64, fileId: String, filename: String, startIndex: Int64, type: OpenRouter.ShellCallOutputItem.Files.TypeValue) {
-            self.containerId = containerId
-            self.endIndex = endIndex
-            self.fileId = fileId
-            self.filename = filename
-            self.startIndex = startIndex
-            self.type = type
-        }
+extension OpenRouter.OutputCodeInterpreterCallItem {
+    public enum Outputs: Hashable, Sendable, JSON.Coded {
+        indirect case codeInterpreterLogsOutput(OpenRouter.CodeInterpreterLogsOutput)
+        indirect case codeInterpreterImageOutput(OpenRouter.CodeInterpreterImageOutput)
+        indirect case codeInterpreterFileOutput(OpenRouter.CodeInterpreterFileOutput)
+        case other(JSON)
     }
 }
 
-extension OpenRouter.ShellCallOutputItem {
+extension OpenRouter.OutputCodeInterpreterCallItem {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed
         case incomplete
+        case interpreting
+        case failed
         case other(String)
     }
 }
 
-extension OpenRouter.ShellCallOutputItem {
+extension OpenRouter.OutputCodeInterpreterCallItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case shellCallOutput = "shell_call_output"
+        case codeInterpreterCall = "code_interpreter_call"
     }
 }

@@ -1,37 +1,36 @@
 public import JSON
-public import JSON_Macros
 public import OpenRouter_Types_1
+public import OpenRouter_Types_2
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ContainerReferenceEnvironment: Hashable, Sendable, JSON.Coded {
-        public var containerId: String
-        public let type: OpenRouter.ContainerReferenceEnvironment.TypeValue
-        public var fileIds: [String]?
-        public var networkPolicy: OpenRouter.ContainerNetworkPolicy?
-
-        public init(containerId: String, fileIds: [String]? = nil, networkPolicy: OpenRouter.ContainerNetworkPolicy? = nil) {
-            self.containerId = containerId
-            self.fileIds = fileIds
-            self.networkPolicy = networkPolicy
-            self.type = .containerReference
-        }
-
-        private init(containerId: String, type: OpenRouter.ContainerReferenceEnvironment.TypeValue, fileIds: [String]?, networkPolicy: OpenRouter.ContainerNetworkPolicy?) {
-            self.containerId = containerId
-            self.type = type
-            self.fileIds = fileIds
-            self.networkPolicy = networkPolicy
-        }
+    public enum McpToolCallError: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case mcpProtocolError(OpenRouter.McpProtocolError)
+        indirect case mcpToolExecutionError(OpenRouter.McpToolExecutionError)
+        indirect case mcpHttpError(OpenRouter.McpHttpError)
+        case other(JSON)
     }
 }
 
-extension OpenRouter.ContainerReferenceEnvironment.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.ContainerReferenceEnvironment {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case containerReference = "container_reference"
+extension OpenRouter.McpToolCallError {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("mcp_protocol_error") { return .mcpProtocolError(try OpenRouter.McpProtocolError.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("http_error") { return .mcpHttpError(try OpenRouter.McpHttpError.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("mcp_tool_execution_error") { return .mcpToolExecutionError(try OpenRouter.McpToolExecutionError.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .mcpProtocolError(let value): try OpenRouter.McpProtocolError.coder.json(value)
+                case .mcpToolExecutionError(let value): try OpenRouter.McpToolExecutionError.coder.json(value)
+                case .mcpHttpError(let value): try OpenRouter.McpHttpError.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

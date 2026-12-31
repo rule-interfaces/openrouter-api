@@ -1,57 +1,76 @@
-public import Coder
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ShadowRuleResponse: Hashable, Sendable, JSON.Coded {
-        public var data: OpenRouter.ShadowRuleResponse.Data
+    public struct SetFilter: Hashable, Sendable, JSON.Coded {
+        public var field: String
+        public var `operator`: OpenRouter.SetFilter.Operator
+        public var value: [OpenRouter.SetFilter.Value]
+        public var includeUnset: Bool?
 
-        public init(data: OpenRouter.ShadowRuleResponse.Data) {
-            self.data = data
+        public init(field: String, operator: OpenRouter.SetFilter.Operator, value: [OpenRouter.SetFilter.Value], includeUnset: Bool? = nil) {
+            self.field = field
+            self.`operator` = `operator`
+            self.value = value
+            self.includeUnset = includeUnset
         }
     }
 }
 
-extension OpenRouter.ShadowRuleResponse {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Data: Hashable, Sendable, JSON.Coded {
-        public var createdAt: String
-        public var enabled: Bool
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var sourceModel: String
-        public var updatedAt: String
-        public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var samplePercent: Int64?
-        public var targetByokKeyId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var targetEndpointId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var targetModel: String?
+extension OpenRouter.SetFilter.Operator {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "in": .`in`
+            case "not_in": .notIn
+            default: .other(rawValue)
+            }
+    }
 
-        public init(
-            createdAt: String,
-            enabled: Bool,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            sourceModel: String,
-            updatedAt: String,
-            workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            samplePercent: Int64? = nil,
-            targetByokKeyId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            targetEndpointId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-            targetModel: String? = nil
-        ) {
-            self.createdAt = createdAt
-            self.enabled = enabled
-            self.id = id
-            self.sourceModel = sourceModel
-            self.updatedAt = updatedAt
-            self.workspaceId = workspaceId
-            self.samplePercent = samplePercent
-            self.targetByokKeyId = targetByokKeyId
-            self.targetEndpointId = targetEndpointId
-            self.targetModel = targetModel
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .`in`: "in"
+        case .notIn: "not_in"
+        case .other(let value): value
         }
+    }
+}
+
+extension OpenRouter.SetFilter.Value {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.SetFilter {
+    public enum Operator: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case `in`
+        case notIn
+        case other(String)
+    }
+}
+
+extension OpenRouter.SetFilter {
+    public enum Value: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case number(Double)
+        case other(JSON)
     }
 }

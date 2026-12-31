@@ -3,49 +3,51 @@ public import JSON_Macros
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Extractions: Hashable, Sendable, JSON.Coded {
-        public var latency: OpenRouter.Extractions.Latency
-        public var throughput: OpenRouter.Extractions.Throughput
-        public var requestCount: Int64?
+    public struct ContentFilterReadEntry: Hashable, Sendable, JSON.Coded {
+        public var action: OpenRouter.ContentFilterReadEntry.Action
+        public var pattern: String
+        public var isEnforced: Bool
+        public var label: String?
+        public var name: String?
 
-        public init(latency: OpenRouter.Extractions.Latency, throughput: OpenRouter.Extractions.Throughput, requestCount: Int64? = nil) {
-            self.latency = latency
-            self.throughput = throughput
-            self.requestCount = requestCount
+        public init(action: OpenRouter.ContentFilterReadEntry.Action, pattern: String, isEnforced: Bool, label: String? = nil, name: String? = nil) {
+            self.action = action
+            self.pattern = pattern
+            self.isEnforced = isEnforced
+            self.label = label
+            self.name = name
         }
     }
 }
 
-extension OpenRouter.Extractions {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Latency: Hashable, Sendable, JSON.Coded {
-        public var p50: Double
-        public var p75: Double
-        public var p90: Double
-        public var p99: Double
+extension OpenRouter.ContentFilterReadEntry.Action {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "redact": .redact
+            case "block": .block
+            case "flag": .flag
+            default: .other(rawValue)
+            }
+    }
 
-        public init(p50: Double, p75: Double, p90: Double, p99: Double) {
-            self.p50 = p50
-            self.p75 = p75
-            self.p90 = p90
-            self.p99 = p99
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .redact: "redact"
+        case .block: "block"
+        case .flag: "flag"
+        case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.Extractions {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Throughput: Hashable, Sendable, JSON.Coded {
-        public var p50: Double
-        public var p75: Double
-        public var p90: Double
-        public var p99: Double
-
-        public init(p50: Double, p75: Double, p90: Double, p99: Double) {
-            self.p50 = p50
-            self.p75 = p75
-            self.p90 = p90
-            self.p99 = p99
-        }
+extension OpenRouter.ContentFilterReadEntry {
+    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case redact
+        case block
+        case flag
+        case other(String)
     }
 }
