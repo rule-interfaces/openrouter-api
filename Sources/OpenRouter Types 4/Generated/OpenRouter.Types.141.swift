@@ -1,32 +1,38 @@
 public import JSON
+public import JSON_Macros
 public import OpenRouter_Types_1
 public import OpenRouter_Types_2
 
 extension OpenRouter {
-    public enum AnthropicToolSearchContent: Hashable, Sendable, JSON.Coded {
-        indirect case anthropicToolSearchResultError(OpenRouter.AnthropicToolSearchResultError)
-        indirect case anthropicToolSearchResult(OpenRouter.AnthropicToolSearchResult)
-        case other(JSON)
+    @Coded(keys: .snake)
+    public struct AnthropicWebFetchBlock: Hashable, Sendable, JSON.Coded {
+        public var content: OpenRouter.AnthropicDocumentBlock
+        public let type: OpenRouter.AnthropicWebFetchBlock.TypeValue
+        public var url: String
+        public var retrievedAt: String?
+
+        public init(content: OpenRouter.AnthropicDocumentBlock, url: String, retrievedAt: String? = nil) {
+            self.content = content
+            self.url = url
+            self.retrievedAt = retrievedAt
+            self.type = .webFetchResult
+        }
+
+        private init(content: OpenRouter.AnthropicDocumentBlock, type: OpenRouter.AnthropicWebFetchBlock.TypeValue, url: String, retrievedAt: String?) {
+            self.content = content
+            self.type = type
+            self.url = url
+            self.retrievedAt = retrievedAt
+        }
     }
 }
 
-extension OpenRouter.AnthropicToolSearchContent {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("tool_search_tool_result_error") {
-                    return .anthropicToolSearchResultError(try OpenRouter.AnthropicToolSearchResultError.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("tool_search_tool_search_result") { return .anthropicToolSearchResult(try OpenRouter.AnthropicToolSearchResult.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .anthropicToolSearchResultError(let value): try OpenRouter.AnthropicToolSearchResultError.coder.json(value)
-                case .anthropicToolSearchResult(let value): try OpenRouter.AnthropicToolSearchResult.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenRouter.AnthropicWebFetchBlock.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.AnthropicWebFetchBlock {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case webFetchResult = "web_fetch_result"
     }
 }

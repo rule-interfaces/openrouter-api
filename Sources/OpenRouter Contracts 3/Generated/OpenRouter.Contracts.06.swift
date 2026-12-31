@@ -78,12 +78,14 @@ extension OpenRouterContracts3.PrivateProviders.Request {
         public var name: String
         public var baseUrl: String?
         public var displayName: String?
+        public var extraUpstreamHeaders: [String: String]?
         public var slug: String?
 
-        public init(name: String, baseUrl: String? = nil, displayName: String? = nil, slug: String? = nil) {
+        public init(name: String, baseUrl: String? = nil, displayName: String? = nil, extraUpstreamHeaders: [String: String]? = nil, slug: String? = nil) {
             self.name = name
             self.baseUrl = baseUrl
             self.displayName = displayName
+            self.extraUpstreamHeaders = extraUpstreamHeaders
             self.slug = slug
         }
     }
@@ -94,10 +96,12 @@ extension OpenRouterContracts3.PrivateProviders.Request {
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var baseUrl: String?
         public var displayName: String?
+        public var extraUpstreamHeaders: [String: String]?
 
-        public init(baseUrl: String? = nil, displayName: String? = nil) {
+        public init(baseUrl: String? = nil, displayName: String? = nil, extraUpstreamHeaders: [String: String]? = nil) {
             self.baseUrl = baseUrl
             self.displayName = displayName
+            self.extraUpstreamHeaders = extraUpstreamHeaders
         }
     }
 }

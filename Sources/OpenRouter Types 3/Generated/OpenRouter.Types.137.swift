@@ -1,33 +1,89 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
+public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
 
 extension OpenRouter {
-    public enum CapabilityDescriptor: Hashable, Sendable, JSON.Coded {
-        indirect case enumCapability(OpenRouter.EnumCapability)
-        indirect case rangeCapability(OpenRouter.RangeCapability)
-        indirect case booleanCapability(OpenRouter.BooleanCapability)
-        case other(JSON)
+    @Coded(keys: .snake)
+    public struct ModelAvailabilityAccountGuardrailPolicy: Hashable, Sendable, JSON.Coded {
+        public var config: OpenRouter.GuardrailModelAvailabilityPolicyConfig
+        public var createdAt: String
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var isDefault: Bool
+        public var isSynced: Bool
+        public var isWorkspaceDefaultSynced: Bool
+        public var name: String
+        public var optedOutWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]
+        public let policyType: OpenRouter.ModelAvailabilityAccountGuardrailPolicy.PolicyType
+        public var workspaceCount: Int64
+        public var workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]
+        public var updatedAt: String?
+
+        public init(
+            config: OpenRouter.GuardrailModelAvailabilityPolicyConfig,
+            createdAt: String,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            isDefault: Bool,
+            isSynced: Bool,
+            isWorkspaceDefaultSynced: Bool,
+            name: String,
+            optedOutWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>],
+            workspaceCount: Int64,
+            workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>],
+            updatedAt: String? = nil
+        ) {
+            self.config = config
+            self.createdAt = createdAt
+            self.id = id
+            self.isDefault = isDefault
+            self.isSynced = isSynced
+            self.isWorkspaceDefaultSynced = isWorkspaceDefaultSynced
+            self.name = name
+            self.optedOutWorkspaceIds = optedOutWorkspaceIds
+            self.workspaceCount = workspaceCount
+            self.workspaceIds = workspaceIds
+            self.updatedAt = updatedAt
+            self.policyType = .modelAvailability
+        }
+
+        private init(
+            config: OpenRouter.GuardrailModelAvailabilityPolicyConfig,
+            createdAt: String,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            isDefault: Bool,
+            isSynced: Bool,
+            isWorkspaceDefaultSynced: Bool,
+            name: String,
+            optedOutWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>],
+            policyType: OpenRouter.ModelAvailabilityAccountGuardrailPolicy.PolicyType,
+            workspaceCount: Int64,
+            workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>],
+            updatedAt: String?
+        ) {
+            self.config = config
+            self.createdAt = createdAt
+            self.id = id
+            self.isDefault = isDefault
+            self.isSynced = isSynced
+            self.isWorkspaceDefaultSynced = isWorkspaceDefaultSynced
+            self.name = name
+            self.optedOutWorkspaceIds = optedOutWorkspaceIds
+            self.policyType = policyType
+            self.workspaceCount = workspaceCount
+            self.workspaceIds = workspaceIds
+            self.updatedAt = updatedAt
+        }
     }
 }
 
-extension OpenRouter.CapabilityDescriptor {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("range") { return .rangeCapability(try OpenRouter.RangeCapability.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("enum") { return .enumCapability(try OpenRouter.EnumCapability.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("boolean") { return .booleanCapability(try OpenRouter.BooleanCapability.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .enumCapability(let value): try OpenRouter.EnumCapability.coder.json(value)
-                case .rangeCapability(let value): try OpenRouter.RangeCapability.coder.json(value)
-                case .booleanCapability(let value): try OpenRouter.BooleanCapability.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenRouter.ModelAvailabilityAccountGuardrailPolicy.PolicyType {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.ModelAvailabilityAccountGuardrailPolicy {
+    public enum PolicyType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case modelAvailability = "model_availability"
     }
 }

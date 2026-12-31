@@ -4,13 +4,13 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EndpointsMetadata: Hashable, Sendable, JSON.Coded {
-        public var available: [OpenRouter.EndpointInfo]
-        public var total: Int64
+    public struct ChatTokenLogprobs: Hashable, Sendable, JSON.Coded {
+        public var content: [OpenRouter.ChatTokenLogprob]?
+        public var refusal: [OpenRouter.ChatTokenLogprob]?
 
-        public init(available: [OpenRouter.EndpointInfo], total: Int64) {
-            self.available = available
-            self.total = total
+        public init(content: [OpenRouter.ChatTokenLogprob]? = nil, refusal: [OpenRouter.ChatTokenLogprob]? = nil) {
+            self.content = content
+            self.refusal = refusal
         }
     }
 }

@@ -5,13 +5,13 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReasoningSummaryPartDoneEvent: Hashable, Sendable, JSON.Coded {
+    public struct ReasoningSummaryPartAddedEvent: Hashable, Sendable, JSON.Coded {
         public var itemId: String
         public var outputIndex: Int64
         public var part: OpenRouter.ReasoningSummaryText
         public var sequenceNumber: Int64
         public var summaryIndex: Int64
-        public let type: OpenRouter.ReasoningSummaryPartDoneEvent.TypeValue
+        public let type: OpenRouter.ReasoningSummaryPartAddedEvent.TypeValue
 
         public init(itemId: String, outputIndex: Int64, part: OpenRouter.ReasoningSummaryText, sequenceNumber: Int64, summaryIndex: Int64) {
             self.itemId = itemId
@@ -19,10 +19,10 @@ extension OpenRouter {
             self.part = part
             self.sequenceNumber = sequenceNumber
             self.summaryIndex = summaryIndex
-            self.type = .responseReasoningSummaryPartDone
+            self.type = .responseReasoningSummaryPartAdded
         }
 
-        private init(itemId: String, outputIndex: Int64, part: OpenRouter.ReasoningSummaryText, sequenceNumber: Int64, summaryIndex: Int64, type: OpenRouter.ReasoningSummaryPartDoneEvent.TypeValue) {
+        private init(itemId: String, outputIndex: Int64, part: OpenRouter.ReasoningSummaryText, sequenceNumber: Int64, summaryIndex: Int64, type: OpenRouter.ReasoningSummaryPartAddedEvent.TypeValue) {
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.part = part
@@ -33,12 +33,12 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.ReasoningSummaryPartDoneEvent.TypeValue {
+extension OpenRouter.ReasoningSummaryPartAddedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ReasoningSummaryPartDoneEvent {
+extension OpenRouter.ReasoningSummaryPartAddedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseReasoningSummaryPartDone = "response.reasoning_summary_part.done"
+        case responseReasoningSummaryPartAdded = "response.reasoning_summary_part.added"
     }
 }

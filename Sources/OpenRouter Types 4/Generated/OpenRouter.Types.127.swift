@@ -9,19 +9,19 @@ public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake)
-    public struct ObservabilitySnowflakeDestination: Hashable, Sendable, JSON.Coded {
+    public struct ObservabilityWeaveDestination: Hashable, Sendable, JSON.Coded {
         public var broadcastGenerationCost: Bool
         public var broadcastGenerationCostAllocation: Bool
         public var broadcastGenerationIdentity: Bool
         public var broadcastGenerationRequestContext: Bool
-        public var config: OpenRouter.ObservabilitySnowflakeDestination.Config
+        public var config: OpenRouter.ObservabilityWeaveDestination.Config
         public var createdAt: String
         public var enabled: Bool
         public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var privacyMode: Bool
-        public var regions: [OpenRouter.ObservabilitySnowflakeDestination.Regions]
+        public var regions: [OpenRouter.ObservabilityWeaveDestination.Regions]
         public var samplingRate: Double
-        public let type: OpenRouter.ObservabilitySnowflakeDestination.TypeValue
+        public let type: OpenRouter.ObservabilityWeaveDestination.TypeValue
         public var updatedAt: String
         public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var apiKeyHashes: [String]?
@@ -33,12 +33,12 @@ extension OpenRouter {
             broadcastGenerationCostAllocation: Bool,
             broadcastGenerationIdentity: Bool,
             broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilitySnowflakeDestination.Config,
+            config: OpenRouter.ObservabilityWeaveDestination.Config,
             createdAt: String,
             enabled: Bool,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             privacyMode: Bool,
-            regions: [OpenRouter.ObservabilitySnowflakeDestination.Regions],
+            regions: [OpenRouter.ObservabilityWeaveDestination.Regions],
             samplingRate: Double,
             updatedAt: String,
             workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
@@ -62,7 +62,7 @@ extension OpenRouter {
             self.apiKeyHashes = apiKeyHashes
             self.filterRules = filterRules
             self.name = name
-            self.type = .snowflake
+            self.type = .weave
         }
 
         private init(
@@ -70,14 +70,14 @@ extension OpenRouter {
             broadcastGenerationCostAllocation: Bool,
             broadcastGenerationIdentity: Bool,
             broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilitySnowflakeDestination.Config,
+            config: OpenRouter.ObservabilityWeaveDestination.Config,
             createdAt: String,
             enabled: Bool,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             privacyMode: Bool,
-            regions: [OpenRouter.ObservabilitySnowflakeDestination.Regions],
+            regions: [OpenRouter.ObservabilityWeaveDestination.Regions],
             samplingRate: Double,
-            type: OpenRouter.ObservabilitySnowflakeDestination.TypeValue,
+            type: OpenRouter.ObservabilityWeaveDestination.TypeValue,
             updatedAt: String,
             workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             apiKeyHashes: [String]?,
@@ -105,7 +105,7 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.ObservabilitySnowflakeDestination.Regions {
+extension OpenRouter.ObservabilityWeaveDestination.Regions {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -128,46 +128,32 @@ extension OpenRouter.ObservabilitySnowflakeDestination.Regions {
     }
 }
 
-extension OpenRouter.ObservabilitySnowflakeDestination.TypeValue {
+extension OpenRouter.ObservabilityWeaveDestination.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ObservabilitySnowflakeDestination {
+extension OpenRouter.ObservabilityWeaveDestination {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Config: Hashable, Sendable, JSON.Coded {
-        public var account: String
-        public var token: String
-        public var database: String?
+        @Named("apiKey")
+        public var apiKey: String
+        public var entity: String
+        public var project: String
+        @Named("baseUrl")
+        public var baseUrl: String?
         public var headers: [String: String]?
-        public var schema: String?
-        @Named("shouldIncludeCacheWriteTokens")
-        public var shouldIncludeCacheWriteTokens: Bool?
-        public var table: String?
-        public var warehouse: String?
 
-        public init(
-            account: String,
-            token: String,
-            database: String? = nil,
-            headers: [String: String]? = nil,
-            schema: String? = nil,
-            shouldIncludeCacheWriteTokens: Bool? = nil,
-            table: String? = nil,
-            warehouse: String? = nil
-        ) {
-            self.account = account
-            self.token = token
-            self.database = database
+        public init(apiKey: String, entity: String, project: String, baseUrl: String? = nil, headers: [String: String]? = nil) {
+            self.apiKey = apiKey
+            self.entity = entity
+            self.project = project
+            self.baseUrl = baseUrl
             self.headers = headers
-            self.schema = schema
-            self.shouldIncludeCacheWriteTokens = shouldIncludeCacheWriteTokens
-            self.table = table
-            self.warehouse = warehouse
         }
     }
 }
 
-extension OpenRouter.ObservabilitySnowflakeDestination {
+extension OpenRouter.ObservabilityWeaveDestination {
     public enum Regions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case global
         case europe
@@ -176,8 +162,8 @@ extension OpenRouter.ObservabilitySnowflakeDestination {
     }
 }
 
-extension OpenRouter.ObservabilitySnowflakeDestination {
+extension OpenRouter.ObservabilityWeaveDestination {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case snowflake
+        case weave
     }
 }

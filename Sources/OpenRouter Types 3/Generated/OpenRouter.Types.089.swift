@@ -1,84 +1,47 @@
-public import Coder
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ModelAvailabilityGuardrailPolicySummary: Hashable, Sendable, JSON.Coded {
-        public var apiKeyCount: Int64
-        public var config: OpenRouter.GuardrailModelAvailabilityPolicyConfig
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var memberCount: Int64
-        public var name: String
-        public let policyType: OpenRouter.ModelAvailabilityGuardrailPolicySummary.PolicyType
-        public var isLegacyMapped: Bool?
-        public var isWorkspaceDefault: Bool?
-        public var legacyGuardrailIds: [String]?
-        public var replacedLegacyGuardrailIds: [String]?
-        public var updatedAt: String?
+    public struct GuardrailCapacityAuthoringLimit: Hashable, Sendable, JSON.Coded {
+        public var limit: Int64
+        public var models: OpenRouter.GuardrailCapacityLimitModels
+        public var unit: OpenRouter.GuardrailCapacityAuthoringLimit.Unit
 
-        public init(
-            apiKeyCount: Int64,
-            config: OpenRouter.GuardrailModelAvailabilityPolicyConfig,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            memberCount: Int64,
-            name: String,
-            isLegacyMapped: Bool? = nil,
-            isWorkspaceDefault: Bool? = nil,
-            legacyGuardrailIds: [String]? = nil,
-            replacedLegacyGuardrailIds: [String]? = nil,
-            updatedAt: String? = nil
-        ) {
-            self.apiKeyCount = apiKeyCount
-            self.config = config
-            self.id = id
-            self.memberCount = memberCount
-            self.name = name
-            self.isLegacyMapped = isLegacyMapped
-            self.isWorkspaceDefault = isWorkspaceDefault
-            self.legacyGuardrailIds = legacyGuardrailIds
-            self.replacedLegacyGuardrailIds = replacedLegacyGuardrailIds
-            self.updatedAt = updatedAt
-            self.policyType = .modelAvailability
-        }
-
-        private init(
-            apiKeyCount: Int64,
-            config: OpenRouter.GuardrailModelAvailabilityPolicyConfig,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            memberCount: Int64,
-            name: String,
-            policyType: OpenRouter.ModelAvailabilityGuardrailPolicySummary.PolicyType,
-            isLegacyMapped: Bool?,
-            isWorkspaceDefault: Bool?,
-            legacyGuardrailIds: [String]?,
-            replacedLegacyGuardrailIds: [String]?,
-            updatedAt: String?
-        ) {
-            self.apiKeyCount = apiKeyCount
-            self.config = config
-            self.id = id
-            self.memberCount = memberCount
-            self.name = name
-            self.policyType = policyType
-            self.isLegacyMapped = isLegacyMapped
-            self.isWorkspaceDefault = isWorkspaceDefault
-            self.legacyGuardrailIds = legacyGuardrailIds
-            self.replacedLegacyGuardrailIds = replacedLegacyGuardrailIds
-            self.updatedAt = updatedAt
+        public init(limit: Int64, models: OpenRouter.GuardrailCapacityLimitModels, unit: OpenRouter.GuardrailCapacityAuthoringLimit.Unit) {
+            self.limit = limit
+            self.models = models
+            self.unit = unit
         }
     }
 }
 
-extension OpenRouter.ModelAvailabilityGuardrailPolicySummary.PolicyType {
-    public var description: String { rawValue }
+extension OpenRouter.GuardrailCapacityAuthoringLimit.Unit {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "tokens": .tokens
+            case "requests": .requests
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .tokens: "tokens"
+        case .requests: "requests"
+        case .other(let value): value
+        }
+    }
 }
 
-extension OpenRouter.ModelAvailabilityGuardrailPolicySummary {
-    public enum PolicyType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case modelAvailability = "model_availability"
+extension OpenRouter.GuardrailCapacityAuthoringLimit {
+    public enum Unit: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case tokens
+        case requests
+        case other(String)
     }
 }

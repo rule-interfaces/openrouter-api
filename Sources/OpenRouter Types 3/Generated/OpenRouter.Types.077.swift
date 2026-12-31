@@ -5,82 +5,28 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatUsage: Hashable, Sendable, JSON.Coded {
-        public var completionTokens: Int64
-        public var promptTokens: Int64
-        public var totalTokens: Int64
-        public var completionTokensDetails: OpenRouter.ChatUsage.CompletionTokensDetails?
-        public var cost: Double?
-        public var costDetails: OpenRouter.CostDetails?
-        public var deferredToolsDetails: OpenRouter.DeferredToolsDetails?
-        public var isByok: Bool?
-        public var promptTokensDetails: OpenRouter.ChatUsage.PromptTokensDetails?
-        public var serverToolUseDetails: OpenRouter.ServerToolUseDetails?
+    public struct ChatSearchModelsServerTool: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.ChatSearchModelsServerTool.TypeValue
+        public var parameters: OpenRouter.SearchModelsServerToolConfig?
 
-        public init(
-            completionTokens: Int64,
-            promptTokens: Int64,
-            totalTokens: Int64,
-            completionTokensDetails: OpenRouter.ChatUsage.CompletionTokensDetails? = nil,
-            cost: Double? = nil,
-            costDetails: OpenRouter.CostDetails? = nil,
-            deferredToolsDetails: OpenRouter.DeferredToolsDetails? = nil,
-            isByok: Bool? = nil,
-            promptTokensDetails: OpenRouter.ChatUsage.PromptTokensDetails? = nil,
-            serverToolUseDetails: OpenRouter.ServerToolUseDetails? = nil
-        ) {
-            self.completionTokens = completionTokens
-            self.promptTokens = promptTokens
-            self.totalTokens = totalTokens
-            self.completionTokensDetails = completionTokensDetails
-            self.cost = cost
-            self.costDetails = costDetails
-            self.deferredToolsDetails = deferredToolsDetails
-            self.isByok = isByok
-            self.promptTokensDetails = promptTokensDetails
-            self.serverToolUseDetails = serverToolUseDetails
+        public init(parameters: OpenRouter.SearchModelsServerToolConfig? = nil) {
+            self.parameters = parameters
+            self.type = .openrouterExperimentalSearchModels
+        }
+
+        private init(type: OpenRouter.ChatSearchModelsServerTool.TypeValue, parameters: OpenRouter.SearchModelsServerToolConfig?) {
+            self.type = type
+            self.parameters = parameters
         }
     }
 }
 
-extension OpenRouter.ChatUsage {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CompletionTokensDetails: Hashable, Sendable, JSON.Coded {
-        public var acceptedPredictionTokens: Int64?
-        public var audioTokens: Int64?
-        public var reasoningTokens: Int64?
-        public var rejectedPredictionTokens: Int64?
-
-        public init(acceptedPredictionTokens: Int64? = nil, audioTokens: Int64? = nil, reasoningTokens: Int64? = nil, rejectedPredictionTokens: Int64? = nil) {
-            self.acceptedPredictionTokens = acceptedPredictionTokens
-            self.audioTokens = audioTokens
-            self.reasoningTokens = reasoningTokens
-            self.rejectedPredictionTokens = rejectedPredictionTokens
-        }
-    }
+extension OpenRouter.ChatSearchModelsServerTool.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenRouter.ChatUsage {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct PromptTokensDetails: Hashable, Sendable, JSON.Coded {
-        public var audioTokens: Int64?
-        public var cacheWriteTokens: Int64?
-        public var cacheWriteTokensDetails: OpenRouter.CacheWriteTokensDetails?
-        public var cachedTokens: Int64?
-        public var videoTokens: Int64?
-
-        public init(
-            audioTokens: Int64? = nil,
-            cacheWriteTokens: Int64? = nil,
-            cacheWriteTokensDetails: OpenRouter.CacheWriteTokensDetails? = nil,
-            cachedTokens: Int64? = nil,
-            videoTokens: Int64? = nil
-        ) {
-            self.audioTokens = audioTokens
-            self.cacheWriteTokens = cacheWriteTokens
-            self.cacheWriteTokensDetails = cacheWriteTokensDetails
-            self.cachedTokens = cachedTokens
-            self.videoTokens = videoTokens
-        }
+extension OpenRouter.ChatSearchModelsServerTool {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case openrouterExperimentalSearchModels = "openrouter:experimental__search_models"
     }
 }

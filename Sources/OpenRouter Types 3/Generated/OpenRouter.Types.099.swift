@@ -4,69 +4,83 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputFusionServerToolItem: Hashable, Sendable, JSON.Coded {
-        public var status: OpenRouter.OutputFusionServerToolItem.Status
-        public let type: OpenRouter.OutputFusionServerToolItem.TypeValue
-        public var analysis: OpenRouter.FusionAnalysisResult?
-        public var error: String?
-        public var failedModels: [OpenRouter.OutputFusionServerToolItem.FailedModels]?
-        public var failureReason: String?
-        public var id: String?
-        public var responses: [OpenRouter.OutputFusionServerToolItem.Responses]?
-        public var sources: [OpenRouter.FusionSource]?
+    public struct OutputCodeInterpreterCallItem: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var status: OpenRouter.OutputCodeInterpreterCallItem.Status
+        public let type: OpenRouter.OutputCodeInterpreterCallItem.TypeValue
+        public var code: String?
+        public var containerId: String?
+        public var outputs: [OpenRouter.OutputCodeInterpreterCallItem.Outputs]?
+        @Rest
+        public var additional: [String: JSON]
 
         public init(
-            status: OpenRouter.OutputFusionServerToolItem.Status,
-            analysis: OpenRouter.FusionAnalysisResult? = nil,
-            error: String? = nil,
-            failedModels: [OpenRouter.OutputFusionServerToolItem.FailedModels]? = nil,
-            failureReason: String? = nil,
-            id: String? = nil,
-            responses: [OpenRouter.OutputFusionServerToolItem.Responses]? = nil,
-            sources: [OpenRouter.FusionSource]? = nil
+            id: String,
+            status: OpenRouter.OutputCodeInterpreterCallItem.Status,
+            code: String? = nil,
+            containerId: String? = nil,
+            outputs: [OpenRouter.OutputCodeInterpreterCallItem.Outputs]? = nil,
+            additional: [String: JSON] = [:]
         ) {
-            self.status = status
-            self.analysis = analysis
-            self.error = error
-            self.failedModels = failedModels
-            self.failureReason = failureReason
             self.id = id
-            self.responses = responses
-            self.sources = sources
-            self.type = .openrouterFusion
+            self.status = status
+            self.code = code
+            self.containerId = containerId
+            self.outputs = outputs
+            self.additional = additional
+            self.type = .codeInterpreterCall
         }
 
         private init(
-            status: OpenRouter.OutputFusionServerToolItem.Status,
-            type: OpenRouter.OutputFusionServerToolItem.TypeValue,
-            analysis: OpenRouter.FusionAnalysisResult?,
-            error: String?,
-            failedModels: [OpenRouter.OutputFusionServerToolItem.FailedModels]?,
-            failureReason: String?,
-            id: String?,
-            responses: [OpenRouter.OutputFusionServerToolItem.Responses]?,
-            sources: [OpenRouter.FusionSource]?
+            id: String,
+            status: OpenRouter.OutputCodeInterpreterCallItem.Status,
+            type: OpenRouter.OutputCodeInterpreterCallItem.TypeValue,
+            code: String?,
+            containerId: String?,
+            outputs: [OpenRouter.OutputCodeInterpreterCallItem.Outputs]?,
+            additional: [String: JSON]
         ) {
+            self.id = id
             self.status = status
             self.type = type
-            self.analysis = analysis
-            self.error = error
-            self.failedModels = failedModels
-            self.failureReason = failureReason
-            self.id = id
-            self.responses = responses
-            self.sources = sources
+            self.code = code
+            self.containerId = containerId
+            self.outputs = outputs
+            self.additional = additional
         }
     }
 }
 
-extension OpenRouter.OutputFusionServerToolItem.Status {
+extension OpenRouter.OutputCodeInterpreterCallItem.Outputs {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("logs") { return .codeInterpreterLogsOutput(try OpenRouter.CodeInterpreterLogsOutput.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("image") { return .codeInterpreterImageOutput(try OpenRouter.CodeInterpreterImageOutput.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("file") { return .codeInterpreterFileOutput(try OpenRouter.CodeInterpreterFileOutput.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .codeInterpreterLogsOutput(let value): try OpenRouter.CodeInterpreterLogsOutput.coder.json(value)
+                case .codeInterpreterImageOutput(let value): try OpenRouter.CodeInterpreterImageOutput.coder.json(value)
+                case .codeInterpreterFileOutput(let value): try OpenRouter.CodeInterpreterFileOutput.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenRouter.OutputCodeInterpreterCallItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "in_progress": .inProgress
             case "completed": .completed
             case "incomplete": .incomplete
+            case "interpreting": .interpreting
+            case "failed": .failed
             default: .other(rawValue)
             }
     }
@@ -78,54 +92,39 @@ extension OpenRouter.OutputFusionServerToolItem.Status {
         case .inProgress: "in_progress"
         case .completed: "completed"
         case .incomplete: "incomplete"
+        case .interpreting: "interpreting"
+        case .failed: "failed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.OutputFusionServerToolItem.TypeValue {
+extension OpenRouter.OutputCodeInterpreterCallItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputFusionServerToolItem {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct FailedModels: Hashable, Sendable, JSON.Coded {
-        public var error: String
-        public var model: String
-        public var statusCode: Int64?
-
-        public init(error: String, model: String, statusCode: Int64? = nil) {
-            self.error = error
-            self.model = model
-            self.statusCode = statusCode
-        }
+extension OpenRouter.OutputCodeInterpreterCallItem {
+    public enum Outputs: Hashable, Sendable, JSON.Coded {
+        indirect case codeInterpreterLogsOutput(OpenRouter.CodeInterpreterLogsOutput)
+        indirect case codeInterpreterImageOutput(OpenRouter.CodeInterpreterImageOutput)
+        indirect case codeInterpreterFileOutput(OpenRouter.CodeInterpreterFileOutput)
+        case other(JSON)
     }
 }
 
-extension OpenRouter.OutputFusionServerToolItem {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Responses: Hashable, Sendable, JSON.Coded {
-        public var model: String
-        public var content: String?
-
-        public init(model: String, content: String? = nil) {
-            self.model = model
-            self.content = content
-        }
-    }
-}
-
-extension OpenRouter.OutputFusionServerToolItem {
+extension OpenRouter.OutputCodeInterpreterCallItem {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed
         case incomplete
+        case interpreting
+        case failed
         case other(String)
     }
 }
 
-extension OpenRouter.OutputFusionServerToolItem {
+extension OpenRouter.OutputCodeInterpreterCallItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterFusion = "openrouter:fusion"
+        case codeInterpreterCall = "code_interpreter_call"
     }
 }

@@ -9,19 +9,19 @@ public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake)
-    public struct ObservabilityLangsmithDestination: Hashable, Sendable, JSON.Coded {
+    public struct ObservabilityNewrelicDestination: Hashable, Sendable, JSON.Coded {
         public var broadcastGenerationCost: Bool
         public var broadcastGenerationCostAllocation: Bool
         public var broadcastGenerationIdentity: Bool
         public var broadcastGenerationRequestContext: Bool
-        public var config: OpenRouter.ObservabilityLangsmithDestination.Config
+        public var config: OpenRouter.ObservabilityNewrelicDestination.Config
         public var createdAt: String
         public var enabled: Bool
         public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var privacyMode: Bool
-        public var regions: [OpenRouter.ObservabilityLangsmithDestination.Regions]
+        public var regions: [OpenRouter.ObservabilityNewrelicDestination.Regions]
         public var samplingRate: Double
-        public let type: OpenRouter.ObservabilityLangsmithDestination.TypeValue
+        public let type: OpenRouter.ObservabilityNewrelicDestination.TypeValue
         public var updatedAt: String
         public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var apiKeyHashes: [String]?
@@ -33,12 +33,12 @@ extension OpenRouter {
             broadcastGenerationCostAllocation: Bool,
             broadcastGenerationIdentity: Bool,
             broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityLangsmithDestination.Config,
+            config: OpenRouter.ObservabilityNewrelicDestination.Config,
             createdAt: String,
             enabled: Bool,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityLangsmithDestination.Regions],
+            regions: [OpenRouter.ObservabilityNewrelicDestination.Regions],
             samplingRate: Double,
             updatedAt: String,
             workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
@@ -62,7 +62,7 @@ extension OpenRouter {
             self.apiKeyHashes = apiKeyHashes
             self.filterRules = filterRules
             self.name = name
-            self.type = .langsmith
+            self.type = .newrelic
         }
 
         private init(
@@ -70,14 +70,14 @@ extension OpenRouter {
             broadcastGenerationCostAllocation: Bool,
             broadcastGenerationIdentity: Bool,
             broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityLangsmithDestination.Config,
+            config: OpenRouter.ObservabilityNewrelicDestination.Config,
             createdAt: String,
             enabled: Bool,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityLangsmithDestination.Regions],
+            regions: [OpenRouter.ObservabilityNewrelicDestination.Regions],
             samplingRate: Double,
-            type: OpenRouter.ObservabilityLangsmithDestination.TypeValue,
+            type: OpenRouter.ObservabilityNewrelicDestination.TypeValue,
             updatedAt: String,
             workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             apiKeyHashes: [String]?,
@@ -105,7 +105,36 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.ObservabilityLangsmithDestination.Regions {
+extension OpenRouter.ObservabilityNewrelicDestination.Config.Region {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "us": .us
+            case "eu": .eu
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .us: "us"
+        case .eu: "eu"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ObservabilityNewrelicDestination.Config {
+    public enum Region: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case us
+        case eu
+        case other(String)
+    }
+}
+
+extension OpenRouter.ObservabilityNewrelicDestination.Regions {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -128,32 +157,27 @@ extension OpenRouter.ObservabilityLangsmithDestination.Regions {
     }
 }
 
-extension OpenRouter.ObservabilityLangsmithDestination.TypeValue {
+extension OpenRouter.ObservabilityNewrelicDestination.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ObservabilityLangsmithDestination {
+extension OpenRouter.ObservabilityNewrelicDestination {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Config: Hashable, Sendable, JSON.Coded {
-        @Named("apiKey")
-        public var apiKey: String
-        public var endpoint: String?
+        @Named("licenseKey")
+        public var licenseKey: String
         public var headers: [String: String]?
-        public var project: String?
-        @Named("workspaceId")
-        public var workspaceId: String?
+        public var region: OpenRouter.ObservabilityNewrelicDestination.Config.Region?
 
-        public init(apiKey: String, endpoint: String? = nil, headers: [String: String]? = nil, project: String? = nil, workspaceId: String? = nil) {
-            self.apiKey = apiKey
-            self.endpoint = endpoint
+        public init(licenseKey: String, headers: [String: String]? = nil, region: OpenRouter.ObservabilityNewrelicDestination.Config.Region? = nil) {
+            self.licenseKey = licenseKey
             self.headers = headers
-            self.project = project
-            self.workspaceId = workspaceId
+            self.region = region
         }
     }
 }
 
-extension OpenRouter.ObservabilityLangsmithDestination {
+extension OpenRouter.ObservabilityNewrelicDestination {
     public enum Regions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case global
         case europe
@@ -162,8 +186,8 @@ extension OpenRouter.ObservabilityLangsmithDestination {
     }
 }
 
-extension OpenRouter.ObservabilityLangsmithDestination {
+extension OpenRouter.ObservabilityNewrelicDestination {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case langsmith
+        case newrelic
     }
 }

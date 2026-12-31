@@ -1,82 +1,43 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
 
 extension OpenRouter {
-    @Coded(keys: .snake)
-    public struct PresetWithDesignatedVersion: Hashable, Sendable, JSON.Coded {
-        public var createdAt: String
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct MessagesMcpToolUseBlock: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var name: String
-        public var slug: String
-        public var status: OpenRouter.PresetWithDesignatedVersion.Status
-        public var updatedAt: String
-        public var creatorUserId: String?
-        public var description: String?
-        public var designatedVersionId: String?
-        public var statusUpdatedAt: String?
-        public var workspaceId: String?
-        public var designatedVersion: OpenRouter.PresetDesignatedVersion?
+        public var serverName: String
+        public let type: OpenRouter.MessagesMcpToolUseBlock.TypeValue
+        public var cacheControl: OpenRouter.AnthropicCacheControlDirective?
+        public var input: JSON?
 
-        public init(
-            createdAt: String,
-            id: String,
-            name: String,
-            slug: String,
-            status: OpenRouter.PresetWithDesignatedVersion.Status,
-            updatedAt: String,
-            creatorUserId: String? = nil,
-            description: String? = nil,
-            designatedVersionId: String? = nil,
-            statusUpdatedAt: String? = nil,
-            workspaceId: String? = nil,
-            designatedVersion: OpenRouter.PresetDesignatedVersion? = nil
-        ) {
-            self.createdAt = createdAt
+        public init(id: String, name: String, serverName: String, cacheControl: OpenRouter.AnthropicCacheControlDirective? = nil, input: JSON? = nil) {
             self.id = id
             self.name = name
-            self.slug = slug
-            self.status = status
-            self.updatedAt = updatedAt
-            self.creatorUserId = creatorUserId
-            self.description = description
-            self.designatedVersionId = designatedVersionId
-            self.statusUpdatedAt = statusUpdatedAt
-            self.workspaceId = workspaceId
-            self.designatedVersion = designatedVersion
+            self.serverName = serverName
+            self.cacheControl = cacheControl
+            self.input = input
+            self.type = .mcpToolUse
+        }
+
+        private init(id: String, name: String, serverName: String, type: OpenRouter.MessagesMcpToolUseBlock.TypeValue, cacheControl: OpenRouter.AnthropicCacheControlDirective?, input: JSON?) {
+            self.id = id
+            self.name = name
+            self.serverName = serverName
+            self.type = type
+            self.cacheControl = cacheControl
+            self.input = input
         }
     }
 }
 
-extension OpenRouter.PresetWithDesignatedVersion.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "active": .active
-            case "disabled": .disabled
-            case "archived": .archived
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .active: "active"
-        case .disabled: "disabled"
-        case .archived: "archived"
-        case .other(let value): value
-        }
-    }
+extension OpenRouter.MessagesMcpToolUseBlock.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenRouter.PresetWithDesignatedVersion {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case active
-        case disabled
-        case archived
-        case other(String)
+extension OpenRouter.MessagesMcpToolUseBlock {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case mcpToolUse = "mcp_tool_use"
     }
 }

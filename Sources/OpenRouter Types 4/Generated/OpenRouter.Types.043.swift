@@ -1,39 +1,65 @@
 public import JSON
+public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
 public import OpenRouter_Types_3
 
 extension OpenRouter {
-    public enum AnthropicUsageIteration: Hashable, Sendable, JSON.Coded {
-        indirect case anthropicCompactionUsageIteration(OpenRouter.AnthropicCompactionUsageIteration)
-        indirect case anthropicMessageUsageIteration(OpenRouter.AnthropicMessageUsageIteration)
-        indirect case anthropicAdvisorMessageUsageIteration(OpenRouter.AnthropicAdvisorMessageUsageIteration)
-        indirect case anthropicUnknownUsageIteration(OpenRouter.AnthropicUnknownUsageIteration)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ChatSystemMessage: Hashable, Sendable, JSON.Coded {
+        public var content: OpenRouter.ChatSystemMessage.Content
+        public let role: OpenRouter.ChatSystemMessage.Role
+        public var configurationUpdate: OpenRouter.ConfigurationUpdate?
+        public var name: String?
+
+        public init(content: OpenRouter.ChatSystemMessage.Content, configurationUpdate: OpenRouter.ConfigurationUpdate? = nil, name: String? = nil) {
+            self.content = content
+            self.configurationUpdate = configurationUpdate
+            self.name = name
+            self.role = .system
+        }
+
+        private init(content: OpenRouter.ChatSystemMessage.Content, role: OpenRouter.ChatSystemMessage.Role, configurationUpdate: OpenRouter.ConfigurationUpdate?, name: String?) {
+            self.content = content
+            self.role = role
+            self.configurationUpdate = configurationUpdate
+            self.name = name
+        }
     }
 }
 
-extension OpenRouter.AnthropicUsageIteration {
+extension OpenRouter.ChatSystemMessage.Content {
     public static var coder: OpenRouter.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("advisor_message") {
-                    return .anthropicAdvisorMessageUsageIteration(try OpenRouter.AnthropicAdvisorMessageUsageIteration.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("compaction") { return .anthropicCompactionUsageIteration(try OpenRouter.AnthropicCompactionUsageIteration.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("message") { return .anthropicMessageUsageIteration(try OpenRouter.AnthropicMessageUsageIteration.coder.parse(json: json)) }
-                if json.isObject && OpenRouter.has(json, ["type"]) { return .anthropicUnknownUsageIteration(try OpenRouter.AnthropicUnknownUsageIteration.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(OpenRouter.ChatContentText.coder).parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .anthropicCompactionUsageIteration(let value): try OpenRouter.AnthropicCompactionUsageIteration.coder.json(value)
-                case .anthropicMessageUsageIteration(let value): try OpenRouter.AnthropicMessageUsageIteration.coder.json(value)
-                case .anthropicAdvisorMessageUsageIteration(let value): try OpenRouter.AnthropicAdvisorMessageUsageIteration.coder.json(value)
-                case .anthropicUnknownUsageIteration(let value): try OpenRouter.AnthropicUnknownUsageIteration.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .list(let value): try JSON.Array(OpenRouter.ChatContentText.coder).json(value)
                 case .other(let value): value
                 }
             }
         )
+    }
+}
+
+extension OpenRouter.ChatSystemMessage.Role {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.ChatSystemMessage {
+    public enum Content: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case list([OpenRouter.ChatContentText])
+        case other(JSON)
+    }
+}
+
+extension OpenRouter.ChatSystemMessage {
+    public enum Role: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case system
     }
 }

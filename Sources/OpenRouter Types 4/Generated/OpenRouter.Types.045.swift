@@ -1,40 +1,44 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
+public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatUserMessage: Hashable, Sendable, JSON.Coded {
-        public var content: OpenRouter.ChatUserMessage.Content
-        public let role: OpenRouter.ChatUserMessage.Role
+    public struct ChatDeveloperMessage: Hashable, Sendable, JSON.Coded {
+        public var content: OpenRouter.ChatDeveloperMessage.Content
+        public let role: OpenRouter.ChatDeveloperMessage.Role
+        public var configurationUpdate: OpenRouter.ConfigurationUpdate?
         public var name: String?
 
-        public init(content: OpenRouter.ChatUserMessage.Content, name: String? = nil) {
+        public init(content: OpenRouter.ChatDeveloperMessage.Content, configurationUpdate: OpenRouter.ConfigurationUpdate? = nil, name: String? = nil) {
             self.content = content
+            self.configurationUpdate = configurationUpdate
             self.name = name
-            self.role = .user
+            self.role = .developer
         }
 
-        private init(content: OpenRouter.ChatUserMessage.Content, role: OpenRouter.ChatUserMessage.Role, name: String?) {
+        private init(content: OpenRouter.ChatDeveloperMessage.Content, role: OpenRouter.ChatDeveloperMessage.Role, configurationUpdate: OpenRouter.ConfigurationUpdate?, name: String?) {
             self.content = content
             self.role = role
+            self.configurationUpdate = configurationUpdate
             self.name = name
         }
     }
 }
 
-extension OpenRouter.ChatUserMessage.Content {
+extension OpenRouter.ChatDeveloperMessage.Content {
     public static var coder: OpenRouter.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
                 if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(OpenRouter.ChatContentItems.coder).parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(OpenRouter.ChatContentText.coder).parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
                 case .text(let value): try String.coder.json(value)
-                case .list(let value): try JSON.Array(OpenRouter.ChatContentItems.coder).json(value)
+                case .list(let value): try JSON.Array(OpenRouter.ChatContentText.coder).json(value)
                 case .other(let value): value
                 }
             }
@@ -42,20 +46,20 @@ extension OpenRouter.ChatUserMessage.Content {
     }
 }
 
-extension OpenRouter.ChatUserMessage.Role {
+extension OpenRouter.ChatDeveloperMessage.Role {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ChatUserMessage {
+extension OpenRouter.ChatDeveloperMessage {
     public enum Content: Hashable, Sendable, JSON.Coded {
         indirect case text(String)
-        indirect case list([OpenRouter.ChatContentItems])
+        indirect case list([OpenRouter.ChatContentText])
         case other(JSON)
     }
 }
 
-extension OpenRouter.ChatUserMessage {
+extension OpenRouter.ChatDeveloperMessage {
     public enum Role: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case user
+        case developer
     }
 }

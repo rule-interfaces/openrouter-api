@@ -5,24 +5,24 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ContentPartAddedEvent: Hashable, Sendable, JSON.Coded {
+    public struct ContentPartDoneEvent: Hashable, Sendable, JSON.Coded {
         public var contentIndex: Int64
         public var itemId: String
         public var outputIndex: Int64
-        public var part: OpenRouter.ContentPartAddedEvent.Part
+        public var part: OpenRouter.ContentPartDoneEvent.Part
         public var sequenceNumber: Int64
-        public let type: OpenRouter.ContentPartAddedEvent.TypeValue
+        public let type: OpenRouter.ContentPartDoneEvent.TypeValue
 
-        public init(contentIndex: Int64, itemId: String, outputIndex: Int64, part: OpenRouter.ContentPartAddedEvent.Part, sequenceNumber: Int64) {
+        public init(contentIndex: Int64, itemId: String, outputIndex: Int64, part: OpenRouter.ContentPartDoneEvent.Part, sequenceNumber: Int64) {
             self.contentIndex = contentIndex
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.part = part
             self.sequenceNumber = sequenceNumber
-            self.type = .responseContentPartAdded
+            self.type = .responseContentPartDone
         }
 
-        private init(contentIndex: Int64, itemId: String, outputIndex: Int64, part: OpenRouter.ContentPartAddedEvent.Part, sequenceNumber: Int64, type: OpenRouter.ContentPartAddedEvent.TypeValue) {
+        private init(contentIndex: Int64, itemId: String, outputIndex: Int64, part: OpenRouter.ContentPartDoneEvent.Part, sequenceNumber: Int64, type: OpenRouter.ContentPartDoneEvent.TypeValue) {
             self.contentIndex = contentIndex
             self.itemId = itemId
             self.outputIndex = outputIndex
@@ -33,7 +33,7 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.ContentPartAddedEvent.Part {
+extension OpenRouter.ContentPartDoneEvent.Part {
     public static var coder: OpenRouter.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -54,11 +54,11 @@ extension OpenRouter.ContentPartAddedEvent.Part {
     }
 }
 
-extension OpenRouter.ContentPartAddedEvent.TypeValue {
+extension OpenRouter.ContentPartDoneEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ContentPartAddedEvent {
+extension OpenRouter.ContentPartDoneEvent {
     public enum Part: Hashable, Sendable, JSON.Coded {
         indirect case responseOutputText(OpenRouter.ResponseOutputText)
         indirect case reasoningTextContent(OpenRouter.ReasoningTextContent)
@@ -67,8 +67,8 @@ extension OpenRouter.ContentPartAddedEvent {
     }
 }
 
-extension OpenRouter.ContentPartAddedEvent {
+extension OpenRouter.ContentPartDoneEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseContentPartAdded = "response.content_part.added"
+        case responseContentPartDone = "response.content_part.done"
     }
 }

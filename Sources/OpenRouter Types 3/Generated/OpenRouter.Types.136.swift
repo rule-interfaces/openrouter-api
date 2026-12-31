@@ -7,8 +7,8 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake)
-    public struct ModelAvailabilityAccountGuardrailPolicy: Hashable, Sendable, JSON.Coded {
-        public var config: OpenRouter.GuardrailModelAvailabilityPolicyConfig
+    public struct BudgetAccountGuardrailPolicy: Hashable, Sendable, JSON.Coded {
+        public var config: OpenRouter.GuardrailBudgetPolicyConfig
         public var createdAt: String
         public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var isDefault: Bool
@@ -16,13 +16,13 @@ extension OpenRouter {
         public var isWorkspaceDefaultSynced: Bool
         public var name: String
         public var optedOutWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]
-        public let policyType: OpenRouter.ModelAvailabilityAccountGuardrailPolicy.PolicyType
+        public let policyType: OpenRouter.BudgetAccountGuardrailPolicy.PolicyType
         public var workspaceCount: Int64
         public var workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]
         public var updatedAt: String?
 
         public init(
-            config: OpenRouter.GuardrailModelAvailabilityPolicyConfig,
+            config: OpenRouter.GuardrailBudgetPolicyConfig,
             createdAt: String,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             isDefault: Bool,
@@ -45,11 +45,11 @@ extension OpenRouter {
             self.workspaceCount = workspaceCount
             self.workspaceIds = workspaceIds
             self.updatedAt = updatedAt
-            self.policyType = .modelAvailability
+            self.policyType = .budget
         }
 
         private init(
-            config: OpenRouter.GuardrailModelAvailabilityPolicyConfig,
+            config: OpenRouter.GuardrailBudgetPolicyConfig,
             createdAt: String,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             isDefault: Bool,
@@ -57,7 +57,7 @@ extension OpenRouter {
             isWorkspaceDefaultSynced: Bool,
             name: String,
             optedOutWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>],
-            policyType: OpenRouter.ModelAvailabilityAccountGuardrailPolicy.PolicyType,
+            policyType: OpenRouter.BudgetAccountGuardrailPolicy.PolicyType,
             workspaceCount: Int64,
             workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>],
             updatedAt: String?
@@ -78,12 +78,12 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.ModelAvailabilityAccountGuardrailPolicy.PolicyType {
+extension OpenRouter.BudgetAccountGuardrailPolicy.PolicyType {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ModelAvailabilityAccountGuardrailPolicy {
+extension OpenRouter.BudgetAccountGuardrailPolicy {
     public enum PolicyType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case modelAvailability = "model_availability"
+        case budget
     }
 }

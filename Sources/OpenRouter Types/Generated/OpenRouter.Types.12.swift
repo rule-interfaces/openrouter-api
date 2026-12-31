@@ -22,6 +22,7 @@ extension OpenRouter {
         public var supportsToolChoice: OpenRouter.ToolChoiceSupport
         public var tag: String
         public var safetyRetention: Bool
+        public var allowedPassthroughParameters: [String]?
         @Named("latency_last_30m")
         public var latencyLast30M: OpenRouter.PercentileStats?
         public var maxCompletionTokens: Int64?
@@ -58,6 +59,7 @@ extension OpenRouter {
             supportsToolChoice: OpenRouter.ToolChoiceSupport,
             tag: String,
             safetyRetention: Bool,
+            allowedPassthroughParameters: [String]? = nil,
             latencyLast30M: OpenRouter.PercentileStats? = nil,
             maxCompletionTokens: Int64? = nil,
             maxPromptTokens: Int64? = nil,
@@ -86,6 +88,7 @@ extension OpenRouter {
             self.supportsToolChoice = supportsToolChoice
             self.tag = tag
             self.safetyRetention = safetyRetention
+            self.allowedPassthroughParameters = allowedPassthroughParameters
             self.latencyLast30M = latencyLast30M
             self.maxCompletionTokens = maxCompletionTokens
             self.maxPromptTokens = maxPromptTokens

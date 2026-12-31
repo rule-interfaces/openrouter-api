@@ -1,7 +1,9 @@
 public import Coder
 import Coder_Macros
+public import IETF_RFC_3986
 public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_3986
 import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
@@ -9,19 +11,19 @@ public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake)
-    public struct ObservabilityRampDestination: Hashable, Sendable, JSON.Coded {
+    public struct ObservabilityS3Destination: Hashable, Sendable, JSON.Coded {
         public var broadcastGenerationCost: Bool
         public var broadcastGenerationCostAllocation: Bool
         public var broadcastGenerationIdentity: Bool
         public var broadcastGenerationRequestContext: Bool
-        public var config: OpenRouter.ObservabilityRampDestination.Config
+        public var config: OpenRouter.ObservabilityS3Destination.Config
         public var createdAt: String
         public var enabled: Bool
         public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var privacyMode: Bool
-        public var regions: [OpenRouter.ObservabilityRampDestination.Regions]
+        public var regions: [OpenRouter.ObservabilityS3Destination.Regions]
         public var samplingRate: Double
-        public let type: OpenRouter.ObservabilityRampDestination.TypeValue
+        public let type: OpenRouter.ObservabilityS3Destination.TypeValue
         public var updatedAt: String
         public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var apiKeyHashes: [String]?
@@ -33,12 +35,12 @@ extension OpenRouter {
             broadcastGenerationCostAllocation: Bool,
             broadcastGenerationIdentity: Bool,
             broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityRampDestination.Config,
+            config: OpenRouter.ObservabilityS3Destination.Config,
             createdAt: String,
             enabled: Bool,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityRampDestination.Regions],
+            regions: [OpenRouter.ObservabilityS3Destination.Regions],
             samplingRate: Double,
             updatedAt: String,
             workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
@@ -62,7 +64,7 @@ extension OpenRouter {
             self.apiKeyHashes = apiKeyHashes
             self.filterRules = filterRules
             self.name = name
-            self.type = .ramp
+            self.type = .s3
         }
 
         private init(
@@ -70,14 +72,14 @@ extension OpenRouter {
             broadcastGenerationCostAllocation: Bool,
             broadcastGenerationIdentity: Bool,
             broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityRampDestination.Config,
+            config: OpenRouter.ObservabilityS3Destination.Config,
             createdAt: String,
             enabled: Bool,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityRampDestination.Regions],
+            regions: [OpenRouter.ObservabilityS3Destination.Regions],
             samplingRate: Double,
-            type: OpenRouter.ObservabilityRampDestination.TypeValue,
+            type: OpenRouter.ObservabilityS3Destination.TypeValue,
             updatedAt: String,
             workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             apiKeyHashes: [String]?,
@@ -105,7 +107,71 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.ObservabilityRampDestination.Regions {
+extension OpenRouter.ObservabilityS3Destination.Config.AuthMode {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "access_keys": .accessKeys
+            case "iam_role": .iamRole
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .accessKeys: "access_keys"
+        case .iamRole: "iam_role"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ObservabilityS3Destination.Config.Provider {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "aws": .aws
+            case "cloudflare_r2": .cloudflareR2
+            case "gcs": .gcs
+            case "other": .other
+            default: .otherValue(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .aws: "aws"
+        case .cloudflareR2: "cloudflare_r2"
+        case .gcs: "gcs"
+        case .other: "other"
+        case .otherValue(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ObservabilityS3Destination.Config {
+    public enum AuthMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case accessKeys
+        case iamRole
+        case other(String)
+    }
+}
+
+extension OpenRouter.ObservabilityS3Destination.Config {
+    public enum Provider: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case aws
+        case cloudflareR2
+        case gcs
+        case other
+        case otherValue(String)
+    }
+}
+
+extension OpenRouter.ObservabilityS3Destination.Regions {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -128,28 +194,68 @@ extension OpenRouter.ObservabilityRampDestination.Regions {
     }
 }
 
-extension OpenRouter.ObservabilityRampDestination.TypeValue {
+extension OpenRouter.ObservabilityS3Destination.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ObservabilityRampDestination {
+extension OpenRouter.ObservabilityS3Destination {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Config: Hashable, Sendable, JSON.Coded {
-        @Named("apiKey")
-        public var apiKey: String
-        @Named("baseUrl")
-        public var baseUrl: String?
+        @Named("bucketName")
+        public var bucketName: String
+        @Named("accessKeyId")
+        public var accessKeyId: String?
+        @Named("authMode")
+        public var authMode: OpenRouter.ObservabilityS3Destination.Config.AuthMode?
+        public var endpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        @Named("externalId")
+        public var externalId: String?
         public var headers: [String: String]?
+        @Named("pathTemplate")
+        public var pathTemplate: String?
+        public var prefix: String?
+        public var provider: OpenRouter.ObservabilityS3Destination.Config.Provider?
+        public var region: String?
+        @Named("roleArn")
+        public var roleArn: String?
+        @Named("secretAccessKey")
+        public var secretAccessKey: String?
+        @Named("sessionToken")
+        public var sessionToken: String?
 
-        public init(apiKey: String, baseUrl: String? = nil, headers: [String: String]? = nil) {
-            self.apiKey = apiKey
-            self.baseUrl = baseUrl
+        public init(
+            bucketName: String,
+            accessKeyId: String? = nil,
+            authMode: OpenRouter.ObservabilityS3Destination.Config.AuthMode? = nil,
+            endpoint: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            externalId: String? = nil,
+            headers: [String: String]? = nil,
+            pathTemplate: String? = nil,
+            prefix: String? = nil,
+            provider: OpenRouter.ObservabilityS3Destination.Config.Provider? = nil,
+            region: String? = nil,
+            roleArn: String? = nil,
+            secretAccessKey: String? = nil,
+            sessionToken: String? = nil
+        ) {
+            self.bucketName = bucketName
+            self.accessKeyId = accessKeyId
+            self.authMode = authMode
+            self.endpoint = endpoint
+            self.externalId = externalId
             self.headers = headers
+            self.pathTemplate = pathTemplate
+            self.prefix = prefix
+            self.provider = provider
+            self.region = region
+            self.roleArn = roleArn
+            self.secretAccessKey = secretAccessKey
+            self.sessionToken = sessionToken
         }
     }
 }
 
-extension OpenRouter.ObservabilityRampDestination {
+extension OpenRouter.ObservabilityS3Destination {
     public enum Regions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case global
         case europe
@@ -158,8 +264,8 @@ extension OpenRouter.ObservabilityRampDestination {
     }
 }
 
-extension OpenRouter.ObservabilityRampDestination {
+extension OpenRouter.ObservabilityS3Destination {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case ramp
+        case s3
     }
 }

@@ -9,19 +9,19 @@ public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake)
-    public struct ObservabilityNewrelicDestination: Hashable, Sendable, JSON.Coded {
+    public struct ObservabilityOpikDestination: Hashable, Sendable, JSON.Coded {
         public var broadcastGenerationCost: Bool
         public var broadcastGenerationCostAllocation: Bool
         public var broadcastGenerationIdentity: Bool
         public var broadcastGenerationRequestContext: Bool
-        public var config: OpenRouter.ObservabilityNewrelicDestination.Config
+        public var config: OpenRouter.ObservabilityOpikDestination.Config
         public var createdAt: String
         public var enabled: Bool
         public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var privacyMode: Bool
-        public var regions: [OpenRouter.ObservabilityNewrelicDestination.Regions]
+        public var regions: [OpenRouter.ObservabilityOpikDestination.Regions]
         public var samplingRate: Double
-        public let type: OpenRouter.ObservabilityNewrelicDestination.TypeValue
+        public let type: OpenRouter.ObservabilityOpikDestination.TypeValue
         public var updatedAt: String
         public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var apiKeyHashes: [String]?
@@ -33,12 +33,12 @@ extension OpenRouter {
             broadcastGenerationCostAllocation: Bool,
             broadcastGenerationIdentity: Bool,
             broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityNewrelicDestination.Config,
+            config: OpenRouter.ObservabilityOpikDestination.Config,
             createdAt: String,
             enabled: Bool,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityNewrelicDestination.Regions],
+            regions: [OpenRouter.ObservabilityOpikDestination.Regions],
             samplingRate: Double,
             updatedAt: String,
             workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
@@ -62,7 +62,7 @@ extension OpenRouter {
             self.apiKeyHashes = apiKeyHashes
             self.filterRules = filterRules
             self.name = name
-            self.type = .newrelic
+            self.type = .opik
         }
 
         private init(
@@ -70,14 +70,14 @@ extension OpenRouter {
             broadcastGenerationCostAllocation: Bool,
             broadcastGenerationIdentity: Bool,
             broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityNewrelicDestination.Config,
+            config: OpenRouter.ObservabilityOpikDestination.Config,
             createdAt: String,
             enabled: Bool,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityNewrelicDestination.Regions],
+            regions: [OpenRouter.ObservabilityOpikDestination.Regions],
             samplingRate: Double,
-            type: OpenRouter.ObservabilityNewrelicDestination.TypeValue,
+            type: OpenRouter.ObservabilityOpikDestination.TypeValue,
             updatedAt: String,
             workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             apiKeyHashes: [String]?,
@@ -105,36 +105,7 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.ObservabilityNewrelicDestination.Config.Region {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "us": .us
-            case "eu": .eu
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .us: "us"
-        case .eu: "eu"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.ObservabilityNewrelicDestination.Config {
-    public enum Region: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case us
-        case eu
-        case other(String)
-    }
-}
-
-extension OpenRouter.ObservabilityNewrelicDestination.Regions {
+extension OpenRouter.ObservabilityOpikDestination.Regions {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -157,27 +128,30 @@ extension OpenRouter.ObservabilityNewrelicDestination.Regions {
     }
 }
 
-extension OpenRouter.ObservabilityNewrelicDestination.TypeValue {
+extension OpenRouter.ObservabilityOpikDestination.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ObservabilityNewrelicDestination {
+extension OpenRouter.ObservabilityOpikDestination {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Config: Hashable, Sendable, JSON.Coded {
-        @Named("licenseKey")
-        public var licenseKey: String
+        @Named("apiKey")
+        public var apiKey: String
+        @Named("projectName")
+        public var projectName: String
+        public var workspace: String
         public var headers: [String: String]?
-        public var region: OpenRouter.ObservabilityNewrelicDestination.Config.Region?
 
-        public init(licenseKey: String, headers: [String: String]? = nil, region: OpenRouter.ObservabilityNewrelicDestination.Config.Region? = nil) {
-            self.licenseKey = licenseKey
+        public init(apiKey: String, projectName: String, workspace: String, headers: [String: String]? = nil) {
+            self.apiKey = apiKey
+            self.projectName = projectName
+            self.workspace = workspace
             self.headers = headers
-            self.region = region
         }
     }
 }
 
-extension OpenRouter.ObservabilityNewrelicDestination {
+extension OpenRouter.ObservabilityOpikDestination {
     public enum Regions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case global
         case europe
@@ -186,8 +160,8 @@ extension OpenRouter.ObservabilityNewrelicDestination {
     }
 }
 
-extension OpenRouter.ObservabilityNewrelicDestination {
+extension OpenRouter.ObservabilityOpikDestination {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case newrelic
+        case opik
     }
 }

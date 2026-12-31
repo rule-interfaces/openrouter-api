@@ -5,11 +5,13 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PersistentUpdateAddedTool: Hashable, Sendable, JSON.Coded {
-        public var definition: OpenRouter.PersistentUpdateClockToolDefinition
+    public struct ObservabilityFilterRulesConfig: Hashable, Sendable, JSON.Coded {
+        public var groups: [OpenRouter.ObservabilityFilterRuleGroup]
+        public var enabled: Bool?
 
-        public init(definition: OpenRouter.PersistentUpdateClockToolDefinition) {
-            self.definition = definition
+        public init(groups: [OpenRouter.ObservabilityFilterRuleGroup], enabled: Bool? = nil) {
+            self.groups = groups
+            self.enabled = enabled
         }
     }
 }

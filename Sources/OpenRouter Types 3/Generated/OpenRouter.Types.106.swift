@@ -1,44 +1,32 @@
 public import JSON
-public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SubagentServerToolConfig: Hashable, Sendable, JSON.Coded {
-        public var inheritFunctions: Bool?
-        public var inheritedFunctionNames: [String]?
-        public var instructions: String?
-        public var maxCompletionTokens: Int64?
-        public var maxToolCalls: Int64?
-        public var model: String?
-        public var name: String?
-        public var reasoning: OpenRouter.SubagentReasoning?
-        public var temperature: Double?
-        public var tools: [OpenRouter.SubagentNestedTool]?
+    public enum Formats: Hashable, Sendable, JSON.Coded {
+        indirect case formatTextConfig(OpenRouter.FormatTextConfig)
+        indirect case formatJsonObjectConfig(OpenRouter.FormatJsonObjectConfig)
+        indirect case formatJsonSchemaConfig(OpenRouter.FormatJsonSchemaConfig)
+        case other(JSON)
+    }
+}
 
-        public init(
-            inheritFunctions: Bool? = nil,
-            inheritedFunctionNames: [String]? = nil,
-            instructions: String? = nil,
-            maxCompletionTokens: Int64? = nil,
-            maxToolCalls: Int64? = nil,
-            model: String? = nil,
-            name: String? = nil,
-            reasoning: OpenRouter.SubagentReasoning? = nil,
-            temperature: Double? = nil,
-            tools: [OpenRouter.SubagentNestedTool]? = nil
-        ) {
-            self.inheritFunctions = inheritFunctions
-            self.inheritedFunctionNames = inheritedFunctionNames
-            self.instructions = instructions
-            self.maxCompletionTokens = maxCompletionTokens
-            self.maxToolCalls = maxToolCalls
-            self.model = model
-            self.name = name
-            self.reasoning = reasoning
-            self.temperature = temperature
-            self.tools = tools
-        }
+extension OpenRouter.Formats {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("json_schema") { return .formatJsonSchemaConfig(try OpenRouter.FormatJsonSchemaConfig.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("text") { return .formatTextConfig(try OpenRouter.FormatTextConfig.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("json_object") { return .formatJsonObjectConfig(try OpenRouter.FormatJsonObjectConfig.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .formatTextConfig(let value): try OpenRouter.FormatTextConfig.coder.json(value)
+                case .formatJsonObjectConfig(let value): try OpenRouter.FormatJsonObjectConfig.coder.json(value)
+                case .formatJsonSchemaConfig(let value): try OpenRouter.FormatJsonSchemaConfig.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

@@ -1,31 +1,32 @@
 public import JSON
-public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicUnknownUsageIteration: Hashable, Sendable, JSON.Coded {
-        public var type: String
-        public var cacheCreation: OpenRouter.AnthropicIterationCacheCreation?
-        public var cacheCreationInputTokens: Int64?
-        public var cacheReadInputTokens: Int64?
-        public var inputTokens: Int64?
-        public var outputTokens: Int64?
+    public enum ChatAnnotation: Hashable, Sendable, JSON.Coded {
+        indirect case chatFileAnnotation(OpenRouter.ChatFileAnnotation)
+        indirect case chatUrlCitationAnnotation(OpenRouter.ChatUrlCitationAnnotation)
+        indirect case chatWebSearchCitationAnnotation(OpenRouter.ChatWebSearchCitationAnnotation)
+        case other(JSON)
+    }
+}
 
-        public init(
-            type: String,
-            cacheCreation: OpenRouter.AnthropicIterationCacheCreation? = nil,
-            cacheCreationInputTokens: Int64? = nil,
-            cacheReadInputTokens: Int64? = nil,
-            inputTokens: Int64? = nil,
-            outputTokens: Int64? = nil
-        ) {
-            self.type = type
-            self.cacheCreation = cacheCreation
-            self.cacheCreationInputTokens = cacheCreationInputTokens
-            self.cacheReadInputTokens = cacheReadInputTokens
-            self.inputTokens = inputTokens
-            self.outputTokens = outputTokens
-        }
+extension OpenRouter.ChatAnnotation {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("file") { return .chatFileAnnotation(try OpenRouter.ChatFileAnnotation.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("url_citation") { return .chatUrlCitationAnnotation(try OpenRouter.ChatUrlCitationAnnotation.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("web_search_citation") { return .chatWebSearchCitationAnnotation(try OpenRouter.ChatWebSearchCitationAnnotation.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .chatFileAnnotation(let value): try OpenRouter.ChatFileAnnotation.coder.json(value)
+                case .chatUrlCitationAnnotation(let value): try OpenRouter.ChatUrlCitationAnnotation.coder.json(value)
+                case .chatWebSearchCitationAnnotation(let value): try OpenRouter.ChatWebSearchCitationAnnotation.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

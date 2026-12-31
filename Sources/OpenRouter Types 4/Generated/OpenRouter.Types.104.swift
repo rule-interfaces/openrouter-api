@@ -1,30 +1,35 @@
 public import JSON
+public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_3
+public import OpenRouter_Types_2
 
 extension OpenRouter {
-    public enum ShellServerToolEnvironment: Hashable, Sendable, JSON.Coded {
-        indirect case containerAutoEnvironment(OpenRouter.ContainerAutoEnvironment)
-        indirect case containerReferenceEnvironment(OpenRouter.ContainerReferenceEnvironment)
-        case other(JSON)
+    @Coded(keys: .snake)
+    public struct AnthropicTextBlock: Hashable, Sendable, JSON.Coded {
+        public var text: String
+        public let type: OpenRouter.AnthropicTextBlock.TypeValue
+        public var citations: [OpenRouter.AnthropicTextCitation]?
+
+        public init(text: String, citations: [OpenRouter.AnthropicTextCitation]? = nil) {
+            self.text = text
+            self.citations = citations
+            self.type = .text
+        }
+
+        private init(text: String, type: OpenRouter.AnthropicTextBlock.TypeValue, citations: [OpenRouter.AnthropicTextCitation]?) {
+            self.text = text
+            self.type = type
+            self.citations = citations
+        }
     }
 }
 
-extension OpenRouter.ShellServerToolEnvironment {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("container_reference") { return .containerReferenceEnvironment(try OpenRouter.ContainerReferenceEnvironment.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("container_auto") { return .containerAutoEnvironment(try OpenRouter.ContainerAutoEnvironment.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .containerAutoEnvironment(let value): try OpenRouter.ContainerAutoEnvironment.coder.json(value)
-                case .containerReferenceEnvironment(let value): try OpenRouter.ContainerReferenceEnvironment.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenRouter.AnthropicTextBlock.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.AnthropicTextBlock {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case text
     }
 }

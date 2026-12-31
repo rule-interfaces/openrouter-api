@@ -5,40 +5,57 @@ public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ImageModelListItem: Hashable, Sendable, JSON.Coded {
-        public var architecture: OpenRouter.ImageModelArchitecture
-        public var created: Int64
-        public var description: String
-        public var endpoints: String
-        public var id: String
-        public var name: String
-        public var supportedParameters: [String: OpenRouter.CapabilityDescriptor]
-        public var supportsStreaming: Bool
-        public var inputModalities: [OpenRouter.ModelInputModalityV2]?
-        public var outputModalities: [OpenRouter.ModelOutputModalityV2]?
+    public struct ImageGenerationLayer: Hashable, Sendable, JSON.Coded {
+        public var zIndex: Int64
+        public var background: OpenRouter.ImageGenerationLayer.Background?
+        public var boundingBox: OpenRouter.ImageGenerationLayerBoundingBox?
+        public var description: String?
+        public var name: String?
+        public var textRecognition: OpenRouter.ImageGenerationLayerTextRecognition?
 
         public init(
-            architecture: OpenRouter.ImageModelArchitecture,
-            created: Int64,
-            description: String,
-            endpoints: String,
-            id: String,
-            name: String,
-            supportedParameters: [String: OpenRouter.CapabilityDescriptor],
-            supportsStreaming: Bool,
-            inputModalities: [OpenRouter.ModelInputModalityV2]? = nil,
-            outputModalities: [OpenRouter.ModelOutputModalityV2]? = nil
+            zIndex: Int64,
+            background: OpenRouter.ImageGenerationLayer.Background? = nil,
+            boundingBox: OpenRouter.ImageGenerationLayerBoundingBox? = nil,
+            description: String? = nil,
+            name: String? = nil,
+            textRecognition: OpenRouter.ImageGenerationLayerTextRecognition? = nil
         ) {
-            self.architecture = architecture
-            self.created = created
+            self.zIndex = zIndex
+            self.background = background
+            self.boundingBox = boundingBox
             self.description = description
-            self.endpoints = endpoints
-            self.id = id
             self.name = name
-            self.supportedParameters = supportedParameters
-            self.supportsStreaming = supportsStreaming
-            self.inputModalities = inputModalities
-            self.outputModalities = outputModalities
+            self.textRecognition = textRecognition
         }
+    }
+}
+
+extension OpenRouter.ImageGenerationLayer.Background {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "opaque": .opaque
+            case "transparent": .transparent
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .opaque: "opaque"
+        case .transparent: "transparent"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ImageGenerationLayer {
+    public enum Background: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case opaque
+        case transparent
+        case other(String)
     }
 }

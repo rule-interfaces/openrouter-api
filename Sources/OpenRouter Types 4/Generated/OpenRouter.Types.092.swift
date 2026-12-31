@@ -9,18 +9,18 @@ public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake)
-    public struct ServerTool: Hashable, Sendable, JSON.Coded {
+    public struct ServerToolDetails: Hashable, Sendable, JSON.Coded {
         public var aliases: [OpenRouter.ServerToolInputName]
         public var docsUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
         public var engines: [OpenRouter.ServerToolEngine]
         public var id: String
         public var inputSchema: JSON
         public var name: String
-        public var nativeSupport: OpenRouter.ServerToolNativeSupport
+        public var nativeSupport: OpenRouter.ServerToolDetails.NativeSupport
         public var parametersSchema: JSON
-        public var status: OpenRouter.ServerTool.Status
+        public var status: OpenRouter.ServerToolDetails.Status
         public var summary: String
-        public var supportedApiFormats: [OpenRouter.ServerTool.SupportedApiFormats]
+        public var supportedApiFormats: [OpenRouter.ServerToolDetails.SupportedApiFormats]
         public var toolDescription: String
         public var defaultEngine: String?
         public var fallbackEngine: String?
@@ -33,11 +33,11 @@ extension OpenRouter {
             id: String,
             inputSchema: JSON,
             name: String,
-            nativeSupport: OpenRouter.ServerToolNativeSupport,
+            nativeSupport: OpenRouter.ServerToolDetails.NativeSupport,
             parametersSchema: JSON,
-            status: OpenRouter.ServerTool.Status,
+            status: OpenRouter.ServerToolDetails.Status,
             summary: String,
-            supportedApiFormats: [OpenRouter.ServerTool.SupportedApiFormats],
+            supportedApiFormats: [OpenRouter.ServerToolDetails.SupportedApiFormats],
             toolDescription: String,
             defaultEngine: String? = nil,
             fallbackEngine: String? = nil,
@@ -62,7 +62,7 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.ServerTool.Status {
+extension OpenRouter.ServerToolDetails.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -83,7 +83,7 @@ extension OpenRouter.ServerTool.Status {
     }
 }
 
-extension OpenRouter.ServerTool.SupportedApiFormats {
+extension OpenRouter.ServerToolDetails.SupportedApiFormats {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -106,7 +106,22 @@ extension OpenRouter.ServerTool.SupportedApiFormats {
     }
 }
 
-extension OpenRouter.ServerTool {
+extension OpenRouter.ServerToolDetails {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct NativeSupport: Hashable, Sendable, JSON.Coded {
+        public var endpointCount: Int64
+        public var modelCount: Int64
+        public var models: [OpenRouter.ServerToolNativeModel]
+
+        public init(endpointCount: Int64, modelCount: Int64, models: [OpenRouter.ServerToolNativeModel]) {
+            self.endpointCount = endpointCount
+            self.modelCount = modelCount
+            self.models = models
+        }
+    }
+}
+
+extension OpenRouter.ServerToolDetails {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case active
         case deprecated
@@ -114,7 +129,7 @@ extension OpenRouter.ServerTool {
     }
 }
 
-extension OpenRouter.ServerTool {
+extension OpenRouter.ServerToolDetails {
     public enum SupportedApiFormats: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case responses
         case chatCompletions

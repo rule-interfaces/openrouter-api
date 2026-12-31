@@ -4,32 +4,38 @@ public import OpenRouter_Types_1
 public import OpenRouter_Types_2
 
 extension OpenRouter {
-    @Coded(keys: .snake)
-    public struct AnthropicTextBlock: Hashable, Sendable, JSON.Coded {
-        public var text: String
-        public let type: OpenRouter.AnthropicTextBlock.TypeValue
-        public var citations: [OpenRouter.AnthropicTextCitation]?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AnthropicToolUseBlock: Hashable, Sendable, JSON.Coded {
+        public var caller: OpenRouter.AnthropicCaller
+        public var id: String
+        public var name: String
+        public let type: OpenRouter.AnthropicToolUseBlock.TypeValue
+        public var input: JSON?
 
-        public init(text: String, citations: [OpenRouter.AnthropicTextCitation]? = nil) {
-            self.text = text
-            self.citations = citations
-            self.type = .text
+        public init(caller: OpenRouter.AnthropicCaller, id: String, name: String, input: JSON? = nil) {
+            self.caller = caller
+            self.id = id
+            self.name = name
+            self.input = input
+            self.type = .toolUse
         }
 
-        private init(text: String, type: OpenRouter.AnthropicTextBlock.TypeValue, citations: [OpenRouter.AnthropicTextCitation]?) {
-            self.text = text
+        private init(caller: OpenRouter.AnthropicCaller, id: String, name: String, type: OpenRouter.AnthropicToolUseBlock.TypeValue, input: JSON?) {
+            self.caller = caller
+            self.id = id
+            self.name = name
             self.type = type
-            self.citations = citations
+            self.input = input
         }
     }
 }
 
-extension OpenRouter.AnthropicTextBlock.TypeValue {
+extension OpenRouter.AnthropicToolUseBlock.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicTextBlock {
+extension OpenRouter.AnthropicToolUseBlock {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case text
+        case toolUse = "tool_use"
     }
 }

@@ -5,31 +5,17 @@ public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SpeechOutputModality: Hashable, Sendable, JSON.Coded {
-        public var supportedParameters: OpenRouter.SpeechSupportedParameters
-        public let type: OpenRouter.SpeechOutputModality.TypeValue
-        public var languages: [String]?
+    public struct TranscriptionModelEndpoint: Hashable, Sendable, JSON.Coded {
+        public var inputModalities: [OpenRouter.ModelInputModalityV2]
+        public var outputModalities: [OpenRouter.ModelOutputModalityV2]
+        public var providerName: String
+        public var providerSlug: String
 
-        public init(supportedParameters: OpenRouter.SpeechSupportedParameters, languages: [String]? = nil) {
-            self.supportedParameters = supportedParameters
-            self.languages = languages
-            self.type = .speech
+        public init(inputModalities: [OpenRouter.ModelInputModalityV2], outputModalities: [OpenRouter.ModelOutputModalityV2], providerName: String, providerSlug: String) {
+            self.inputModalities = inputModalities
+            self.outputModalities = outputModalities
+            self.providerName = providerName
+            self.providerSlug = providerSlug
         }
-
-        private init(supportedParameters: OpenRouter.SpeechSupportedParameters, type: OpenRouter.SpeechOutputModality.TypeValue, languages: [String]?) {
-            self.supportedParameters = supportedParameters
-            self.type = type
-            self.languages = languages
-        }
-    }
-}
-
-extension OpenRouter.SpeechOutputModality.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.SpeechOutputModality {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case speech
     }
 }

@@ -1,81 +1,69 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_3
 
 extension OpenRouter {
-    @Coded(keys: .snake)
-    public struct GenerationContentData: Hashable, Sendable, JSON.Coded {
-        public var input: OpenRouter.GenerationContentData.Input
-        public var output: OpenRouter.GenerationContentData.Output
-        public var error: OpenRouter.GenerationContentError?
-
-        public init(input: OpenRouter.GenerationContentData.Input, output: OpenRouter.GenerationContentData.Output, error: OpenRouter.GenerationContentError? = nil) {
-            self.input = input
-            self.output = output
-            self.error = error
-        }
-    }
-}
-
-extension OpenRouter.GenerationContentData.Input {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && OpenRouter.has(json, ["prompt"]) { return .prompt(try OpenRouter.GenerationContentData.Input.Prompt.coder.parse(json: json)) }
-                if json.isObject && OpenRouter.has(json, ["messages"]) { return .messages(try OpenRouter.GenerationContentData.Input.Messages.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .prompt(let value): try OpenRouter.GenerationContentData.Input.Prompt.coder.json(value)
-                case .messages(let value): try OpenRouter.GenerationContentData.Input.Messages.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouter.GenerationContentData.Input {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Prompt: Hashable, Sendable, JSON.Coded {
-        public var prompt: String
+    public struct CapacityGuardrailPolicySummary: Hashable, Sendable, JSON.Coded {
+        public var apiKeyCount: Int64
+        public var config: OpenRouter.GuardrailCapacityPolicyConfig
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var memberCount: Int64
+        public var name: String
+        public let policyType: OpenRouter.CapacityGuardrailPolicySummary.PolicyType
+        public var isWorkspaceDefault: Bool?
+        public var updatedAt: String?
 
-        public init(prompt: String) {
-            self.prompt = prompt
+        public init(
+            apiKeyCount: Int64,
+            config: OpenRouter.GuardrailCapacityPolicyConfig,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            memberCount: Int64,
+            name: String,
+            isWorkspaceDefault: Bool? = nil,
+            updatedAt: String? = nil
+        ) {
+            self.apiKeyCount = apiKeyCount
+            self.config = config
+            self.id = id
+            self.memberCount = memberCount
+            self.name = name
+            self.isWorkspaceDefault = isWorkspaceDefault
+            self.updatedAt = updatedAt
+            self.policyType = .rateLimit
+        }
+
+        private init(
+            apiKeyCount: Int64,
+            config: OpenRouter.GuardrailCapacityPolicyConfig,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            memberCount: Int64,
+            name: String,
+            policyType: OpenRouter.CapacityGuardrailPolicySummary.PolicyType,
+            isWorkspaceDefault: Bool?,
+            updatedAt: String?
+        ) {
+            self.apiKeyCount = apiKeyCount
+            self.config = config
+            self.id = id
+            self.memberCount = memberCount
+            self.name = name
+            self.policyType = policyType
+            self.isWorkspaceDefault = isWorkspaceDefault
+            self.updatedAt = updatedAt
         }
     }
 }
 
-extension OpenRouter.GenerationContentData.Input {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Messages: Hashable, Sendable, JSON.Coded {
-        public var messages: [JSON]
-
-        public init(messages: [JSON]) {
-            self.messages = messages
-        }
-    }
+extension OpenRouter.CapacityGuardrailPolicySummary.PolicyType {
+    public var description: String { rawValue }
 }
 
-extension OpenRouter.GenerationContentData {
-    public enum Input: Hashable, Sendable, JSON.Coded {
-        indirect case prompt(OpenRouter.GenerationContentData.Input.Prompt)
-        indirect case messages(OpenRouter.GenerationContentData.Input.Messages)
-        case other(JSON)
-    }
-}
-
-extension OpenRouter.GenerationContentData {
-    @Coded(keys: .snake)
-    public struct Output: Hashable, Sendable, JSON.Coded {
-        public var completion: String?
-        public var reasoning: String?
-
-        public init(completion: String? = nil, reasoning: String? = nil) {
-            self.completion = completion
-            self.reasoning = reasoning
-        }
+extension OpenRouter.CapacityGuardrailPolicySummary {
+    public enum PolicyType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case rateLimit = "rate_limit"
     }
 }

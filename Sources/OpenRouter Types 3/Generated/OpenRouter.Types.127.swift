@@ -5,7 +5,7 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake)
-    public struct ImageGeneration: Hashable, Sendable, JSON.Coded {
+    public struct Extractions: Hashable, Sendable, JSON.Coded {
         public var latency: OpenRouter.PercentileStats?
         public var requestCount: Int64?
         public var throughput: OpenRouter.PercentileStats?

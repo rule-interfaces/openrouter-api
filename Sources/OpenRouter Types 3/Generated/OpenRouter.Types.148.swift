@@ -5,79 +5,73 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputItemVideoReadCall: Hashable, Sendable, JSON.Coded {
+    public struct OutputShellCallOutputItem: Hashable, Sendable, JSON.Coded {
         public var callId: String
         public var id: String
-        public let type: OpenRouter.OutputItemVideoReadCall.TypeValue
-        public var compression: Double?
-        public var endSeconds: Double?
-        public var execution: String?
-        public var frames: OpenRouter.VideoReadFrames?
-        public var modalities: [String]?
-        public var startSeconds: Double?
-        public var status: OpenRouter.OutputItemVideoReadCall.Status?
-        public var videoId: String?
-        @Rest
-        public var additional: [String: JSON]
+        public var output: [OpenRouter.ShellCallOutputContent]
+        public var status: OpenRouter.OutputShellCallOutputItem.Status
+        public let type: OpenRouter.OutputShellCallOutputItem.TypeValue
+        public var containerId: String?
+        public var error: String?
+        public var files: [OpenRouter.OutputShellCallOutputItem.Files]?
+        public var maxOutputLength: Int64?
 
         public init(
             callId: String,
             id: String,
-            compression: Double? = nil,
-            endSeconds: Double? = nil,
-            execution: String? = nil,
-            frames: OpenRouter.VideoReadFrames? = nil,
-            modalities: [String]? = nil,
-            startSeconds: Double? = nil,
-            status: OpenRouter.OutputItemVideoReadCall.Status? = nil,
-            videoId: String? = nil,
-            additional: [String: JSON] = [:]
+            output: [OpenRouter.ShellCallOutputContent],
+            status: OpenRouter.OutputShellCallOutputItem.Status,
+            containerId: String? = nil,
+            error: String? = nil,
+            files: [OpenRouter.OutputShellCallOutputItem.Files]? = nil,
+            maxOutputLength: Int64? = nil
         ) {
             self.callId = callId
             self.id = id
-            self.compression = compression
-            self.endSeconds = endSeconds
-            self.execution = execution
-            self.frames = frames
-            self.modalities = modalities
-            self.startSeconds = startSeconds
+            self.output = output
             self.status = status
-            self.videoId = videoId
-            self.additional = additional
-            self.type = .videoReadCall
+            self.containerId = containerId
+            self.error = error
+            self.files = files
+            self.maxOutputLength = maxOutputLength
+            self.type = .shellCallOutput
         }
 
         private init(
             callId: String,
             id: String,
-            type: OpenRouter.OutputItemVideoReadCall.TypeValue,
-            compression: Double?,
-            endSeconds: Double?,
-            execution: String?,
-            frames: OpenRouter.VideoReadFrames?,
-            modalities: [String]?,
-            startSeconds: Double?,
-            status: OpenRouter.OutputItemVideoReadCall.Status?,
-            videoId: String?,
-            additional: [String: JSON]
+            output: [OpenRouter.ShellCallOutputContent],
+            status: OpenRouter.OutputShellCallOutputItem.Status,
+            type: OpenRouter.OutputShellCallOutputItem.TypeValue,
+            containerId: String?,
+            error: String?,
+            files: [OpenRouter.OutputShellCallOutputItem.Files]?,
+            maxOutputLength: Int64?
         ) {
             self.callId = callId
             self.id = id
-            self.type = type
-            self.compression = compression
-            self.endSeconds = endSeconds
-            self.execution = execution
-            self.frames = frames
-            self.modalities = modalities
-            self.startSeconds = startSeconds
+            self.output = output
             self.status = status
-            self.videoId = videoId
-            self.additional = additional
+            self.type = type
+            self.containerId = containerId
+            self.error = error
+            self.files = files
+            self.maxOutputLength = maxOutputLength
         }
     }
 }
 
-extension OpenRouter.OutputItemVideoReadCall.Status {
+extension OpenRouter.OutputShellCallOutputItem.Files.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.OutputShellCallOutputItem.Files {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case containerFileCitation = "container_file_citation"
+    }
+}
+
+extension OpenRouter.OutputShellCallOutputItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -100,11 +94,41 @@ extension OpenRouter.OutputItemVideoReadCall.Status {
     }
 }
 
-extension OpenRouter.OutputItemVideoReadCall.TypeValue {
+extension OpenRouter.OutputShellCallOutputItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OutputItemVideoReadCall {
+extension OpenRouter.OutputShellCallOutputItem {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Files: Hashable, Sendable, JSON.Coded {
+        public var containerId: String
+        public var endIndex: Int64
+        public var fileId: String
+        public var filename: String
+        public var startIndex: Int64
+        public let type: OpenRouter.OutputShellCallOutputItem.Files.TypeValue
+
+        public init(containerId: String, endIndex: Int64, fileId: String, filename: String, startIndex: Int64) {
+            self.containerId = containerId
+            self.endIndex = endIndex
+            self.fileId = fileId
+            self.filename = filename
+            self.startIndex = startIndex
+            self.type = .containerFileCitation
+        }
+
+        private init(containerId: String, endIndex: Int64, fileId: String, filename: String, startIndex: Int64, type: OpenRouter.OutputShellCallOutputItem.Files.TypeValue) {
+            self.containerId = containerId
+            self.endIndex = endIndex
+            self.fileId = fileId
+            self.filename = filename
+            self.startIndex = startIndex
+            self.type = type
+        }
+    }
+}
+
+extension OpenRouter.OutputShellCallOutputItem {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed
@@ -113,8 +137,8 @@ extension OpenRouter.OutputItemVideoReadCall {
     }
 }
 
-extension OpenRouter.OutputItemVideoReadCall {
+extension OpenRouter.OutputShellCallOutputItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case videoReadCall = "video_read_call"
+        case shellCallOutput = "shell_call_output"
     }
 }

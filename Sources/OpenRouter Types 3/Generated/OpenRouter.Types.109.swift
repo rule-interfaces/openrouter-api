@@ -5,40 +5,15 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReasoningSummaryPartAddedEvent: Hashable, Sendable, JSON.Coded {
-        public var itemId: String
-        public var outputIndex: Int64
-        public var part: OpenRouter.ReasoningSummaryText
-        public var sequenceNumber: Int64
-        public var summaryIndex: Int64
-        public let type: OpenRouter.ReasoningSummaryPartAddedEvent.TypeValue
+    public struct PrivateEndpointValidation: Hashable, Sendable, JSON.Coded {
+        public var checks: [OpenRouter.PrivateEndpointCheck]
+        public var passed: Bool
+        public var parameters: [OpenRouter.PrivateEndpointParameterCheck]?
 
-        public init(itemId: String, outputIndex: Int64, part: OpenRouter.ReasoningSummaryText, sequenceNumber: Int64, summaryIndex: Int64) {
-            self.itemId = itemId
-            self.outputIndex = outputIndex
-            self.part = part
-            self.sequenceNumber = sequenceNumber
-            self.summaryIndex = summaryIndex
-            self.type = .responseReasoningSummaryPartAdded
+        public init(checks: [OpenRouter.PrivateEndpointCheck], passed: Bool, parameters: [OpenRouter.PrivateEndpointParameterCheck]? = nil) {
+            self.checks = checks
+            self.passed = passed
+            self.parameters = parameters
         }
-
-        private init(itemId: String, outputIndex: Int64, part: OpenRouter.ReasoningSummaryText, sequenceNumber: Int64, summaryIndex: Int64, type: OpenRouter.ReasoningSummaryPartAddedEvent.TypeValue) {
-            self.itemId = itemId
-            self.outputIndex = outputIndex
-            self.part = part
-            self.sequenceNumber = sequenceNumber
-            self.summaryIndex = summaryIndex
-            self.type = type
-        }
-    }
-}
-
-extension OpenRouter.ReasoningSummaryPartAddedEvent.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.ReasoningSummaryPartAddedEvent {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseReasoningSummaryPartAdded = "response.reasoning_summary_part.added"
     }
 }

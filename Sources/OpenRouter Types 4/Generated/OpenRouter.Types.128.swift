@@ -1,5 +1,4 @@
 public import Coder
-import Coder_Macros
 public import IETF_RFC_9562
 public import JSON
 import JSON_IETF_RFC_9562
@@ -9,19 +8,19 @@ public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake)
-    public struct ObservabilityWeaveDestination: Hashable, Sendable, JSON.Coded {
+    public struct ObservabilityWebhookDestination: Hashable, Sendable, JSON.Coded {
         public var broadcastGenerationCost: Bool
         public var broadcastGenerationCostAllocation: Bool
         public var broadcastGenerationIdentity: Bool
         public var broadcastGenerationRequestContext: Bool
-        public var config: OpenRouter.ObservabilityWeaveDestination.Config
+        public var config: OpenRouter.ObservabilityWebhookDestination.Config
         public var createdAt: String
         public var enabled: Bool
         public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var privacyMode: Bool
-        public var regions: [OpenRouter.ObservabilityWeaveDestination.Regions]
+        public var regions: [OpenRouter.ObservabilityWebhookDestination.Regions]
         public var samplingRate: Double
-        public let type: OpenRouter.ObservabilityWeaveDestination.TypeValue
+        public let type: OpenRouter.ObservabilityWebhookDestination.TypeValue
         public var updatedAt: String
         public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var apiKeyHashes: [String]?
@@ -33,12 +32,12 @@ extension OpenRouter {
             broadcastGenerationCostAllocation: Bool,
             broadcastGenerationIdentity: Bool,
             broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityWeaveDestination.Config,
+            config: OpenRouter.ObservabilityWebhookDestination.Config,
             createdAt: String,
             enabled: Bool,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityWeaveDestination.Regions],
+            regions: [OpenRouter.ObservabilityWebhookDestination.Regions],
             samplingRate: Double,
             updatedAt: String,
             workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
@@ -62,7 +61,7 @@ extension OpenRouter {
             self.apiKeyHashes = apiKeyHashes
             self.filterRules = filterRules
             self.name = name
-            self.type = .weave
+            self.type = .webhook
         }
 
         private init(
@@ -70,14 +69,14 @@ extension OpenRouter {
             broadcastGenerationCostAllocation: Bool,
             broadcastGenerationIdentity: Bool,
             broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityWeaveDestination.Config,
+            config: OpenRouter.ObservabilityWebhookDestination.Config,
             createdAt: String,
             enabled: Bool,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityWeaveDestination.Regions],
+            regions: [OpenRouter.ObservabilityWebhookDestination.Regions],
             samplingRate: Double,
-            type: OpenRouter.ObservabilityWeaveDestination.TypeValue,
+            type: OpenRouter.ObservabilityWebhookDestination.TypeValue,
             updatedAt: String,
             workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             apiKeyHashes: [String]?,
@@ -105,7 +104,36 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.ObservabilityWeaveDestination.Regions {
+extension OpenRouter.ObservabilityWebhookDestination.Config.Method {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "POST": .post
+            case "PUT": .put
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .post: "POST"
+        case .put: "PUT"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.ObservabilityWebhookDestination.Config {
+    public enum Method: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case post
+        case put
+        case other(String)
+    }
+}
+
+extension OpenRouter.ObservabilityWebhookDestination.Regions {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -128,32 +156,26 @@ extension OpenRouter.ObservabilityWeaveDestination.Regions {
     }
 }
 
-extension OpenRouter.ObservabilityWeaveDestination.TypeValue {
+extension OpenRouter.ObservabilityWebhookDestination.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ObservabilityWeaveDestination {
+extension OpenRouter.ObservabilityWebhookDestination {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Config: Hashable, Sendable, JSON.Coded {
-        @Named("apiKey")
-        public var apiKey: String
-        public var entity: String
-        public var project: String
-        @Named("baseUrl")
-        public var baseUrl: String?
+        public var url: String
         public var headers: [String: String]?
+        public var method: OpenRouter.ObservabilityWebhookDestination.Config.Method?
 
-        public init(apiKey: String, entity: String, project: String, baseUrl: String? = nil, headers: [String: String]? = nil) {
-            self.apiKey = apiKey
-            self.entity = entity
-            self.project = project
-            self.baseUrl = baseUrl
+        public init(url: String, headers: [String: String]? = nil, method: OpenRouter.ObservabilityWebhookDestination.Config.Method? = nil) {
+            self.url = url
             self.headers = headers
+            self.method = method
         }
     }
 }
 
-extension OpenRouter.ObservabilityWeaveDestination {
+extension OpenRouter.ObservabilityWebhookDestination {
     public enum Regions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case global
         case europe
@@ -162,8 +184,8 @@ extension OpenRouter.ObservabilityWeaveDestination {
     }
 }
 
-extension OpenRouter.ObservabilityWeaveDestination {
+extension OpenRouter.ObservabilityWebhookDestination {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case weave
+        case webhook
     }
 }

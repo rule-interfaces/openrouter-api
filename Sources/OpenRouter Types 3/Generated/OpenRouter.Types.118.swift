@@ -1,133 +1,38 @@
 public import JSON
-public import JSON_Macros
 public import OpenRouter_Types_1
+public import OpenRouter_Types_2
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ArmorAutoMode: Hashable, Sendable, JSON.Coded {
-        public var allow: [OpenRouter.ArmorAutoMode.Allow]?
-        public var environment: [OpenRouter.ArmorAutoMode.Environment]?
-        public var hardDeny: [OpenRouter.ArmorAutoMode.HardDeny]?
-        public var softDeny: [OpenRouter.ArmorAutoMode.SoftDeny]?
-
-        public init(
-            allow: [OpenRouter.ArmorAutoMode.Allow]? = nil,
-            environment: [OpenRouter.ArmorAutoMode.Environment]? = nil,
-            hardDeny: [OpenRouter.ArmorAutoMode.HardDeny]? = nil,
-            softDeny: [OpenRouter.ArmorAutoMode.SoftDeny]? = nil
-        ) {
-            self.allow = allow
-            self.environment = environment
-            self.hardDeny = hardDeny
-            self.softDeny = softDeny
-        }
-    }
-}
-
-extension OpenRouter.ArmorAutoMode.Allow {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && OpenRouter.has(json, ["id", "instructions"]) { return .armorRule(try OpenRouter.ArmorRule.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .armorRule(let value): try OpenRouter.ArmorRule.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouter.ArmorAutoMode.Environment {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && OpenRouter.has(json, ["name", "value"]) { return .armorEnvironmentEntry(try OpenRouter.ArmorEnvironmentEntry.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .armorEnvironmentEntry(let value): try OpenRouter.ArmorEnvironmentEntry.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouter.ArmorAutoMode.HardDeny {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && OpenRouter.has(json, ["id", "instructions"]) { return .armorRule(try OpenRouter.ArmorRule.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .armorRule(let value): try OpenRouter.ArmorRule.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouter.ArmorAutoMode.SoftDeny {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && OpenRouter.has(json, ["id", "instructions"]) { return .armorRule(try OpenRouter.ArmorRule.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .armorRule(let value): try OpenRouter.ArmorRule.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenRouter.ArmorAutoMode {
-    public enum Allow: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case armorRule(OpenRouter.ArmorRule)
+    public enum ReasoningDetailUnion: Hashable, Sendable, JSON.Coded {
+        indirect case reasoningDetailSummary(OpenRouter.ReasoningDetailSummary)
+        indirect case reasoningDetailEncrypted(OpenRouter.ReasoningDetailEncrypted)
+        indirect case reasoningDetailText(OpenRouter.ReasoningDetailText)
+        indirect case reasoningDetailServerToolCall(OpenRouter.ReasoningDetailServerToolCall)
         case other(JSON)
     }
 }
 
-extension OpenRouter.ArmorAutoMode {
-    public enum Environment: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case armorEnvironmentEntry(OpenRouter.ArmorEnvironmentEntry)
-        case other(JSON)
-    }
-}
-
-extension OpenRouter.ArmorAutoMode {
-    public enum HardDeny: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case armorRule(OpenRouter.ArmorRule)
-        case other(JSON)
-    }
-}
-
-extension OpenRouter.ArmorAutoMode {
-    public enum SoftDeny: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case armorRule(OpenRouter.ArmorRule)
-        case other(JSON)
+extension OpenRouter.ReasoningDetailUnion {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("reasoning.server_tool_call") {
+                    return .reasoningDetailServerToolCall(try OpenRouter.ReasoningDetailServerToolCall.coder.parse(json: json))
+                }
+                if json.isObject && json["type"] == .string("reasoning.summary") { return .reasoningDetailSummary(try OpenRouter.ReasoningDetailSummary.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("reasoning.encrypted") { return .reasoningDetailEncrypted(try OpenRouter.ReasoningDetailEncrypted.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("reasoning.text") { return .reasoningDetailText(try OpenRouter.ReasoningDetailText.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .reasoningDetailSummary(let value): try OpenRouter.ReasoningDetailSummary.coder.json(value)
+                case .reasoningDetailEncrypted(let value): try OpenRouter.ReasoningDetailEncrypted.coder.json(value)
+                case .reasoningDetailText(let value): try OpenRouter.ReasoningDetailText.coder.json(value)
+                case .reasoningDetailServerToolCall(let value): try OpenRouter.ReasoningDetailServerToolCall.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

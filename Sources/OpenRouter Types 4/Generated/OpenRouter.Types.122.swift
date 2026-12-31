@@ -9,19 +9,19 @@ public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake)
-    public struct ObservabilityOtelCollectorDestination: Hashable, Sendable, JSON.Coded {
+    public struct ObservabilityPosthogDestination: Hashable, Sendable, JSON.Coded {
         public var broadcastGenerationCost: Bool
         public var broadcastGenerationCostAllocation: Bool
         public var broadcastGenerationIdentity: Bool
         public var broadcastGenerationRequestContext: Bool
-        public var config: OpenRouter.ObservabilityOtelCollectorDestination.Config
+        public var config: OpenRouter.ObservabilityPosthogDestination.Config
         public var createdAt: String
         public var enabled: Bool
         public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var privacyMode: Bool
-        public var regions: [OpenRouter.ObservabilityOtelCollectorDestination.Regions]
+        public var regions: [OpenRouter.ObservabilityPosthogDestination.Regions]
         public var samplingRate: Double
-        public let type: OpenRouter.ObservabilityOtelCollectorDestination.TypeValue
+        public let type: OpenRouter.ObservabilityPosthogDestination.TypeValue
         public var updatedAt: String
         public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var apiKeyHashes: [String]?
@@ -33,12 +33,12 @@ extension OpenRouter {
             broadcastGenerationCostAllocation: Bool,
             broadcastGenerationIdentity: Bool,
             broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityOtelCollectorDestination.Config,
+            config: OpenRouter.ObservabilityPosthogDestination.Config,
             createdAt: String,
             enabled: Bool,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityOtelCollectorDestination.Regions],
+            regions: [OpenRouter.ObservabilityPosthogDestination.Regions],
             samplingRate: Double,
             updatedAt: String,
             workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
@@ -62,7 +62,7 @@ extension OpenRouter {
             self.apiKeyHashes = apiKeyHashes
             self.filterRules = filterRules
             self.name = name
-            self.type = .otelCollector
+            self.type = .posthog
         }
 
         private init(
@@ -70,14 +70,14 @@ extension OpenRouter {
             broadcastGenerationCostAllocation: Bool,
             broadcastGenerationIdentity: Bool,
             broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityOtelCollectorDestination.Config,
+            config: OpenRouter.ObservabilityPosthogDestination.Config,
             createdAt: String,
             enabled: Bool,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityOtelCollectorDestination.Regions],
+            regions: [OpenRouter.ObservabilityPosthogDestination.Regions],
             samplingRate: Double,
-            type: OpenRouter.ObservabilityOtelCollectorDestination.TypeValue,
+            type: OpenRouter.ObservabilityPosthogDestination.TypeValue,
             updatedAt: String,
             workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             apiKeyHashes: [String]?,
@@ -105,7 +105,7 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.ObservabilityOtelCollectorDestination.Regions {
+extension OpenRouter.ObservabilityPosthogDestination.Regions {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -128,30 +128,27 @@ extension OpenRouter.ObservabilityOtelCollectorDestination.Regions {
     }
 }
 
-extension OpenRouter.ObservabilityOtelCollectorDestination.TypeValue {
+extension OpenRouter.ObservabilityPosthogDestination.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ObservabilityOtelCollectorDestination {
+extension OpenRouter.ObservabilityPosthogDestination {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Config: Hashable, Sendable, JSON.Coded {
-        public var endpoint: String
+        @Named("apiKey")
+        public var apiKey: String
+        public var endpoint: String?
         public var headers: [String: String]?
-        @Named("metricsEndpoint")
-        public var metricsEndpoint: String?
-        @Named("shouldSendMetrics")
-        public var shouldSendMetrics: Bool?
 
-        public init(endpoint: String, headers: [String: String]? = nil, metricsEndpoint: String? = nil, shouldSendMetrics: Bool? = nil) {
+        public init(apiKey: String, endpoint: String? = nil, headers: [String: String]? = nil) {
+            self.apiKey = apiKey
             self.endpoint = endpoint
             self.headers = headers
-            self.metricsEndpoint = metricsEndpoint
-            self.shouldSendMetrics = shouldSendMetrics
         }
     }
 }
 
-extension OpenRouter.ObservabilityOtelCollectorDestination {
+extension OpenRouter.ObservabilityPosthogDestination {
     public enum Regions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case global
         case europe
@@ -160,8 +157,8 @@ extension OpenRouter.ObservabilityOtelCollectorDestination {
     }
 }
 
-extension OpenRouter.ObservabilityOtelCollectorDestination {
+extension OpenRouter.ObservabilityPosthogDestination {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case otelCollector = "otel-collector"
+        case posthog
     }
 }

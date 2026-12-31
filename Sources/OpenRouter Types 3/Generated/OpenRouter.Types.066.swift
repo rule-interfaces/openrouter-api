@@ -5,28 +5,28 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SpeechInputReferenceImage: Hashable, Sendable, JSON.Coded {
-        public var imageUrl: OpenRouter.SpeechInputReferenceImageInput
-        public let type: OpenRouter.SpeechInputReferenceImage.TypeValue
+    public struct SpeechInputReferenceAudio: Hashable, Sendable, JSON.Coded {
+        public var inputAudio: OpenRouter.SpeechInputReferenceAudioInput
+        public let type: OpenRouter.SpeechInputReferenceAudio.TypeValue
 
-        public init(imageUrl: OpenRouter.SpeechInputReferenceImageInput) {
-            self.imageUrl = imageUrl
-            self.type = .imageUrl
+        public init(inputAudio: OpenRouter.SpeechInputReferenceAudioInput) {
+            self.inputAudio = inputAudio
+            self.type = .inputAudio
         }
 
-        private init(imageUrl: OpenRouter.SpeechInputReferenceImageInput, type: OpenRouter.SpeechInputReferenceImage.TypeValue) {
-            self.imageUrl = imageUrl
+        private init(inputAudio: OpenRouter.SpeechInputReferenceAudioInput, type: OpenRouter.SpeechInputReferenceAudio.TypeValue) {
+            self.inputAudio = inputAudio
             self.type = type
         }
     }
 }
 
-extension OpenRouter.SpeechInputReferenceImage.TypeValue {
+extension OpenRouter.SpeechInputReferenceAudio.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.SpeechInputReferenceImage {
+extension OpenRouter.SpeechInputReferenceAudio {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case imageUrl = "image_url"
+        case inputAudio = "input_audio"
     }
 }

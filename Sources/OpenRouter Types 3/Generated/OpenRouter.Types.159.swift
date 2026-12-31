@@ -4,21 +4,18 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ContainerReferenceEnvironment: Hashable, Sendable, JSON.Coded {
-        public var containerId: String
-        public let type: OpenRouter.ContainerReferenceEnvironment.TypeValue
+    public struct ContainerAutoEnvironment: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.ContainerAutoEnvironment.TypeValue
         public var fileIds: [String]?
         public var networkPolicy: OpenRouter.ContainerNetworkPolicy?
 
-        public init(containerId: String, fileIds: [String]? = nil, networkPolicy: OpenRouter.ContainerNetworkPolicy? = nil) {
-            self.containerId = containerId
+        public init(fileIds: [String]? = nil, networkPolicy: OpenRouter.ContainerNetworkPolicy? = nil) {
             self.fileIds = fileIds
             self.networkPolicy = networkPolicy
-            self.type = .containerReference
+            self.type = .containerAuto
         }
 
-        private init(containerId: String, type: OpenRouter.ContainerReferenceEnvironment.TypeValue, fileIds: [String]?, networkPolicy: OpenRouter.ContainerNetworkPolicy?) {
-            self.containerId = containerId
+        private init(type: OpenRouter.ContainerAutoEnvironment.TypeValue, fileIds: [String]?, networkPolicy: OpenRouter.ContainerNetworkPolicy?) {
             self.type = type
             self.fileIds = fileIds
             self.networkPolicy = networkPolicy
@@ -26,12 +23,12 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.ContainerReferenceEnvironment.TypeValue {
+extension OpenRouter.ContainerAutoEnvironment.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ContainerReferenceEnvironment {
+extension OpenRouter.ContainerAutoEnvironment {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case containerReference = "container_reference"
+        case containerAuto = "container_auto"
     }
 }

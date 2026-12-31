@@ -3,14 +3,14 @@ public import OpenRouter_Types_1
 public import OpenRouter_Types_3
 
 extension OpenRouter {
-    public enum BashServerToolEnvironment: Hashable, Sendable, JSON.Coded {
+    public enum ShellServerToolEnvironment: Hashable, Sendable, JSON.Coded {
         indirect case containerAutoEnvironment(OpenRouter.ContainerAutoEnvironment)
         indirect case containerReferenceEnvironment(OpenRouter.ContainerReferenceEnvironment)
         case other(JSON)
     }
 }
 
-extension OpenRouter.BashServerToolEnvironment {
+extension OpenRouter.ShellServerToolEnvironment {
     public static var coder: OpenRouter.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in

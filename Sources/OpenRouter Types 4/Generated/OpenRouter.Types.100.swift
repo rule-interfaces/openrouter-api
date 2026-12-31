@@ -1,19 +1,52 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
+public import OpenRouter_Types_3
 
 extension OpenRouter {
-    @Coded(keys: .snake)
-    public struct VideoGeneration: Hashable, Sendable, JSON.Coded {
-        public var latency: OpenRouter.PercentileStats?
-        public var requestCount: Int64?
-        public var throughput: OpenRouter.PercentileStats?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GuardrailCapacityPolicyConfig: Hashable, Sendable, JSON.Coded {
+        public var bucketBy: [OpenRouter.GuardrailCapacityPolicyConfig.BucketBy]
+        public var limits: [OpenRouter.GuardrailCapacityLimit]
 
-        public init(latency: OpenRouter.PercentileStats? = nil, requestCount: Int64? = nil, throughput: OpenRouter.PercentileStats? = nil) {
-            self.latency = latency
-            self.requestCount = requestCount
-            self.throughput = throughput
+        public init(bucketBy: [OpenRouter.GuardrailCapacityPolicyConfig.BucketBy], limits: [OpenRouter.GuardrailCapacityLimit]) {
+            self.bucketBy = bucketBy
+            self.limits = limits
         }
+    }
+}
+
+extension OpenRouter.GuardrailCapacityPolicyConfig.BucketBy {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "workspace": .workspace
+            case "member": .member
+            case "api_key": .apiKey
+            case "model": .model
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .workspace: "workspace"
+        case .member: "member"
+        case .apiKey: "api_key"
+        case .model: "model"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.GuardrailCapacityPolicyConfig {
+    public enum BucketBy: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case workspace
+        case member
+        case apiKey
+        case model
+        case other(String)
     }
 }

@@ -4,13 +4,13 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ModelBenchmarks: Hashable, Sendable, JSON.Coded {
-        public var designArena: [OpenRouter.DABenchmarkEntry]
-        public var artificialAnalysis: OpenRouter.AABenchmarkEntry?
+    public struct EndpointsMetadata: Hashable, Sendable, JSON.Coded {
+        public var available: [OpenRouter.EndpointInfo]
+        public var total: Int64
 
-        public init(designArena: [OpenRouter.DABenchmarkEntry], artificialAnalysis: OpenRouter.AABenchmarkEntry? = nil) {
-            self.designArena = designArena
-            self.artificialAnalysis = artificialAnalysis
+        public init(available: [OpenRouter.EndpointInfo], total: Int64) {
+            self.available = available
+            self.total = total
         }
     }
 }

@@ -7,78 +7,81 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BudgetGuardrailPolicySummary: Hashable, Sendable, JSON.Coded {
-        public var apiKeyCount: Int64
-        public var config: OpenRouter.GuardrailBudgetPolicyConfig
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var memberCount: Int64
+    public struct ModelAvailabilityAccountGuardrailPolicyRequest: Hashable, Sendable, JSON.Coded {
+        public var config: OpenRouter.GuardrailModelAvailabilityPolicyAuthoringConfig
         public var name: String
-        public let policyType: OpenRouter.BudgetGuardrailPolicySummary.PolicyType
-        public var isLegacyMapped: Bool?
-        public var isWorkspaceDefault: Bool?
-        public var legacyGuardrailIds: [String]?
-        public var replacedLegacyGuardrailIds: [String]?
-        public var updatedAt: String?
+        public let policyType: OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequest.PolicyType
+        public var floorReassignment: OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequest.FloorReassignment?
+        public var isDefault: Bool?
+        public var keepPreviousDefaultWorkspaces: Bool?
+        public var optedOutWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
+        public var releasedFloorWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
+        public var workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
 
         public init(
-            apiKeyCount: Int64,
-            config: OpenRouter.GuardrailBudgetPolicyConfig,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            memberCount: Int64,
+            config: OpenRouter.GuardrailModelAvailabilityPolicyAuthoringConfig,
             name: String,
-            isLegacyMapped: Bool? = nil,
-            isWorkspaceDefault: Bool? = nil,
-            legacyGuardrailIds: [String]? = nil,
-            replacedLegacyGuardrailIds: [String]? = nil,
-            updatedAt: String? = nil
+            floorReassignment: OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequest.FloorReassignment? = nil,
+            isDefault: Bool? = nil,
+            keepPreviousDefaultWorkspaces: Bool? = nil,
+            optedOutWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil,
+            releasedFloorWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil,
+            workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil
         ) {
-            self.apiKeyCount = apiKeyCount
             self.config = config
-            self.id = id
-            self.memberCount = memberCount
             self.name = name
-            self.isLegacyMapped = isLegacyMapped
-            self.isWorkspaceDefault = isWorkspaceDefault
-            self.legacyGuardrailIds = legacyGuardrailIds
-            self.replacedLegacyGuardrailIds = replacedLegacyGuardrailIds
-            self.updatedAt = updatedAt
-            self.policyType = .budget
+            self.floorReassignment = floorReassignment
+            self.isDefault = isDefault
+            self.keepPreviousDefaultWorkspaces = keepPreviousDefaultWorkspaces
+            self.optedOutWorkspaceIds = optedOutWorkspaceIds
+            self.releasedFloorWorkspaceIds = releasedFloorWorkspaceIds
+            self.workspaceIds = workspaceIds
+            self.policyType = .modelAvailability
         }
 
         private init(
-            apiKeyCount: Int64,
-            config: OpenRouter.GuardrailBudgetPolicyConfig,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            memberCount: Int64,
+            config: OpenRouter.GuardrailModelAvailabilityPolicyAuthoringConfig,
             name: String,
-            policyType: OpenRouter.BudgetGuardrailPolicySummary.PolicyType,
-            isLegacyMapped: Bool?,
-            isWorkspaceDefault: Bool?,
-            legacyGuardrailIds: [String]?,
-            replacedLegacyGuardrailIds: [String]?,
-            updatedAt: String?
+            policyType: OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequest.PolicyType,
+            floorReassignment: OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequest.FloorReassignment?,
+            isDefault: Bool?,
+            keepPreviousDefaultWorkspaces: Bool?,
+            optedOutWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?,
+            releasedFloorWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?,
+            workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
         ) {
-            self.apiKeyCount = apiKeyCount
             self.config = config
-            self.id = id
-            self.memberCount = memberCount
             self.name = name
             self.policyType = policyType
-            self.isLegacyMapped = isLegacyMapped
-            self.isWorkspaceDefault = isWorkspaceDefault
-            self.legacyGuardrailIds = legacyGuardrailIds
-            self.replacedLegacyGuardrailIds = replacedLegacyGuardrailIds
-            self.updatedAt = updatedAt
+            self.floorReassignment = floorReassignment
+            self.isDefault = isDefault
+            self.keepPreviousDefaultWorkspaces = keepPreviousDefaultWorkspaces
+            self.optedOutWorkspaceIds = optedOutWorkspaceIds
+            self.releasedFloorWorkspaceIds = releasedFloorWorkspaceIds
+            self.workspaceIds = workspaceIds
         }
     }
 }
 
-extension OpenRouter.BudgetGuardrailPolicySummary.PolicyType {
+extension OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequest.PolicyType {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.BudgetGuardrailPolicySummary {
+extension OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequest {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct FloorReassignment: Hashable, Sendable, JSON.Coded {
+        public var policyId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]
+
+        public init(policyId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]) {
+            self.policyId = policyId
+            self.workspaceIds = workspaceIds
+        }
+    }
+}
+
+extension OpenRouter.ModelAvailabilityAccountGuardrailPolicyRequest {
     public enum PolicyType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case budget
+        case modelAvailability = "model_availability"
     }
 }

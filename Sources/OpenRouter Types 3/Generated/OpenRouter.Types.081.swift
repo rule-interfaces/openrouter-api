@@ -5,42 +5,60 @@ public import OpenRouter_Types_1
 public import OpenRouter_Types_2
 
 extension OpenRouter {
-    @Coded(keys: .snake)
-    public struct OpenRouterFileList: Hashable, Sendable, JSON.Coded {
-        @Named("_shape")
-        public let shape: OpenRouter.OpenRouterFileList.Shape
-        public var data: [OpenRouter.OpenRouterFile]
-        public var hasMore: Bool
-        public var cursor: String?
-        public var firstId: String?
-        public var lastId: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Pricing: Hashable, Sendable, JSON.Coded {
+        public var completion: String
+        public var prompt: String
+        public var audio: String?
+        public var audioOutput: String?
+        public var discount: Double?
+        public var image: String?
+        public var imageOutput: String?
+        public var imageToken: String?
+        public var inputAudioCache: String?
+        public var inputCacheRead: String?
+        public var inputCacheWrite: String?
+        @Named("input_cache_write_1h")
+        public var inputCacheWrite1H: String?
+        public var internalReasoning: String?
+        public var overrides: [OpenRouter.PricingOverride]?
+        public var request: String?
+        public var webSearch: String?
 
-        public init(data: [OpenRouter.OpenRouterFile], hasMore: Bool, cursor: String? = nil, firstId: String? = nil, lastId: String? = nil) {
-            self.data = data
-            self.hasMore = hasMore
-            self.cursor = cursor
-            self.firstId = firstId
-            self.lastId = lastId
-            self.shape = .openrouter
+        public init(
+            completion: String,
+            prompt: String,
+            audio: String? = nil,
+            audioOutput: String? = nil,
+            discount: Double? = nil,
+            image: String? = nil,
+            imageOutput: String? = nil,
+            imageToken: String? = nil,
+            inputAudioCache: String? = nil,
+            inputCacheRead: String? = nil,
+            inputCacheWrite: String? = nil,
+            inputCacheWrite1H: String? = nil,
+            internalReasoning: String? = nil,
+            overrides: [OpenRouter.PricingOverride]? = nil,
+            request: String? = nil,
+            webSearch: String? = nil
+        ) {
+            self.completion = completion
+            self.prompt = prompt
+            self.audio = audio
+            self.audioOutput = audioOutput
+            self.discount = discount
+            self.image = image
+            self.imageOutput = imageOutput
+            self.imageToken = imageToken
+            self.inputAudioCache = inputAudioCache
+            self.inputCacheRead = inputCacheRead
+            self.inputCacheWrite = inputCacheWrite
+            self.inputCacheWrite1H = inputCacheWrite1H
+            self.internalReasoning = internalReasoning
+            self.overrides = overrides
+            self.request = request
+            self.webSearch = webSearch
         }
-
-        private init(shape: OpenRouter.OpenRouterFileList.Shape, data: [OpenRouter.OpenRouterFile], hasMore: Bool, cursor: String?, firstId: String?, lastId: String?) {
-            self.shape = shape
-            self.data = data
-            self.hasMore = hasMore
-            self.cursor = cursor
-            self.firstId = firstId
-            self.lastId = lastId
-        }
-    }
-}
-
-extension OpenRouter.OpenRouterFileList.Shape {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.OpenRouterFileList {
-    public enum Shape: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouter
     }
 }

@@ -1,158 +1,102 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoReadCallItem: Hashable, Sendable, JSON.Coded {
+    public struct VideoReadCallOutputItem: Hashable, Sendable, JSON.Coded {
         public var callId: String
-        public var endSeconds: Double
-        public let execution: OpenRouter.VideoReadCallItem.Execution
-        public var modalities: [OpenRouter.VideoReadCallItem.Modalities]
-        public var startSeconds: Double
-        public var status: OpenRouter.VideoReadCallItem.Status
-        public let type: OpenRouter.VideoReadCallItem.TypeValue
-        public var compression: Double?
-        public var frames: OpenRouter.VideoReadFrames?
+        public let execution: OpenRouter.VideoReadCallOutputItem.Execution
+        public var output: OpenRouter.VideoReadCallOutputItem.Output
+        public let status: OpenRouter.VideoReadCallOutputItem.Status
+        public let type: OpenRouter.VideoReadCallOutputItem.TypeValue
         public var id: String?
-        public var videoId: String?
         @Rest
         public var additional: [String: JSON]
 
-        public init(
-            callId: String,
-            endSeconds: Double,
-            modalities: [OpenRouter.VideoReadCallItem.Modalities],
-            startSeconds: Double,
-            status: OpenRouter.VideoReadCallItem.Status,
-            compression: Double? = nil,
-            frames: OpenRouter.VideoReadFrames? = nil,
-            id: String? = nil,
-            videoId: String? = nil,
-            additional: [String: JSON] = [:]
-        ) {
+        public init(callId: String, output: OpenRouter.VideoReadCallOutputItem.Output, id: String? = nil, additional: [String: JSON] = [:]) {
             self.callId = callId
-            self.endSeconds = endSeconds
-            self.modalities = modalities
-            self.startSeconds = startSeconds
-            self.status = status
-            self.compression = compression
-            self.frames = frames
+            self.output = output
             self.id = id
-            self.videoId = videoId
             self.additional = additional
             self.execution = .client
-            self.type = .videoReadCall
+            self.status = .completed
+            self.type = .videoReadCallOutput
         }
 
         private init(
             callId: String,
-            endSeconds: Double,
-            execution: OpenRouter.VideoReadCallItem.Execution,
-            modalities: [OpenRouter.VideoReadCallItem.Modalities],
-            startSeconds: Double,
-            status: OpenRouter.VideoReadCallItem.Status,
-            type: OpenRouter.VideoReadCallItem.TypeValue,
-            compression: Double?,
-            frames: OpenRouter.VideoReadFrames?,
+            execution: OpenRouter.VideoReadCallOutputItem.Execution,
+            output: OpenRouter.VideoReadCallOutputItem.Output,
+            status: OpenRouter.VideoReadCallOutputItem.Status,
+            type: OpenRouter.VideoReadCallOutputItem.TypeValue,
             id: String?,
-            videoId: String?,
             additional: [String: JSON]
         ) {
             self.callId = callId
-            self.endSeconds = endSeconds
             self.execution = execution
-            self.modalities = modalities
-            self.startSeconds = startSeconds
+            self.output = output
             self.status = status
             self.type = type
-            self.compression = compression
-            self.frames = frames
             self.id = id
-            self.videoId = videoId
             self.additional = additional
         }
     }
 }
 
-extension OpenRouter.VideoReadCallItem.Execution {
+extension OpenRouter.VideoReadCallOutputItem.Execution {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.VideoReadCallItem.Modalities {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "frames": .frames
-            case "audio": .audio
-            default: .other(rawValue)
+extension OpenRouter.VideoReadCallOutputItem.Output {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject { return .videoReadResult(try OpenRouter.VideoReadResult.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .videoReadResult(let value): try OpenRouter.VideoReadResult.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .frames: "frames"
-        case .audio: "audio"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension OpenRouter.VideoReadCallItem.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "incomplete": .incomplete
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .incomplete: "incomplete"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.VideoReadCallItem.TypeValue {
+extension OpenRouter.VideoReadCallOutputItem.Status {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.VideoReadCallItem {
+extension OpenRouter.VideoReadCallOutputItem.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.VideoReadCallOutputItem {
     public enum Execution: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case client
     }
 }
 
-extension OpenRouter.VideoReadCallItem {
-    public enum Modalities: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case frames
-        case audio
-        case other(String)
+extension OpenRouter.VideoReadCallOutputItem {
+    public enum Output: Hashable, Sendable, JSON.Coded {
+        indirect case videoReadResult(OpenRouter.VideoReadResult)
+        indirect case text(String)
+        case other(JSON)
     }
 }
 
-extension OpenRouter.VideoReadCallItem {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
+extension OpenRouter.VideoReadCallOutputItem {
+    public enum Status: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case completed
-        case incomplete
-        case other(String)
     }
 }
 
-extension OpenRouter.VideoReadCallItem {
+extension OpenRouter.VideoReadCallOutputItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case videoReadCall = "video_read_call"
+        case videoReadCallOutput = "video_read_call_output"
     }
 }

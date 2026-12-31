@@ -1,41 +1,41 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
+public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicToolUseBlock: Hashable, Sendable, JSON.Coded {
-        public var caller: OpenRouter.AnthropicCaller
+    public struct ORAnthropicServerToolUseBlock: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var name: String
-        public let type: OpenRouter.AnthropicToolUseBlock.TypeValue
+        public let type: OpenRouter.ORAnthropicServerToolUseBlock.TypeValue
+        public var caller: OpenRouter.ORAnthropicNullableCaller?
         public var input: JSON?
 
-        public init(caller: OpenRouter.AnthropicCaller, id: String, name: String, input: JSON? = nil) {
-            self.caller = caller
+        public init(id: String, name: String, caller: OpenRouter.ORAnthropicNullableCaller? = nil, input: JSON? = nil) {
             self.id = id
             self.name = name
+            self.caller = caller
             self.input = input
-            self.type = .toolUse
+            self.type = .serverToolUse
         }
 
-        private init(caller: OpenRouter.AnthropicCaller, id: String, name: String, type: OpenRouter.AnthropicToolUseBlock.TypeValue, input: JSON?) {
-            self.caller = caller
+        private init(id: String, name: String, type: OpenRouter.ORAnthropicServerToolUseBlock.TypeValue, caller: OpenRouter.ORAnthropicNullableCaller?, input: JSON?) {
             self.id = id
             self.name = name
             self.type = type
+            self.caller = caller
             self.input = input
         }
     }
 }
 
-extension OpenRouter.AnthropicToolUseBlock.TypeValue {
+extension OpenRouter.ORAnthropicServerToolUseBlock.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicToolUseBlock {
+extension OpenRouter.ORAnthropicServerToolUseBlock {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case toolUse = "tool_use"
+        case serverToolUse = "server_tool_use"
     }
 }

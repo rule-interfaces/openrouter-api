@@ -6,51 +6,41 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake)
-    public struct OpenAIFileList: Hashable, Sendable, JSON.Coded {
+    public struct OpenRouterFileList: Hashable, Sendable, JSON.Coded {
         @Named("_shape")
-        public let shape: OpenRouter.OpenAIFileList.Shape
-        public var data: [OpenRouter.OpenAIFile]
+        public let shape: OpenRouter.OpenRouterFileList.Shape
+        public var data: [OpenRouter.OpenRouterFile]
         public var hasMore: Bool
-        public let object: OpenRouter.OpenAIFileList.Object
+        public var cursor: String?
         public var firstId: String?
         public var lastId: String?
 
-        public init(data: [OpenRouter.OpenAIFile], hasMore: Bool, firstId: String? = nil, lastId: String? = nil) {
+        public init(data: [OpenRouter.OpenRouterFile], hasMore: Bool, cursor: String? = nil, firstId: String? = nil, lastId: String? = nil) {
             self.data = data
             self.hasMore = hasMore
+            self.cursor = cursor
             self.firstId = firstId
             self.lastId = lastId
-            self.shape = .openai
-            self.object = .list
+            self.shape = .openrouter
         }
 
-        private init(shape: OpenRouter.OpenAIFileList.Shape, data: [OpenRouter.OpenAIFile], hasMore: Bool, object: OpenRouter.OpenAIFileList.Object, firstId: String?, lastId: String?) {
+        private init(shape: OpenRouter.OpenRouterFileList.Shape, data: [OpenRouter.OpenRouterFile], hasMore: Bool, cursor: String?, firstId: String?, lastId: String?) {
             self.shape = shape
             self.data = data
             self.hasMore = hasMore
-            self.object = object
+            self.cursor = cursor
             self.firstId = firstId
             self.lastId = lastId
         }
     }
 }
 
-extension OpenRouter.OpenAIFileList.Shape {
+extension OpenRouter.OpenRouterFileList.Shape {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.OpenAIFileList.Object {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.OpenAIFileList {
+extension OpenRouter.OpenRouterFileList {
     public enum Shape: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openai
-    }
-}
-
-extension OpenRouter.OpenAIFileList {
-    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case list
+        case openrouter
     }
 }

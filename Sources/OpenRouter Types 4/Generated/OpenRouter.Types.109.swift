@@ -4,18 +4,18 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnthropicCodeExecutionToolResult: Hashable, Sendable, JSON.Coded {
-        public var content: OpenRouter.AnthropicCodeExecutionContent
+    public struct AnthropicBashCodeExecutionToolResult: Hashable, Sendable, JSON.Coded {
+        public var content: OpenRouter.AnthropicBashCodeExecutionContent
         public var toolUseId: String
-        public let type: OpenRouter.AnthropicCodeExecutionToolResult.TypeValue
+        public let type: OpenRouter.AnthropicBashCodeExecutionToolResult.TypeValue
 
-        public init(content: OpenRouter.AnthropicCodeExecutionContent, toolUseId: String) {
+        public init(content: OpenRouter.AnthropicBashCodeExecutionContent, toolUseId: String) {
             self.content = content
             self.toolUseId = toolUseId
-            self.type = .codeExecutionToolResult
+            self.type = .bashCodeExecutionToolResult
         }
 
-        private init(content: OpenRouter.AnthropicCodeExecutionContent, toolUseId: String, type: OpenRouter.AnthropicCodeExecutionToolResult.TypeValue) {
+        private init(content: OpenRouter.AnthropicBashCodeExecutionContent, toolUseId: String, type: OpenRouter.AnthropicBashCodeExecutionToolResult.TypeValue) {
             self.content = content
             self.toolUseId = toolUseId
             self.type = type
@@ -23,12 +23,12 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.AnthropicCodeExecutionToolResult.TypeValue {
+extension OpenRouter.AnthropicBashCodeExecutionToolResult.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.AnthropicCodeExecutionToolResult {
+extension OpenRouter.AnthropicBashCodeExecutionToolResult {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case codeExecutionToolResult = "code_execution_tool_result"
+        case bashCodeExecutionToolResult = "bash_code_execution_tool_result"
     }
 }

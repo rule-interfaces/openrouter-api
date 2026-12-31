@@ -5,69 +5,40 @@ public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ImageEndpoint: Hashable, Sendable, JSON.Coded {
-        public var allowedPassthroughParameters: [String]
-        public var pricing: [OpenRouter.ImagePricingEntry]
-        public var providerName: String
-        public var providerSlug: String
+    public struct ImageModelListItem: Hashable, Sendable, JSON.Coded {
+        public var architecture: OpenRouter.ImageModelArchitecture
+        public var created: Int64
+        public var description: String
+        public var endpoints: String
+        public var id: String
+        public var name: String
         public var supportedParameters: [String: OpenRouter.CapabilityDescriptor]
         public var supportsStreaming: Bool
-        public var inputImageRole: OpenRouter.ImageEndpoint.InputImageRole?
         public var inputModalities: [OpenRouter.ModelInputModalityV2]?
         public var outputModalities: [OpenRouter.ModelOutputModalityV2]?
-        public var providerTag: String?
 
         public init(
-            allowedPassthroughParameters: [String],
-            pricing: [OpenRouter.ImagePricingEntry],
-            providerName: String,
-            providerSlug: String,
+            architecture: OpenRouter.ImageModelArchitecture,
+            created: Int64,
+            description: String,
+            endpoints: String,
+            id: String,
+            name: String,
             supportedParameters: [String: OpenRouter.CapabilityDescriptor],
             supportsStreaming: Bool,
-            inputImageRole: OpenRouter.ImageEndpoint.InputImageRole? = nil,
             inputModalities: [OpenRouter.ModelInputModalityV2]? = nil,
-            outputModalities: [OpenRouter.ModelOutputModalityV2]? = nil,
-            providerTag: String? = nil
+            outputModalities: [OpenRouter.ModelOutputModalityV2]? = nil
         ) {
-            self.allowedPassthroughParameters = allowedPassthroughParameters
-            self.pricing = pricing
-            self.providerName = providerName
-            self.providerSlug = providerSlug
+            self.architecture = architecture
+            self.created = created
+            self.description = description
+            self.endpoints = endpoints
+            self.id = id
+            self.name = name
             self.supportedParameters = supportedParameters
             self.supportsStreaming = supportsStreaming
-            self.inputImageRole = inputImageRole
             self.inputModalities = inputModalities
             self.outputModalities = outputModalities
-            self.providerTag = providerTag
         }
-    }
-}
-
-extension OpenRouter.ImageEndpoint.InputImageRole {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "edit": .edit
-            case "reference": .reference
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .edit: "edit"
-        case .reference: "reference"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.ImageEndpoint {
-    public enum InputImageRole: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case edit
-        case reference
-        case other(String)
     }
 }

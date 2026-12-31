@@ -4,34 +4,37 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DecisionsNoulAnswer: Hashable, Sendable, JSON.Coded {
-        public var noul: Double
-        public let type: OpenRouter.DecisionsNoulAnswer.TypeValue
+    public struct DecisionsChoiceAnswer: Hashable, Sendable, JSON.Coded {
+        public var choice: String
+        public let type: OpenRouter.DecisionsChoiceAnswer.TypeValue
         public var confidence: Double?
         public var evidence: [OpenRouter.DecisionsEvidence]?
+        public var probabilities: [String: Double]?
 
-        public init(noul: Double, confidence: Double? = nil, evidence: [OpenRouter.DecisionsEvidence]? = nil) {
-            self.noul = noul
+        public init(choice: String, confidence: Double? = nil, evidence: [OpenRouter.DecisionsEvidence]? = nil, probabilities: [String: Double]? = nil) {
+            self.choice = choice
             self.confidence = confidence
             self.evidence = evidence
-            self.type = .noul
+            self.probabilities = probabilities
+            self.type = .choice
         }
 
-        private init(noul: Double, type: OpenRouter.DecisionsNoulAnswer.TypeValue, confidence: Double?, evidence: [OpenRouter.DecisionsEvidence]?) {
-            self.noul = noul
+        private init(choice: String, type: OpenRouter.DecisionsChoiceAnswer.TypeValue, confidence: Double?, evidence: [OpenRouter.DecisionsEvidence]?, probabilities: [String: Double]?) {
+            self.choice = choice
             self.type = type
             self.confidence = confidence
             self.evidence = evidence
+            self.probabilities = probabilities
         }
     }
 }
 
-extension OpenRouter.DecisionsNoulAnswer.TypeValue {
+extension OpenRouter.DecisionsChoiceAnswer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.DecisionsNoulAnswer {
+extension OpenRouter.DecisionsChoiceAnswer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case noul
+        case choice
     }
 }

@@ -7,33 +7,77 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BudgetGuardrailPolicy: Hashable, Sendable, JSON.Coded {
+    public struct BudgetGuardrailPolicySummary: Hashable, Sendable, JSON.Coded {
+        public var apiKeyCount: Int64
         public var config: OpenRouter.GuardrailBudgetPolicyConfig
         public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var memberCount: Int64
         public var name: String
-        public let policyType: OpenRouter.BudgetGuardrailPolicy.PolicyType
+        public let policyType: OpenRouter.BudgetGuardrailPolicySummary.PolicyType
+        public var isLegacyMapped: Bool?
+        public var isWorkspaceDefault: Bool?
+        public var legacyGuardrailIds: [String]?
+        public var replacedLegacyGuardrailIds: [String]?
+        public var updatedAt: String?
 
-        public init(config: OpenRouter.GuardrailBudgetPolicyConfig, id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, name: String) {
+        public init(
+            apiKeyCount: Int64,
+            config: OpenRouter.GuardrailBudgetPolicyConfig,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            memberCount: Int64,
+            name: String,
+            isLegacyMapped: Bool? = nil,
+            isWorkspaceDefault: Bool? = nil,
+            legacyGuardrailIds: [String]? = nil,
+            replacedLegacyGuardrailIds: [String]? = nil,
+            updatedAt: String? = nil
+        ) {
+            self.apiKeyCount = apiKeyCount
             self.config = config
             self.id = id
+            self.memberCount = memberCount
             self.name = name
+            self.isLegacyMapped = isLegacyMapped
+            self.isWorkspaceDefault = isWorkspaceDefault
+            self.legacyGuardrailIds = legacyGuardrailIds
+            self.replacedLegacyGuardrailIds = replacedLegacyGuardrailIds
+            self.updatedAt = updatedAt
             self.policyType = .budget
         }
 
-        private init(config: OpenRouter.GuardrailBudgetPolicyConfig, id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, name: String, policyType: OpenRouter.BudgetGuardrailPolicy.PolicyType) {
+        private init(
+            apiKeyCount: Int64,
+            config: OpenRouter.GuardrailBudgetPolicyConfig,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            memberCount: Int64,
+            name: String,
+            policyType: OpenRouter.BudgetGuardrailPolicySummary.PolicyType,
+            isLegacyMapped: Bool?,
+            isWorkspaceDefault: Bool?,
+            legacyGuardrailIds: [String]?,
+            replacedLegacyGuardrailIds: [String]?,
+            updatedAt: String?
+        ) {
+            self.apiKeyCount = apiKeyCount
             self.config = config
             self.id = id
+            self.memberCount = memberCount
             self.name = name
             self.policyType = policyType
+            self.isLegacyMapped = isLegacyMapped
+            self.isWorkspaceDefault = isWorkspaceDefault
+            self.legacyGuardrailIds = legacyGuardrailIds
+            self.replacedLegacyGuardrailIds = replacedLegacyGuardrailIds
+            self.updatedAt = updatedAt
         }
     }
 }
 
-extension OpenRouter.BudgetGuardrailPolicy.PolicyType {
+extension OpenRouter.BudgetGuardrailPolicySummary.PolicyType {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.BudgetGuardrailPolicy {
+extension OpenRouter.BudgetGuardrailPolicySummary {
     public enum PolicyType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case budget
     }

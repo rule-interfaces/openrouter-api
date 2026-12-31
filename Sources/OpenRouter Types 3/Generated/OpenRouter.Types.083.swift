@@ -1,87 +1,56 @@
-public import Coder
-public import IETF_RFC_9562
+import Coder_Macros
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
+public import OpenRouter_Types_2
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct BudgetAccountGuardrailPolicyRequest: Hashable, Sendable, JSON.Coded {
-        public var config: OpenRouter.GuardrailBudgetPolicyAuthoringConfig
-        public var name: String
-        public let policyType: OpenRouter.BudgetAccountGuardrailPolicyRequest.PolicyType
-        public var floorReassignment: OpenRouter.BudgetAccountGuardrailPolicyRequest.FloorReassignment?
-        public var isDefault: Bool?
-        public var keepPreviousDefaultWorkspaces: Bool?
-        public var optedOutWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
-        public var releasedFloorWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
-        public var workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
+    @Coded(keys: .snake)
+    public struct OpenAIFileList: Hashable, Sendable, JSON.Coded {
+        @Named("_shape")
+        public let shape: OpenRouter.OpenAIFileList.Shape
+        public var data: [OpenRouter.OpenAIFile]
+        public var hasMore: Bool
+        public let object: OpenRouter.OpenAIFileList.Object
+        public var firstId: String?
+        public var lastId: String?
 
-        public init(
-            config: OpenRouter.GuardrailBudgetPolicyAuthoringConfig,
-            name: String,
-            floorReassignment: OpenRouter.BudgetAccountGuardrailPolicyRequest.FloorReassignment? = nil,
-            isDefault: Bool? = nil,
-            keepPreviousDefaultWorkspaces: Bool? = nil,
-            optedOutWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil,
-            releasedFloorWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil,
-            workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]? = nil
-        ) {
-            self.config = config
-            self.name = name
-            self.floorReassignment = floorReassignment
-            self.isDefault = isDefault
-            self.keepPreviousDefaultWorkspaces = keepPreviousDefaultWorkspaces
-            self.optedOutWorkspaceIds = optedOutWorkspaceIds
-            self.releasedFloorWorkspaceIds = releasedFloorWorkspaceIds
-            self.workspaceIds = workspaceIds
-            self.policyType = .budget
+        public init(data: [OpenRouter.OpenAIFile], hasMore: Bool, firstId: String? = nil, lastId: String? = nil) {
+            self.data = data
+            self.hasMore = hasMore
+            self.firstId = firstId
+            self.lastId = lastId
+            self.shape = .openai
+            self.object = .list
         }
 
-        private init(
-            config: OpenRouter.GuardrailBudgetPolicyAuthoringConfig,
-            name: String,
-            policyType: OpenRouter.BudgetAccountGuardrailPolicyRequest.PolicyType,
-            floorReassignment: OpenRouter.BudgetAccountGuardrailPolicyRequest.FloorReassignment?,
-            isDefault: Bool?,
-            keepPreviousDefaultWorkspaces: Bool?,
-            optedOutWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?,
-            releasedFloorWorkspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?,
-            workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]?
-        ) {
-            self.config = config
-            self.name = name
-            self.policyType = policyType
-            self.floorReassignment = floorReassignment
-            self.isDefault = isDefault
-            self.keepPreviousDefaultWorkspaces = keepPreviousDefaultWorkspaces
-            self.optedOutWorkspaceIds = optedOutWorkspaceIds
-            self.releasedFloorWorkspaceIds = releasedFloorWorkspaceIds
-            self.workspaceIds = workspaceIds
+        private init(shape: OpenRouter.OpenAIFileList.Shape, data: [OpenRouter.OpenAIFile], hasMore: Bool, object: OpenRouter.OpenAIFileList.Object, firstId: String?, lastId: String?) {
+            self.shape = shape
+            self.data = data
+            self.hasMore = hasMore
+            self.object = object
+            self.firstId = firstId
+            self.lastId = lastId
         }
     }
 }
 
-extension OpenRouter.BudgetAccountGuardrailPolicyRequest.PolicyType {
+extension OpenRouter.OpenAIFileList.Shape {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.BudgetAccountGuardrailPolicyRequest {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct FloorReassignment: Hashable, Sendable, JSON.Coded {
-        public var policyId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]
+extension OpenRouter.OpenAIFileList.Object {
+    public var description: String { rawValue }
+}
 
-        public init(policyId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, workspaceIds: [Coder::Coder.Text<IETF.RFC.`9562`.UUID>]) {
-            self.policyId = policyId
-            self.workspaceIds = workspaceIds
-        }
+extension OpenRouter.OpenAIFileList {
+    public enum Shape: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case openai
     }
 }
 
-extension OpenRouter.BudgetAccountGuardrailPolicyRequest {
-    public enum PolicyType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case budget
+extension OpenRouter.OpenAIFileList {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case list
     }
 }

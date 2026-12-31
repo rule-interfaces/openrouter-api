@@ -8,7 +8,6 @@ public import JSON_Macros
 public import OpenRouter_Types
 public import OpenRouter_Types_1
 public import OpenRouter_Types_3
-public import OpenRouter_Types_4
 
 extension OpenRouterContracts4.Workspaces {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])

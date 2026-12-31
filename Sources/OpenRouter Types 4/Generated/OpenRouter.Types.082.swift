@@ -1,70 +1,77 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 public import OpenRouter_Types_1
 public import OpenRouter_Types_2
+public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WebSearchServerToolConfig: Hashable, Sendable, JSON.Coded {
-        public var allowUncappedNative: Bool?
-        public var allowedDomains: [String]?
-        public var engine: OpenRouter.WebSearchServerToolConfig.Engine?
-        public var excludeDomains: [String]?
-        public var excludedDomains: [String]?
-        public var includeDomains: [String]?
-        public var maxCharacters: Int64?
-        public var maxResults: Int64?
-        public var maxTotalResults: Int64?
-        public var maxUses: Int64?
-        public var mode: OpenRouter.WebSearchServerToolConfig.Mode?
-        public var searchContextSize: OpenRouter.WebSearchServerToolConfig.SearchContextSize?
-        public var userLocation: OpenRouter.WebSearchUserLocationServerTool?
-        public var xSearch: OpenRouter.XSearchOptions?
+    public struct PrivateEndpoint: Hashable, Sendable, JSON.Coded {
+        public var declaredParameters: [String]
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var modelPermaslug: String
+        public var pricing: OpenRouter.PrivateEndpointPricing
+        public var providerName: String
+        public var settings: OpenRouter.PrivateEndpointSettings
+        public var status: OpenRouter.PrivateEndpoint.Status
+        public var testedParameters: [String]
+        public var upstreamModelId: String
+        public var baseUrl: String?
+        public var declaredRegion: OpenRouter.PrivateEndpoint.DeclaredRegion?
+        public var declaredZdr: Bool?
+        public var maxCompletionTokens: Int64?
+        public var modelName: String?
+        public var modelSlug: String?
+        public var providerSlug: String?
 
         public init(
-            allowUncappedNative: Bool? = nil,
-            allowedDomains: [String]? = nil,
-            engine: OpenRouter.WebSearchServerToolConfig.Engine? = nil,
-            excludeDomains: [String]? = nil,
-            excludedDomains: [String]? = nil,
-            includeDomains: [String]? = nil,
-            maxCharacters: Int64? = nil,
-            maxResults: Int64? = nil,
-            maxTotalResults: Int64? = nil,
-            maxUses: Int64? = nil,
-            mode: OpenRouter.WebSearchServerToolConfig.Mode? = nil,
-            searchContextSize: OpenRouter.WebSearchServerToolConfig.SearchContextSize? = nil,
-            userLocation: OpenRouter.WebSearchUserLocationServerTool? = nil,
-            xSearch: OpenRouter.XSearchOptions? = nil
+            declaredParameters: [String],
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            modelPermaslug: String,
+            pricing: OpenRouter.PrivateEndpointPricing,
+            providerName: String,
+            settings: OpenRouter.PrivateEndpointSettings,
+            status: OpenRouter.PrivateEndpoint.Status,
+            testedParameters: [String],
+            upstreamModelId: String,
+            baseUrl: String? = nil,
+            declaredRegion: OpenRouter.PrivateEndpoint.DeclaredRegion? = nil,
+            declaredZdr: Bool? = nil,
+            maxCompletionTokens: Int64? = nil,
+            modelName: String? = nil,
+            modelSlug: String? = nil,
+            providerSlug: String? = nil
         ) {
-            self.allowUncappedNative = allowUncappedNative
-            self.allowedDomains = allowedDomains
-            self.engine = engine
-            self.excludeDomains = excludeDomains
-            self.excludedDomains = excludedDomains
-            self.includeDomains = includeDomains
-            self.maxCharacters = maxCharacters
-            self.maxResults = maxResults
-            self.maxTotalResults = maxTotalResults
-            self.maxUses = maxUses
-            self.mode = mode
-            self.searchContextSize = searchContextSize
-            self.userLocation = userLocation
-            self.xSearch = xSearch
+            self.declaredParameters = declaredParameters
+            self.id = id
+            self.modelPermaslug = modelPermaslug
+            self.pricing = pricing
+            self.providerName = providerName
+            self.settings = settings
+            self.status = status
+            self.testedParameters = testedParameters
+            self.upstreamModelId = upstreamModelId
+            self.baseUrl = baseUrl
+            self.declaredRegion = declaredRegion
+            self.declaredZdr = declaredZdr
+            self.maxCompletionTokens = maxCompletionTokens
+            self.modelName = modelName
+            self.modelSlug = modelSlug
+            self.providerSlug = providerSlug
         }
     }
 }
 
-extension OpenRouter.WebSearchServerToolConfig.Engine {
+extension OpenRouter.PrivateEndpoint.DeclaredRegion {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "native": .native
-            case "exa": .exa
-            case "parallel": .parallel
-            case "firecrawl": .firecrawl
-            case "perplexity": .perplexity
-            case "auto": .auto
+            case "global": .global
+            case "europe": .europe
+            case "us": .us
             default: .other(rawValue)
             }
     }
@@ -73,30 +80,21 @@ extension OpenRouter.WebSearchServerToolConfig.Engine {
 
     public var description: String {
         switch self {
-        case .native: "native"
-        case .exa: "exa"
-        case .parallel: "parallel"
-        case .firecrawl: "firecrawl"
-        case .perplexity: "perplexity"
-        case .auto: "auto"
+        case .global: "global"
+        case .europe: "europe"
+        case .us: "us"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.WebSearchServerToolConfig.Mode {
+extension OpenRouter.PrivateEndpoint.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "instant": .instant
-            case "fast": .fast
-            case "auto": .auto
-            case "deep-lite": .deepLite
-            case "deep": .deep
-            case "deep-reasoning": .deepReasoning
-            case "turbo": .turbo
-            case "basic": .basic
-            case "advanced": .advanced
+            case "draft": .draft
+            case "active": .active
+            case "disabled": .disabled
             default: .other(rawValue)
             }
     }
@@ -105,75 +103,28 @@ extension OpenRouter.WebSearchServerToolConfig.Mode {
 
     public var description: String {
         switch self {
-        case .instant: "instant"
-        case .fast: "fast"
-        case .auto: "auto"
-        case .deepLite: "deep-lite"
-        case .deep: "deep"
-        case .deepReasoning: "deep-reasoning"
-        case .turbo: "turbo"
-        case .basic: "basic"
-        case .advanced: "advanced"
+        case .draft: "draft"
+        case .active: "active"
+        case .disabled: "disabled"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.WebSearchServerToolConfig.SearchContextSize {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "low": .low
-            case "medium": .medium
-            case "high": .high
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .low: "low"
-        case .medium: "medium"
-        case .high: "high"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.WebSearchServerToolConfig {
-    public enum Engine: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case native
-        case exa
-        case parallel
-        case firecrawl
-        case perplexity
-        case auto
+extension OpenRouter.PrivateEndpoint {
+    public enum DeclaredRegion: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case global
+        case europe
+        case us
         case other(String)
     }
 }
 
-extension OpenRouter.WebSearchServerToolConfig {
-    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case instant
-        case fast
-        case auto
-        case deepLite
-        case deep
-        case deepReasoning
-        case turbo
-        case basic
-        case advanced
-        case other(String)
-    }
-}
-
-extension OpenRouter.WebSearchServerToolConfig {
-    public enum SearchContextSize: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case low
-        case medium
-        case high
+extension OpenRouter.PrivateEndpoint {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case draft
+        case active
+        case disabled
         case other(String)
     }
 }

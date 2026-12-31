@@ -9,19 +9,19 @@ public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake)
-    public struct ObservabilityBraintrustDestination: Hashable, Sendable, JSON.Coded {
+    public struct ObservabilityClickhouseDestination: Hashable, Sendable, JSON.Coded {
         public var broadcastGenerationCost: Bool
         public var broadcastGenerationCostAllocation: Bool
         public var broadcastGenerationIdentity: Bool
         public var broadcastGenerationRequestContext: Bool
-        public var config: OpenRouter.ObservabilityBraintrustDestination.Config
+        public var config: OpenRouter.ObservabilityClickhouseDestination.Config
         public var createdAt: String
         public var enabled: Bool
         public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var privacyMode: Bool
-        public var regions: [OpenRouter.ObservabilityBraintrustDestination.Regions]
+        public var regions: [OpenRouter.ObservabilityClickhouseDestination.Regions]
         public var samplingRate: Double
-        public let type: OpenRouter.ObservabilityBraintrustDestination.TypeValue
+        public let type: OpenRouter.ObservabilityClickhouseDestination.TypeValue
         public var updatedAt: String
         public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var apiKeyHashes: [String]?
@@ -33,12 +33,12 @@ extension OpenRouter {
             broadcastGenerationCostAllocation: Bool,
             broadcastGenerationIdentity: Bool,
             broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityBraintrustDestination.Config,
+            config: OpenRouter.ObservabilityClickhouseDestination.Config,
             createdAt: String,
             enabled: Bool,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityBraintrustDestination.Regions],
+            regions: [OpenRouter.ObservabilityClickhouseDestination.Regions],
             samplingRate: Double,
             updatedAt: String,
             workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
@@ -62,7 +62,7 @@ extension OpenRouter {
             self.apiKeyHashes = apiKeyHashes
             self.filterRules = filterRules
             self.name = name
-            self.type = .braintrust
+            self.type = .clickhouse
         }
 
         private init(
@@ -70,14 +70,14 @@ extension OpenRouter {
             broadcastGenerationCostAllocation: Bool,
             broadcastGenerationIdentity: Bool,
             broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityBraintrustDestination.Config,
+            config: OpenRouter.ObservabilityClickhouseDestination.Config,
             createdAt: String,
             enabled: Bool,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityBraintrustDestination.Regions],
+            regions: [OpenRouter.ObservabilityClickhouseDestination.Regions],
             samplingRate: Double,
-            type: OpenRouter.ObservabilityBraintrustDestination.TypeValue,
+            type: OpenRouter.ObservabilityClickhouseDestination.TypeValue,
             updatedAt: String,
             workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             apiKeyHashes: [String]?,
@@ -105,7 +105,7 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.ObservabilityBraintrustDestination.Regions {
+extension OpenRouter.ObservabilityClickhouseDestination.Regions {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -128,31 +128,35 @@ extension OpenRouter.ObservabilityBraintrustDestination.Regions {
     }
 }
 
-extension OpenRouter.ObservabilityBraintrustDestination.TypeValue {
+extension OpenRouter.ObservabilityClickhouseDestination.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ObservabilityBraintrustDestination {
+extension OpenRouter.ObservabilityClickhouseDestination {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Config: Hashable, Sendable, JSON.Coded {
-        @Named("apiKey")
-        public var apiKey: String
-        @Named("projectId")
-        public var projectId: String
-        @Named("baseUrl")
-        public var baseUrl: String?
+        public var database: String
+        public var host: String
+        public var password: String
+        public var username: String
         public var headers: [String: String]?
+        @Named("shouldIncludeCacheWriteTokens")
+        public var shouldIncludeCacheWriteTokens: Bool?
+        public var table: String?
 
-        public init(apiKey: String, projectId: String, baseUrl: String? = nil, headers: [String: String]? = nil) {
-            self.apiKey = apiKey
-            self.projectId = projectId
-            self.baseUrl = baseUrl
+        public init(database: String, host: String, password: String, username: String, headers: [String: String]? = nil, shouldIncludeCacheWriteTokens: Bool? = nil, table: String? = nil) {
+            self.database = database
+            self.host = host
+            self.password = password
+            self.username = username
             self.headers = headers
+            self.shouldIncludeCacheWriteTokens = shouldIncludeCacheWriteTokens
+            self.table = table
         }
     }
 }
 
-extension OpenRouter.ObservabilityBraintrustDestination {
+extension OpenRouter.ObservabilityClickhouseDestination {
     public enum Regions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case global
         case europe
@@ -161,8 +165,8 @@ extension OpenRouter.ObservabilityBraintrustDestination {
     }
 }
 
-extension OpenRouter.ObservabilityBraintrustDestination {
+extension OpenRouter.ObservabilityClickhouseDestination {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case braintrust
+        case clickhouse
     }
 }

@@ -1,29 +1,33 @@
 public import JSON
-public import JSON_Macros
 public import OpenRouter_Types_1
+public import OpenRouter_Types_2
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ImageGenerationLayerTextRecognition: Hashable, Sendable, JSON.Coded {
-        public var text: String
-        public var lines: [OpenRouter.ImageGenerationLayerTextRecognition.Lines]?
-
-        public init(text: String, lines: [OpenRouter.ImageGenerationLayerTextRecognition.Lines]? = nil) {
-            self.text = text
-            self.lines = lines
-        }
+    public enum CapabilityDescriptor: Hashable, Sendable, JSON.Coded {
+        indirect case enumCapability(OpenRouter.EnumCapability)
+        indirect case rangeCapability(OpenRouter.RangeCapability)
+        indirect case booleanCapability(OpenRouter.BooleanCapability)
+        case other(JSON)
     }
 }
 
-extension OpenRouter.ImageGenerationLayerTextRecognition {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Lines: Hashable, Sendable, JSON.Coded {
-        public var runs: [OpenRouter.ImageGenerationLayerTextRun]
-        public var boundingBox: OpenRouter.ImageGenerationLayerBoundingBox?
-
-        public init(runs: [OpenRouter.ImageGenerationLayerTextRun], boundingBox: OpenRouter.ImageGenerationLayerBoundingBox? = nil) {
-            self.runs = runs
-            self.boundingBox = boundingBox
-        }
+extension OpenRouter.CapabilityDescriptor {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("range") { return .rangeCapability(try OpenRouter.RangeCapability.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("enum") { return .enumCapability(try OpenRouter.EnumCapability.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("boolean") { return .booleanCapability(try OpenRouter.BooleanCapability.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .enumCapability(let value): try OpenRouter.EnumCapability.coder.json(value)
+                case .rangeCapability(let value): try OpenRouter.RangeCapability.coder.json(value)
+                case .booleanCapability(let value): try OpenRouter.BooleanCapability.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

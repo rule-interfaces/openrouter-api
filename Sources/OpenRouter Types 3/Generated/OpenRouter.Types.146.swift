@@ -5,88 +5,300 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputReasoningItem: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var summary: [OpenRouter.ReasoningSummaryText]
-        public let type: OpenRouter.OutputReasoningItem.TypeValue
-        public var content: [OpenRouter.ReasoningTextContent]?
-        public var encryptedContent: String?
-        public var status: OpenRouter.OutputReasoningItem.Status?
-        public var signature: String?
+    public struct PrivateEndpointSettings: Hashable, Sendable, JSON.Coded {
+        public var completions: OpenRouter.PrivateEndpointSettings.Completions
+        public var excludedParameters: [OpenRouter.PrivateEndpointSettings.ExcludedParameters]
+        public var inputs: OpenRouter.PrivateEndpointSettings.Inputs
+        public var quantization: OpenRouter.PrivateEndpointSettings.Quantization
+        public var reasoning: OpenRouter.PrivateEndpointSettings.Reasoning
+        public var toolChoice: OpenRouter.PrivateEndpointSettings.ToolChoice
+        public var contextLength: Int64?
+        public var maxCompletionTokens: Int64?
+        public var maxPromptTokens: Int64?
+        public var promptCaching: OpenRouter.PrivateEndpointPromptCaching?
 
         public init(
-            id: String,
-            summary: [OpenRouter.ReasoningSummaryText],
-            content: [OpenRouter.ReasoningTextContent]? = nil,
-            encryptedContent: String? = nil,
-            status: OpenRouter.OutputReasoningItem.Status? = nil,
-            signature: String? = nil
+            completions: OpenRouter.PrivateEndpointSettings.Completions,
+            excludedParameters: [OpenRouter.PrivateEndpointSettings.ExcludedParameters],
+            inputs: OpenRouter.PrivateEndpointSettings.Inputs,
+            quantization: OpenRouter.PrivateEndpointSettings.Quantization,
+            reasoning: OpenRouter.PrivateEndpointSettings.Reasoning,
+            toolChoice: OpenRouter.PrivateEndpointSettings.ToolChoice,
+            contextLength: Int64? = nil,
+            maxCompletionTokens: Int64? = nil,
+            maxPromptTokens: Int64? = nil,
+            promptCaching: OpenRouter.PrivateEndpointPromptCaching? = nil
         ) {
-            self.id = id
-            self.summary = summary
-            self.content = content
-            self.encryptedContent = encryptedContent
-            self.status = status
-            self.signature = signature
-            self.type = .reasoning
-        }
-
-        private init(
-            id: String,
-            summary: [OpenRouter.ReasoningSummaryText],
-            type: OpenRouter.OutputReasoningItem.TypeValue,
-            content: [OpenRouter.ReasoningTextContent]?,
-            encryptedContent: String?,
-            status: OpenRouter.OutputReasoningItem.Status?,
-            signature: String?
-        ) {
-            self.id = id
-            self.summary = summary
-            self.type = type
-            self.content = content
-            self.encryptedContent = encryptedContent
-            self.status = status
-            self.signature = signature
+            self.completions = completions
+            self.excludedParameters = excludedParameters
+            self.inputs = inputs
+            self.quantization = quantization
+            self.reasoning = reasoning
+            self.toolChoice = toolChoice
+            self.contextLength = contextLength
+            self.maxCompletionTokens = maxCompletionTokens
+            self.maxPromptTokens = maxPromptTokens
+            self.promptCaching = promptCaching
         }
     }
 }
 
-extension OpenRouter.OutputReasoningItem.Status {
-    public static var coder: OpenRouter.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("completed")].contains(json) { return .completed(try String.coder.parse(json: json)) }
-                if json.isString && [.string("incomplete")].contains(json) { return .incomplete(try String.coder.parse(json: json)) }
-                if json.isString && [.string("in_progress")].contains(json) { return .inProgress(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .completed(let value): try String.coder.json(value)
-                case .incomplete(let value): try String.coder.json(value)
-                case .inProgress(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
+extension OpenRouter.PrivateEndpointSettings.ExcludedParameters {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "temperature": .temperature
+            case "top_p": .topP
+            case "top_k": .topK
+            case "min_p": .minP
+            case "top_a": .topA
+            case "frequency_penalty": .frequencyPenalty
+            case "presence_penalty": .presencePenalty
+            case "repetition_penalty": .repetitionPenalty
+            case "max_tokens": .maxTokens
+            case "max_completion_tokens": .maxCompletionTokens
+            case "logit_bias": .logitBias
+            case "logprobs": .logprobs
+            case "top_logprobs": .topLogprobs
+            case "prediction": .prediction
+            case "seed": .seed
+            case "response_format": .responseFormat
+            case "structured_outputs": .structuredOutputs
+            case "strict_tool_schemas": .strictToolSchemas
+            case "stop": .stop
+            case "tools": .tools
+            case "tool_choice": .toolChoice
+            case "parallel_tool_calls": .parallelToolCalls
+            case "include_reasoning": .includeReasoning
+            case "reasoning": .reasoning
+            case "reasoning_effort": .reasoningEffort
+            case "web_search_options": .webSearchOptions
+            case "verbosity": .verbosity
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .temperature: "temperature"
+        case .topP: "top_p"
+        case .topK: "top_k"
+        case .minP: "min_p"
+        case .topA: "top_a"
+        case .frequencyPenalty: "frequency_penalty"
+        case .presencePenalty: "presence_penalty"
+        case .repetitionPenalty: "repetition_penalty"
+        case .maxTokens: "max_tokens"
+        case .maxCompletionTokens: "max_completion_tokens"
+        case .logitBias: "logit_bias"
+        case .logprobs: "logprobs"
+        case .topLogprobs: "top_logprobs"
+        case .prediction: "prediction"
+        case .seed: "seed"
+        case .responseFormat: "response_format"
+        case .structuredOutputs: "structured_outputs"
+        case .strictToolSchemas: "strict_tool_schemas"
+        case .stop: "stop"
+        case .tools: "tools"
+        case .toolChoice: "tool_choice"
+        case .parallelToolCalls: "parallel_tool_calls"
+        case .includeReasoning: "include_reasoning"
+        case .reasoning: "reasoning"
+        case .reasoningEffort: "reasoning_effort"
+        case .webSearchOptions: "web_search_options"
+        case .verbosity: "verbosity"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenRouter.OutputReasoningItem.TypeValue {
-    public var description: String { rawValue }
-}
+extension OpenRouter.PrivateEndpointSettings.Quantization {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "int4": .int4
+            case "int8": .int8
+            case "fp4": .fp4
+            case "mxfp4": .mxfp4
+            case "nvfp4": .nvfp4
+            case "fp6": .fp6
+            case "fp8": .fp8
+            case "mxfp8": .mxfp8
+            case "fp16": .fp16
+            case "bf16": .bf16
+            case "fp32": .fp32
+            case "unknown": .unknown
+            default: .other(rawValue)
+            }
+    }
 
-extension OpenRouter.OutputReasoningItem {
-    public enum Status: Hashable, Sendable, JSON.Coded {
-        indirect case completed(String)
-        indirect case incomplete(String)
-        indirect case inProgress(String)
-        case other(JSON)
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .int4: "int4"
+        case .int8: "int8"
+        case .fp4: "fp4"
+        case .mxfp4: "mxfp4"
+        case .nvfp4: "nvfp4"
+        case .fp6: "fp6"
+        case .fp8: "fp8"
+        case .mxfp8: "mxfp8"
+        case .fp16: "fp16"
+        case .bf16: "bf16"
+        case .fp32: "fp32"
+        case .unknown: "unknown"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenRouter.OutputReasoningItem {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+extension OpenRouter.PrivateEndpointSettings.Reasoning.ReturnMechanism {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "content-string": .contentString
+            case "reasoning-content": .reasoningContent
+            case "reasoning": .reasoning
+            case "none": .none
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .contentString: "content-string"
+        case .reasoningContent: "reasoning-content"
+        case .reasoning: "reasoning"
+        case .none: "none"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenRouter.PrivateEndpointSettings.Reasoning {
+    public enum ReturnMechanism: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case contentString
+        case reasoningContent
         case reasoning
+        case none
+        case other(String)
+    }
+}
+
+extension OpenRouter.PrivateEndpointSettings {
+    @Coded(keys: .snake)
+    public struct Completions: Hashable, Sendable, JSON.Coded {
+        public var chat: Bool?
+        public var text: Bool?
+
+        public init(chat: Bool? = nil, text: Bool? = nil) {
+            self.chat = chat
+            self.text = text
+        }
+    }
+}
+
+extension OpenRouter.PrivateEndpointSettings {
+    public enum ExcludedParameters: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case temperature
+        case topP
+        case topK
+        case minP
+        case topA
+        case frequencyPenalty
+        case presencePenalty
+        case repetitionPenalty
+        case maxTokens
+        case maxCompletionTokens
+        case logitBias
+        case logprobs
+        case topLogprobs
+        case prediction
+        case seed
+        case responseFormat
+        case structuredOutputs
+        case strictToolSchemas
+        case stop
+        case tools
+        case toolChoice
+        case parallelToolCalls
+        case includeReasoning
+        case reasoning
+        case reasoningEffort
+        case webSearchOptions
+        case verbosity
+        case other(String)
+    }
+}
+
+extension OpenRouter.PrivateEndpointSettings {
+    @Coded(keys: .snake)
+    public struct Inputs: Hashable, Sendable, JSON.Coded {
+        public var audio: Bool?
+        public var base64Files: Bool?
+        public var base64Images: Bool?
+        public var fileUrls: Bool?
+        public var imageUrls: Bool?
+
+        public init(audio: Bool? = nil, base64Files: Bool? = nil, base64Images: Bool? = nil, fileUrls: Bool? = nil, imageUrls: Bool? = nil) {
+            self.audio = audio
+            self.base64Files = base64Files
+            self.base64Images = base64Images
+            self.fileUrls = fileUrls
+            self.imageUrls = imageUrls
+        }
+    }
+}
+
+extension OpenRouter.PrivateEndpointSettings {
+    public enum Quantization: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case int4
+        case int8
+        case fp4
+        case mxfp4
+        case nvfp4
+        case fp6
+        case fp8
+        case mxfp8
+        case fp16
+        case bf16
+        case fp32
+        case unknown
+        case other(String)
+    }
+}
+
+extension OpenRouter.PrivateEndpointSettings {
+    @Coded(keys: .snake)
+    public struct Reasoning: Hashable, Sendable, JSON.Coded {
+        public var supported: Bool
+        public var returnMechanism: OpenRouter.PrivateEndpointSettings.Reasoning.ReturnMechanism?
+
+        public init(supported: Bool, returnMechanism: OpenRouter.PrivateEndpointSettings.Reasoning.ReturnMechanism? = nil) {
+            self.supported = supported
+            self.returnMechanism = returnMechanism
+        }
+    }
+}
+
+extension OpenRouter.PrivateEndpointSettings {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ToolChoice: Hashable, Sendable, JSON.Coded {
+        public var auto: Bool
+        public var function: Bool
+        public var none: Bool
+        public var required: Bool
+
+        public init(auto: Bool, function: Bool, none: Bool, required: Bool) {
+            self.auto = auto
+            self.function = function
+            self.none = none
+            self.required = required
+        }
     }
 }

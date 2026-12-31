@@ -12444,6 +12444,13 @@ components:
           maxLength: 80
           minLength: 1
           type: 'string'
+        extra_upstream_headers:
+          additionalProperties:
+            type: 'string'
+          description: 'Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field.'
+          example:
+            X-Tenant-Id: 'acme-prod'
+          type: 'object'
         name:
           description: 'Provider name, shown in your activity, logs and Broadcast output. 2-64 letters, numbers, spaces, dots, underscores or hyphens. Cannot be changed later. Neither the name nor its slug may match a public provider name or slug (case-insensitive); other customers may use the same name.'
           example: 'Acme'
@@ -14942,7 +14949,7 @@ components:
         max_results:
           type: 'integer'
         miss_sources:
-          description: 'Universal profile only, for searches the router answers through the `tool_search` wrapper. Unless false, a search that matches nothing also names the deferred sources this search covers (namespaces, MCP servers, and shared `<server>_` prefixes; up to 40 names or 2,000 characters, with a count of any omitted) and tells the model that a source the search does not cover is unreachable through it in this request, so it can make a client tool call the task already needs (or a read-only one) and search again on a later turn instead of concluding the integration is missing. A hit gets the same guidance after its matches when, as a heuristic on the model''s own words, the query''s leading word has 3 to 64 characters, no query word names a searchable source, and the leading word is not among the words of the deferred tools'' names (the union of every deferred tool name''s tokens, whole and split as the search index splits names; a camel-case word counts when each of its parts is), with descriptions left out so a tool that merely mentions another product cannot mask it (`jira create issue` answered with another tracker''s issue tools). Direct tools, including a client''s built-in tools, are already in the tool list and are not named. False: a miss suggests other keywords and the closest names only.'
+          description: 'Universal profile only, for searches the router answers through the `tool_search` wrapper. Unless false, a search that matches nothing also names the deferred sources this search covers (namespaces, MCP servers, and shared `<server>_` prefixes; up to 40 names or 2,000 characters, with a count of any omitted) and tells the model that a source the search does not cover is unreachable through it in this request, so it can make a client tool call the task already needs (or a read-only one) and search again on a later turn instead of concluding the integration is missing. A hit gets the same guidance after its matches when, as a heuristic on the model''s own words, the query''s leading word, after any common request verb no tool name carries (`send`, `fetch`), has 3 to 64 characters, no query word names a searchable source, and that word is neither among the words of the deferred tools'' names (the union of every deferred tool name''s tokens, whole and split as the search index splits names; a camel-case word counts when each of its parts is), nor a word a returned tool''s description uses in lower case or as its first word. A product a description merely mentions (`GitHub, Jira, Figma`) does not count, so `jira create issue` answered with another tracker''s issue tools still gets it. Direct tools, including a client''s built-in tools, are already in the tool list and are not named. False: a miss suggests other keywords and the closest names only.'
           type: 'boolean'
         siblings:
           description: 'Universal profile only, for searches the router answers through the `tool_search` wrapper; code-mode `search()` and a client-owned tool search list the matched tools alone. When true, each result also names up to 16 other deferred tools of every source a match came from, so a model that found one tool of an MCP server learns its neighbours without another search. Absent or false: results list the matched tools alone.'
@@ -14991,7 +14998,7 @@ components:
         max_results:
           type: 'integer'
         miss_sources:
-          description: 'Universal profile only, for searches the router answers through the `tool_search` wrapper. Unless false, a search that matches nothing also names the deferred sources this search covers (namespaces, MCP servers, and shared `<server>_` prefixes; up to 40 names or 2,000 characters, with a count of any omitted) and tells the model that a source the search does not cover is unreachable through it in this request, so it can make a client tool call the task already needs (or a read-only one) and search again on a later turn instead of concluding the integration is missing. A hit gets the same guidance after its matches when, as a heuristic on the model''s own words, the query''s leading word has 3 to 64 characters, no query word names a searchable source, and the leading word is not among the words of the deferred tools'' names (the union of every deferred tool name''s tokens, whole and split as the search index splits names; a camel-case word counts when each of its parts is), with descriptions left out so a tool that merely mentions another product cannot mask it (`jira create issue` answered with another tracker''s issue tools). Direct tools, including a client''s built-in tools, are already in the tool list and are not named. False: a miss suggests other keywords and the closest names only.'
+          description: 'Universal profile only, for searches the router answers through the `tool_search` wrapper. Unless false, a search that matches nothing also names the deferred sources this search covers (namespaces, MCP servers, and shared `<server>_` prefixes; up to 40 names or 2,000 characters, with a count of any omitted) and tells the model that a source the search does not cover is unreachable through it in this request, so it can make a client tool call the task already needs (or a read-only one) and search again on a later turn instead of concluding the integration is missing. A hit gets the same guidance after its matches when, as a heuristic on the model''s own words, the query''s leading word, after any common request verb no tool name carries (`send`, `fetch`), has 3 to 64 characters, no query word names a searchable source, and that word is neither among the words of the deferred tools'' names (the union of every deferred tool name''s tokens, whole and split as the search index splits names; a camel-case word counts when each of its parts is), nor a word a returned tool''s description uses in lower case or as its first word. A product a description merely mentions (`GitHub, Jira, Figma`) does not count, so `jira create issue` answered with another tracker''s issue tools still gets it. Direct tools, including a client''s built-in tools, are already in the tool list and are not named. False: a miss suggests other keywords and the closest names only.'
           type: 'boolean'
         siblings:
           description: 'Universal profile only, for searches the router answers through the `tool_search` wrapper; code-mode `search()` and a client-owned tool search list the matched tools alone. When true, each result also names up to 16 other deferred tools of every source a match came from, so a model that found one tool of an MCP server learns its neighbours without another search. Absent or false: results list the matched tools alone.'
@@ -37574,6 +37581,16 @@ components:
         uptime_last_30m: 99.5
         uptime_last_5m: 100
       properties:
+        allowed_passthrough_parameters:
+          description: 'Provider-specific options this STT endpoint accepts under `provider.options`, keyed by the endpoint''s `tag`. Only present on transcription endpoints. Some providers also receive options that are not listed here.'
+          example:
+            - 'punctuate'
+            - 'diarize'
+            - 'smart_format'
+            - 'detect_language'
+          items:
+            type: 'string'
+          type: 'array'
         context_length:
           type: 'integer'
         latency_last_30m:
@@ -45174,6 +45191,13 @@ components:
           maxLength: 80
           minLength: 1
           type: 'string'
+        extra_upstream_headers:
+          additionalProperties:
+            type: 'string'
+          description: 'Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field.'
+          example:
+            X-Tenant-Id: 'acme-prod'
+          type: 'object'
       type: 'object'
     UpdateProviderRoutingConfigRequest:
       additionalProperties: false

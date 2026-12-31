@@ -5,28 +5,11 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatSearchModelsServerTool: Hashable, Sendable, JSON.Coded {
-        public let type: OpenRouter.ChatSearchModelsServerTool.TypeValue
-        public var parameters: OpenRouter.SearchModelsServerToolConfig?
+    public struct PDFParserOptions: Hashable, Sendable, JSON.Coded {
+        public var engine: OpenRouter.PDFParserEngine?
 
-        public init(parameters: OpenRouter.SearchModelsServerToolConfig? = nil) {
-            self.parameters = parameters
-            self.type = .openrouterExperimentalSearchModels
+        public init(engine: OpenRouter.PDFParserEngine? = nil) {
+            self.engine = engine
         }
-
-        private init(type: OpenRouter.ChatSearchModelsServerTool.TypeValue, parameters: OpenRouter.SearchModelsServerToolConfig?) {
-            self.type = type
-            self.parameters = parameters
-        }
-    }
-}
-
-extension OpenRouter.ChatSearchModelsServerTool.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenRouter.ChatSearchModelsServerTool {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openrouterExperimentalSearchModels = "openrouter:experimental__search_models"
     }
 }

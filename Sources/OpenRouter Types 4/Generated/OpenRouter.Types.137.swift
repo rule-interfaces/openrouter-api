@@ -1,23 +1,31 @@
-public import Coder
-public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_3986
-public import JSON_Macros
 public import OpenRouter_Types_1
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct BatchImageGenerationImage: Hashable, Sendable, JSON.Coded {
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var imageEditDetails: [OpenRouter.ImageEditDetail]?
-        public var layer: OpenRouter.ImageGenerationLayer?
-        public var mediaType: String?
+    public enum AnthropicWebFetchContent: Hashable, Sendable, JSON.Coded {
+        indirect case anthropicWebFetchToolResultError(OpenRouter.AnthropicWebFetchToolResultError)
+        indirect case anthropicWebFetchBlock(OpenRouter.AnthropicWebFetchBlock)
+        case other(JSON)
+    }
+}
 
-        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, imageEditDetails: [OpenRouter.ImageEditDetail]? = nil, layer: OpenRouter.ImageGenerationLayer? = nil, mediaType: String? = nil) {
-            self.url = url
-            self.imageEditDetails = imageEditDetails
-            self.layer = layer
-            self.mediaType = mediaType
-        }
+extension OpenRouter.AnthropicWebFetchContent {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("web_fetch_result") { return .anthropicWebFetchBlock(try OpenRouter.AnthropicWebFetchBlock.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("web_fetch_tool_result_error") {
+                    return .anthropicWebFetchToolResultError(try OpenRouter.AnthropicWebFetchToolResultError.coder.parse(json: json))
+                }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .anthropicWebFetchToolResultError(let value): try OpenRouter.AnthropicWebFetchToolResultError.coder.json(value)
+                case .anthropicWebFetchBlock(let value): try OpenRouter.AnthropicWebFetchBlock.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

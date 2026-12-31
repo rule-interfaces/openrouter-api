@@ -7,114 +7,97 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Guardrail: Hashable, Sendable, JSON.Coded {
-        public var createdAt: String
+    public struct ModelAvailabilityGuardrailPolicyDetail: Hashable, Sendable, JSON.Coded {
+        public var apiKeyHashes: [String]
+        public var config: OpenRouter.GuardrailModelAvailabilityPolicyConfig
         public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var includeByokInBudgets: Bool
+        public var memberIds: [String]
         public var name: String
-        public var allowProvisionalProviders: Bool?
-        public var allowSafetyRetentionGoogle: Bool?
-        public var allowSafetyRetentionOpenai: Bool?
-        public var allowSafetyRetentionOther: Bool?
-        public var allowedDataRegions: [OpenRouter.Guardrail.AllowedDataRegions]?
-        public var allowedModels: [String]?
-        public var allowedProviders: [String]?
-        public var contentFilterBuiltins: [OpenRouter.ContentFilterBuiltinEntry]?
-        public var contentFilters: [OpenRouter.ContentFilterReadEntry]?
-        public var description: String?
-        public var enableFreeModelPublication: Bool?
-        public var enableFreeModelTraining: Bool?
-        public var enablePaidModelTraining: Bool?
-        public var enforceFirstPartyHarnessModels: Bool?
-        public var enforceVerifiedZdr: Bool?
-        public var enforceZdr: Bool?
-        public var enforceZdrAnthropic: Bool?
-        public var enforceZdrGoogle: Bool?
-        public var enforceZdrOpenai: Bool?
-        public var enforceZdrOther: Bool?
-        public var enforceZdrXai: Bool?
-        public var ignoredModels: [String]?
-        public var ignoredProviders: [String]?
-        public var limitUsd: Double?
-        public var resetInterval: OpenRouter.Guardrail.ResetInterval?
+        public var optedOutApiKeyHashes: [String]
+        public var overriddenApiKeyHashes: [String]
+        public let policyType: OpenRouter.ModelAvailabilityGuardrailPolicyDetail.PolicyType
+        public var isWorkspaceDefault: Bool?
+        public var optedOutMemberIds: [String]?
+        public var overriddenMemberIds: [String]?
+        public var reference: OpenRouter.ModelAvailabilityGuardrailPolicyDetail.Reference?
+        public var replacesLegacyDefault: Bool?
         public var updatedAt: String?
-        public var workspaceId: String?
 
         public init(
-            createdAt: String,
+            apiKeyHashes: [String],
+            config: OpenRouter.GuardrailModelAvailabilityPolicyConfig,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            includeByokInBudgets: Bool,
+            memberIds: [String],
             name: String,
-            allowProvisionalProviders: Bool? = nil,
-            allowSafetyRetentionGoogle: Bool? = nil,
-            allowSafetyRetentionOpenai: Bool? = nil,
-            allowSafetyRetentionOther: Bool? = nil,
-            allowedDataRegions: [OpenRouter.Guardrail.AllowedDataRegions]? = nil,
-            allowedModels: [String]? = nil,
-            allowedProviders: [String]? = nil,
-            contentFilterBuiltins: [OpenRouter.ContentFilterBuiltinEntry]? = nil,
-            contentFilters: [OpenRouter.ContentFilterReadEntry]? = nil,
-            description: String? = nil,
-            enableFreeModelPublication: Bool? = nil,
-            enableFreeModelTraining: Bool? = nil,
-            enablePaidModelTraining: Bool? = nil,
-            enforceFirstPartyHarnessModels: Bool? = nil,
-            enforceVerifiedZdr: Bool? = nil,
-            enforceZdr: Bool? = nil,
-            enforceZdrAnthropic: Bool? = nil,
-            enforceZdrGoogle: Bool? = nil,
-            enforceZdrOpenai: Bool? = nil,
-            enforceZdrOther: Bool? = nil,
-            enforceZdrXai: Bool? = nil,
-            ignoredModels: [String]? = nil,
-            ignoredProviders: [String]? = nil,
-            limitUsd: Double? = nil,
-            resetInterval: OpenRouter.Guardrail.ResetInterval? = nil,
-            updatedAt: String? = nil,
-            workspaceId: String? = nil
+            optedOutApiKeyHashes: [String],
+            overriddenApiKeyHashes: [String],
+            isWorkspaceDefault: Bool? = nil,
+            optedOutMemberIds: [String]? = nil,
+            overriddenMemberIds: [String]? = nil,
+            reference: OpenRouter.ModelAvailabilityGuardrailPolicyDetail.Reference? = nil,
+            replacesLegacyDefault: Bool? = nil,
+            updatedAt: String? = nil
         ) {
-            self.createdAt = createdAt
+            self.apiKeyHashes = apiKeyHashes
+            self.config = config
             self.id = id
-            self.includeByokInBudgets = includeByokInBudgets
+            self.memberIds = memberIds
             self.name = name
-            self.allowProvisionalProviders = allowProvisionalProviders
-            self.allowSafetyRetentionGoogle = allowSafetyRetentionGoogle
-            self.allowSafetyRetentionOpenai = allowSafetyRetentionOpenai
-            self.allowSafetyRetentionOther = allowSafetyRetentionOther
-            self.allowedDataRegions = allowedDataRegions
-            self.allowedModels = allowedModels
-            self.allowedProviders = allowedProviders
-            self.contentFilterBuiltins = contentFilterBuiltins
-            self.contentFilters = contentFilters
-            self.description = description
-            self.enableFreeModelPublication = enableFreeModelPublication
-            self.enableFreeModelTraining = enableFreeModelTraining
-            self.enablePaidModelTraining = enablePaidModelTraining
-            self.enforceFirstPartyHarnessModels = enforceFirstPartyHarnessModels
-            self.enforceVerifiedZdr = enforceVerifiedZdr
-            self.enforceZdr = enforceZdr
-            self.enforceZdrAnthropic = enforceZdrAnthropic
-            self.enforceZdrGoogle = enforceZdrGoogle
-            self.enforceZdrOpenai = enforceZdrOpenai
-            self.enforceZdrOther = enforceZdrOther
-            self.enforceZdrXai = enforceZdrXai
-            self.ignoredModels = ignoredModels
-            self.ignoredProviders = ignoredProviders
-            self.limitUsd = limitUsd
-            self.resetInterval = resetInterval
+            self.optedOutApiKeyHashes = optedOutApiKeyHashes
+            self.overriddenApiKeyHashes = overriddenApiKeyHashes
+            self.isWorkspaceDefault = isWorkspaceDefault
+            self.optedOutMemberIds = optedOutMemberIds
+            self.overriddenMemberIds = overriddenMemberIds
+            self.reference = reference
+            self.replacesLegacyDefault = replacesLegacyDefault
             self.updatedAt = updatedAt
-            self.workspaceId = workspaceId
+            self.policyType = .modelAvailability
+        }
+
+        private init(
+            apiKeyHashes: [String],
+            config: OpenRouter.GuardrailModelAvailabilityPolicyConfig,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            memberIds: [String],
+            name: String,
+            optedOutApiKeyHashes: [String],
+            overriddenApiKeyHashes: [String],
+            policyType: OpenRouter.ModelAvailabilityGuardrailPolicyDetail.PolicyType,
+            isWorkspaceDefault: Bool?,
+            optedOutMemberIds: [String]?,
+            overriddenMemberIds: [String]?,
+            reference: OpenRouter.ModelAvailabilityGuardrailPolicyDetail.Reference?,
+            replacesLegacyDefault: Bool?,
+            updatedAt: String?
+        ) {
+            self.apiKeyHashes = apiKeyHashes
+            self.config = config
+            self.id = id
+            self.memberIds = memberIds
+            self.name = name
+            self.optedOutApiKeyHashes = optedOutApiKeyHashes
+            self.overriddenApiKeyHashes = overriddenApiKeyHashes
+            self.policyType = policyType
+            self.isWorkspaceDefault = isWorkspaceDefault
+            self.optedOutMemberIds = optedOutMemberIds
+            self.overriddenMemberIds = overriddenMemberIds
+            self.reference = reference
+            self.replacesLegacyDefault = replacesLegacyDefault
+            self.updatedAt = updatedAt
         }
     }
 }
 
-extension OpenRouter.Guardrail.AllowedDataRegions {
+extension OpenRouter.ModelAvailabilityGuardrailPolicyDetail.PolicyType {
+    public var description: String { rawValue }
+}
+
+extension OpenRouter.ModelAvailabilityGuardrailPolicyDetail.Reference {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "global": .global
-            case "europe": .europe
-            case "us": .us
+            case "legacy_mapping": .legacyMapping
+            case "account_default": .accountDefault
             default: .other(rawValue)
             }
     }
@@ -123,51 +106,23 @@ extension OpenRouter.Guardrail.AllowedDataRegions {
 
     public var description: String {
         switch self {
-        case .global: "global"
-        case .europe: "europe"
-        case .us: "us"
+        case .legacyMapping: "legacy_mapping"
+        case .accountDefault: "account_default"
         case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.Guardrail.ResetInterval {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "daily": .daily
-            case "weekly": .weekly
-            case "monthly": .monthly
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .daily: "daily"
-        case .weekly: "weekly"
-        case .monthly: "monthly"
-        case .other(let value): value
-        }
+extension OpenRouter.ModelAvailabilityGuardrailPolicyDetail {
+    public enum PolicyType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case modelAvailability = "model_availability"
     }
 }
 
-extension OpenRouter.Guardrail {
-    public enum AllowedDataRegions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case global
-        case europe
-        case us
-        case other(String)
-    }
-}
-
-extension OpenRouter.Guardrail {
-    public enum ResetInterval: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case daily
-        case weekly
-        case monthly
+extension OpenRouter.ModelAvailabilityGuardrailPolicyDetail {
+    public enum Reference: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case legacyMapping
+        case accountDefault
         case other(String)
     }
 }

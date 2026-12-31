@@ -1,72 +1,29 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatAssistantMessage: Hashable, Sendable, JSON.Coded {
-        public let role: OpenRouter.ChatAssistantMessage.Role
-        public var audio: OpenRouter.ChatAudioOutput?
-        public var content: OpenRouter.ChatAssistantMessage.Content?
-        public var images: [OpenRouter.ChatAssistantMessage.Images]?
-        public var model: String?
-        public var name: String?
-        public var reasoning: String?
-        public var reasoningDetails: [OpenRouter.ReasoningDetailUnion]?
-        public var refusal: String?
-        public var toolCalls: [OpenRouter.ChatToolCall]?
+    public struct ChatToolMessage: Hashable, Sendable, JSON.Coded {
+        public var content: OpenRouter.ChatToolMessage.Content
+        public let role: OpenRouter.ChatToolMessage.Role
+        public var toolCallId: String
 
-        public init(
-            audio: OpenRouter.ChatAudioOutput? = nil,
-            content: OpenRouter.ChatAssistantMessage.Content? = nil,
-            images: [OpenRouter.ChatAssistantMessage.Images]? = nil,
-            model: String? = nil,
-            name: String? = nil,
-            reasoning: String? = nil,
-            reasoningDetails: [OpenRouter.ReasoningDetailUnion]? = nil,
-            refusal: String? = nil,
-            toolCalls: [OpenRouter.ChatToolCall]? = nil
-        ) {
-            self.audio = audio
+        public init(content: OpenRouter.ChatToolMessage.Content, toolCallId: String) {
             self.content = content
-            self.images = images
-            self.model = model
-            self.name = name
-            self.reasoning = reasoning
-            self.reasoningDetails = reasoningDetails
-            self.refusal = refusal
-            self.toolCalls = toolCalls
-            self.role = .assistant
+            self.toolCallId = toolCallId
+            self.role = .tool
         }
 
-        private init(
-            role: OpenRouter.ChatAssistantMessage.Role,
-            audio: OpenRouter.ChatAudioOutput?,
-            content: OpenRouter.ChatAssistantMessage.Content?,
-            images: [OpenRouter.ChatAssistantMessage.Images]?,
-            model: String?,
-            name: String?,
-            reasoning: String?,
-            reasoningDetails: [OpenRouter.ReasoningDetailUnion]?,
-            refusal: String?,
-            toolCalls: [OpenRouter.ChatToolCall]?
-        ) {
-            self.role = role
-            self.audio = audio
+        private init(content: OpenRouter.ChatToolMessage.Content, role: OpenRouter.ChatToolMessage.Role, toolCallId: String) {
             self.content = content
-            self.images = images
-            self.model = model
-            self.name = name
-            self.reasoning = reasoning
-            self.reasoningDetails = reasoningDetails
-            self.refusal = refusal
-            self.toolCalls = toolCalls
+            self.role = role
+            self.toolCallId = toolCallId
         }
     }
 }
 
-extension OpenRouter.ChatAssistantMessage.Content {
+extension OpenRouter.ChatToolMessage.Content {
     public static var coder: OpenRouter.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -85,22 +42,11 @@ extension OpenRouter.ChatAssistantMessage.Content {
     }
 }
 
-extension OpenRouter.ChatAssistantMessage.Images {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ImageUrl: Hashable, Sendable, JSON.Coded {
-        public var url: String
-
-        public init(url: String) {
-            self.url = url
-        }
-    }
-}
-
-extension OpenRouter.ChatAssistantMessage.Role {
+extension OpenRouter.ChatToolMessage.Role {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ChatAssistantMessage {
+extension OpenRouter.ChatToolMessage {
     public enum Content: Hashable, Sendable, JSON.Coded {
         indirect case text(String)
         indirect case list([OpenRouter.ChatContentItems])
@@ -108,19 +54,8 @@ extension OpenRouter.ChatAssistantMessage {
     }
 }
 
-extension OpenRouter.ChatAssistantMessage {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Images: Hashable, Sendable, JSON.Coded {
-        public var imageUrl: OpenRouter.ChatAssistantMessage.Images.ImageUrl
-
-        public init(imageUrl: OpenRouter.ChatAssistantMessage.Images.ImageUrl) {
-            self.imageUrl = imageUrl
-        }
-    }
-}
-
-extension OpenRouter.ChatAssistantMessage {
+extension OpenRouter.ChatToolMessage {
     public enum Role: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case assistant
+        case tool
     }
 }

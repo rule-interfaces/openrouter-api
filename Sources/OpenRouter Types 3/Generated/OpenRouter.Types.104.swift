@@ -5,72 +5,31 @@ public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InputImage: Hashable, Sendable, JSON.Coded {
-        public var detail: OpenRouter.InputImage.Detail
-        public let type: OpenRouter.InputImage.TypeValue
-        public var fileId: String?
-        public var imageUrl: String?
+    public struct InputText: Hashable, Sendable, JSON.Coded {
+        public var text: String
+        public let type: OpenRouter.InputText.TypeValue
         public var promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint?
 
-        public init(detail: OpenRouter.InputImage.Detail, fileId: String? = nil, imageUrl: String? = nil, promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint? = nil) {
-            self.detail = detail
-            self.fileId = fileId
-            self.imageUrl = imageUrl
+        public init(text: String, promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint? = nil) {
+            self.text = text
             self.promptCacheBreakpoint = promptCacheBreakpoint
-            self.type = .inputImage
+            self.type = .inputText
         }
 
-        private init(detail: OpenRouter.InputImage.Detail, type: OpenRouter.InputImage.TypeValue, fileId: String?, imageUrl: String?, promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint?) {
-            self.detail = detail
+        private init(text: String, type: OpenRouter.InputText.TypeValue, promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint?) {
+            self.text = text
             self.type = type
-            self.fileId = fileId
-            self.imageUrl = imageUrl
             self.promptCacheBreakpoint = promptCacheBreakpoint
         }
     }
 }
 
-extension OpenRouter.InputImage.Detail {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "auto": .auto
-            case "high": .high
-            case "low": .low
-            case "original": .original
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .auto: "auto"
-        case .high: "high"
-        case .low: "low"
-        case .original: "original"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.InputImage.TypeValue {
+extension OpenRouter.InputText.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.InputImage {
-    public enum Detail: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auto
-        case high
-        case low
-        case original
-        case other(String)
-    }
-}
-
-extension OpenRouter.InputImage {
+extension OpenRouter.InputText {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputImage = "input_image"
+        case inputText = "input_text"
     }
 }

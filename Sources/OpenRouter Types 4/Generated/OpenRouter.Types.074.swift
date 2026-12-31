@@ -5,66 +5,82 @@ public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseOutputText: Hashable, Sendable, JSON.Coded {
-        public var text: String
-        public let type: OpenRouter.ResponseOutputText.TypeValue
-        public var annotations: [OpenRouter.OpenAIResponsesAnnotation]?
-        public var logprobs: [OpenRouter.ResponseOutputText.Logprobs]?
+    public struct OutputApplyPatchServerToolItem: Hashable, Sendable, JSON.Coded {
+        public var status: OpenRouter.OutputApplyPatchServerToolItem.Status
+        public let type: OpenRouter.OutputApplyPatchServerToolItem.TypeValue
+        public var callId: String?
+        public var error: String?
+        public var id: String?
+        public var operation: OpenRouter.ApplyPatchCallOperation?
 
-        public init(text: String, annotations: [OpenRouter.OpenAIResponsesAnnotation]? = nil, logprobs: [OpenRouter.ResponseOutputText.Logprobs]? = nil) {
-            self.text = text
-            self.annotations = annotations
-            self.logprobs = logprobs
-            self.type = .outputText
+        public init(status: OpenRouter.OutputApplyPatchServerToolItem.Status, callId: String? = nil, error: String? = nil, id: String? = nil, operation: OpenRouter.ApplyPatchCallOperation? = nil) {
+            self.status = status
+            self.callId = callId
+            self.error = error
+            self.id = id
+            self.operation = operation
+            self.type = .openrouterApplyPatch
         }
 
-        private init(text: String, type: OpenRouter.ResponseOutputText.TypeValue, annotations: [OpenRouter.OpenAIResponsesAnnotation]?, logprobs: [OpenRouter.ResponseOutputText.Logprobs]?) {
-            self.text = text
+        private init(
+            status: OpenRouter.OutputApplyPatchServerToolItem.Status,
+            type: OpenRouter.OutputApplyPatchServerToolItem.TypeValue,
+            callId: String?,
+            error: String?,
+            id: String?,
+            operation: OpenRouter.ApplyPatchCallOperation?
+        ) {
+            self.status = status
             self.type = type
-            self.annotations = annotations
-            self.logprobs = logprobs
+            self.callId = callId
+            self.error = error
+            self.id = id
+            self.operation = operation
         }
     }
 }
 
-extension OpenRouter.ResponseOutputText.Logprobs {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct TopLogprobs: Hashable, Sendable, JSON.Coded {
-        public var bytes: [Int64]
-        public var logprob: Double
-        public var token: String
+extension OpenRouter.OutputApplyPatchServerToolItem.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "in_progress": .inProgress
+            case "completed": .completed
+            case "incomplete": .incomplete
+            case "failed": .failed
+            default: .other(rawValue)
+            }
+    }
 
-        public init(bytes: [Int64], logprob: Double, token: String) {
-            self.bytes = bytes
-            self.logprob = logprob
-            self.token = token
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .inProgress: "in_progress"
+        case .completed: "completed"
+        case .incomplete: "incomplete"
+        case .failed: "failed"
+        case .other(let value): value
         }
     }
 }
 
-extension OpenRouter.ResponseOutputText.TypeValue {
+extension OpenRouter.OutputApplyPatchServerToolItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ResponseOutputText {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Logprobs: Hashable, Sendable, JSON.Coded {
-        public var bytes: [Int64]
-        public var logprob: Double
-        public var token: String
-        public var topLogprobs: [OpenRouter.ResponseOutputText.Logprobs.TopLogprobs]
-
-        public init(bytes: [Int64], logprob: Double, token: String, topLogprobs: [OpenRouter.ResponseOutputText.Logprobs.TopLogprobs]) {
-            self.bytes = bytes
-            self.logprob = logprob
-            self.token = token
-            self.topLogprobs = topLogprobs
-        }
+extension OpenRouter.OutputApplyPatchServerToolItem {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case incomplete
+        case failed
+        case other(String)
     }
 }
 
-extension OpenRouter.ResponseOutputText {
+extension OpenRouter.OutputApplyPatchServerToolItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case outputText = "output_text"
+        case openrouterApplyPatch = "openrouter:apply_patch"
     }
 }

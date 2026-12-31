@@ -5,43 +5,51 @@ public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TextDoneEvent: Hashable, Sendable, JSON.Coded {
+    public struct AnnotationAddedEvent: Hashable, Sendable, JSON.Coded {
+        public var annotation: OpenRouter.OpenAIResponsesAnnotation
+        public var annotationIndex: Int64
         public var contentIndex: Int64
         public var itemId: String
-        public var logprobs: [OpenRouter.StreamLogprob]
         public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public var text: String
-        public let type: OpenRouter.TextDoneEvent.TypeValue
+        public let type: OpenRouter.AnnotationAddedEvent.TypeValue
 
-        public init(contentIndex: Int64, itemId: String, logprobs: [OpenRouter.StreamLogprob], outputIndex: Int64, sequenceNumber: Int64, text: String) {
+        public init(annotation: OpenRouter.OpenAIResponsesAnnotation, annotationIndex: Int64, contentIndex: Int64, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
+            self.annotation = annotation
+            self.annotationIndex = annotationIndex
             self.contentIndex = contentIndex
             self.itemId = itemId
-            self.logprobs = logprobs
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.text = text
-            self.type = .responseOutputTextDone
+            self.type = .responseOutputTextAnnotationAdded
         }
 
-        private init(contentIndex: Int64, itemId: String, logprobs: [OpenRouter.StreamLogprob], outputIndex: Int64, sequenceNumber: Int64, text: String, type: OpenRouter.TextDoneEvent.TypeValue) {
+        private init(
+            annotation: OpenRouter.OpenAIResponsesAnnotation,
+            annotationIndex: Int64,
+            contentIndex: Int64,
+            itemId: String,
+            outputIndex: Int64,
+            sequenceNumber: Int64,
+            type: OpenRouter.AnnotationAddedEvent.TypeValue
+        ) {
+            self.annotation = annotation
+            self.annotationIndex = annotationIndex
             self.contentIndex = contentIndex
             self.itemId = itemId
-            self.logprobs = logprobs
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.text = text
             self.type = type
         }
     }
 }
 
-extension OpenRouter.TextDoneEvent.TypeValue {
+extension OpenRouter.AnnotationAddedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.TextDoneEvent {
+extension OpenRouter.AnnotationAddedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseOutputTextDone = "response.output_text.done"
+        case responseOutputTextAnnotationAdded = "response.output_text.annotation.added"
     }
 }

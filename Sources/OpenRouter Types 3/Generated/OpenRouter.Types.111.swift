@@ -1,40 +1,44 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
+public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FusionCallAnalysisCompletedEvent: Hashable, Sendable, JSON.Coded {
-        public var analysis: OpenRouter.FusionAnalysisResult
+    public struct ReasoningSummaryPartDoneEvent: Hashable, Sendable, JSON.Coded {
         public var itemId: String
         public var outputIndex: Int64
+        public var part: OpenRouter.ReasoningSummaryText
         public var sequenceNumber: Int64
-        public let type: OpenRouter.FusionCallAnalysisCompletedEvent.TypeValue
+        public var summaryIndex: Int64
+        public let type: OpenRouter.ReasoningSummaryPartDoneEvent.TypeValue
 
-        public init(analysis: OpenRouter.FusionAnalysisResult, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
-            self.analysis = analysis
+        public init(itemId: String, outputIndex: Int64, part: OpenRouter.ReasoningSummaryText, sequenceNumber: Int64, summaryIndex: Int64) {
             self.itemId = itemId
             self.outputIndex = outputIndex
+            self.part = part
             self.sequenceNumber = sequenceNumber
-            self.type = .responseFusionCallAnalysisCompleted
+            self.summaryIndex = summaryIndex
+            self.type = .responseReasoningSummaryPartDone
         }
 
-        private init(analysis: OpenRouter.FusionAnalysisResult, itemId: String, outputIndex: Int64, sequenceNumber: Int64, type: OpenRouter.FusionCallAnalysisCompletedEvent.TypeValue) {
-            self.analysis = analysis
+        private init(itemId: String, outputIndex: Int64, part: OpenRouter.ReasoningSummaryText, sequenceNumber: Int64, summaryIndex: Int64, type: OpenRouter.ReasoningSummaryPartDoneEvent.TypeValue) {
             self.itemId = itemId
             self.outputIndex = outputIndex
+            self.part = part
             self.sequenceNumber = sequenceNumber
+            self.summaryIndex = summaryIndex
             self.type = type
         }
     }
 }
 
-extension OpenRouter.FusionCallAnalysisCompletedEvent.TypeValue {
+extension OpenRouter.ReasoningSummaryPartDoneEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.FusionCallAnalysisCompletedEvent {
+extension OpenRouter.ReasoningSummaryPartDoneEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseFusionCallAnalysisCompleted = "response.fusion_call.analysis.completed"
+        case responseReasoningSummaryPartDone = "response.reasoning_summary_part.done"
     }
 }

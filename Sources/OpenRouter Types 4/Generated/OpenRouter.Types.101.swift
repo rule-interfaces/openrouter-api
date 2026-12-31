@@ -1,52 +1,35 @@
 public import JSON
-public import JSON_Macros
 public import OpenRouter_Types_1
+public import OpenRouter_Types_2
 public import OpenRouter_Types_3
 
 extension OpenRouter {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct GuardrailCapacityPolicyConfig: Hashable, Sendable, JSON.Coded {
-        public var bucketBy: [OpenRouter.GuardrailCapacityPolicyConfig.BucketBy]
-        public var limits: [OpenRouter.GuardrailCapacityLimit]
-
-        public init(bucketBy: [OpenRouter.GuardrailCapacityPolicyConfig.BucketBy], limits: [OpenRouter.GuardrailCapacityLimit]) {
-            self.bucketBy = bucketBy
-            self.limits = limits
-        }
+    public enum MessagesToolSearchToolResultContent: Hashable, Sendable, JSON.Coded {
+        indirect case messagesToolSearchToolResultError(OpenRouter.MessagesToolSearchToolResultError)
+        indirect case messagesToolSearchToolSearchResult(OpenRouter.MessagesToolSearchToolSearchResult)
+        case other(JSON)
     }
 }
 
-extension OpenRouter.GuardrailCapacityPolicyConfig.BucketBy {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "workspace": .workspace
-            case "member": .member
-            case "api_key": .apiKey
-            case "model": .model
-            default: .other(rawValue)
+extension OpenRouter.MessagesToolSearchToolResultContent {
+    public static var coder: OpenRouter.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("tool_search_tool_result_error") {
+                    return .messagesToolSearchToolResultError(try OpenRouter.MessagesToolSearchToolResultError.coder.parse(json: json))
+                }
+                if json.isObject && json["type"] == .string("tool_search_tool_search_result") {
+                    return .messagesToolSearchToolSearchResult(try OpenRouter.MessagesToolSearchToolSearchResult.coder.parse(json: json))
+                }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .messagesToolSearchToolResultError(let value): try OpenRouter.MessagesToolSearchToolResultError.coder.json(value)
+                case .messagesToolSearchToolSearchResult(let value): try OpenRouter.MessagesToolSearchToolSearchResult.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .workspace: "workspace"
-        case .member: "member"
-        case .apiKey: "api_key"
-        case .model: "model"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenRouter.GuardrailCapacityPolicyConfig {
-    public enum BucketBy: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case workspace
-        case member
-        case apiKey
-        case model
-        case other(String)
+        )
     }
 }

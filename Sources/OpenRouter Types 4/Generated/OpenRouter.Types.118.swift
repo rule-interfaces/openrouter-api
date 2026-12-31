@@ -9,19 +9,19 @@ public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake)
-    public struct ObservabilityLangfuseDestination: Hashable, Sendable, JSON.Coded {
+    public struct ObservabilityLangsmithDestination: Hashable, Sendable, JSON.Coded {
         public var broadcastGenerationCost: Bool
         public var broadcastGenerationCostAllocation: Bool
         public var broadcastGenerationIdentity: Bool
         public var broadcastGenerationRequestContext: Bool
-        public var config: OpenRouter.ObservabilityLangfuseDestination.Config
+        public var config: OpenRouter.ObservabilityLangsmithDestination.Config
         public var createdAt: String
         public var enabled: Bool
         public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var privacyMode: Bool
-        public var regions: [OpenRouter.ObservabilityLangfuseDestination.Regions]
+        public var regions: [OpenRouter.ObservabilityLangsmithDestination.Regions]
         public var samplingRate: Double
-        public let type: OpenRouter.ObservabilityLangfuseDestination.TypeValue
+        public let type: OpenRouter.ObservabilityLangsmithDestination.TypeValue
         public var updatedAt: String
         public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var apiKeyHashes: [String]?
@@ -33,12 +33,12 @@ extension OpenRouter {
             broadcastGenerationCostAllocation: Bool,
             broadcastGenerationIdentity: Bool,
             broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityLangfuseDestination.Config,
+            config: OpenRouter.ObservabilityLangsmithDestination.Config,
             createdAt: String,
             enabled: Bool,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityLangfuseDestination.Regions],
+            regions: [OpenRouter.ObservabilityLangsmithDestination.Regions],
             samplingRate: Double,
             updatedAt: String,
             workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
@@ -62,7 +62,7 @@ extension OpenRouter {
             self.apiKeyHashes = apiKeyHashes
             self.filterRules = filterRules
             self.name = name
-            self.type = .langfuse
+            self.type = .langsmith
         }
 
         private init(
@@ -70,14 +70,14 @@ extension OpenRouter {
             broadcastGenerationCostAllocation: Bool,
             broadcastGenerationIdentity: Bool,
             broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilityLangfuseDestination.Config,
+            config: OpenRouter.ObservabilityLangsmithDestination.Config,
             createdAt: String,
             enabled: Bool,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             privacyMode: Bool,
-            regions: [OpenRouter.ObservabilityLangfuseDestination.Regions],
+            regions: [OpenRouter.ObservabilityLangsmithDestination.Regions],
             samplingRate: Double,
-            type: OpenRouter.ObservabilityLangfuseDestination.TypeValue,
+            type: OpenRouter.ObservabilityLangsmithDestination.TypeValue,
             updatedAt: String,
             workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             apiKeyHashes: [String]?,
@@ -105,7 +105,7 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.ObservabilityLangfuseDestination.Regions {
+extension OpenRouter.ObservabilityLangsmithDestination.Regions {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -128,31 +128,32 @@ extension OpenRouter.ObservabilityLangfuseDestination.Regions {
     }
 }
 
-extension OpenRouter.ObservabilityLangfuseDestination.TypeValue {
+extension OpenRouter.ObservabilityLangsmithDestination.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ObservabilityLangfuseDestination {
+extension OpenRouter.ObservabilityLangsmithDestination {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Config: Hashable, Sendable, JSON.Coded {
-        @Named("publicKey")
-        public var publicKey: String
-        @Named("secretKey")
-        public var secretKey: String
-        @Named("baseUrl")
-        public var baseUrl: String?
+        @Named("apiKey")
+        public var apiKey: String
+        public var endpoint: String?
         public var headers: [String: String]?
+        public var project: String?
+        @Named("workspaceId")
+        public var workspaceId: String?
 
-        public init(publicKey: String, secretKey: String, baseUrl: String? = nil, headers: [String: String]? = nil) {
-            self.publicKey = publicKey
-            self.secretKey = secretKey
-            self.baseUrl = baseUrl
+        public init(apiKey: String, endpoint: String? = nil, headers: [String: String]? = nil, project: String? = nil, workspaceId: String? = nil) {
+            self.apiKey = apiKey
+            self.endpoint = endpoint
             self.headers = headers
+            self.project = project
+            self.workspaceId = workspaceId
         }
     }
 }
 
-extension OpenRouter.ObservabilityLangfuseDestination {
+extension OpenRouter.ObservabilityLangsmithDestination {
     public enum Regions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case global
         case europe
@@ -161,8 +162,8 @@ extension OpenRouter.ObservabilityLangfuseDestination {
     }
 }
 
-extension OpenRouter.ObservabilityLangfuseDestination {
+extension OpenRouter.ObservabilityLangsmithDestination {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case langfuse
+        case langsmith
     }
 }

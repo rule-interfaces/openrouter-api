@@ -4,44 +4,28 @@ public import OpenRouter_Types_1
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GuardrailCapacityLimit: Hashable, Sendable, JSON.Coded {
-        public var limit: Int64
-        public var models: OpenRouter.GuardrailCapacityLimitModels
-        public var unit: OpenRouter.GuardrailCapacityLimit.Unit
+    public struct ChatContentVideo: Hashable, Sendable, JSON.Coded {
+        public let type: OpenRouter.ChatContentVideo.TypeValue
+        public var videoUrl: OpenRouter.ChatContentVideoInput
 
-        public init(limit: Int64, models: OpenRouter.GuardrailCapacityLimitModels, unit: OpenRouter.GuardrailCapacityLimit.Unit) {
-            self.limit = limit
-            self.models = models
-            self.unit = unit
+        public init(videoUrl: OpenRouter.ChatContentVideoInput) {
+            self.videoUrl = videoUrl
+            self.type = .videoUrl
+        }
+
+        private init(type: OpenRouter.ChatContentVideo.TypeValue, videoUrl: OpenRouter.ChatContentVideoInput) {
+            self.type = type
+            self.videoUrl = videoUrl
         }
     }
 }
 
-extension OpenRouter.GuardrailCapacityLimit.Unit {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "tokens": .tokens
-            case "requests": .requests
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .tokens: "tokens"
-        case .requests: "requests"
-        case .other(let value): value
-        }
-    }
+extension OpenRouter.ChatContentVideo.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenRouter.GuardrailCapacityLimit {
-    public enum Unit: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case tokens
-        case requests
-        case other(String)
+extension OpenRouter.ChatContentVideo {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case videoUrl = "video_url"
     }
 }

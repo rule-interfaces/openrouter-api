@@ -1,35 +1,34 @@
 public import JSON
 public import JSON_Macros
 public import OpenRouter_Types_1
-public import OpenRouter_Types_2
 
 extension OpenRouter {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InputText: Hashable, Sendable, JSON.Coded {
-        public var text: String
-        public let type: OpenRouter.InputText.TypeValue
-        public var promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint?
+    public struct ConfigurationUpdateItem: Hashable, Sendable, JSON.Coded {
+        public var reasoning: OpenRouter.ConfigurationUpdateReasoning
+        public let type: OpenRouter.ConfigurationUpdateItem.TypeValue
+        public var id: String?
 
-        public init(text: String, promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint? = nil) {
-            self.text = text
-            self.promptCacheBreakpoint = promptCacheBreakpoint
-            self.type = .inputText
+        public init(reasoning: OpenRouter.ConfigurationUpdateReasoning, id: String? = nil) {
+            self.reasoning = reasoning
+            self.id = id
+            self.type = .configurationUpdate
         }
 
-        private init(text: String, type: OpenRouter.InputText.TypeValue, promptCacheBreakpoint: OpenRouter.PromptCacheBreakpoint?) {
-            self.text = text
+        private init(reasoning: OpenRouter.ConfigurationUpdateReasoning, type: OpenRouter.ConfigurationUpdateItem.TypeValue, id: String?) {
+            self.reasoning = reasoning
             self.type = type
-            self.promptCacheBreakpoint = promptCacheBreakpoint
+            self.id = id
         }
     }
 }
 
-extension OpenRouter.InputText.TypeValue {
+extension OpenRouter.ConfigurationUpdateItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.InputText {
+extension OpenRouter.ConfigurationUpdateItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputText = "input_text"
+        case configurationUpdate = "configuration_update"
     }
 }

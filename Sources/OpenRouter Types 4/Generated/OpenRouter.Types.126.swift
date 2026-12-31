@@ -9,19 +9,19 @@ public import OpenRouter_Types_3
 
 extension OpenRouter {
     @Coded(keys: .snake)
-    public struct ObservabilitySentryDestination: Hashable, Sendable, JSON.Coded {
+    public struct ObservabilitySnowflakeDestination: Hashable, Sendable, JSON.Coded {
         public var broadcastGenerationCost: Bool
         public var broadcastGenerationCostAllocation: Bool
         public var broadcastGenerationIdentity: Bool
         public var broadcastGenerationRequestContext: Bool
-        public var config: OpenRouter.ObservabilitySentryDestination.Config
+        public var config: OpenRouter.ObservabilitySnowflakeDestination.Config
         public var createdAt: String
         public var enabled: Bool
         public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var privacyMode: Bool
-        public var regions: [OpenRouter.ObservabilitySentryDestination.Regions]
+        public var regions: [OpenRouter.ObservabilitySnowflakeDestination.Regions]
         public var samplingRate: Double
-        public let type: OpenRouter.ObservabilitySentryDestination.TypeValue
+        public let type: OpenRouter.ObservabilitySnowflakeDestination.TypeValue
         public var updatedAt: String
         public var workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var apiKeyHashes: [String]?
@@ -33,12 +33,12 @@ extension OpenRouter {
             broadcastGenerationCostAllocation: Bool,
             broadcastGenerationIdentity: Bool,
             broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilitySentryDestination.Config,
+            config: OpenRouter.ObservabilitySnowflakeDestination.Config,
             createdAt: String,
             enabled: Bool,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             privacyMode: Bool,
-            regions: [OpenRouter.ObservabilitySentryDestination.Regions],
+            regions: [OpenRouter.ObservabilitySnowflakeDestination.Regions],
             samplingRate: Double,
             updatedAt: String,
             workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
@@ -62,7 +62,7 @@ extension OpenRouter {
             self.apiKeyHashes = apiKeyHashes
             self.filterRules = filterRules
             self.name = name
-            self.type = .sentry
+            self.type = .snowflake
         }
 
         private init(
@@ -70,14 +70,14 @@ extension OpenRouter {
             broadcastGenerationCostAllocation: Bool,
             broadcastGenerationIdentity: Bool,
             broadcastGenerationRequestContext: Bool,
-            config: OpenRouter.ObservabilitySentryDestination.Config,
+            config: OpenRouter.ObservabilitySnowflakeDestination.Config,
             createdAt: String,
             enabled: Bool,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             privacyMode: Bool,
-            regions: [OpenRouter.ObservabilitySentryDestination.Regions],
+            regions: [OpenRouter.ObservabilitySnowflakeDestination.Regions],
             samplingRate: Double,
-            type: OpenRouter.ObservabilitySentryDestination.TypeValue,
+            type: OpenRouter.ObservabilitySnowflakeDestination.TypeValue,
             updatedAt: String,
             workspaceId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
             apiKeyHashes: [String]?,
@@ -105,7 +105,7 @@ extension OpenRouter {
     }
 }
 
-extension OpenRouter.ObservabilitySentryDestination.Regions {
+extension OpenRouter.ObservabilitySnowflakeDestination.Regions {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -128,27 +128,46 @@ extension OpenRouter.ObservabilitySentryDestination.Regions {
     }
 }
 
-extension OpenRouter.ObservabilitySentryDestination.TypeValue {
+extension OpenRouter.ObservabilitySnowflakeDestination.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenRouter.ObservabilitySentryDestination {
+extension OpenRouter.ObservabilitySnowflakeDestination {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Config: Hashable, Sendable, JSON.Coded {
-        public var dsn: String
-        @Named("otlpEndpoint")
-        public var otlpEndpoint: String
+        public var account: String
+        public var token: String
+        public var database: String?
         public var headers: [String: String]?
+        public var schema: String?
+        @Named("shouldIncludeCacheWriteTokens")
+        public var shouldIncludeCacheWriteTokens: Bool?
+        public var table: String?
+        public var warehouse: String?
 
-        public init(dsn: String, otlpEndpoint: String, headers: [String: String]? = nil) {
-            self.dsn = dsn
-            self.otlpEndpoint = otlpEndpoint
+        public init(
+            account: String,
+            token: String,
+            database: String? = nil,
+            headers: [String: String]? = nil,
+            schema: String? = nil,
+            shouldIncludeCacheWriteTokens: Bool? = nil,
+            table: String? = nil,
+            warehouse: String? = nil
+        ) {
+            self.account = account
+            self.token = token
+            self.database = database
             self.headers = headers
+            self.schema = schema
+            self.shouldIncludeCacheWriteTokens = shouldIncludeCacheWriteTokens
+            self.table = table
+            self.warehouse = warehouse
         }
     }
 }
 
-extension OpenRouter.ObservabilitySentryDestination {
+extension OpenRouter.ObservabilitySnowflakeDestination {
     public enum Regions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case global
         case europe
@@ -157,8 +176,8 @@ extension OpenRouter.ObservabilitySentryDestination {
     }
 }
 
-extension OpenRouter.ObservabilitySentryDestination {
+extension OpenRouter.ObservabilitySnowflakeDestination {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case sentry
+        case snowflake
     }
 }
