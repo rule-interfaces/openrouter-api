@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import OpenRouter_Contracts_1
 public import OpenRouter_Types_1
 public import OpenRouter_Types_2
@@ -155,7 +154,7 @@ extension OpenRouter.Path.Chat.Completions {
         trace: OpenRouter.TraceConfig? = nil,
         user: String? = nil,
         xOpenRouterMetadata: OpenRouterContracts1.Chat.Completions.Request.CreateHeaders.Values.XOpenRouterMetadata? = nil
-    ) async throws(OpenRouter.Failure) -> HTTP.Stream<OpenRouter.ChatStreamChunk, OpenRouter.Failure> {
+    ) async throws(OpenRouter.Failure) -> Async.Sequence.Witness<OpenRouter.ChatStreamChunk, OpenRouter.Failure> {
         try await self.contract.chat.completions.createStream(
             OpenRouterContracts1.Chat.Completions.Request.CreateHeaders(xOpenRouterMetadata: xOpenRouterMetadata),
             OpenRouterContracts1.Chat.Completions.Request.Create(

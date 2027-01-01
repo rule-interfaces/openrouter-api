@@ -1,6 +1,5 @@
+public import Async_Sequence
 public import Byte
-public import HTTP
-public import HTTP_Router_Interface
 public import OpenRouter_Contracts_1
 public import OpenRouter_Types_2
 public import OpenRouter_Types_3
@@ -68,7 +67,7 @@ extension OpenRouter.Path.Audio.Speech {
         trace: OpenRouter.TraceConfig? = nil,
         user: String? = nil,
         voice: String? = nil
-    ) async throws(OpenRouter.Failure) -> HTTP.Stream<OpenRouter.SpeechStreamEvent, OpenRouter.Failure> {
+    ) async throws(OpenRouter.Failure) -> Async.Sequence.Witness<OpenRouter.SpeechStreamEvent, OpenRouter.Failure> {
         try await self.contract.audio.speech.createStream(
             OpenRouterContracts1.Audio.Speech.Request.Create(
                 input: input,

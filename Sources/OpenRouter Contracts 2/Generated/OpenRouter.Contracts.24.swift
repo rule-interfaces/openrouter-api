@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import HTTP
 import HTTP_Router
 public import HTTP_Router_Interface
@@ -19,7 +20,7 @@ extension OpenRouterContracts2 {
         public protocol Interface {
             var jobs: OpenRouterContracts2.Images.Jobs { get }
             var models: OpenRouterContracts2.Images.Models { get }
-            func createStream(_ request: OpenRouterContracts2.Images.Request.Create) async throws(OpenRouter.Failure) -> HTTP.Stream<OpenRouter.ImageStreamEvent, OpenRouter.Failure>
+            func createStream(_ request: OpenRouterContracts2.Images.Request.Create) async throws(OpenRouter.Failure) -> Async.Sequence.Witness<OpenRouter.ImageStreamEvent, OpenRouter.Failure>
             func create(_ request: OpenRouterContracts2.Images.Request.Create) async throws(OpenRouter.Failure) -> OpenRouter.ImageGenerationResponse
         }
     }

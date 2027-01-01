@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import OpenRouter_Contracts_2
 public import OpenRouter_Types_1
 public import OpenRouter_Types_2
@@ -88,7 +87,7 @@ extension OpenRouter.Path.Images {
         size: String? = nil,
         trace: OpenRouter.TraceConfig? = nil,
         user: String? = nil
-    ) async throws(OpenRouter.Failure) -> HTTP.Stream<OpenRouter.ImageStreamEvent, OpenRouter.Failure> {
+    ) async throws(OpenRouter.Failure) -> Async.Sequence.Witness<OpenRouter.ImageStreamEvent, OpenRouter.Failure> {
         try await self.contract.images.createStream(
             OpenRouterContracts2.Images.Request.Create(
                 model: model,

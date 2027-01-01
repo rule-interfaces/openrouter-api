@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -25,7 +26,7 @@ extension OpenRouterContracts2 {
             func createStream(
                 _ headers: OpenRouterContracts2.Messages.Request.CreateHeaders,
                 _ request: OpenRouterContracts2.Messages.Request.Create
-            ) async throws(OpenRouter.Failure) -> HTTP.Stream<OpenRouter.MessagesStreamingResponse, OpenRouter.Failure>
+            ) async throws(OpenRouter.Failure) -> Async.Sequence.Witness<OpenRouter.MessagesStreamingResponse, OpenRouter.Failure>
             func create(
                 _ headers: OpenRouterContracts2.Messages.Request.CreateHeaders,
                 _ request: OpenRouterContracts2.Messages.Request.Create

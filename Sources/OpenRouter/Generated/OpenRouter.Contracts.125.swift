@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import JSON
 public import OpenRouter_Contracts_3
 public import OpenRouter_Types_1
@@ -156,7 +155,7 @@ extension OpenRouter.Path.Responses {
         truncation: OpenRouterContracts3.Responses.Request.Create.Truncation? = nil,
         user: String? = nil,
         xOpenRouterMetadata: OpenRouterContracts3.Responses.Request.CreateHeaders.Values.XOpenRouterMetadata? = nil
-    ) async throws(OpenRouter.Failure) -> HTTP.Stream<OpenRouter.StreamEvents, OpenRouter.Failure> {
+    ) async throws(OpenRouter.Failure) -> Async.Sequence.Witness<OpenRouter.StreamEvents, OpenRouter.Failure> {
         try await self.contract.responses.createStream(
             OpenRouterContracts3.Responses.Request.CreateHeaders(xOpenRouterMetadata: xOpenRouterMetadata),
             OpenRouterContracts3.Responses.Request.Create(

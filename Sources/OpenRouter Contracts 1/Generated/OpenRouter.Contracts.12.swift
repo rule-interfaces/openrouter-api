@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Byte
 public import HTTP
 import HTTP_Router
@@ -20,7 +21,7 @@ extension OpenRouterContracts1.Audio {
         public protocol Interface {
             var jobs: OpenRouterContracts1.Audio.Speech.Jobs { get }
             var models: OpenRouterContracts1.Audio.Speech.Models { get }
-            func createStream(_ request: OpenRouterContracts1.Audio.Speech.Request.Create) async throws(OpenRouter.Failure) -> HTTP.Stream<OpenRouter.SpeechStreamEvent, OpenRouter.Failure>
+            func createStream(_ request: OpenRouterContracts1.Audio.Speech.Request.Create) async throws(OpenRouter.Failure) -> Async.Sequence.Witness<OpenRouter.SpeechStreamEvent, OpenRouter.Failure>
             func create(_ request: OpenRouterContracts1.Audio.Speech.Request.Create) async throws(OpenRouter.Failure) -> [Byte]
         }
     }
