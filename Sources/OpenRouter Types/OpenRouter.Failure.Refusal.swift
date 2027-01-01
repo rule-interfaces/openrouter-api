@@ -40,13 +40,13 @@ extension OpenRouter.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try OpenRouter.Failure.Explanation.coder.serialize(OpenRouter.Failure.Explanation(error: .init(code: code.map(Swift.Int64.init(_:)), message: reason)), into: &text)
+            text = try OpenRouter.Failure.Explanation.coder.serialize(OpenRouter.Failure.Explanation(error: .init(code: code.map(Swift.Int64.init(_:)), message: reason)))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
