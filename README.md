@@ -39,6 +39,10 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 `.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
+## Start
+
+The streamed calls end where the profile states: at `[DONE]` for chat, responses and images, at `message_stop` for messages and at `speech.audio.done` for speech. The description offers the speech stream in words alone; the corrections in `Tests/Fixtures/profile.json` give it its shape. `swift run --traits Generator "OpenRouter Generator" generate --description Tests/Fixtures/openapi.yaml` writes the code again, and `coverage` in the place of `generate` lists what is missing.
+
 ## Products
 
 - `OpenRouter` (library)
@@ -4716,5 +4720,3 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 ## Notice
 
 `Tests/Fixtures/openapi.yaml` is OpenRouter's own description, copied each week from [OpenRouterTeam/python-sdk](https://github.com/OpenRouterTeam/python-sdk/blob/main/.speakeasy/out.openapi.yaml). Its example API keys are replaced with the word `placeholder`; nothing else is changed. The file states the MIT License for itself; its repository is under the Apache License 2.0, in `Tests/Fixtures/LICENSE`. It keeps those licences; the licences of this package cover only what we add. This package is independent of OpenRouter, which neither makes nor endorses it.
-
-The streamed calls end where the profile states: at `[DONE]` for chat, responses and images, at `message_stop` for messages and at `speech.audio.done` for speech. The description offers the speech stream in words alone; the corrections in `Tests/Fixtures/profile.json` give it its shape. `swift run --traits Generator "OpenRouter Generator" generate --description Tests/Fixtures/openapi.yaml` writes the code again, and `coverage` in the place of `generate` lists what is missing.
