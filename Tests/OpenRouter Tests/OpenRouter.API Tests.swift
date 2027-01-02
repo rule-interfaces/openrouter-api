@@ -13,7 +13,7 @@ import Testing
 
 extension `OpenRouter.API Tests` {
     static func json(_ text: Swift.String) throws -> JSON {
-        let bytes = text.utf8.map(Byte.init(bitPattern:))
+        let bytes = [Byte](utf8: text)
         return try JSON.coder.parse(bytes.span)
     }
 
@@ -28,7 +28,7 @@ extension `OpenRouter.API Tests` {
     ) -> OpenRouter.Path {
         OpenRouter.Path(
             OpenRouter.API(sending: { _ in
-                var response = HTTP.Router.Response(status: status, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                var response = HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: body))
                 response.headers.append(IETF.RFC.`9110`.Field(name: .contentType, value: .init(unchecked: type)))
                 return response
             })

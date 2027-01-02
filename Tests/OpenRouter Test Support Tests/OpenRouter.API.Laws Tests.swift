@@ -10,7 +10,7 @@ extension `OpenRouter.API.Laws Tests` {
         let call: OpenRouter.API.Call = .credits(.get(.init()))
         let api = OpenRouter.API(sending: { request in
             guard request.target.reference == "/api/v1/credits" else { return HTTP.Router.Response(status: .notFound) }
-            return HTTP.Router.Response(status: .ok, headers: [], content: #"{"data":{"total_credits":100.5,"total_usage":25.75}}"#.utf8.map(Byte.init(bitPattern:)))
+            return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"data":{"total_credits":100.5,"total_usage":25.75}}"#))
         })
 
         #expect(try OpenRouter.API.router.request(for: call).target.reference == "/api/v1/credits")

@@ -20,7 +20,7 @@
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
                 let reply = #"{"choices":[],"created":1677652288,"id":"chatcmpl-123","model":"openai/gpt-4","object":"chat.completion"}"#
-                return HTTP.Router.Response(status: .ok, headers: [], content: reply.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: reply))
             }
             let client = try OpenRouter.client(at: OpenRouter.origin(), key: "key", application: application, over: network)
             _ = try await OpenRouter.Path(OpenRouter.API(over: client)).chat.completions.create(
@@ -42,7 +42,7 @@
             #expect(request.headers[OpenRouter.Application.categories].map(\.text) == ["cli-agent"])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
             #expect(
-                Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                Swift::String(decoding: request.content ?? [], as: UTF8.self)
                     == #"{"messages":[{"content":"Hi","role":"user"}],"model":"openai/gpt-4","stream":false}"#
             )
         }
